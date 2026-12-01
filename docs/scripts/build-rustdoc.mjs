@@ -45,7 +45,10 @@ execFileSync('cargo', [
   env: {
     ...process.env,
     // Cargo's encoded form preserves the header path when the checkout contains spaces.
-    CARGO_ENCODED_RUSTDOCFLAGS: [...rustdocFlags, '-D', 'warnings', '--html-in-header', headerFile].join('\x1f'),
+    CARGO_ENCODED_RUSTDOCFLAGS: [
+      ...rustdocFlags, '-D', 'warnings', '--html-in-header', headerFile,
+      '--extend-css', resolve(siteRoot, 'app/site-scale.css'),
+    ].join('\x1f'),
   },
 });
 

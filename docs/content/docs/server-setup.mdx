@@ -14,10 +14,10 @@ Use this page when you need configuration details or help with an update.
 
 ### Prepare Metamod
 
-You need **Metamod:Source 2.0.0.1481+**. If `meta version` already works in your
-server console, move to the next step.
+You need **Metamod:Source 2.0.0.1481+**. Run `meta version` in the server
+console to check the installed build.
 
-Otherwise, stop the server. Download [Metamod for your server's platform](https://github.com/alliedmodders/metamod-source/releases)
+To install Metamod, stop the server. Download [Metamod for your server's platform](https://github.com/alliedmodders/metamod-source/releases)
 and extract its `addons` folder into `game/csgo/`.
 
 In `game/csgo/gameinfo.gi`, add this as the **first entry** inside
@@ -40,11 +40,11 @@ Download the **Linux x64** or **Windows x64** binary package from
 With the server stopped, copy the package's `addons` folder into `game/csgo/`.
 Merge the existing folders and preserve your own configs.
 
-Keep the binary, `source2rust.vdf` and gamedata from the same release.
-The Rust core is included in the module.
+Keep the Metamod module, VDF, gamedata and bundled extensions from the same
+release. Each platform package contains its own binaries.
 
 <Accordions>
-<Accordion title="Expected package layout">
+<Accordion title="Package layout on Windows and Linux">
 
 <Files>
   <Folder name="game/csgo/addons" defaultOpen>
@@ -63,6 +63,15 @@ The Rust core is included in the module.
       <Folder name="configs" defaultOpen>
         <File name="core.jsonc.example" />
       </Folder>
+      <Folder name="extensions" defaultOpen>
+        <File name="sdk-cs2.json" />
+        <Folder name="linuxsteamrt64" defaultOpen>
+          <File name="sdk-cs2.so" />
+        </Folder>
+        <Folder name="win64" defaultOpen>
+          <File name="sdk-cs2.dll" />
+        </Folder>
+      </Folder>
       <Folder name="gamedata" defaultOpen>
         <File name="gamedata.jsonc" />
       </Folder>
@@ -75,9 +84,8 @@ The Rust core is included in the module.
   </Folder>
 </Files>
 
-Only the binary directory for your server's platform is needed. The VDF tells
-Metamod where to find it. GitHub's automatic source-code archives are not server
-packages; [build from source](./build.mdx) if a binary is unavailable.
+The VDF points Metamod to the module in `bin/`. Source2Rust reads the manifests
+in `extensions/` to find the native interfaces available to plugins.
 
 </Accordion>
 </Accordions>
@@ -171,11 +179,23 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 
 | Path | Purpose |
 | --- | --- |
+| `configs/core.jsonc` | Active server settings, created from the packaged example on first load. |
 | `configs/<plugin>/` | Plugin settings in JSONC or KeyValues (`.kv`), as chosen by the plugin. |
+| `extensions/` | Native extension manifests, with their libraries under `win64/` or `linuxsteamrt64/`. |
 | `gamedata/` | Core and plugin signatures and offsets. |
+| `plugins/` | Gameplay plugin libraries. The loader also scans subdirectories. |
 | `translations/core/` | Built-in messages, one `.jsonc` file per language. |
 | `translations/<plugin>/` | A plugin's translation files. |
-| `plugins/` | Compiled Rust plugin libraries. |
+
+### Native extensions
+
+The CS2 package includes `sdk-cs2`, which provides the native calls used by
+`source2rust-sys`. The core reads `extensions/sdk-cs2.json` at startup. It
+loads the library only when a plugin first requests one of its interfaces.
+If all plugins use only the high-level SDK, the library stays unloaded.
+
+After adding or replacing an extension, restart the server so the core reads
+its manifest. On first use, the server log reports `Loaded extension 'sdk-cs2'`.
 
 ## Plugins
 
@@ -216,9 +236,11 @@ rs plugins unload 2
 rs plugins reload "My Plugin"
 ```
 
-`list` shows ID, name, version, author and state, with descriptions below each row
-when provided. Select plugins by ID, name or relative filename; quote names with
-spaces. IDs remain stable until Source2Rust restarts.
+`[Sys]` beside a plugin name means it obtained a Sys resolver during that load.
+An unloaded plugin keeps the marker from its last load.
+
+Select plugins by ID, name or relative filename. Quote names with spaces.
+IDs remain stable until Source2Rust restarts.
 Use `#2` to force an ID when a name is ambiguous.
 Listing only scans filenames; it never loads libraries. New files show their
 relative filename and `-` for the version. Use their ID or filename for the first load.
@@ -240,11 +262,12 @@ With RCON, use `list` to confirm the result.
 
 ### Upgrade Source2Rust
 
-1. Stop the server and back up your configs, plugins and edited translations.
-2. Replace the binary, VDF and gamedata with files from the new release.
+1. Stop the server and back up your configs, plugins, custom extensions and edited translations.
+2. Update the Metamod module, VDF, gamedata and bundled extensions together.
+   For `sdk-cs2`, replace both the JSON manifest and your platform's library.
 3. Preserve `core.jsonc` and plugin settings. Compare the new `core.jsonc.example`
    for added options.
-4. Restart and check `meta list` and the plugin startup log.
+4. Restart and check `meta list` for the module and `rs plugins list` for your plugins.
 
 While the project is experimental, keep plugins and the SDK on a revision that
 matches the server module.
@@ -269,6 +292,15 @@ binary and gamedata together. Editing your config cannot fix outdated gamedata.
 Read the first relevant startup error. Check that you installed the correct
 platform binary, kept its required files, and supplied valid configuration.
 Plugin API compatibility errors require a plugin built for your runtime version.
+
+</Accordion>
+<Accordion title="A plugin reports that the Sys extension could not load">
+
+Check for `extensions/sdk-cs2.json` and the matching library,
+`extensions/win64/sdk-cs2.dll` on Windows or
+`extensions/linuxsteamrt64/sdk-cs2.so` on Linux. Restore the pair from the
+same package as the server module, restart and retry the plugin operation.
+The server log identifies manifest, library and initialization errors.
 
 </Accordion>
 </Accordions>

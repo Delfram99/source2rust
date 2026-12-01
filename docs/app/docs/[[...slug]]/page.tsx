@@ -28,7 +28,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
     >
       {page.slugs.length === 0 ? (
         <div className="flex items-center gap-5 border-b pb-6">
-          <Logo size={80} />
+          <Logo className="size-20" />
           <div>
             <p className="mb-1 text-sm font-medium text-fd-muted-foreground">{appName}</p>
             <DocsTitle className="mb-2">{page.data.title}</DocsTitle>

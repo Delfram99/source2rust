@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
+@import './site-scale.css';
 
 :root {
   --color-fd-primary: #4f3c2e;
@@ -29,6 +30,21 @@
 
 html {
   scrollbar-gutter: stable;
+  font-size: calc(100% * var(--site-scale, 1));
+}
+
+@media screen {
+  /* Match Fumadocs' fixed-width columns to its rem-based type and spacing. */
+  #nd-page { max-width: 56.25rem; }
+  #nd-page[data-full='true'] { max-width: 73rem; }
+}
+
+@media screen and (min-width: 48rem) {
+  #nd-docs-layout { --fd-sidebar-width: 16.75rem; }
+}
+
+@media screen and (min-width: 80rem) {
+  #nd-docs-layout { --fd-toc-width: 16.75rem; }
 }
 
 html > body[data-scroll-locked] {

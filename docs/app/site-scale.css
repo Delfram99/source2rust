@@ -1,0 +1,30 @@
+@media screen {
+  :root {
+    --site-scale: 1.1;
+  }
+
+  :root:has(> body.rustdoc) {
+    /* Viewport units still refer to the unscaled browser window. */
+    --site-viewport-height: calc(100dvh / var(--site-scale));
+    zoom: var(--site-scale);
+  }
+
+  .rustdoc .sidebar {
+    height: calc(var(--site-viewport-height) - var(--topbar-height, 0px));
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .rustdoc.src main, .rustdoc.src .sidebar {
+    height: var(--site-viewport-height);
+  }
+
+  .src-sidebar-expanded .rustdoc.src .sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #settings.popover, #help.popover {
+    height: calc(var(--site-viewport-height) - var(--topbar-height) + var(--popover-top-margin) - 1px);
+  }
+}

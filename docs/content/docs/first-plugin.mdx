@@ -139,20 +139,32 @@ the `x86_64-unknown-linux-gnu` Rust toolchain.
 </Tab>
 </Tabs>
 
-Stop the server, copy the library into
-`game/csgo/addons/source2rust/plugins/`, then start it again.
-The log should show `My Plugin loaded`.
-
-Run this in the server console:
+Copy the library into `game/csgo/addons/source2rust/plugins/`. On a running
+server, load it from the server console:
 
 ```text title="Server console"
-my_ping
+rs plugins load my_plugin
 ```
 
-The command should reply **`Pong!`**.
+When the log shows `My Plugin loaded`, run `my_ping` in the same console.
+It should reply **`Pong!`**.
 
 </Step>
 </Steps>
+
+## Optional Sys bindings
+
+The ping example uses only the high-level SDK. If your plugin needs a native
+operation exposed by Sys, add this line to the same `[dependencies]` section:
+
+```toml
+source2rust-sys = { path = "../source2rust/crates/source2rust-sys" }
+```
+
+CS2 is the default feature. In a game-thread callback, call
+`source2rust_sys::Sdk::connect()` and handle the result before using the bindings.
+Reuse the handle for repeated calls. The server package supplies the matching
+[native extension](./server-setup.mdx#native-extensions).
 
 ## Execution model
 

@@ -8,6 +8,7 @@
     "server-setup",
     "---Development---",
     "build",
-    "first-plugin"
+    "first-plugin",
+    "benchmarks"
   ]
 }

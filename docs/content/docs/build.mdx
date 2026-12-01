@@ -1,10 +1,11 @@
 ---
 title: Build Source2Rust
-description: Build and install the server module from source.
+description: Build and install the Metamod module and bundled CS2 extension from source.
 icon: Hammer
 ---
 
-This guide builds the native Metamod module together with its Rust core.
+This guide builds the Metamod module, its Rust core and the native extension
+that provides Sys bindings for CS2 plugins.
 For a ready-made server package, follow [Quick Start](./index.mdx).
 
 ## Requirements
@@ -21,7 +22,7 @@ Use the `x86_64-pc-windows-msvc` Rust toolchain.
 </Tab>
 <Tab value="Linux">
 
-Install **GCC or Clang** with C++20 support and **libstdc++ development files**.
+Install **GCC 12+ or Clang** with C++20 support and **libstdc++ development files**.
 Use the `x86_64-unknown-linux-gnu` Rust toolchain.
 
 </Tab>
@@ -57,10 +58,11 @@ cargo xtask build --release
 
 For a debug build, omit `--release`.
 
-The command builds one Metamod module containing the native code and Rust core,
-then prepares the installable package at **`build/package/cs2/addons/`**.
-It includes the platform binary, Metamod VDF, gamedata, default config and core
-translations.
+The installable package is in **`build/package/cs2/addons/`**. The build places
+the module containing the Rust core in `source2rust/bin/`. It also builds
+`source2rust-sys-extension` and places its `sdk-cs2.json` manifest and
+platform library in `source2rust/extensions/`. The package includes the VDF,
+gamedata, example config and core translations.
 
 </Step>
 <Step>
@@ -78,17 +80,13 @@ meta version
 meta list
 ```
 
-Source2Rust should appear as loaded. Continue with
-[Server setup](./server-setup.mdx#core-settings) to review the core configuration.
+Source2Rust should appear as loaded. To verify the extension with a plugin
+that uses Sys, see [Native extensions](./server-setup.mdx#native-extensions).
 
 </Step>
 </Steps>
 
 ## Next steps
-
-Keep the SDK, server module and gamedata on the same revision while the project
-is experimental. Adding an SDK dependency to a plugin does not install the server
-module.
 
 <Cards>
   <Card title="Create a plugin" href="/docs/first-plugin">

@@ -20,7 +20,7 @@ You need a running CS2 server with **Metamod:Source 2.0.0.1481+**.
 
 Open [GitHub Releases](https://github.com/Delfram99/source2rust/releases) and
 choose the CS2 package for your server: **Linux x64** or **Windows x64**.
-Download the binary package under **Assets**, not the source-code archive.
+Download the binary package under **Assets**.
 
 If a binary release is not available yet, [build Source2Rust](./build.mdx).
 
@@ -29,8 +29,9 @@ If a binary release is not available yet, [build Source2Rust](./build.mdx).
 
 ### Extract
 
-Stop the server. Extract the package and copy its `addons` folder into
-`game/csgo/`, merging the existing folders. Keep the supplied files together.
+Stop the server. Copy the package's entire `addons` folder into `game/csgo/`,
+merging the existing folders. This installs the Metamod module and the bundled
+`sdk-cs2` extension used by plugins that need lower-level engine access.
 
 </Step>
 <Step>
@@ -54,9 +55,16 @@ when you want to change them.
 
 ### Add plugins
 
-Place compatible `.dll` (Windows) or `.so` (Linux) plugins in
-`game/csgo/addons/source2rust/plugins/`, then restart the server.
-Check the startup log for the number of loaded plugins.
+Copy your plugin's Windows x64 `.dll` or Linux x64 `.so` into
+`game/csgo/addons/source2rust/plugins/`. Plugins load at startup. To load one
+on a running server, use its filename in the server console:
+
+```text
+rs plugins load <filename>
+rs plugins list
+```
+
+Look for the `loaded` state beside the plugin name.
 
 </Step>
 </Steps>
