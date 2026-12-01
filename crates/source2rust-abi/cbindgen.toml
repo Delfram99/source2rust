@@ -68,7 +68,9 @@ include = [
 
     "RSHostApi",
     "RSExtensionApi",
-    "RSNativeEngineApi", "RSNativeConVarApi", "RSNativePluginContextApi",
+    "RSNativeEngineApi",
+    "RSNativeConVarApi",
+    "RSNativePluginContextApi",
     "EXTENSION_ABI_VERSION",
     "RSPluginInfo",
     "RSPluginApi",

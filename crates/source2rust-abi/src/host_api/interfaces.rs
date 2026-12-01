@@ -1,10 +1,14 @@
 use core::ffi::{c_char, c_void};
 
+pub const IFACE_INTERFACE: &[u8] = b"RSInterfaceApi\0";
+
 /// Arguments and output follow the registered interface contract. Pointers are
 /// borrowed for this synchronous call only. False means output was not produced.
 pub type RSInterfaceCall = unsafe extern "C" fn(data: *mut c_void, method: u32, arguments: *const c_void, output: *mut c_void) -> bool;
+
 pub type RSInterfaceDrop = unsafe extern "C" fn(data: *mut c_void);
 
+/// Registration, lookup and invocation of plugin-provided interfaces.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
 pub struct RSInterfaceApi {

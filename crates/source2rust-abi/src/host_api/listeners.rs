@@ -1,9 +1,19 @@
 use core::ffi::{c_char, c_void};
 
+pub const IFACE_LISTENER: &[u8] = b"RSListenerApi\0";
+
+/// Registers plugin callbacks for engine notifications by listener ID.
 #[repr(C)]
+#[derive(Clone, Copy)]
+pub struct RSListenerApi {
+    pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
+    pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
+}
+
 /// Damage callback data copied from the engine. Mutable Pre callbacks write supported fields back.
 ///
 /// Entity references are full handles, not client slots. Vector components use engine XYZ order.
+#[repr(C)]
 #[derive(Clone, Copy, Debug, Default)]
 pub struct RSDamageInfo {
     /// Full handle of the immediate source, such as a projectile.
@@ -36,8 +46,8 @@ pub struct RSDamageInfo {
     pub friendly_fire_reduction: f32,
 }
 
-#[repr(C)]
 /// Read-only result copied from the engine after damage processing.
+#[repr(C)]
 #[derive(Clone, Copy, Debug, Default)]
 pub struct RSDamageResult {
     /// Health lost in this damage result.
@@ -56,11 +66,11 @@ pub struct RSDamageResult {
     pub was_suppressed: bool,
 }
 
-#[repr(C)]
 /// Editable base user-command fields for `OnProcessUsercmds`.
 ///
 /// This is not a copy of the full subtick/input-history protobuf. History indices
 /// refer to engine-owned data that is not exposed by this structure.
+#[repr(C)]
 #[derive(Clone, Copy, Debug, Default)]
 pub struct RSUserCmd {
     /// Command sequence number.

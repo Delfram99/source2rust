@@ -2,6 +2,7 @@ use core::ffi::c_char;
 
 use crate::RSHostApi;
 
+/// NUL-terminated strings borrowed from the plugin. Only `name` is required.
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct RSPluginInfo {
@@ -11,6 +12,7 @@ pub struct RSPluginInfo {
     pub description: *const c_char,
 }
 
+/// Lifecycle table returned by the plugin entry point.
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct RSPluginApi {
