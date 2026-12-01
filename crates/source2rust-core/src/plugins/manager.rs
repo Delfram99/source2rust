@@ -130,6 +130,7 @@ struct Slot {
     author: String,
     description: String,
     failed: bool,
+    last_used_sys: bool,
 }
 
 impl Slot {
@@ -148,6 +149,7 @@ impl Slot {
             author: "-".into(),
             description: String::new(),
             failed: false,
+            last_used_sys: false,
         }
     }
 }
@@ -333,6 +335,7 @@ impl PluginManager {
             author: plugin.author.clone(),
             description: plugin.description.clone(),
             failed: false,
+            last_used_sys: false,
         };
         self.slots[plugin.slot - 1] = slot;
     }
@@ -357,7 +360,23 @@ impl PluginManager {
         const GREEN: &str = "\x1b[0;38;2;0;190;0m";
         const RED: &str = "\x1b[0;38;2;220;50;47m";
 
-        let name_width = self.slots.iter().map(|slot| slot.name.width()).max().unwrap_or(6).max(6);
+        let rows: Vec<_> = self
+            .slots
+            .iter()
+            .enumerate()
+            .map(|(index, slot)| {
+                let loaded = self.plugins.iter().find(|plugin| plugin.slot == index + 1);
+                let uses_sys = loaded.map_or(slot.last_used_sys && !slot.failed, |plugin| crate::extensions::uses_sys(plugin.id));
+                let suffix = if uses_sys { " [Sys]" } else { "" };
+                (slot, loaded.is_some(), suffix)
+            })
+            .collect();
+        let name_width = rows
+            .iter()
+            .map(|(slot, _, suffix)| slot.name.width() + suffix.len())
+            .max()
+            .unwrap_or(6)
+            .max(6);
         let version_width = self.slots.iter().map(|slot| slot.version.width()).max().unwrap_or(7).max(7);
         let author_width = self.slots.iter().map(|slot| slot.author.width()).max().unwrap_or(6).max(6);
         let id_width = self.slots.len().to_string().len().max(2);
@@ -381,8 +400,8 @@ impl PluginManager {
         )
         .unwrap();
         output.push_str(&divider);
-        for (index, slot) in self.slots.iter().enumerate() {
-            let (state, color) = if self.plugins.iter().any(|plugin| plugin.slot == index + 1) {
+        for (index, (slot, loaded, suffix)) in rows.into_iter().enumerate() {
+            let (state, color) = if loaded {
                 ("loaded", GREEN)
             } else if slot.failed {
                 ("failed", RED)
@@ -391,12 +410,12 @@ impl PluginManager {
             };
             writeln!(
                 output,
-                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{name_padding}{GRAY} | {}{version_padding} | {}{author_padding} | {color}{state}{RESET}",
+                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{GRAY}{suffix}{name_padding} | {}{version_padding} | {}{author_padding} | {color}{state}{RESET}",
                 index + 1,
                 slot.name,
                 slot.version,
                 slot.author,
-                name_padding = "\u{a0}".repeat(name_width - slot.name.width()),
+                name_padding = "\u{a0}".repeat(name_width - slot.name.width() - suffix.len()),
                 version_padding = "\u{a0}".repeat(version_width - slot.version.width()),
                 author_padding = "\u{a0}".repeat(author_width - slot.author.width()),
             )
@@ -496,7 +515,9 @@ impl PluginManager {
             self.check_dependents(index)?;
         }
         if action == "unload" {
-            self.plugins.remove(current.unwrap()).unload(true);
+            let plugin = self.plugins.remove(current.unwrap());
+            self.slots[slot - 1].last_used_sys = crate::extensions::uses_sys(plugin.id);
+            plugin.unload(true);
             self.slots[slot - 1].failed = false;
             return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].name));
         }
@@ -787,6 +808,7 @@ mod tests {
                 author: (*name).into(),
                 description: if index == 0 { "Optional description".into() } else { String::new() },
                 failed: false,
+                last_used_sys: false,
             });
         }
         let output = manager.list().unwrap();
@@ -796,6 +818,13 @@ mod tests {
             assert!(output.contains(name));
             assert!(output.contains(version));
         }
+        assert!(!output.contains("[Sys]"));
+        manager.slots[1].last_used_sys = true;
+        let output = manager.list().unwrap();
+        assert_eq!(output.matches("[Sys]").count(), 1);
+        assert_eq!(check_columns(&output, &[5, 22, 37, 48]), metadata.len() + 1);
+        manager.slots[1].failed = true;
+        assert!(!manager.list().unwrap().contains("[Sys]"));
     }
 
     #[test]
@@ -822,6 +851,7 @@ mod tests {
                 author: "-".into(),
                 description: String::new(),
                 failed: false,
+                last_used_sys: false,
             });
         }
         assert_eq!(manager.select("#1"), Ok(1));

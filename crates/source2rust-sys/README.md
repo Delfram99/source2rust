@@ -12,7 +12,9 @@ Deadlock bindings will be added to this crate as separate features. Disabled gam
 bindings are excluded from compilation. `SDK_GAME` identifies the selected game.
 
 Install the matching `sdk-cs2` extension. Call `Sdk::connect()?` on the game thread
-to load it on demand, then reuse the connection.
+to load it on demand, then reuse the connection. In `s2r plugins list`, `[Sys]`
+beside a plugin name means it obtained a bundled or custom Sys resolver.
+An unloaded plugin keeps its last observed marker until the next load.
 
 ```rust no_run
 use source2rust_sys::{CallError, Sdk, api::EngineServer};
