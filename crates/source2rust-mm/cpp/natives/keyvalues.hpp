@@ -22,12 +22,12 @@ int32_t KeyValuesGetInt(uint64_t handle, const char* key, int32_t defaultValue);
 float KeyValuesGetFloat(uint64_t handle, const char* key, float defaultValue);
 const char* KeyValuesGetString(uint64_t handle, const char* key, const char* defaultValue);
 bool KeyValuesGetBool(uint64_t handle, const char* key, bool defaultValue);
-S2RColor KeyValuesGetColor(uint64_t handle, const char* key, S2RColor defaultValue);
+RSColor KeyValuesGetColor(uint64_t handle, const char* key, RSColor defaultValue);
 void* KeyValuesGetPtr(uint64_t handle, const char* key, void* defaultValue);
 void KeyValuesSetInt(uint64_t handle, const char* key, int32_t value);
 void KeyValuesSetFloat(uint64_t handle, const char* key, float value);
 void KeyValuesSetString(uint64_t handle, const char* key, const char* value);
 void KeyValuesSetBool(uint64_t handle, const char* key, bool value);
-void KeyValuesSetColor(uint64_t handle, const char* key, S2RColor value);
+void KeyValuesSetColor(uint64_t handle, const char* key, RSColor value);
 void KeyValuesSetPtr(uint64_t handle, const char* key, void* value);
 }  // namespace source2rust

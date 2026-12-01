@@ -96,13 +96,13 @@ bool UserMessageHasField(uint64_t handle, const char* field, uint8_t* output)
     return message && protobuf::HasField(message->Proto(), field, output);
 }
 
-bool UserMessageRead(uint64_t handle, const char* field, int32_t index, S2RUserMessageValueType kind, uint8_t* output, uint32_t size)
+bool UserMessageRead(uint64_t handle, const char* field, int32_t index, RSUserMessageValueType kind, uint8_t* output, uint32_t size)
 {
     auto* message = g_UserMessages.Find(handle);
     return message && protobuf::Read(message->Proto(), field, index, kind, output, size);
 }
 
-bool UserMessageWrite(uint64_t handle, const char* field, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
+bool UserMessageWrite(uint64_t handle, const char* field, int32_t index, RSUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
     auto* message = g_UserMessages.Find(handle, true);
     return message && protobuf::Write(message->Proto(), field, index, kind, input, size);
@@ -168,12 +168,12 @@ bool UserMessageDebugString(uint64_t handle, uint8_t* output, uint32_t capacity,
     return local->ParsePartialFromString(bytes) && protobuf::CopyBytes(local->DebugString(), output, capacity, length);
 }
 
-bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
+bool UserMessageHook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
     return g_UserMessages.Hook(messageId, mode, incoming, callback);
 }
 
-bool UserMessageUnhook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
+bool UserMessageUnhook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
     return g_UserMessages.Unhook(messageId, mode, incoming, callback);
 }

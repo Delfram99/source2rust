@@ -40,21 +40,21 @@ public:
                     const CVValue_t* max = nullptr);
     bool Set(uint64_t handle, const char* value);
     bool QueueSet(uint64_t handle, Value value);
-    uintptr_t Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
-    uintptr_t HookGlobal(S2RNativeConVarCallback callback, void* data, S2RConVarDrop release);
+    uintptr_t Hook(uint64_t handle, RSConVarChangeCallback callback, void* data, RSConVarDrop release);
+    uintptr_t HookGlobal(RSNativeConVarCallback callback, void* data, RSConVarDrop release);
     bool Unhook(uintptr_t id);
-    bool Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
-    bool QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback);
+    bool Query(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release);
+    bool QueryClientLanguage(int32_t slot, RSConVarQueryCallback callback);
     bool Replicate(int32_t slot, const char* const* names, const char* const* values, uint32_t count);
 
 private:
-    bool StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner);
+    bool StartQuery(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release, uintptr_t owner);
 
     struct Callback
     {
         uintptr_t owner;
         void* data;
-        S2RConVarDrop release;
+        RSConVarDrop release;
         bool active = true;
         ~Callback();
     };
@@ -62,15 +62,15 @@ private:
     struct Change : Callback
     {
         uint64_t handle;
-        S2RConVarChangeCallback call;
-        S2RNativeConVarCallback globalCall = nullptr;
+        RSConVarChangeCallback call;
+        RSNativeConVarCallback globalCall = nullptr;
     };
 
     struct QueryRequest : Callback
     {
         int32_t slot;
         std::string name;
-        S2RConVarQueryCallback call;
+        RSConVarQueryCallback call;
     };
 
     struct PendingValue

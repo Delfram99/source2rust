@@ -6,7 +6,7 @@
 
 namespace source2rust
 {
-bool RegisterCommand(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group)
+bool RegisterCommand(const char* name, const char* description, RSCommandCallback callback, uint32_t flags, const char* group)
 {
     return g_Commands.Register(name, description, callback, flags, group);
 }
@@ -21,12 +21,12 @@ bool CheckCommandAccess(int32_t slot, const char* name, uint32_t flags, bool ove
     return g_Commands.CheckAccess(slot, name, flags, overrideOnly);
 }
 
-bool AddCommandListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
+bool AddCommandListener(const char* name, int32_t mode, RSCommandListenerCallback callback)
 {
     return g_Commands.AddListener(name, mode, callback);
 }
 
-bool RemoveCommandListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
+bool RemoveCommandListener(const char* name, int32_t mode, RSCommandListenerCallback callback)
 {
     return g_Commands.RemoveListener(name, mode, callback);
 }

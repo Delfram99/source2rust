@@ -29,7 +29,7 @@ namespace
 using namespace sdk_adapters;
 
 constexpr size_t max_subscribers = 64;
-const S2RTimerApi* timers = nullptr;
+const RSTimerApi* timers = nullptr;
 uint64_t next_token = 0;
 
 template <class T, class R, class... Args>
@@ -454,10 +454,10 @@ void Release(void* data)
 }
 }  // namespace
 
-bool InitializeNetworkObservers(const S2RHostApi* host, const S2RNativeEngineApi* engine)
+bool InitializeNetworkObservers(const RSHostApi* host, const RSNativeEngineApi* engine)
 {
-    auto* hook = static_cast<KHook::IKHook*>(engine->get_global("KHook::IKHook/" S2R_KHOOK_ABI));
-    auto* api = static_cast<const S2RTimerApi*>(host->get_interface("S2RTimerApi", API_VERSION));
+    auto* hook = static_cast<KHook::IKHook*>(engine->get_global("KHook::IKHook/" RS_KHOOK_ABI));
+    auto* api = static_cast<const RSTimerApi*>(host->get_interface("RSTimerApi", API_VERSION));
     if (!hook || !api || !api->create_timer || !api->kill_timer)
         return false;
 

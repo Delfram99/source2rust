@@ -2,8 +2,8 @@ use std::ffi::CStr;
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-pub use source2rust_abi::S2RUserMessageValueType as ValueType;
-use source2rust_abi::{S2RUserMessageApi, S2RUserMessageCallback};
+pub use source2rust_abi::RSUserMessageValueType as ValueType;
+use source2rust_abi::{RSUserMessageApi, RSUserMessageCallback};
 
 use crate::host::{user_message_api, with_c_str};
 use crate::{ApiError, expect_api};
@@ -239,7 +239,7 @@ pub struct UserMessageHook {
     message_id: i32,
     mode: i32,
     incoming: bool,
-    callback: S2RUserMessageCallback,
+    callback: RSUserMessageCallback,
     _local: PhantomData<Rc<()>>,
 }
 
@@ -261,7 +261,7 @@ pub unsafe fn register(
     message_id: impl TryInto<i32>,
     mode: i32,
     incoming: bool,
-    callback: S2RUserMessageCallback,
+    callback: RSUserMessageCallback,
 ) -> Result<UserMessageHook, ApiError> {
     let message_id = message_id.try_into().map_err(|_| ApiError::UserMessageOperationFailed)?;
     let function = user_message_api()?.umsg_hook.ok_or(ApiError::FunctionNotAvailable)?;
@@ -291,7 +291,7 @@ pub fn register_all() -> Result<(), ApiError> {
 /// # Safety
 /// The plugin must have stopped executing its callbacks before cleanup.
 pub unsafe fn clear_plugin(plugin_id: usize) {
-    if let Ok(S2RUserMessageApi {
+    if let Ok(RSUserMessageApi {
         clear_plugin: Some(clear), ..
     }) = user_message_api()
     {

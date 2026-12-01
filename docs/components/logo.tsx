@@ -9,7 +9,7 @@ export function Logo({ size = 32 }: { size?: number }) {
         width: size,
         height: size,
         backgroundColor: '#d27436',
-        maskImage: `url(${basePath}/s2r-mark.png)`,
+        maskImage: `url(${basePath}/rs-mark.png)`,
         maskSize: 'contain',
         maskRepeat: 'no-repeat',
       }}

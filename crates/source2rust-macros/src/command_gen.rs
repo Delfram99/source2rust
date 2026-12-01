@@ -31,7 +31,7 @@ pub(crate) fn callback(
     };
     quote_spanned! {Span::mixed_site()=>{
         #[allow(unsafe_code)]
-        unsafe extern "C" fn __s2r_command_callback(slot: i32, context: i32, args: *const #sdk::__abi::S2RCommandArgs) #return_type {
+        unsafe extern "C" fn __rs_command_callback(slot: i32, context: i32, args: *const #sdk::__abi::RSCommandArgs) #return_type {
             #sdk::__runtime::panic_guard::catch_or_default("command", || {
                 unsafe { #sdk::__host::events::commands::with_arguments(args, |arguments| {
                     let info = #sdk::commands::CommandInfo::new(slot, context, arguments);
@@ -42,7 +42,7 @@ pub(crate) fn callback(
             })
         }
         #[allow(unsafe_code)]
-        unsafe { #sdk::commands::#wrapper::new(__s2r_command_callback) }
+        unsafe { #sdk::commands::#wrapper::new(__rs_command_callback) }
     }}
 }
 
@@ -165,12 +165,12 @@ fn automatic(function: ItemFn, registrations: TokenStream) -> syn::Result<TokenS
         #function
         #(#[#configuration])*
         const _: () = {
-            fn __s2r_register_command() -> ::core::result::Result<(), #sdk::ApiError> {
+            fn __rs_register_command() -> ::core::result::Result<(), #sdk::ApiError> {
                 #registrations
                 Ok(())
             }
             #sdk::__host::__inventory::submit! {
-                #sdk::__host::events::commands::CommandRegistration { register: __s2r_register_command }
+                #sdk::__host::events::commands::CommandRegistration { register: __rs_register_command }
             }
         };
     })

@@ -3,14 +3,14 @@ use std::ffi::{CString, c_void};
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-use source2rust_abi::{S2REntityOutput, S2REntityOutputCallback, S2RSchemaValueType};
+use source2rust_abi::{RSEntityOutput, RSEntityOutputCallback, RSSchemaValueType};
 
 use crate::host::{entity_api, with_c_str};
 use crate::{ApiError, expect_api, string_from_c_ptr};
 
 #[derive(Clone, Copy)]
 pub struct EntityOutput<'a> {
-    raw: &'a S2REntityOutput,
+    raw: &'a RSEntityOutput,
     _local: PhantomData<Rc<()>>,
 }
 
@@ -22,7 +22,7 @@ pub struct Variant<'a> {
 /// # Safety
 /// The output, variant, and strings must remain valid until `call` returns.
 /// The variant must permit writes, including replacement of its owned string.
-pub unsafe fn with_output<R>(pointer: *const S2REntityOutput, call: impl for<'a> FnOnce(EntityOutput<'a>, Variant<'a>) -> R) -> R {
+pub unsafe fn with_output<R>(pointer: *const RSEntityOutput, call: impl for<'a> FnOnce(EntityOutput<'a>, Variant<'a>) -> R) -> R {
     let raw = unsafe { pointer.as_ref() }.expect("entity output callback received null");
     call(
         EntityOutput { raw, _local: PhantomData },
@@ -91,12 +91,12 @@ impl Variant<'_> {
         with_c_str(value, |text| success(unsafe { function(self.pointer, text.as_ptr()) }))
     }
 
-    fn read(&self, kind: S2RSchemaValueType, bytes: &mut [u8]) -> Result<(), ApiError> {
+    fn read(&self, kind: RSSchemaValueType, bytes: &mut [u8]) -> Result<(), ApiError> {
         let function = entity_api()?.variant_read.ok_or(ApiError::FunctionNotAvailable)?;
         success(unsafe { function(self.pointer, kind, bytes.as_mut_ptr(), bytes.len() as u32) })
     }
 
-    fn write(&mut self, kind: S2RSchemaValueType, bytes: &[u8]) -> Result<(), ApiError> {
+    fn write(&mut self, kind: RSSchemaValueType, bytes: &[u8]) -> Result<(), ApiError> {
         let function = entity_api()?.variant_write.ok_or(ApiError::FunctionNotAvailable)?;
         success(unsafe { function(self.pointer, kind, bytes.as_ptr(), bytes.len() as u32) })
     }
@@ -120,12 +120,12 @@ macro_rules! variant_number {
         impl VariantValue for $type {
             fn read(value: &Variant<'_>) -> Result<Self, ApiError> {
                 let mut bytes = [0; size_of::<Self>()];
-                value.read(S2RSchemaValueType::$kind, &mut bytes)?;
+                value.read(RSSchemaValueType::$kind, &mut bytes)?;
                 Ok(Self::from_ne_bytes(bytes))
             }
 
             fn write(self, value: &mut Variant<'_>) -> Result<(), ApiError> {
-                value.write(S2RSchemaValueType::$kind, &self.to_ne_bytes())
+                value.write(RSSchemaValueType::$kind, &self.to_ne_bytes())
             }
         }
     };
@@ -139,12 +139,12 @@ impl sealed::Sealed for bool {}
 impl VariantValue for bool {
     fn read(value: &Variant<'_>) -> Result<Self, ApiError> {
         let mut bytes = [0];
-        value.read(S2RSchemaValueType::Bool, &mut bytes)?;
+        value.read(RSSchemaValueType::Bool, &mut bytes)?;
         Ok(bytes[0] != 0)
     }
 
     fn write(self, value: &mut Variant<'_>) -> Result<(), ApiError> {
-        value.write(S2RSchemaValueType::Bool, &[u8::from(self)])
+        value.write(RSSchemaValueType::Bool, &[u8::from(self)])
     }
 }
 
@@ -176,7 +176,7 @@ pub struct EntityOutputHook {
     classname: CString,
     output: CString,
     mode: i32,
-    callback: S2REntityOutputCallback,
+    callback: RSEntityOutputCallback,
     _local: PhantomData<Rc<()>>,
 }
 
@@ -194,7 +194,7 @@ impl EntityOutputHook {
 
 /// # Safety
 /// The callback must obey the entity output ABI and remain valid until removed or plugin unload.
-pub unsafe fn register(classname: &str, output: &str, mode: i32, callback: S2REntityOutputCallback) -> Result<EntityOutputHook, ApiError> {
+pub unsafe fn register(classname: &str, output: &str, mode: i32, callback: RSEntityOutputCallback) -> Result<EntityOutputHook, ApiError> {
     let classname = CString::new(classname).map_err(|_| ApiError::InvalidString)?;
     let output = CString::new(output).map_err(|_| ApiError::InvalidString)?;
     let function = entity_api()?.hook_entity_output.ok_or(ApiError::FunctionNotAvailable)?;

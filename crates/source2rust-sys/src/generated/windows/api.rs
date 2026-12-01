@@ -62165,12 +62165,12 @@ impl<'sdk> crate::Object<'sdk, types::ClientVector> {
         })
     }
 
-    /// SDK: `CUtlVector<CServerSideClientBase *>::S2RInspect_ClientVector`.
+    /// SDK: `CUtlVector<CServerSideClientBase *>::RSInspect_ClientVector`.
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `CUtlVector<CServerSideClientBase *>::S2RInspect_ClientVector void (Arg7_0)`.
+    /// C++: `CUtlVector<CServerSideClientBase *>::RSInspect_ClientVector void (Arg7_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -63319,8 +63319,8 @@ impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         unsafe { crate::raw::client_vector_base::begin_mut(self.sdk, self.as_ptr()) }
     }
 
-    /// SDK: `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase`.
-    /// C++: `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (Arg11_0, Arg11_1)`.
+    /// SDK: `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase`.
+    /// C++: `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (Arg11_0, Arg11_1)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -63343,8 +63343,8 @@ impl<'sdk> crate::Object<'sdk, types::ClientVectorBase> {
         }
     }
 
-    /// SDK: `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase`.
-    /// C++: `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (Arg12_0, Arg12_1, Arg12_2)`.
+    /// SDK: `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase`.
+    /// C++: `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (Arg12_0, Arg12_1, Arg12_2)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -229672,13 +229672,13 @@ impl<'sdk> crate::Object<'sdk, types::IntVector> {
         })
     }
 
-    /// SDK: `CUtlVector<int>::S2RInspect_IntVector`.
-    #[doc(alias = "S2RInspect_IntVector")]
+    /// SDK: `CUtlVector<int>::RSInspect_IntVector`.
+    #[doc(alias = "RSInspect_IntVector")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `CUtlVector<int>::S2RInspect_IntVector void (Arg7_0)`.
+    /// C++: `CUtlVector<int>::RSInspect_IntVector void (Arg7_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -230805,9 +230805,9 @@ impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         unsafe { crate::raw::int_vector_base::begin_mut(self.sdk, self.as_ptr()) }
     }
 
-    /// SDK: `CUtlVectorBase<int>::S2RInspect_IntVectorBase`.
-    #[doc(alias = "S2RInspect_IntVectorBase")]
-    /// C++: `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (Arg12_0, Arg12_1, Arg12_2)`.
+    /// SDK: `CUtlVectorBase<int>::RSInspect_IntVectorBase`.
+    #[doc(alias = "RSInspect_IntVectorBase")]
+    /// C++: `CUtlVectorBase<int>::RSInspect_IntVectorBase void (Arg12_0, Arg12_1, Arg12_2)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -230831,9 +230831,9 @@ impl<'sdk> crate::Object<'sdk, types::IntVectorBase> {
         }
     }
 
-    /// SDK: `CUtlVectorBase<int>::S2RInspect_IntVectorBase`.
-    #[doc(alias = "S2RInspect_IntVectorBase")]
-    /// C++: `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (Arg11_0, Arg11_1)`.
+    /// SDK: `CUtlVectorBase<int>::RSInspect_IntVectorBase`.
+    #[doc(alias = "RSInspect_IntVectorBase")]
+    /// C++: `CUtlVectorBase<int>::RSInspect_IntVectorBase void (Arg11_0, Arg11_1)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -242973,9 +242973,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicCollectionHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicCollectionHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicCollectionHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -242994,13 +242994,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicCollectionHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicCollectionHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicCollectionHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243110,9 +243110,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243131,13 +243131,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243247,9 +243247,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicIHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicIHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicIHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243268,13 +243268,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicIHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicIHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicIHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243384,9 +243384,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicTHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicTHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicTHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243405,13 +243405,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicTHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicTHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicTHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243521,9 +243521,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicTTHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicTTHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicTTHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243542,13 +243542,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaAtomicTTHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle`.
-    #[doc(alias = "S2RInspect_SchemaAtomicTTHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle`.
+    #[doc(alias = "RSInspect_SchemaAtomicTTHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243926,9 +243926,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaBitfieldHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle`.
-    #[doc(alias = "S2RInspect_SchemaBitfieldHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle`.
+    #[doc(alias = "RSInspect_SchemaBitfieldHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -243947,13 +243947,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaBitfieldHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle`.
-    #[doc(alias = "S2RInspect_SchemaBitfieldHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle`.
+    #[doc(alias = "RSInspect_SchemaBitfieldHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -244063,9 +244063,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaBuiltinHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle`.
-    #[doc(alias = "S2RInspect_SchemaBuiltinHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle`.
+    #[doc(alias = "RSInspect_SchemaBuiltinHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -244084,13 +244084,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaBuiltinHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle`.
-    #[doc(alias = "S2RInspect_SchemaBuiltinHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle`.
+    #[doc(alias = "RSInspect_SchemaBuiltinHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -244392,9 +244392,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaClassHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle`.
-    #[doc(alias = "S2RInspect_SchemaClassHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle`.
+    #[doc(alias = "RSInspect_SchemaClassHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -244413,13 +244413,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaClassHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle`.
-    #[doc(alias = "S2RInspect_SchemaClassHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle`.
+    #[doc(alias = "RSInspect_SchemaClassHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245288,9 +245288,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaDeclaredClassHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle`.
-    #[doc(alias = "S2RInspect_SchemaDeclaredClassHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle`.
+    #[doc(alias = "RSInspect_SchemaDeclaredClassHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245309,13 +245309,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaDeclaredClassHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle`.
-    #[doc(alias = "S2RInspect_SchemaDeclaredClassHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle`.
+    #[doc(alias = "RSInspect_SchemaDeclaredClassHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245425,9 +245425,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaDeclaredEnumHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle`.
-    #[doc(alias = "S2RInspect_SchemaDeclaredEnumHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle`.
+    #[doc(alias = "RSInspect_SchemaDeclaredEnumHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245446,13 +245446,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaDeclaredEnumHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle`.
-    #[doc(alias = "S2RInspect_SchemaDeclaredEnumHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle`.
+    #[doc(alias = "RSInspect_SchemaDeclaredEnumHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245562,9 +245562,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaEnumHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle`.
-    #[doc(alias = "S2RInspect_SchemaEnumHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle`.
+    #[doc(alias = "RSInspect_SchemaEnumHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -245583,13 +245583,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaEnumHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle`.
-    #[doc(alias = "S2RInspect_SchemaEnumHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle`.
+    #[doc(alias = "RSInspect_SchemaEnumHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -246339,13 +246339,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaFixedArrayHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle`.
-    #[doc(alias = "S2RInspect_SchemaFixedArrayHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle`.
+    #[doc(alias = "RSInspect_SchemaFixedArrayHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -246357,9 +246357,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaFixedArrayHandle> {
         unsafe { crate::Owned::construct(sdk, None, |output| crate::raw::schema_fixed_array_handle::new(sdk, output)) }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle`.
-    #[doc(alias = "S2RInspect_SchemaFixedArrayHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle`.
+    #[doc(alias = "RSInspect_SchemaFixedArrayHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -246552,9 +246552,9 @@ impl<'sdk> crate::Object<'sdk, types::SchemaPointerHandle> {
         Ok(unsafe { crate::Object::from_raw(self.sdk, pointer) })
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle`.
-    #[doc(alias = "S2RInspect_SchemaPointerHandle")]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void (Arg2_0)`.
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle`.
+    #[doc(alias = "RSInspect_SchemaPointerHandle")]
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void (Arg2_0)`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -246573,13 +246573,13 @@ impl<'sdk> crate::Object<'sdk, types::SchemaPointerHandle> {
         }
     }
 
-    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle`.
-    #[doc(alias = "S2RInspect_SchemaPointerHandle")]
+    /// SDK: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle`.
+    #[doc(alias = "RSInspect_SchemaPointerHandle")]
     #[allow(
         clippy::new_ret_no_self,
         reason = "Native constructors return pinned ownership, not a borrowed view."
     )]
-    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void ()`.
+    /// C++: `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void ()`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the

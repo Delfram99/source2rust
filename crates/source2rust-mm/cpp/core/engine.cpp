@@ -52,12 +52,12 @@ int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
         const auto handle = static_cast<int32_t>(entity->GetRefEHandle().ToInt());
         if (team >= 0)
         {
-            const S2RSchemaField path[]{
+            const RSSchemaField path[]{
                 {"CBaseEntity", "m_iTeamNum", -1}
             };
-            const S2RSchemaObject object{handle, path, 1};
+            const RSSchemaObject object{handle, path, 1};
             uint8_t number = 0;
-            if (!schema_access::ReadValue(&object, S2RSchemaValueType::UInt8, &number, sizeof(number)) || number != team)
+            if (!schema_access::ReadValue(&object, RSSchemaValueType::UInt8, &number, sizeof(number)) || number != team)
                 continue;
         }
         cached = handle;
@@ -165,9 +165,9 @@ int32_t GameRulesProxy()
     return FindEntity(g_RulesProxy, "cs_gamerules");
 }
 
-S2RSchemaObject GameRulesObject()
+RSSchemaObject GameRulesObject()
 {
-    static const S2RSchemaField path[]{
+    static const RSSchemaField path[]{
         {"CCSGameRulesProxy", "m_pGameRules", -1}
     };
     return {GameRulesProxy(), path, 1};

@@ -232,69 +232,69 @@ mod api {
     use std::ffi::{CStr, c_char};
     use std::sync::LazyLock;
 
-    thread_local! { static REBUILDS: RefCell<Vec<S2RAdminCachePart>> = const { RefCell::new(Vec::new()) }; }
+    thread_local! { static REBUILDS: RefCell<Vec<RSAdminCachePart>> = const { RefCell::new(Vec::new()) }; }
 
     unsafe extern "C" fn check_access(slot: i32, name: *const c_char, flags: u32, _: bool) -> bool {
-        unsafe { s2r_admin_check_access(slot, name, std::ptr::null(), flags) }
+        unsafe { rs_admin_check_access(slot, name, std::ptr::null(), flags) }
     }
     unsafe extern "C" fn log(_: u32, _: *const c_char) {}
     unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         let name = unsafe { CStr::from_ptr(name) }.to_bytes();
-        if name == b"S2RAdminApi" {
-            static API: S2RAdminApi = S2RAdminApi {
-                create_admin: Some(s2r_admin_create_admin),
-                remove_admin: Some(s2r_admin_remove_admin),
-                create_auth_method: Some(s2r_admin_create_auth_method),
-                bind_identity: Some(s2r_admin_bind_identity),
-                find_admin: Some(s2r_admin_find_admin),
-                admin_name: Some(s2r_admin_admin_name),
-                admin_password: Some(s2r_admin_admin_password),
-                set_admin_password: Some(s2r_admin_set_admin_password),
-                admin_flags: Some(s2r_admin_admin_flags),
-                set_admin_flags: Some(s2r_admin_set_admin_flags),
-                change_admin_flags: Some(s2r_admin_change_admin_flags),
-                admin_immunity: Some(s2r_admin_admin_immunity),
-                set_admin_immunity: Some(s2r_admin_set_admin_immunity),
-                inherit_group: Some(s2r_admin_inherit_group),
-                admin_group_count: Some(s2r_admin_admin_group_count),
-                admin_group: Some(s2r_admin_admin_group),
-                create_group: Some(s2r_admin_create_group),
-                find_group: Some(s2r_admin_find_group),
-                group_name: Some(s2r_admin_group_name),
-                group_flags: Some(s2r_admin_group_flags),
-                change_group_flags: Some(s2r_admin_change_group_flags),
-                group_immunity: Some(s2r_admin_group_immunity),
-                set_group_immunity: Some(s2r_admin_set_group_immunity),
-                add_group_immunity: Some(s2r_admin_add_group_immunity),
-                group_immunity_count: Some(s2r_admin_group_immunity_count),
-                group_immunity_at: Some(s2r_admin_group_immunity_at),
-                set_group_override: Some(s2r_admin_set_group_override),
-                group_override: Some(s2r_admin_group_override),
-                set_override: Some(s2r_admin_set_override),
-                get_override: Some(s2r_admin_get_override),
-                unset_override: Some(s2r_admin_unset_override),
-                get_player_admin: Some(s2r_admin_get_player_admin),
-                set_player_admin: Some(s2r_admin_set_player_admin),
-                player_flags: Some(s2r_admin_player_flags),
-                set_player_flags: Some(s2r_admin_set_player_flags),
-                change_player_flags: Some(s2r_admin_change_player_flags),
-                recheck_player: Some(s2r_admin_recheck_player),
-                recheck_players: Some(s2r_admin_recheck_players),
-                dump_cache: Some(s2r_admin_dump_cache),
-                immunity_mode: Some(s2r_admin_immunity_mode),
-                set_immunity_mode: Some(s2r_admin_set_immunity_mode),
-                set_flag_char: Some(s2r_admin_set_flag_char),
-                find_flag: Some(s2r_admin_find_flag),
-                flag_char: Some(s2r_admin_flag_char),
-                read_flags: Some(s2r_admin_read_flags),
+        if name == b"RSAdminApi" {
+            static API: RSAdminApi = RSAdminApi {
+                create_admin: Some(rs_admin_create_admin),
+                remove_admin: Some(rs_admin_remove_admin),
+                create_auth_method: Some(rs_admin_create_auth_method),
+                bind_identity: Some(rs_admin_bind_identity),
+                find_admin: Some(rs_admin_find_admin),
+                admin_name: Some(rs_admin_admin_name),
+                admin_password: Some(rs_admin_admin_password),
+                set_admin_password: Some(rs_admin_set_admin_password),
+                admin_flags: Some(rs_admin_admin_flags),
+                set_admin_flags: Some(rs_admin_set_admin_flags),
+                change_admin_flags: Some(rs_admin_change_admin_flags),
+                admin_immunity: Some(rs_admin_admin_immunity),
+                set_admin_immunity: Some(rs_admin_set_admin_immunity),
+                inherit_group: Some(rs_admin_inherit_group),
+                admin_group_count: Some(rs_admin_admin_group_count),
+                admin_group: Some(rs_admin_admin_group),
+                create_group: Some(rs_admin_create_group),
+                find_group: Some(rs_admin_find_group),
+                group_name: Some(rs_admin_group_name),
+                group_flags: Some(rs_admin_group_flags),
+                change_group_flags: Some(rs_admin_change_group_flags),
+                group_immunity: Some(rs_admin_group_immunity),
+                set_group_immunity: Some(rs_admin_set_group_immunity),
+                add_group_immunity: Some(rs_admin_add_group_immunity),
+                group_immunity_count: Some(rs_admin_group_immunity_count),
+                group_immunity_at: Some(rs_admin_group_immunity_at),
+                set_group_override: Some(rs_admin_set_group_override),
+                group_override: Some(rs_admin_group_override),
+                set_override: Some(rs_admin_set_override),
+                get_override: Some(rs_admin_get_override),
+                unset_override: Some(rs_admin_unset_override),
+                get_player_admin: Some(rs_admin_get_player_admin),
+                set_player_admin: Some(rs_admin_set_player_admin),
+                player_flags: Some(rs_admin_player_flags),
+                set_player_flags: Some(rs_admin_set_player_flags),
+                change_player_flags: Some(rs_admin_change_player_flags),
+                recheck_player: Some(rs_admin_recheck_player),
+                recheck_players: Some(rs_admin_recheck_players),
+                dump_cache: Some(rs_admin_dump_cache),
+                immunity_mode: Some(rs_admin_immunity_mode),
+                set_immunity_mode: Some(rs_admin_set_immunity_mode),
+                set_flag_char: Some(rs_admin_set_flag_char),
+                find_flag: Some(rs_admin_find_flag),
+                flag_char: Some(rs_admin_flag_char),
+                read_flags: Some(rs_admin_read_flags),
                 check_access: Some(check_access),
-                can_admin_target: Some(s2r_admin_can_admin_target),
-                can_target: Some(s2r_admin_can_target),
+                can_admin_target: Some(rs_admin_can_admin_target),
+                can_target: Some(rs_admin_can_target),
             };
             return std::ptr::from_ref(&API).cast();
         }
-        if name == b"S2RListenerApi" {
-            static API: S2RListenerApi = S2RListenerApi {
+        if name == b"RSListenerApi" {
+            static API: RSListenerApi = RSListenerApi {
                 register_listener_with_priority: None,
                 unregister_listener: None,
             };
@@ -307,38 +307,38 @@ mod api {
             })* };
         }
         tables!(
-            S2RPlayerApi,
-            S2RSchemaApi,
-            S2REventApi,
-            S2RCommandApi,
-            S2RConsoleApi,
-            S2RTimerApi,
-            S2RConVarApi,
-            S2REntityApi,
-            S2RTransmitApi,
-            S2RUserMessageApi,
-            S2REngineApi,
-            S2RKeyValuesApi,
-            S2RCustomHudApi,
-            S2RTraceApi,
-            S2RNavMeshApi,
-            S2RTranslationApi
+            RSPlayerApi,
+            RSSchemaApi,
+            RSEventApi,
+            RSCommandApi,
+            RSConsoleApi,
+            RSTimerApi,
+            RSConVarApi,
+            RSEntityApi,
+            RSTransmitApi,
+            RSUserMessageApi,
+            RSEngineApi,
+            RSKeyValuesApi,
+            RSCustomHudApi,
+            RSTraceApi,
+            RSNavMeshApi,
+            RSTranslationApi
         );
         std::ptr::null()
     }
 
-    unsafe extern "C" fn provider(part: S2RAdminCachePart) {
+    unsafe extern "C" fn provider(part: RSAdminCachePart) {
         panic_guard::catch_or_default("test provider", || {
             assert_eq!(crate::plugins::active_plugin(), 555);
             REBUILDS.with_borrow_mut(|events| events.push(part));
             match part {
-                S2RAdminCachePart::Overrides => sdk::set_override("permission", OverrideType::Command, AdminFlags::KICK),
-                S2RAdminCachePart::Groups => {
+                RSAdminCachePart::Overrides => sdk::set_override("permission", OverrideType::Command, AdminFlags::KICK),
+                RSAdminCachePart::Groups => {
                     let group = GroupId::create("moderators").unwrap();
                     group.add_flags(AdminFlags::KICK);
                     group.set_immunity(10);
                 }
-                S2RAdminCachePart::Admins => {
+                RSAdminCachePart::Admins => {
                     let admin = AdminId::create("operator");
                     assert!(admin.bind_identity("steam", "[U:1:123]"));
                     assert!(admin.inherit_group(GroupId::find("moderators").unwrap()));
@@ -350,7 +350,7 @@ mod api {
     #[test]
     fn sdk_ffi_and_rebuild_forward_share_the_core_cache() {
         admin::shutdown();
-        let host = S2RHostApi {
+        let host = RSHostApi {
             version: API_VERSION as i32,
             get_interface: interface,
             log,
@@ -366,7 +366,7 @@ mod api {
         REBUILDS.with_borrow(|parts| {
             assert_eq!(
                 parts,
-                &[S2RAdminCachePart::Overrides, S2RAdminCachePart::Groups, S2RAdminCachePart::Admins]
+                &[RSAdminCachePart::Overrides, RSAdminCachePart::Groups, RSAdminCachePart::Admins]
             )
         });
         let id = AdminId::find("steam", "STEAM_1:1:61").unwrap();
@@ -377,13 +377,13 @@ mod api {
         // Custom permissions do not belong to the default (empty) command group.
         sdk::set_override("", OverrideType::CommandGroup, AdminFlags::empty());
         assert!(!source2rust_host::admin::check_access(1, "custom_permission", AdminFlags::BAN.bits(), true).unwrap());
-        assert!(unsafe { s2r_admin_check_access(1, c"registered".as_ptr(), c"".as_ptr(), AdminFlags::BAN.bits()) });
+        assert!(unsafe { rs_admin_check_access(1, c"registered".as_ptr(), c"".as_ptr(), AdminFlags::BAN.bits()) });
         sdk::set_override("custom_permission", OverrideType::Command, AdminFlags::KICK);
         assert!(source2rust_host::admin::check_access(1, "custom_permission", AdminFlags::BAN.bits(), true).unwrap());
         sdk::unset_override("custom_permission", OverrideType::Command);
         assert!(!source2rust_host::admin::check_access(1, "custom_permission", AdminFlags::BAN.bits(), true).unwrap());
         sdk::unset_override("", OverrideType::CommandGroup);
-        assert!(!unsafe { s2r_admin_check_access(1, c"registered".as_ptr(), c"".as_ptr(), AdminFlags::BAN.bits()) });
+        assert!(!unsafe { rs_admin_check_access(1, c"registered".as_ptr(), c"".as_ptr(), AdminFlags::BAN.bits()) });
         assert!(admin::check_access(1, "permission", None, 0));
         let group = id.group(0).unwrap();
         assert_eq!(group.name().as_deref(), Some("moderators"));
@@ -399,7 +399,7 @@ mod api {
         id.set_password(None);
         assert_eq!(id.password(), None);
         assert_eq!(sdk::read_flags_with_length("cz?"), (AdminFlags::KICK | AdminFlags::ROOT, 2));
-        sdk::dump_cache(S2RAdminCachePart::Admins, false);
+        sdk::dump_cache(RSAdminCachePart::Admins, false);
         assert_eq!(id.name(), None);
         assert_eq!(admin::get_player_admin(1), 0);
         assert_eq!(GroupId::find("moderators"), Some(group));

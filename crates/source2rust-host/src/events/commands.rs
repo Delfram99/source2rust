@@ -3,7 +3,7 @@ use std::ffi::c_char;
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-use source2rust_abi::{S2RCommandArgs, S2RCommandCallback, S2RCommandListenerCallback};
+use source2rust_abi::{RSCommandArgs, RSCommandCallback, RSCommandListenerCallback};
 
 use crate::ApiError;
 use crate::host::{command_api, string_from_c_ptr, with_c_str};
@@ -120,7 +120,7 @@ impl CommandArgs<'_> {
 
 /// # Safety
 /// `raw` and its strings must remain valid throughout `call`.
-pub unsafe fn with_arguments<T>(raw: *const S2RCommandArgs, call: impl FnOnce(CommandArgs<'_>) -> T) -> T {
+pub unsafe fn with_arguments<T>(raw: *const RSCommandArgs, call: impl FnOnce(CommandArgs<'_>) -> T) -> T {
     let raw = unsafe { &*raw };
     let values = if raw.count == 0 {
         &[]
@@ -136,24 +136,24 @@ pub unsafe fn with_arguments<T>(raw: *const S2RCommandArgs, call: impl FnOnce(Co
 
 /// Low-level ABI callback token; normally constructed by `on_command!`.
 #[derive(Clone, Copy)]
-pub struct CommandCallback(S2RCommandCallback);
+pub struct CommandCallback(RSCommandCallback);
 
 impl CommandCallback {
     /// # Safety
     /// The callback must follow the command ABI and remain valid until plugin unload.
-    pub const unsafe fn new(callback: unsafe extern "C" fn(i32, i32, *const S2RCommandArgs)) -> Self {
+    pub const unsafe fn new(callback: unsafe extern "C" fn(i32, i32, *const RSCommandArgs)) -> Self {
         Self(Some(callback))
     }
 }
 
 /// Low-level listener callback token; normally constructed by `on_command_listener!`.
 #[derive(Clone, Copy)]
-pub struct CommandListenerCallback(S2RCommandListenerCallback);
+pub struct CommandListenerCallback(RSCommandListenerCallback);
 
 impl CommandListenerCallback {
     /// # Safety
     /// The callback must follow the command ABI and remain valid until unregistered or plugin unload.
-    pub const unsafe fn new(callback: unsafe extern "C" fn(i32, i32, *const S2RCommandArgs) -> i32) -> Self {
+    pub const unsafe fn new(callback: unsafe extern "C" fn(i32, i32, *const RSCommandArgs) -> i32) -> Self {
         Self(Some(callback))
     }
 }

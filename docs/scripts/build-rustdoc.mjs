@@ -9,7 +9,7 @@ const targetDir = resolve(repoRoot, 'target/docs-api');
 const generatedDocs = resolve(targetDir, 'doc');
 const publicDocs = resolve(siteRoot, 'public/rustdoc');
 const headerFile = resolve(targetDir, 'rustdoc-head.html');
-const faviconHref = encodeURI(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/s2r-favicon.png`).replaceAll('&', '&amp;');
+const faviconHref = encodeURI(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/rs-favicon.png`).replaceAll('&', '&amp;');
 const faviconTag = `<link rel="icon" type="image/png" sizes="32x32" href="${faviconHref}">`;
 const rustdocFlags = process.env.CARGO_ENCODED_RUSTDOCFLAGS !== undefined
   ? process.env.CARGO_ENCODED_RUSTDOCFLAGS.split('\x1f')

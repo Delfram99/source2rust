@@ -15,7 +15,7 @@ void* FindVtable(const char* module, const char* name)
 }
 }  // namespace
 
-void InitializeNativeFunctionApi(S2RNativeFunctionApi& api)
+void InitializeNativeFunctionApi(RSNativeFunctionApi& api)
 {
     native_functions::Initialize();
     api.create = &native_functions::Create;

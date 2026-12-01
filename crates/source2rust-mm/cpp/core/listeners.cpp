@@ -38,13 +38,13 @@ int32_t Handle(CEntityInstance* entity)
 
 int32_t DispatchOutput(int32_t listener, void* output, CEntityInstance* activator, CEntityInstance* caller, const void* value, float delay)
 {
-    const bool generic = s2r_listener_count(listener) != 0;
+    const bool generic = rs_listener_count(listener) != 0;
     if (!generic && g_EntityOutputs.Empty())
         return HOOK_CONTINUE;
 
     const char* name = static_cast<CEntityIOOutput*>(output)->m_pDesc->m_pName;
     const bool pre = listener == LISTENER_ON_ENTITY_OUTPUT_PRE;
-    const S2REntityOutput context{output, caller ? caller->GetClassname() : "", name, Handle(activator), Handle(caller), const_cast<void*>(value), delay};
+    const RSEntityOutput context{output, caller ? caller->GetClassname() : "", name, Handle(activator), Handle(caller), const_cast<void*>(value), delay};
     const auto result = g_EntityOutputs.Dispatch(context, pre ? EVENT_HOOK_PRE : EVENT_HOOK_POST);
     if (!generic || result >= HOOK_STOP)
         return result;
@@ -55,15 +55,15 @@ int32_t DispatchOutput(int32_t listener, void* output, CEntityInstance* activato
 
     if (pre)
         return (std::max) (result,
-                           S2RDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay));
+                           RSDispatchHook<int32_t (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay));
 
-    S2RDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay);
+    RSDispatchListeners<void (*)(int32_t, int32_t, const char*, const char*, float)>(listener, context.caller, context.activator, name, text.Get(), delay);
     return HOOK_CONTINUE;
 }
 
-S2RDamageInfo ReadDamage(const CTakeDamageInfo& info)
+RSDamageInfo ReadDamage(const CTakeDamageInfo& info)
 {
-    S2RDamageInfo data{};
+    RSDamageInfo data{};
     data.inflictor = info.m_hInflictor.ToInt();
     data.attacker = info.m_hAttacker.ToInt();
     data.ability = info.m_hAbility.ToInt();
@@ -81,7 +81,7 @@ S2RDamageInfo ReadDamage(const CTakeDamageInfo& info)
     return data;
 }
 
-void WriteDamage(CTakeDamageInfo& info, const S2RDamageInfo& data)
+void WriteDamage(CTakeDamageInfo& info, const RSDamageInfo& data)
 {
     if (info.m_hAttacker.ToInt() != static_cast<uint32_t>(data.attacker))
         info.m_AttackerInfo.m_bNeedInit = true;
@@ -192,7 +192,7 @@ void ListenerHooks::Shutdown()
 
 void ListenerHooks::AddEntity(CEntityInstance* entity)
 {
-    if (!m_StartTouch || (!s2r_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !s2r_listener_count(LISTENER_ON_ENTITY_END_TOUCH)))
+    if (!m_StartTouch || (!rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH)))
         return;
 
     auto* table = *reinterpret_cast<void**>(entity);
@@ -213,7 +213,7 @@ void ListenerHooks::RefreshEntities()
 {
     if (!m_StartTouch || !g_pGameResourceServiceServer || !GameEntitySystem())
         return;
-    if (!s2r_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !s2r_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
+    if (!rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
         return;
 
     EntityInstanceIter_t iterator;
@@ -223,22 +223,22 @@ void ListenerHooks::RefreshEntities()
 
 KHook::Return<void> ListenerHooks::StartTouch(CEntityInstance* entity, CEntityInstance* other)
 {
-    if (s2r_listener_count(LISTENER_ON_ENTITY_START_TOUCH))
-        S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_START_TOUCH, Handle(entity), Handle(other));
+    if (rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH))
+        RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_START_TOUCH, Handle(entity), Handle(other));
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> ListenerHooks::EndTouch(CEntityInstance* entity, CEntityInstance* other)
 {
-    if (s2r_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
-        S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_END_TOUCH, Handle(entity), Handle(other));
+    if (rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
+        RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_END_TOUCH, Handle(entity), Handle(other));
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> ListenerHooks::PostThink(CEntityInstance* pawn)
 {
-    if (s2r_listener_count(LISTENER_ON_POST_THINK))
-        S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_POST_THINK, Handle(pawn));
+    if (rs_listener_count(LISTENER_ON_POST_THINK))
+        RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_POST_THINK, Handle(pawn));
     return {KHook::Action::Ignore};
 }
 
@@ -246,13 +246,13 @@ KHook::Return<void> ListenerHooks::PostThink(CEntityInstance* pawn)
 // GPL-3.0-or-later; see THIRD_PARTY_NOTICES.md.
 KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result)
 {
-    if (s2r_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE) || s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE))
+    if (rs_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE) || rs_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE))
     {
         auto data = ReadDamage(*info);
-        int32_t action = S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE, Handle(entity), &data);
+        int32_t action = RSDispatchHook<int32_t (*)(int32_t, RSDamageInfo*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_PRE, Handle(entity), &data);
 
-        if (action != HOOK_STOP && s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE) && vscript::IsPlayerPawn(entity))
-            action = (std::max) (action, S2RDispatchHook<int32_t (*)(int32_t, S2RDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE, Handle(entity), &data));
+        if (action != HOOK_STOP && rs_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE) && vscript::IsPlayerPawn(entity))
+            action = (std::max) (action, RSDispatchHook<int32_t (*)(int32_t, RSDamageInfo*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_PRE, Handle(entity), &data));
 
         WriteDamage(*info, data);
         if (action >= HOOK_HANDLED)
@@ -276,23 +276,23 @@ KHook::Return<int64_t> ListenerHooks::TakeDamage(CEntityInstance* entity, CTakeD
 
 KHook::Return<int64_t> ListenerHooks::TakeDamagePost(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result)
 {
-    if (!s2r_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST) && !s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST))
+    if (!rs_listener_count(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST) && !rs_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST))
         return {KHook::Action::Ignore};
     if (KHook::WasOriginalFunctionSkipped())
         return {KHook::Action::Ignore};
 
     const auto data = ReadDamage(*info);
-    const S2RDamageResult outcome{result->m_nHealthLost,         result->m_nHealthBefore,         result->m_flDamageDealt,       result->m_flPreModifiedDamage,
+    const RSDamageResult outcome{result->m_nHealthLost,         result->m_nHealthBefore,         result->m_flDamageDealt,       result->m_flPreModifiedDamage,
                                   result->m_nTotalledHealthLost, result->m_flTotalledDamageDealt, result->m_bWasDamageSuppressed};
-    S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
-    if (s2r_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST) && vscript::IsPlayerPawn(entity))
-        S2RDispatchListeners<void (*)(int32_t, const S2RDamageInfo*, const S2RDamageResult*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
+    RSDispatchListeners<void (*)(int32_t, const RSDamageInfo*, const RSDamageResult*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
+    if (rs_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST) && vscript::IsPlayerPawn(entity))
+        RSDispatchListeners<void (*)(int32_t, const RSDamageInfo*, const RSDamageResult*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int method, uint64_t)
 {
-    if (!s2r_listener_count(LISTENER_ON_CAN_ACQUIRE))
+    if (!rs_listener_count(LISTENER_ON_CAN_ACQUIRE))
         return {KHook::Action::Ignore};
 
     static const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
@@ -304,7 +304,7 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + chain.offset)->GetObject();
     const uint16_t itemDefinition = *reinterpret_cast<uint16_t*>(static_cast<char*>(item) + definition.offset);
     int32_t result = KHook::GetCurrentReturn<int>();
-    const auto action = S2RDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn), itemDefinition, method, &result);
+    const auto action = RSDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn), itemDefinition, method, &result);
     if (action >= HOOK_CHANGED)
         return {KHook::Action::Override, result};
     return {KHook::Action::Ignore};
@@ -331,7 +331,7 @@ KHook::Return<void> ListenerHooks::FireOutputPost(CEntityIOOutput* output, CEnti
 
 KHook::Return<void> ListenerHooks::TerminateRound(void*, float delay, int reason, int64_t)
 {
-    S2RDispatchListeners<void (*)(float, int32_t)>(LISTENER_ON_ROUND_TERMINATED, delay, reason);
+    RSDispatchListeners<void (*)(float, int32_t)>(LISTENER_ON_ROUND_TERMINATED, delay, reason);
     return {KHook::Action::Ignore};
 }
 
@@ -339,11 +339,11 @@ KHook::Return<void> ListenerHooks::BuildManifest(IGameSystem*, const EventBuildG
 {
     engine::PrecacheRegisteredResources(message->m_pResourceManifest);
 
-    if (s2r_listener_count(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST))
+    if (rs_listener_count(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST))
     {
         auto* previous = engine::SetResourceManifest(message->m_pResourceManifest);
-        const S2RResourceManifest manifest{message->m_pResourceManifest, &AddResource};
-        S2RDispatchListeners<void (*)(const S2RResourceManifest*)>(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST, &manifest);
+        const RSResourceManifest manifest{message->m_pResourceManifest, &AddResource};
+        RSDispatchListeners<void (*)(const RSResourceManifest*)>(LISTENER_ON_BUILD_GAME_SESSION_MANIFEST, &manifest);
         engine::SetResourceManifest(previous);
     }
 
@@ -353,18 +353,18 @@ KHook::Return<void> ListenerHooks::BuildManifest(IGameSystem*, const EventBuildG
 KHook::Return<void> ListenerHooks::CheckTransmit(ISource2GameEntities*, CCheckTransmitInfo** infos, int count, CBitVec<16384>&, CBitVec<16384>&, const Entity2Networkable_t**,
                                                  const uint16*, int)
 {
-    if (!s2r_listener_count(LISTENER_ON_CHECK_TRANSMIT))
+    if (!rs_listener_count(LISTENER_ON_CHECK_TRANSMIT))
         return {KHook::Action::Ignore};
 
     ListenerCollector listeners(LISTENER_ON_CHECK_TRANSMIT);
     for (int i = 0; i < count; ++i)
     {
         auto* info = infos[i];
-        S2RTransmitInfo data{reinterpret_cast<uint64_t>(info)};
+        RSTransmitInfo data{reinterpret_cast<uint64_t>(info)};
         for (std::size_t j = 0; j < listeners.total; ++j)
         {
             ActivePluginScope scope(listeners.owners[j]);
-            reinterpret_cast<void (*)(int32_t, S2RTransmitInfo*)>(listeners.callbacks[j])(info->m_nPlayerSlot.Get(), &data);
+            reinterpret_cast<void (*)(int32_t, RSTransmitInfo*)>(listeners.callbacks[j])(info->m_nPlayerSlot.Get(), &data);
         }
     }
     return {KHook::Action::Ignore};

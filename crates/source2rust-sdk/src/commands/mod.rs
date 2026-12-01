@@ -5,7 +5,7 @@
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
 //!
-//! #[console_command("s2r_echo", "Print an argument")]
+//! #[console_command("rs_echo", "Print an argument")]
 //! fn echo(_player: Option<Client>, command: &CommandInfo) {
 //!     let text = command.arguments().get(0).unwrap_or("Hello!");
 //!     command.reply(text);
@@ -14,7 +14,7 @@
 //!
 //! The `plugin!` entry point registers attributed commands on load. Argument index
 //! zero is the first argument **after** the command name. With the default chat
-//! triggers, `!echo hello` and `/echo hello` resolve to `s2r_echo`; `/` hides the
+//! triggers, `!echo hello` and `/echo hello` resolve to `rs_echo`; `/` hides the
 //! original chat command. Trigger configuration belongs to the server.
 //! Server console `say "!echo hello"` uses the same triggers. The callback has
 //! chat calling context and server slot `-1`; replies still go to the server console.
@@ -48,8 +48,8 @@
 //!
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
-//! assert!(commands::remove_command("s2r_echo"));
-//! assert!(!commands::remove_command("s2r_echo")); // Already removed.
+//! assert!(commands::remove_command("rs_echo"));
+//! assert!(!commands::remove_command("rs_echo")); // Already removed.
 //! ```
 
 use crate::console;
@@ -233,7 +233,7 @@ pub fn register_command(name: &str, description: &str, callback: CommandCallback
 
 /// Removes the calling plugin's command by its registered name (case-insensitive).
 ///
-/// Returns false if absent or owned by another plugin/the engine. Pass `s2r_echo`,
+/// Returns false if absent or owned by another plugin/the engine. Pass `rs_echo`,
 /// not its `!echo` chat alias. Independent command listeners are not removed.
 #[track_caller]
 pub fn remove_command(name: &str) -> bool {

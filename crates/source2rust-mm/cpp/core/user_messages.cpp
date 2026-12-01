@@ -154,8 +154,8 @@ uint64_t UserMessageManager::CreateById(int32_t messageId)
 
 uint64_t UserMessageManager::Create(NetMessageInfo_t* type)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!type || !s2r_plugin_can_register(owner))
+    const auto owner = rs_plugin_get_active();
+    if (!type || !rs_plugin_can_register(owner))
         return 0;
 
     auto message = std::make_unique<OwnedMessage>();
@@ -173,7 +173,7 @@ uint64_t UserMessageManager::Create(NetMessageInfo_t* type)
 bool UserMessageManager::Destroy(uint64_t handle)
 {
     const auto found = m_Messages.find(handle);
-    if (found == m_Messages.end() || found->second->owner != s2r_plugin_get_active())
+    if (found == m_Messages.end() || found->second->owner != rs_plugin_get_active())
         return false;
     m_Messages.erase(found);
     return true;
@@ -182,7 +182,7 @@ bool UserMessageManager::Destroy(uint64_t handle)
 bool UserMessageManager::Send(uint64_t handle)
 {
     const auto found = m_Messages.find(handle);
-    if (found == m_Messages.end() || found->second->owner != s2r_plugin_get_active())
+    if (found == m_Messages.end() || found->second->owner != rs_plugin_get_active())
         return false;
 
     auto message = std::move(found->second);
@@ -197,7 +197,7 @@ bool UserMessageManager::Send(uint64_t handle)
 
 UserMessageManager::MessageContext* UserMessageManager::Find(uint64_t handle, bool writing)
 {
-    const auto owner = s2r_plugin_get_active();
+    const auto owner = rs_plugin_get_active();
     for (auto* context = m_Current; context; context = context->previous)
         if (context->handle == handle)
             return context->owner == owner && (!writing || !context->readOnly) ? context : nullptr;
@@ -206,10 +206,10 @@ UserMessageManager::MessageContext* UserMessageManager::Find(uint64_t handle, bo
     return found != m_Messages.end() && found->second->owner == owner ? found->second.get() : nullptr;
 }
 
-bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
+bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (messageId < 0 || !s2r_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || (incoming && mode != EVENT_HOOK_PRE))
+    const auto owner = rs_plugin_get_active();
+    if (messageId < 0 || !rs_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || (incoming && mode != EVENT_HOOK_PRE))
         return false;
 
     auto& current = m_Subscriptions[incoming][messageId];
@@ -225,7 +225,7 @@ bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, S2
     return true;
 }
 
-bool UserMessageManager::Unhook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback)
+bool UserMessageManager::Unhook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
     auto& entries = m_Subscriptions[incoming];
     const auto found = entries.find(messageId);
@@ -233,7 +233,7 @@ bool UserMessageManager::Unhook(int32_t messageId, int32_t mode, bool incoming, 
         return false;
 
     auto subscriptions = std::make_shared<Subscriptions>(*found->second);
-    if (!std::erase(*subscriptions, Subscription{s2r_plugin_get_active(), mode, callback}))
+    if (!std::erase(*subscriptions, Subscription{rs_plugin_get_active(), mode, callback}))
         return false;
 
     if (subscriptions->empty())

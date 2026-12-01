@@ -13,7 +13,7 @@ thread_local! {
     static SENT: Cell<usize> = const { Cell::new(0) };
     static READS: Cell<usize> = const { Cell::new(0) };
     static READ_ONLY: Cell<bool> = const { Cell::new(false) };
-    static HOOKS: RefCell<Vec<(i32, i32, S2RUserMessageCallback, bool)>> = const { RefCell::new(Vec::new()) };
+    static HOOKS: RefCell<Vec<(i32, i32, RSUserMessageCallback, bool)>> = const { RefCell::new(Vec::new()) };
     static OBSERVED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
 }
 
@@ -90,12 +90,12 @@ unsafe extern "C" fn write(handle: u64, _: *const c_char, _: i32, input: *const 
     })
 }
 
-unsafe extern "C" fn hook(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool {
+unsafe extern "C" fn hook(message_id: i32, mode: i32, incoming: bool, callback: RSUserMessageCallback) -> bool {
     HOOKS.with_borrow_mut(|hooks| hooks.push((message_id, mode, callback, incoming)));
     true
 }
 
-unsafe extern "C" fn unhook(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool {
+unsafe extern "C" fn unhook(message_id: i32, mode: i32, incoming: bool, callback: RSUserMessageCallback) -> bool {
     HOOKS.with_borrow_mut(|hooks| {
         let Some(index) = hooks.iter().position(|(entry_id, entry_mode, entry_callback, entry_incoming)| {
             *entry_id == message_id && *entry_mode == mode && *entry_incoming == incoming && std::ptr::fn_addr_eq(*entry_callback, callback)
@@ -107,7 +107,7 @@ unsafe extern "C" fn unhook(message_id: i32, mode: i32, incoming: bool, callback
     })
 }
 
-static API: LazyLock<S2RUserMessageApi> = LazyLock::new(|| S2RUserMessageApi {
+static API: LazyLock<RSUserMessageApi> = LazyLock::new(|| RSUserMessageApi {
     umsg_create: Some(create),
     umsg_destroy: Some(destroy),
     umsg_send: Some(send),
@@ -128,57 +128,57 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*TABLE).cast()
         }};
     }
-    static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+    static PLAYER: std::sync::LazyLock<RSPlayerApi> = std::sync::LazyLock::new(|| RSPlayerApi {
         get_controller_handle: None,
         change_team: None,
         ..Default::default()
     });
-    static LISTENER: S2RListenerApi = S2RListenerApi {
+    static LISTENER: RSListenerApi = RSListenerApi {
         unregister_listener: None,
         register_listener_with_priority: None,
     };
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
-        b"S2RListenerApi" => std::ptr::from_ref(&LISTENER).cast(),
-        b"S2RSchemaApi" => table!(S2RSchemaApi),
-        b"S2REventApi" => table!(S2REventApi),
-        b"S2RCommandApi" => table!(S2RCommandApi),
-        b"S2RConsoleApi" => table!(S2RConsoleApi),
-        b"S2RTimerApi" => table!(S2RTimerApi),
-        b"S2RConVarApi" => table!(S2RConVarApi),
-        b"S2REntityApi" => table!(S2REntityApi),
-        b"S2RTransmitApi" => table!(S2RTransmitApi),
-        b"S2RKeyValuesApi" => {
-            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
-            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
+        b"RSListenerApi" => std::ptr::from_ref(&LISTENER).cast(),
+        b"RSSchemaApi" => table!(RSSchemaApi),
+        b"RSEventApi" => table!(RSEventApi),
+        b"RSCommandApi" => table!(RSCommandApi),
+        b"RSConsoleApi" => table!(RSConsoleApi),
+        b"RSTimerApi" => table!(RSTimerApi),
+        b"RSConVarApi" => table!(RSConVarApi),
+        b"RSEntityApi" => table!(RSEntityApi),
+        b"RSTransmitApi" => table!(RSTransmitApi),
+        b"RSKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::RSKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::RSKeyValuesApi).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSCustomHudApi::default);
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
-        b"S2REngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2REngineApi::default);
+        b"RSEngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSEngineApi::default);
             std::ptr::from_ref(&*ENGINE).cast()
         }
-        b"S2RUserMessageApi" => std::ptr::from_ref(&*API).cast(),
+        b"RSUserMessageApi" => std::ptr::from_ref(&*API).cast(),
         _ => std::ptr::null(),
     }
 }
@@ -199,7 +199,7 @@ fn observe_message(message: UserMessage<'_>) {
 
 #[test]
 fn ownership_hooks_and_callback_failures() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,

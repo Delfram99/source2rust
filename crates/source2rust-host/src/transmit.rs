@@ -1,21 +1,21 @@
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-use source2rust_abi::S2RTransmitInfo;
+use source2rust_abi::RSTransmitInfo;
 
 use crate::{ApiError, expect_api, host};
 
 /// Edits the engine's transmit sets for one recipient during `OnCheckTransmit`.
 /// Entity arguments are full handles, including their serial number.
 pub struct TransmitInfo<'a> {
-    raw: &'a mut S2RTransmitInfo,
+    raw: &'a mut RSTransmitInfo,
     _thread: PhantomData<Rc<()>>,
 }
 
 impl<'a> TransmitInfo<'a> {
     /// # Safety
     /// `raw.info_handle` must reference a live engine transmit context for the entire borrow.
-    pub unsafe fn from_raw(raw: &'a mut S2RTransmitInfo) -> Self {
+    pub unsafe fn from_raw(raw: &'a mut RSTransmitInfo) -> Self {
         Self { raw, _thread: PhantomData }
     }
 

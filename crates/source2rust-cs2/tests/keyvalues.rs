@@ -64,22 +64,22 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         }};
     }
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => table!(S2RPlayerApi),
-        b"S2RListenerApi" => {
-            static TABLE: S2RListenerApi = S2RListenerApi {
+        b"RSPlayerApi" => table!(RSPlayerApi),
+        b"RSListenerApi" => {
+            static TABLE: RSListenerApi = RSListenerApi {
                 unregister_listener: None,
                 register_listener_with_priority: None,
             };
             std::ptr::from_ref(&TABLE).cast()
         }
-        b"S2RSchemaApi" => table!(S2RSchemaApi),
-        b"S2REventApi" => table!(S2REventApi),
-        b"S2RCommandApi" => table!(S2RCommandApi),
-        b"S2RConsoleApi" => table!(S2RConsoleApi),
-        b"S2RTimerApi" => table!(S2RTimerApi),
-        b"S2RConVarApi" => table!(S2RConVarApi),
-        b"S2REntityApi" => {
-            static API: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
+        b"RSSchemaApi" => table!(RSSchemaApi),
+        b"RSEventApi" => table!(RSEventApi),
+        b"RSCommandApi" => table!(RSCommandApi),
+        b"RSConsoleApi" => table!(RSConsoleApi),
+        b"RSTimerApi" => table!(RSTimerApi),
+        b"RSConVarApi" => table!(RSConVarApi),
+        b"RSEntityApi" => {
+            static API: LazyLock<RSEntityApi> = LazyLock::new(|| RSEntityApi {
                 create_entity_by_name: Some(create_entity),
                 spawn_entity_by_classname: Some(spawn_by_classname),
                 dispatch_spawn: Some(spawn),
@@ -87,11 +87,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             });
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTransmitApi" => table!(S2RTransmitApi),
-        b"S2RUserMessageApi" => table!(S2RUserMessageApi),
-        b"S2REngineApi" => table!(S2REngineApi),
-        b"S2RKeyValuesApi" => {
-            static API: LazyLock<S2RKeyValuesApi> = LazyLock::new(|| S2RKeyValuesApi {
+        b"RSTransmitApi" => table!(RSTransmitApi),
+        b"RSUserMessageApi" => table!(RSUserMessageApi),
+        b"RSEngineApi" => table!(RSEngineApi),
+        b"RSKeyValuesApi" => {
+            static API: LazyLock<RSKeyValuesApi> = LazyLock::new(|| RSKeyValuesApi {
                 kv_create: Some(create),
                 kv_destroy: Some(destroy),
                 kv_clear: Some(clear),
@@ -106,24 +106,24 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             });
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSCustomHudApi::default);
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
         _ => std::ptr::null(),
@@ -158,7 +158,7 @@ unsafe extern "C" fn spawn_by_classname(classname: *const c_char, keys: u64) -> 
     -2
 }
 
-unsafe extern "C" fn spawn(object: *const S2RSchemaObject, keys: u64) -> bool {
+unsafe extern "C" fn spawn(object: *const RSSchemaObject, keys: u64) -> bool {
     assert_eq!(unsafe { (*object).entity_handle }, 17);
     if keys != 0 {
         assert_eq!(keys, 7);
@@ -169,10 +169,10 @@ unsafe extern "C" fn spawn(object: *const S2RSchemaObject, keys: u64) -> bool {
     true
 }
 
-unsafe extern "C" fn set_entity_value(handle: u64, key: *const c_char, kind: S2REntityKeyValueType, value: *const c_void) -> bool {
+unsafe extern "C" fn set_entity_value(handle: u64, key: *const c_char, kind: RSEntityKeyValueType, value: *const c_void) -> bool {
     assert_eq!(handle, 7);
     assert_eq!(unsafe { CStr::from_ptr(key) }, c"origin");
-    assert_eq!(kind, S2REntityKeyValueType::Vector);
+    assert_eq!(kind, RSEntityKeyValueType::Vector);
     assert_eq!(unsafe { *value.cast::<[f32; 3]>() }, [1.0, 2.0, 3.0]);
     true
 }
@@ -181,7 +181,7 @@ unsafe extern "C" fn set_entity_value(handle: u64, key: *const c_char, kind: S2R
 fn spawn_by_classname_releases_the_callers_reference_on_success_and_failure() {
     use source2rust_cs2::{entities, entity_keyvalues::EntityKeyValues};
 
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
@@ -200,7 +200,7 @@ fn spawn_by_classname_releases_the_callers_reference_on_success_and_failure() {
 fn spawn_parameters_keep_separate_caller_and_engine_references() {
     use source2rust_cs2::{entities, entity_keyvalues::EntityKeyValues, schema::Vector};
 
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
@@ -232,7 +232,7 @@ fn spawn_parameters_keep_separate_caller_and_engine_references() {
 
 #[test]
 fn trees_transfer_ownership_and_release_once_including_on_unwind() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,

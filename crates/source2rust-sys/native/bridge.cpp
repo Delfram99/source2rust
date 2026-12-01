@@ -30,8 +30,8 @@ struct ConVarCallback
     source2rust::sdk_adapters::CallbackDrop release;
 };
 
-const S2RNativeConVarApi* native_convars = nullptr;
-const S2RNativePluginContextApi* plugin_context = nullptr;
+const RSNativeConVarApi* native_convars = nullptr;
+const RSNativePluginContextApi* plugin_context = nullptr;
 
 std::unordered_map<uint64_t, std::shared_ptr<source2rust::raw_sdk::Callback>> callbacks;
 uint64_t next_callback = 0;
@@ -56,31 +56,31 @@ void DropConVarCallback(void* context)
     callback->release(callback->data);
 }
 
-bool Load(const S2RHostApi* host)
+bool Load(const RSHostApi* host)
 {
     if (!host || host->version != static_cast<int>(API_VERSION))
         return false;
 
-    auto* api = static_cast<const S2RNativeEngineApi*>(host->get_interface("S2RNativeEngineApi001", API_VERSION));
-    if (!api || !api->get_global || !api->sdk_abi || std::strcmp(api->sdk_abi, S2R_SDK_ABI) != 0)
+    auto* api = static_cast<const RSNativeEngineApi*>(host->get_interface("RSNativeEngineApi001", API_VERSION));
+    if (!api || !api->get_global || !api->sdk_abi || std::strcmp(api->sdk_abi, RS_SDK_ABI) != 0)
     {
         host->log(LOG_ERROR, "SDK extension: host and extension were built against different SDK headers or the native engine service is missing");
         return false;
     }
 
-#define S2R_GLOBAL(variable) variable = static_cast<decltype(variable)>(api->get_global(#variable))
-    S2R_GLOBAL(g_pCVar);
-    S2R_GLOBAL(g_pSchemaSystem);
-    S2R_GLOBAL(g_pEngineServer);
-    S2R_GLOBAL(g_pNetworkServerService);
-    S2R_GLOBAL(g_pNetworkMessages);
-    S2R_GLOBAL(g_pNetworkSystem);
-    S2R_GLOBAL(g_pFullFileSystem);
-    S2R_GLOBAL(g_pResourceSystem);
-    S2R_GLOBAL(g_pGameResourceServiceServer);
-#undef S2R_GLOBAL
+#define RS_GLOBAL(variable) variable = static_cast<decltype(variable)>(api->get_global(#variable))
+    RS_GLOBAL(g_pCVar);
+    RS_GLOBAL(g_pSchemaSystem);
+    RS_GLOBAL(g_pEngineServer);
+    RS_GLOBAL(g_pNetworkServerService);
+    RS_GLOBAL(g_pNetworkMessages);
+    RS_GLOBAL(g_pNetworkSystem);
+    RS_GLOBAL(g_pFullFileSystem);
+    RS_GLOBAL(g_pResourceSystem);
+    RS_GLOBAL(g_pGameResourceServiceServer);
+#undef RS_GLOBAL
 
-    const auto* engine = static_cast<const S2REngineApi*>(host->get_interface("S2REngineApi", API_VERSION));
+    const auto* engine = static_cast<const RSEngineApi*>(host->get_interface("RSEngineApi", API_VERSION));
     if (engine && engine->query_interface)
     {
         g_pSource2Server = static_cast<ISource2Server*>(engine->query_interface("server", SOURCE2SERVER_INTERFACE_VERSION));
@@ -97,12 +97,12 @@ bool Load(const S2RHostApi* host)
         g_pFlattenedSerializers = static_cast<IFlattenedSerializers*>(engine->query_interface("networksystem", FLATTENEDSERIALIZERS_INTERFACE_VERSION));
     }
 
-    plugin_context = static_cast<const S2RNativePluginContextApi*>(api->get_global("S2RNativePluginContextApi"));
-    KHook::__exported__khook = static_cast<KHook::IKHook*>(api->get_global("KHook::IKHook/" S2R_KHOOK_ABI));
+    plugin_context = static_cast<const RSNativePluginContextApi*>(api->get_global("RSNativePluginContextApi"));
+    KHook::__exported__khook = static_cast<KHook::IKHook*>(api->get_global("KHook::IKHook/" RS_KHOOK_ABI));
 
     if constexpr (kBuiltinAdapters)
     {
-        native_convars = static_cast<const S2RNativeConVarApi*>(host->get_interface("S2RNativeConVarApi001", API_VERSION));
+        native_convars = static_cast<const RSNativeConVarApi*>(host->get_interface("RSNativeConVarApi001", API_VERSION));
 
         if (!source2rust::raw_sdk::InitializeNetworkObservers(host, api))
             host->log(LOG_WARN, "SDK extension: network observers unavailable (KHook or timers missing)");
@@ -335,11 +335,11 @@ void Callback::Invoke(const CallbackCall& call)
 }
 }  // namespace source2rust::raw_sdk
 
-#include S2R_BINDINGS_INCLUDE
+#include RS_BINDINGS_INCLUDE
 
-extern "C" const S2RExtensionApi* s2r_sdk_extension_api(uint32_t version)
+extern "C" const RSExtensionApi* rs_sdk_extension_api(uint32_t version)
 {
-    static const S2RExtensionApi api{sizeof(S2RExtensionApi), EXTENSION_ABI_VERSION, &Load, &Unload, &source2rust::raw_sdk::GetInterface, &Busy, &ClearPlugin};
+    static const RSExtensionApi api{sizeof(RSExtensionApi), EXTENSION_ABI_VERSION, &Load, &Unload, &source2rust::raw_sdk::GetInterface, &Busy, &ClearPlugin};
 
     return version == EXTENSION_ABI_VERSION ? &api : nullptr;
 }

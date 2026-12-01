@@ -52,8 +52,8 @@ struct Subscription
     bool post;
     bool enabled = true;
     void* data;
-    S2RTypedHookCallback callback;
-    S2RTypedHookDrop release = nullptr;
+    RSTypedHookCallback callback;
+    RSTypedHookDrop release = nullptr;
 
     ~Subscription()
     {
@@ -109,7 +109,7 @@ struct Frame
 {
     uint32_t point;
     Frame* previous;
-    S2RTypedHookCall call;
+    RSTypedHookCall call;
     bool dispatched = false;
 
     Frame(uint32_t point, int32_t entity, int32_t other = -1) : point(point), previous(g_Frames[point]), call{entity, other, -1, -1, nullptr, nullptr, false, false, false}
@@ -320,12 +320,12 @@ bool EnsureHook(uint32_t point)
     return false;
 }
 
-uint64_t Hook(uint32_t point, uint32_t target, int32_t entity, const char* classname, bool post, void* data, S2RTypedHookCallback callback, S2RTypedHookDrop release)
+uint64_t Hook(uint32_t point, uint32_t target, int32_t entity, const char* classname, bool post, void* data, RSTypedHookCallback callback, RSTypedHookDrop release)
 {
     if (!GameThread() || g_ShuttingDown || point >= PointCount || target > HOOK_TARGET_CLASSNAME || !callback || !release)
         return 0;
-    const auto owner = s2r_plugin_get_active();
-    if (!s2r_plugin_can_register(owner) || owner == g_Unloading)
+    const auto owner = rs_plugin_get_active();
+    if (!rs_plugin_can_register(owner) || owner == g_Unloading)
         return 0;
     const SchemaClassInfoData_t* type = nullptr;
     if (target == HOOK_TARGET_ENTITY)
@@ -402,13 +402,13 @@ bool Unhook(uint64_t id)
 {
     if (!GameThread())
         return false;
-    const auto owner = s2r_plugin_get_active();
+    const auto owner = rs_plugin_get_active();
     return Remove([=](const auto& subscription) { return subscription->id == id && subscription->owner == owner; });
 }
 
 void ClearPlugin(uintptr_t owner)
 {
-    if (!GameThread() || (s2r_plugin_get_active() && s2r_plugin_get_active() != owner))
+    if (!GameThread() || (rs_plugin_get_active() && rs_plugin_get_active() != owner))
         return;
     const auto previous = g_Unloading;
     g_Unloading = owner;
@@ -417,7 +417,7 @@ void ClearPlugin(uintptr_t owner)
 }
 }  // namespace
 
-void Initialize(S2RTypedHookApi& api)
+void Initialize(RSTypedHookApi& api)
 {
     g_GameThread = std::this_thread::get_id();
     g_MapEnding = false;

@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   title: { default: 'Source2Rust', template: '%s | Source2Rust' },
   description: 'Guides for building native Source 2 plugins in Rust.',
   icons: {
-    icon: { url: `${basePath}/s2r-favicon.png`, type: 'image/png', sizes: '32x32' },
-    apple: { url: `${basePath}/s2r-apple-touch-icon.png`, sizes: '180x180' },
+    icon: { url: `${basePath}/rs-favicon.png`, type: 'image/png', sizes: '32x32' },
+    apple: { url: `${basePath}/rs-apple-touch-icon.png`, sizes: '180x180' },
   },
 };
 

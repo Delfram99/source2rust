@@ -48,8 +48,8 @@ KHook::Return<void> Source2RustPlugin::Hook_OnClientConnected(IServerGameClients
     m_Clients[slot.Get()] = {.connected = true, .pendingAuth = !fakePlayer, .fake = fakePlayer};
     m_PendingAuthentications += !fakePlayer;
     g_UserMessages.ConnectClient(slot.Get());
-    s2r_admin_connect(slot.Get(), fakePlayer);
-    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_CONNECTED, slot.Get());
+    rs_admin_connect(slot.Get(), fakePlayer);
+    RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_CONNECTED, slot.Get());
 
     return {KHook::Action::Ignore};
 }
@@ -59,20 +59,20 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients
     m_Clients[slot.Get()].connected = true;
     m_Clients[slot.Get()].inGame = true;
     g_UserMessages.ConnectClient(slot.Get());
-    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_PUT_IN_SERVER, slot.Get());
+    RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_PUT_IN_SERVER, slot.Get());
 
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*)
 {
-    S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
+    RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
     g_UserMessages.DisconnectClient(slot.Get());
     g_ConVars.ClearClient(slot.Get());
     voice::ClearClient(slot.Get());
     m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
     m_Clients[slot.Get()] = {};
-    s2r_admin_disconnect(slot.Get());
+    rs_admin_disconnect(slot.Get());
 
     return {KHook::Action::Ignore};
 }
@@ -80,7 +80,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*
 KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId, bool,
                                                           CBufferString* rejectReason)
 {
-    if (!s2r_listener_count(LISTENER_ON_CLIENT_CONNECT))
+    if (!rs_listener_count(LISTENER_ON_CLIENT_CONNECT))
         return {KHook::Action::Ignore};
 
     ListenerCollector listeners(LISTENER_ON_CLIENT_CONNECT);
@@ -100,39 +100,39 @@ KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, C
 
 KHook::Return<bool> Source2RustPlugin::Hook_ClientConnectPost(IServerGameClients*, CPlayerSlot slot, const char*, uint64, const char*, bool, CBufferString*)
 {
-    S2RDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_CONNECT_POST, slot.Get(), KHook::GetCurrentReturn<bool>());
+    RSDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_CONNECT_POST, slot.Get(), KHook::GetCurrentReturn<bool>());
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*)
 {
-    S2RDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT_POST, slot.Get(), static_cast<int32_t>(reason));
+    RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT_POST, slot.Get(), static_cast<int32_t>(reason));
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientActive(IServerGameClients*, CPlayerSlot slot, bool loadGame, const char*, uint64)
 {
     m_Clients[slot.Get()].inGame = true;
-    S2RDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_ACTIVE, slot.Get(), loadGame);
+    RSDispatchListeners<void (*)(int32_t, bool)>(LISTENER_ON_CLIENT_ACTIVE, slot.Get(), loadGame);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientFullyConnect(IServerGameClients*, CPlayerSlot slot)
 {
     QueryClientLanguage(slot.Get());
-    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_FULLY_CONNECT, slot.Get());
+    RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_FULLY_CONNECT, slot.Get());
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientSettingsChanged(IServerGameClients*, CPlayerSlot slot)
 {
-    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_SETTINGS_CHANGED, slot.Get());
+    RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_SETTINGS_CHANGED, slot.Get());
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ClientVoice(IServerGameClients*, CPlayerSlot slot)
 {
-    S2RDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_VOICE, slot.Get());
+    RSDispatchListeners<void (*)(int32_t)>(LISTENER_ON_CLIENT_VOICE, slot.Get());
     return {KHook::Action::Ignore};
 }
 
@@ -140,7 +140,7 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientVoice(IServerGameClients*, CPl
 // GPL-3.0-only; see LICENSE.
 KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size, const void* buffer)
 {
-    if (type != CS_UM_CustomHudClicked || !s2r_listener_count(LISTENER_ON_CUSTOM_HUD_CLICKED))
+    if (type != CS_UM_CustomHudClicked || !rs_listener_count(LISTENER_ON_CUSTOM_HUD_CLICKED))
         return {KHook::Action::Ignore};
 
     CCSUsrMsg_CustomHudClicked message;
@@ -149,14 +149,14 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClie
 
     const auto handle = CEntityHandle::FromPackedInt(message.custom_hud_layout());
     if (handle.IsValid())
-        S2RDispatchListeners<void (*)(int32_t, int32_t, const char*)>(LISTENER_ON_CUSTOM_HUD_CLICKED, slot.Get(), handle.ToInt(), message.button_id().c_str());
+        RSDispatchListeners<void (*)(int32_t, int32_t, const char*)>(LISTENER_ON_CUSTOM_HUD_CLICKED, slot.Get(), handle.ToInt(), message.button_id().c_str());
     return {KHook::Action::Ignore};
 }
 
 void Source2RustPlugin::UpdateClientListeners(bool simulating)
 {
     const bool auth = m_PendingAuthentications != 0;
-    const bool buttons = simulating && s2r_listener_count(LISTENER_ON_PLAYER_BUTTONS_CHANGED) != 0;
+    const bool buttons = simulating && rs_listener_count(LISTENER_ON_PLAYER_BUTTONS_CHANGED) != 0;
     if (!auth && !buttons)
     {
         m_ButtonsPolling = false;
@@ -178,8 +178,8 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
                 continue;
             client.pendingAuth = false;
             --m_PendingAuthentications;
-            s2r_admin_authenticate(slot, steamId->ConvertToUint64());
-            S2RDispatchListeners<void (*)(int32_t, uint64_t)>(LISTENER_ON_CLIENT_AUTHENTICATED, slot, steamId->ConvertToUint64());
+            rs_admin_authenticate(slot, steamId->ConvertToUint64());
+            RSDispatchListeners<void (*)(int32_t, uint64_t)>(LISTENER_ON_CLIENT_AUTHENTICATED, slot, steamId->ConvertToUint64());
         }
         if (!buttons || !system)
             continue;
@@ -215,7 +215,7 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
         client.pawn = handle.ToInt();
         client.buttons = current;
         if (current != previous)
-            S2RDispatchListeners<void (*)(int32_t, uint64_t, uint64_t)>(LISTENER_ON_PLAYER_BUTTONS_CHANGED, slot, current & ~previous, previous & ~current);
+            RSDispatchListeners<void (*)(int32_t, uint64_t, uint64_t)>(LISTENER_ON_PLAYER_BUTTONS_CHANGED, slot, current & ~previous, previous & ~current);
     }
     m_ButtonsPolling = buttons;
 }

@@ -26,8 +26,8 @@ impl Provider {
         Ok(Self {
             name: format!("bindings-{game}-{id}"),
             game: game.into(),
-            interface: format!("S2R.Bindings.{game}.{id}.Api001"),
-            diagnostics: format!("S2R.Bindings.{game}.{id}.Diagnostics001"),
+            interface: format!("RS.Bindings.{game}.{id}.Api001"),
+            diagnostics: format!("RS.Bindings.{game}.{id}.Diagnostics001"),
         })
     }
 

@@ -4,5 +4,5 @@
 
 namespace source2rust
 {
-void InitializeNativeFunctionApi(S2RNativeFunctionApi& api);
+void InitializeNativeFunctionApi(RSNativeFunctionApi& api);
 }  // namespace source2rust

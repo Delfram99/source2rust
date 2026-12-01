@@ -34,33 +34,33 @@ void* GetGlobal(const char* name)
 {
     if (!name)
         return nullptr;
-    if (std::strcmp(name, "KHook::IKHook/" S2R_KHOOK_ABI) == 0)
+    if (std::strcmp(name, "KHook::IKHook/" RS_KHOOK_ABI) == 0)
         return KHook::__exported__khook;
-    if (std::strcmp(name, "S2RNativePluginContextApi") == 0)
+    if (std::strcmp(name, "RSNativePluginContextApi") == 0)
     {
-        static S2RNativePluginContextApi api{&s2r_plugin_get_active, &s2r_plugin_can_register, &InvokePlugin};
+        static RSNativePluginContextApi api{&rs_plugin_get_active, &rs_plugin_can_register, &InvokePlugin};
         return &api;
     }
-#define S2R_GLOBAL(variable)               \
+#define RS_GLOBAL(variable)               \
     if (std::strcmp(name, #variable) == 0) \
     return variable
-    S2R_GLOBAL(g_pCVar);
-    S2R_GLOBAL(g_pSchemaSystem);
-    S2R_GLOBAL(g_pEngineServer);
-    S2R_GLOBAL(g_pNetworkServerService);
-    S2R_GLOBAL(g_pNetworkMessages);
-    S2R_GLOBAL(g_pNetworkSystem);
-    S2R_GLOBAL(g_pFullFileSystem);
-    S2R_GLOBAL(g_pResourceSystem);
-    S2R_GLOBAL(g_pGameResourceServiceServer);
-#undef S2R_GLOBAL
+    RS_GLOBAL(g_pCVar);
+    RS_GLOBAL(g_pSchemaSystem);
+    RS_GLOBAL(g_pEngineServer);
+    RS_GLOBAL(g_pNetworkServerService);
+    RS_GLOBAL(g_pNetworkMessages);
+    RS_GLOBAL(g_pNetworkSystem);
+    RS_GLOBAL(g_pFullFileSystem);
+    RS_GLOBAL(g_pResourceSystem);
+    RS_GLOBAL(g_pGameResourceServiceServer);
+#undef RS_GLOBAL
     return nullptr;
 }
 }  // namespace
 
-const S2RNativeEngineApi* NativeEngineApi() noexcept
+const RSNativeEngineApi* NativeEngineApi() noexcept
 {
-    static const S2RNativeEngineApi api{S2R_SDK_ABI, &GetGlobal};
+    static const RSNativeEngineApi api{RS_SDK_ABI, &GetGlobal};
     return &api;
 }
 
@@ -126,8 +126,8 @@ bool IsServerPaused()
 
 bool PrecacheResource(const char* resource)
 {
-    const auto owner = s2r_plugin_get_active();
-    return s2r_plugin_can_register(owner) && engine::PrecacheResource(resource, owner);
+    const auto owner = rs_plugin_get_active();
+    return rs_plugin_can_register(owner) && engine::PrecacheResource(resource, owner);
 }
 
 void ClearPluginResources(uintptr_t owner)
@@ -169,7 +169,7 @@ int32_t GetGameTeamManager(int32_t team)
 
 bool GetGameTeamScore(int32_t team, int32_t* score)
 {
-    const S2RSchemaObject object{engine::TeamManager(team), nullptr, 0};
+    const RSSchemaObject object{engine::TeamManager(team), nullptr, 0};
     return schema_access::Read(&object, "CTeam", "m_iScore", SCHEMA_BUILTIN_TYPE_INT32, sizeof(*score), score);
 }
 
@@ -177,10 +177,10 @@ bool GetGamePlayerCount(int32_t team, int32_t* count)
 {
     if (!count)
         return false;
-    const S2RSchemaField path[]{
+    const RSSchemaField path[]{
         {"CTeam", "m_aPlayerControllers", -1}
     };
-    const S2RSchemaObject object{engine::TeamManager(team), path, 1};
+    const RSSchemaObject object{engine::TeamManager(team), path, 1};
     uint32_t size = 0;
     if (!schema_access::CollectionCount(&object, &size))
         return false;
@@ -199,7 +199,7 @@ bool TerminateRound(float delay, int32_t reason)
     return engine::TerminateRound(delay, reason);
 }
 
-bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pitch, float volume, float delay)
+bool EmitSound(const RSSchemaObject* object, const char* soundName, int32_t pitch, float volume, float delay)
 {
     if (!soundName || !*soundName)
         return false;
@@ -210,7 +210,7 @@ bool EmitSound(const S2RSchemaObject* object, const char* soundName, int32_t pit
     return true;
 }
 
-bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients)
+bool DispatchParticle(const RSSchemaObject* object, const char* name, int32_t attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients)
 {
     auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
     if (!entity || !name || !*name || !attachmentName)
@@ -219,7 +219,7 @@ bool DispatchParticle(const S2RSchemaObject* object, const char* name, int32_t a
     return true;
 }
 
-bool StopSound(const S2RSchemaObject* object, const char* soundName)
+bool StopSound(const RSSchemaObject* object, const char* soundName)
 {
     if (!soundName || !*soundName)
         return false;
@@ -249,7 +249,7 @@ const char* GetLocalAddress(bool onlyBase)
     return text;
 }
 
-S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
+RSCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
 {
     if (!moduleName || !*moduleName)
         return nullptr;
@@ -267,7 +267,7 @@ S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
         const auto gameDirectory = std::filesystem::path(g_SMAPI->GetBaseDir());
         const auto directory = name == "client" ? gameDirectory : (gameDirectory / "..").lexically_normal();
         const auto path = (directory / MODULE_DIR / (MODULE_PREFIX + std::string(name) + MODULE_EXT)).make_preferred().string();
-        return reinterpret_cast<S2RCreateInterfaceFn>(utils::CModule::FindSymbol(path.c_str(), "CreateInterface"));
+        return reinterpret_cast<RSCreateInterfaceFn>(utils::CModule::FindSymbol(path.c_str(), "CreateInterface"));
     }
     catch (...)
     {
@@ -275,7 +275,7 @@ S2RCreateInterfaceFn GetInterfaceFactory(const char* moduleName, bool synthetic)
     }
 }
 
-void* MatchInterface(S2RCreateInterfaceFn factory, const char* name, int32_t minimum)
+void* MatchInterface(RSCreateInterfaceFn factory, const char* name, int32_t minimum)
 {
     if (!factory || !name || !*name || minimum < -1 || minimum > 999)
         return nullptr;

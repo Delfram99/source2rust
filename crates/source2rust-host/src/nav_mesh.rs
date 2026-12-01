@@ -1,18 +1,18 @@
 use crate::{ApiError, host};
-use source2rust_abi::{S2RNavArea, S2RNavAreaData};
+use source2rust_abi::{RSNavArea, RSNavAreaData};
 
 #[repr(transparent)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct NavArea(S2RNavArea);
+pub struct NavArea(RSNavArea);
 
 impl NavArea {
-    pub(crate) fn raw(&self) -> &S2RNavArea {
+    pub(crate) fn raw(&self) -> &RSNavArea {
         &self.0
     }
 
-    pub fn data(&self) -> Result<S2RNavAreaData, ApiError> {
+    pub fn data(&self) -> Result<RSNavAreaData, ApiError> {
         let function = host::nav_mesh_api()?.get_nav_area_data.ok_or(ApiError::FunctionNotAvailable)?;
-        let mut result = S2RNavAreaData::default();
+        let mut result = RSNavAreaData::default();
         if unsafe { function(&self.0, &mut result) } {
             Ok(result)
         } else {
@@ -34,7 +34,7 @@ pub fn get_all_nav_areas() -> Result<Vec<NavArea>, ApiError> {
     if count == 0 {
         return Ok(Vec::new());
     }
-    let mut areas = vec![NavArea(S2RNavArea::default()); count as usize];
+    let mut areas = vec![NavArea(RSNavArea::default()); count as usize];
     if !unsafe { function(areas.as_mut_ptr().cast(), count, &mut count) } || count as usize > areas.len() {
         return Err(ApiError::NavAreaUnavailable);
     }
@@ -44,7 +44,7 @@ pub fn get_all_nav_areas() -> Result<Vec<NavArea>, ApiError> {
 
 pub fn get_closest_nav_area(position: [f32; 3], maximum_distance: f32) -> Result<Option<(NavArea, f32)>, ApiError> {
     let function = host::nav_mesh_api()?.get_closest_nav_area.ok_or(ApiError::FunctionNotAvailable)?;
-    let mut area = S2RNavArea::default();
+    let mut area = RSNavArea::default();
     let mut distance = f32::MAX;
     if !unsafe { function(position.as_ptr(), maximum_distance, &mut area, &mut distance) } {
         return Err(ApiError::NavAreaUnavailable);

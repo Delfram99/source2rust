@@ -12,8 +12,8 @@ namespace source2rust
 class EntityOutputManager
 {
 public:
-    bool Hook(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback);
-    bool Unhook(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback);
+    bool Hook(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback);
+    bool Unhook(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback);
     void ClearPlugin(uintptr_t owner);
     void Clear();
 
@@ -22,14 +22,14 @@ public:
         return m_Hooks.empty();
     }
 
-    int32_t Dispatch(const S2REntityOutput& output, int32_t mode);
+    int32_t Dispatch(const RSEntityOutput& output, int32_t mode);
 
 private:
     struct Subscription
     {
         uintptr_t owner;
         int32_t mode;
-        S2REntityOutputCallback callback;
+        RSEntityOutputCallback callback;
         bool operator==(const Subscription&) const = default;
     };
 

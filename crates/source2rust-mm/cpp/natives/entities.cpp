@@ -16,23 +16,23 @@ namespace source2rust
 
 namespace
 {
-CEntityInstance* Instance(const S2RSchemaObject* object, const char* className = "CEntityInstance")
+CEntityInstance* Instance(const RSSchemaObject* object, const char* className = "CEntityInstance")
 {
     return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, className));
 }
 
-bool ResolveWeaponData(const S2RSchemaObject* object, schema_access::detail::Value& value)
+bool ResolveWeaponData(const RSSchemaObject* object, schema_access::detail::Value& value)
 {
     using namespace schema_access::detail;
     return ResolveValue(object, value) && ResolveVData(value) && IsClass(value.owner.info, "CCSWeaponBaseVData");
 }
 
-bool ReadWeaponData(const S2RSchemaObject* object, const char* field, int32_t* outValue)
+bool ReadWeaponData(const RSSchemaObject* object, const char* field, int32_t* outValue)
 {
     using namespace schema_access::detail;
     Value value;
     return outValue && ResolveWeaponData(object, value) && ResolveMember(value, "CCSWeaponBaseVData", field) &&
-           ReadResolved(value, S2RSchemaValueType::Enum32, reinterpret_cast<uint8_t*>(outValue), sizeof(*outValue));
+           ReadResolved(value, RSSchemaValueType::Enum32, reinterpret_cast<uint8_t*>(outValue), sizeof(*outValue));
 }
 }  // namespace
 
@@ -44,7 +44,7 @@ static int CollisionRulesChangedIndex()
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-bool SetEntityCollisionGroup(const S2RSchemaObject* object, uint8_t group) noexcept
+bool SetEntityCollisionGroup(const RSSchemaObject* object, uint8_t group) noexcept
 {
     using namespace schema_access::detail;
 
@@ -60,8 +60,8 @@ bool SetEntityCollisionGroup(const S2RSchemaObject* object, uint8_t group) noexc
         !ResolveMember(value, "VPhysicsCollisionAttribute_t", "m_nCollisionGroup"))
         return false;
 
-    if (!CompatibleValue(collisionGroup, S2RSchemaValueType::UInt8, sizeof(group)) || !CanNotify(collisionGroup, true) ||
-        !CompatibleValue(value, S2RSchemaValueType::UInt8, sizeof(group)) || !CanNotify(value, true))
+    if (!CompatibleValue(collisionGroup, RSSchemaValueType::UInt8, sizeof(group)) || !CanNotify(collisionGroup, true) ||
+        !CompatibleValue(value, RSSchemaValueType::UInt8, sizeof(group)) || !CanNotify(value, true))
         return false;
 
     *collisionGroup.address = group;
@@ -74,7 +74,7 @@ bool SetEntityCollisionGroup(const S2RSchemaObject* object, uint8_t group) noexc
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-bool EntityCollisionRulesChanged(const S2RSchemaObject* object) noexcept
+bool EntityCollisionRulesChanged(const RSSchemaObject* object) noexcept
 {
     const int index = CollisionRulesChangedIndex();
     auto* entity = schema_access::ResolveObjectPointer(object, "CBaseEntity");
@@ -85,7 +85,7 @@ bool EntityCollisionRulesChanged(const S2RSchemaObject* object) noexcept
     return true;
 }
 
-bool SetEntityModel(const S2RSchemaObject* object, const char* model) noexcept
+bool SetEntityModel(const RSSchemaObject* object, const char* model) noexcept
 {
     if (!model || !*model)
         return false;
@@ -98,7 +98,7 @@ bool SetEntityModel(const S2RSchemaObject* object, const char* model) noexcept
     return true;
 }
 
-bool SetEntityGravity(const S2RSchemaObject* object, float scale) noexcept
+bool SetEntityGravity(const RSSchemaObject* object, float scale) noexcept
 {
     auto* entity = static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CBaseEntity"));
     if (!entity)
@@ -108,7 +108,7 @@ bool SetEntityGravity(const S2RSchemaObject* object, float scale) noexcept
     return true;
 }
 
-bool SetEntityName(const S2RSchemaObject* object, const char* name) noexcept
+bool SetEntityName(const RSSchemaObject* object, const char* name) noexcept
 {
     if (!name)
         return false;
@@ -121,7 +121,7 @@ bool SetEntityName(const S2RSchemaObject* object, const char* name) noexcept
     return true;
 }
 
-bool IsEntityPlayerPawn(const S2RSchemaObject* object, uint8_t* outValue) noexcept
+bool IsEntityPlayerPawn(const RSSchemaObject* object, uint8_t* outValue) noexcept
 {
     if (!outValue)
         return false;
@@ -134,7 +134,7 @@ bool IsEntityPlayerPawn(const S2RSchemaObject* object, uint8_t* outValue) noexce
     return true;
 }
 
-bool IsEntityPlayerController(const S2RSchemaObject* object, uint8_t* outValue) noexcept
+bool IsEntityPlayerController(const RSSchemaObject* object, uint8_t* outValue) noexcept
 {
     if (!outValue)
         return false;
@@ -164,18 +164,18 @@ bool IsValidEntity(int32_t entityHandle) noexcept
     return entity && !(entity->m_pEntity->m_flags & (EF_MARKED_FOR_DELETE | EF_DELETE_IN_PROGRESS | EF_IS_CONSTRUCTION_IN_PROGRESS));
 }
 
-int32_t GetEntityHandle(const S2RSchemaObject* object) noexcept
+int32_t GetEntityHandle(const RSSchemaObject* object) noexcept
 {
     return entities::Handle(Instance(object));
 }
 
-const char* GetEntityClassname(const S2RSchemaObject* object) noexcept
+const char* GetEntityClassname(const RSSchemaObject* object) noexcept
 {
     auto* entity = Instance(object);
     return entity ? entity->GetClassname() : nullptr;
 }
 
-const char* GetEntityName(const S2RSchemaObject* object) noexcept
+const char* GetEntityName(const RSSchemaObject* object) noexcept
 {
     auto* entity = Instance(object);
     return entity ? entity->m_pEntity->m_name.String() : nullptr;
@@ -235,7 +235,7 @@ int32_t SpawnEntityByClassname(const char* classname, uint64_t keyValues) noexce
     return entities::Handle(system->SpawnEntityByClassname(classname, keys));
 }
 
-bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noexcept
+bool DispatchEntitySpawn(const RSSchemaObject* object, uint64_t keyValues) noexcept
 {
     auto* entity = Instance(object);
     if (!entity)
@@ -244,13 +244,13 @@ bool DispatchEntitySpawn(const S2RSchemaObject* object, uint64_t keyValues) noex
     return true;
 }
 
-bool RemoveEntity(const S2RSchemaObject* object) noexcept
+bool RemoveEntity(const RSSchemaObject* object) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     return entity && entities::Remove(entity);
 }
 
-bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject,
+bool AcceptEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject,
                        const char* value) noexcept
 {
     auto* entity = Instance(object);
@@ -264,7 +264,7 @@ bool AcceptEntityInput(const S2RSchemaObject* object, const char* inputName, con
     return true;
 }
 
-bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject, const char* value,
+bool QueueEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject, const char* value,
                       float delay) noexcept
 {
     auto* entity = Instance(object);
@@ -278,7 +278,7 @@ bool QueueEntityInput(const S2RSchemaObject* object, const char* inputName, cons
     return true;
 }
 
-bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerObject) noexcept
+bool SetEntityOwner(const RSSchemaObject* object, const RSSchemaObject* ownerObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* owner = ownerObject ? Instance(ownerObject, "CBaseEntity") : nullptr;
@@ -288,8 +288,8 @@ bool SetEntityOwner(const S2RSchemaObject* object, const S2RSchemaObject* ownerO
     return true;
 }
 
-bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* inflictorObject, const S2RSchemaObject* attackerObject, const S2RSchemaObject* abilityObject,
-                      const S2RDamageParams* params) noexcept
+bool TakeEntityDamage(const RSSchemaObject* object, const RSSchemaObject* inflictorObject, const RSSchemaObject* attackerObject, const RSSchemaObject* abilityObject,
+                      const RSDamageParams* params) noexcept
 {
     // CTakeDamageResult also stores integer damage. Reject values that cannot be converted safely.
     if (!params || !std::isfinite(params->damage) || params->damage < -2147483648.0f || params->damage >= 2147483648.0f)
@@ -320,7 +320,7 @@ bool TakeEntityDamage(const S2RSchemaObject* object, const S2RSchemaObject* infl
     return true;
 }
 
-bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groundObject) noexcept
+bool SetGroundEntity(const RSSchemaObject* object, const RSSchemaObject* groundObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* ground = groundObject ? Instance(groundObject, "CBaseEntity") : nullptr;
@@ -330,7 +330,7 @@ bool SetGroundEntity(const S2RSchemaObject* object, const S2RSchemaObject* groun
     return true;
 }
 
-bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaObject* otherObject, uint8_t* outValue) noexcept
+bool EntityPassesTriggerFilters(const RSSchemaObject* object, const RSSchemaObject* otherObject, uint8_t* outValue) noexcept
 {
     auto* trigger = Instance(object, "CBaseTrigger");
     auto* other = Instance(otherObject, "CBaseEntity");
@@ -340,7 +340,7 @@ bool EntityPassesTriggerFilters(const S2RSchemaObject* object, const S2RSchemaOb
     return true;
 }
 
-bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorObject, const S2RSchemaObject* callerObject, const char* value, int32_t outputId) noexcept
+bool UseEntity(const RSSchemaObject* object, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject, const char* value, int32_t outputId) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* activator = activatorObject ? Instance(activatorObject, "CBaseEntity") : nullptr;
@@ -351,7 +351,7 @@ bool UseEntity(const S2RSchemaObject* object, const S2RSchemaObject* activatorOb
     return true;
 }
 
-bool StartTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+bool StartTouchEntity(const RSSchemaObject* object, const RSSchemaObject* otherObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* other = Instance(otherObject, "CBaseEntity");
@@ -361,7 +361,7 @@ bool StartTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* othe
     return true;
 }
 
-bool TouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+bool TouchEntity(const RSSchemaObject* object, const RSSchemaObject* otherObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* other = Instance(otherObject, "CBaseEntity");
@@ -371,7 +371,7 @@ bool TouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObje
     return true;
 }
 
-bool EndTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherObject) noexcept
+bool EndTouchEntity(const RSSchemaObject* object, const RSSchemaObject* otherObject) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     auto* other = Instance(otherObject, "CBaseEntity");
@@ -381,13 +381,13 @@ bool EndTouchEntity(const S2RSchemaObject* object, const S2RSchemaObject* otherO
     return true;
 }
 
-bool SetEntityMoveType(const S2RSchemaObject* object, int32_t moveType) noexcept
+bool SetEntityMoveType(const RSSchemaObject* object, int32_t moveType) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     return entity && moveType >= 0 && moveType < MOVETYPE_LAST && entities::SetMoveType(entity, moveType);
 }
 
-bool TeleportEntity(const S2RSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
+bool TeleportEntity(const RSSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
 {
     auto* entity = Instance(object, "CBaseEntity");
     if (!entity)
@@ -404,7 +404,7 @@ bool TeleportEntity(const S2RSchemaObject* object, const float* position, const 
     return true;
 }
 
-bool IsEntityWeapon(const S2RSchemaObject* object, uint8_t* outValue) noexcept
+bool IsEntityWeapon(const RSSchemaObject* object, uint8_t* outValue) noexcept
 {
     using namespace schema_access::detail;
     Value value;
@@ -415,7 +415,7 @@ bool IsEntityWeapon(const S2RSchemaObject* object, uint8_t* outValue) noexcept
     return true;
 }
 
-bool EntityClassnameMatches(const S2RSchemaObject* object, const char* name, uint8_t* outValue) noexcept
+bool EntityClassnameMatches(const RSSchemaObject* object, const char* name, uint8_t* outValue) noexcept
 {
     auto* entity = Instance(object);
     if (!entity || !name || !outValue)
@@ -424,7 +424,7 @@ bool EntityClassnameMatches(const S2RSchemaObject* object, const char* name, uin
     return true;
 }
 
-void* GetEntityRawPointer(const S2RSchemaObject* object) noexcept
+void* GetEntityRawPointer(const RSSchemaObject* object) noexcept
 {
     return Instance(object);
 }
@@ -434,23 +434,23 @@ void* GetWeaponVDataFromKey(const char* name) noexcept
     return name && *name && entities::System() ? entities::WeaponVDataFromKey(name) : nullptr;
 }
 
-void* GetWeaponVData(const S2RSchemaObject* object) noexcept
+void* GetWeaponVData(const RSSchemaObject* object) noexcept
 {
     schema_access::detail::Value value;
     return ResolveWeaponData(object, value) ? value.address : nullptr;
 }
 
-bool GetWeaponType(const S2RSchemaObject* object, int32_t* outValue) noexcept
+bool GetWeaponType(const RSSchemaObject* object, int32_t* outValue) noexcept
 {
     return ReadWeaponData(object, "m_WeaponType", outValue);
 }
 
-bool GetWeaponCategory(const S2RSchemaObject* object, int32_t* outValue) noexcept
+bool GetWeaponCategory(const RSSchemaObject* object, int32_t* outValue) noexcept
 {
     return ReadWeaponData(object, "m_WeaponCategory", outValue);
 }
 
-bool GetWeaponGearSlot(const S2RSchemaObject* object, int32_t* outValue) noexcept
+bool GetWeaponGearSlot(const RSSchemaObject* object, int32_t* outValue) noexcept
 {
     return ReadWeaponData(object, "m_GearSlot", outValue);
 }

@@ -1,4 +1,4 @@
-use source2rust_abi::{ABI_MAGIC, API_VERSION, S2RHostApi};
+use source2rust_abi::{ABI_MAGIC, API_VERSION, RSHostApi};
 use source2rust_runtime::panic_guard;
 use std::ffi::{CStr, c_char};
 use std::path::Path;
@@ -12,7 +12,7 @@ pub(crate) mod native_functions;
 pub(crate) mod timers;
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_abi_fingerprint() -> u64 {
+pub extern "C" fn rs_abi_fingerprint() -> u64 {
     panic_guard::catch_or_default("abi_fingerprint", || ((ABI_MAGIC as u64) << u32::BITS) | u64::from(API_VERSION))
 }
 
@@ -21,9 +21,9 @@ pub extern "C" fn s2r_abi_fingerprint() -> u64 {
 ///
 /// # Safety
 ///
-/// `host` and its callbacks must remain valid until `s2r_core_stop`.
+/// `host` and its callbacks must remain valid until `rs_core_stop`.
 /// `base_dir` must be a null-terminated UTF-8 game directory.
-pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *const c_char, late: bool) -> bool {
+pub unsafe extern "C" fn rs_core_start(host: *const RSHostApi, base_dir: *const c_char, late: bool) -> bool {
     panic_guard::catch_or_default("core_start", || {
         let Some(host) = (unsafe { host.as_ref() }) else {
             return false;
@@ -52,14 +52,14 @@ pub unsafe extern "C" fn s2r_core_start(host: *const S2RHostApi, base_dir: *cons
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_core_stop() -> bool {
+pub extern "C" fn rs_core_stop() -> bool {
     panic_guard::catch_or_default("core_stop", crate::stop)
 }
 
 #[unsafe(no_mangle)]
 /// # Safety
 /// `name` must be a valid null-terminated UTF-8 interface name. Call on the game thread.
-pub unsafe extern "C" fn s2r_extension_find(name: *const c_char) -> *const core::ffi::c_void {
+pub unsafe extern "C" fn rs_extension_find(name: *const c_char) -> *const core::ffi::c_void {
     panic_guard::catch_or_default("extension.find", || {
         if name.is_null() {
             return core::ptr::null();
@@ -72,22 +72,22 @@ pub unsafe extern "C" fn s2r_extension_find(name: *const c_char) -> *const core:
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_extensions_busy() -> bool {
+pub extern "C" fn rs_extensions_busy() -> bool {
     panic_guard::catch_or_default("extensions.busy", || Some(crate::extensions::busy())).unwrap_or(true)
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_plugin_set_active(plugin_id: usize) -> usize {
+pub extern "C" fn rs_plugin_set_active(plugin_id: usize) -> usize {
     crate::plugins::set_active(plugin_id)
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_plugin_get_active() -> usize {
+pub extern "C" fn rs_plugin_get_active() -> usize {
     crate::plugins::active_plugin()
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_plugin_can_register(plugin_id: usize) -> bool {
+pub extern "C" fn rs_plugin_can_register(plugin_id: usize) -> bool {
     crate::plugins::can_register(plugin_id)
 }
 
@@ -96,7 +96,7 @@ pub extern "C" fn s2r_plugin_can_register(plugin_id: usize) -> bool {
 ///
 /// # Safety
 /// Both arguments must be valid null-terminated UTF-8 strings. Call on the game thread.
-pub unsafe extern "C" fn s2r_plugin_command(action: *const c_char, selector: *const c_char) {
+pub unsafe extern "C" fn rs_plugin_command(action: *const c_char, selector: *const c_char) {
     panic_guard::catch_or_default("plugin_command", || {
         if action.is_null() || selector.is_null() {
             return;
@@ -112,6 +112,6 @@ pub unsafe extern "C" fn s2r_plugin_command(action: *const c_char, selector: *co
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn s2r_plugin_process_commands(safe: bool, hot_reload: bool) {
+pub extern "C" fn rs_plugin_process_commands(safe: bool, hot_reload: bool) {
     panic_guard::catch_or_default("plugin_process_commands", || crate::plugins::process_commands(safe, hot_reload));
 }

@@ -1163,7 +1163,7 @@
 //! }
 //! ```
 
-pub use source2rust_abi::{S2RDamageInfo as DamageInfo, S2RDamageResult as DamageResult, S2RUserCmd as UserCmd};
+pub use source2rust_abi::{RSDamageInfo as DamageInfo, RSDamageResult as DamageResult, RSUserCmd as UserCmd};
 pub use source2rust_host::events::listeners::{ListenerHandle, ResourceManifest};
 pub use source2rust_host::transmit::TransmitInfo;
 

@@ -176,7 +176,7 @@ void Wire(google::protobuf::Message& foreign, Edit edit)
 void Safe(google::protobuf::Message& message)
 {
     using namespace source2rust::protobuf;
-    using Kind = S2RUserMessageValueType;
+    using Kind = RSUserMessageValueType;
     float input[3]{1, 2, 3};
     float output[3]{-1, -1, -1};
     auto* bytes = reinterpret_cast<uint8_t*>(output);
@@ -314,7 +314,7 @@ void Lifetime(google::protobuf::Message& message, bool sys)
     else
     {
         const int32_t score = 42;
-        Check(source2rust::protobuf::Write(message, "scores", -2, S2RUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
+        Check(source2rust::protobuf::Write(message, "scores", -2, RSUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
         write("direction.text", -1, "clear", 5);
         clear("direction.text");
         write("direction.next.text", -1, "retained", 8);
@@ -327,17 +327,17 @@ void Lifetime(google::protobuf::Message& message, bool sys)
         const auto before = message.SerializePartialAsString();
         Check(!source2rust::protobuf::WriteString(message, "missing", -1, nullptr, 0));
         Check(before == message.SerializePartialAsString());
-        auto scalar = [&]<class T>(const char* name, S2RUserMessageValueType kind, T value)
+        auto scalar = [&]<class T>(const char* name, RSUserMessageValueType kind, T value)
         {
             Check(source2rust::protobuf::Write(message, name, -1, kind, reinterpret_cast<const uint8_t*>(&value), sizeof(value)));
         };
-        scalar("count", S2RUserMessageValueType::UInt32, uint32_t{234});
-        scalar("signed_value", S2RUserMessageValueType::Int64, int64_t{-1234567890123LL});
-        scalar("unsigned_value", S2RUserMessageValueType::UInt64, uint64_t{12345678901234ULL});
-        scalar("enabled", S2RUserMessageValueType::Bool, uint8_t{1});
-        scalar("ratio", S2RUserMessageValueType::Float64, 1.25);
-        scalar("direction.x", S2RUserMessageValueType::Float32, 12.0f);
-        Check(source2rust::protobuf::Write(message, "scores", 0, S2RUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
+        scalar("count", RSUserMessageValueType::UInt32, uint32_t{234});
+        scalar("signed_value", RSUserMessageValueType::Int64, int64_t{-1234567890123LL});
+        scalar("unsigned_value", RSUserMessageValueType::UInt64, uint64_t{12345678901234ULL});
+        scalar("enabled", RSUserMessageValueType::Bool, uint8_t{1});
+        scalar("ratio", RSUserMessageValueType::Float64, 1.25);
+        scalar("direction.x", RSUserMessageValueType::Float32, 12.0f);
+        Check(source2rust::protobuf::Write(message, "scores", 0, RSUserMessageValueType::Int32, reinterpret_cast<const uint8_t*>(&score), sizeof(score)));
     }
 }
 
@@ -420,7 +420,7 @@ EXPORT bool consume(google::protobuf::Message* message, const char* mode)
         else if (std::strcmp(mode, "oneof-safe") == 0)
         {
             float output[3]{};
-            Check(!source2rust::protobuf::Read(*message, "direction", -1, S2RUserMessageValueType::Vector, reinterpret_cast<uint8_t*>(output), sizeof(output)));
+            Check(!source2rust::protobuf::Read(*message, "direction", -1, RSUserMessageValueType::Vector, reinterpret_cast<uint8_t*>(output), sizeof(output)));
         }
         else if (std::strcmp(mode, "oneof-sys") == 0 || std::strcmp(mode, "map-sys") == 0)
         {

@@ -77,7 +77,7 @@ unsafe extern "C" fn can_target(source: i32, target: i32) -> bool {
     // The admin core owns the policy; exercise both allowed and denied responses here.
     source == 0 && player(target, |player| !player.immune)
 }
-unsafe extern "C" fn aim(_: *const S2RSchemaObject) -> i32 {
+unsafe extern "C" fn aim(_: *const RSSchemaObject) -> i32 {
     READS.with_borrow_mut(|reads| reads.aim += 1);
     AIM.with_borrow(|handle| *handle)
 }
@@ -89,7 +89,7 @@ unsafe extern "C" fn entity_index(handle: i32) -> i32 {
             .map_or(-1, |slot| slot as i32 + 1)
     })
 }
-unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char) -> bool {
+unsafe extern "C" fn valid(object: *const RSSchemaObject, class: *const c_char) -> bool {
     let handle = unsafe { (*object).entity_handle };
     let class = unsafe { CStr::from_ptr(class) }.to_bytes();
     PLAYERS.with_borrow(|players| match class {
@@ -101,19 +101,19 @@ unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char)
         _ => false,
     })
 }
-unsafe extern "C" fn get_handle(object: *const S2RSchemaObject, _: *const c_char, field: *const c_char, output: *mut i32) -> bool {
+unsafe extern "C" fn get_handle(object: *const RSSchemaObject, _: *const c_char, field: *const c_char, output: *mut i32) -> bool {
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_hController");
     let slot = unsafe { (*object).entity_handle } - 1001;
     unsafe { *output = controller(slot) };
     true
 }
-unsafe extern "C" fn get_bool(object: *const S2RSchemaObject, _: *const c_char, field: *const c_char, output: *mut u8) -> bool {
+unsafe extern "C" fn get_bool(object: *const RSSchemaObject, _: *const c_char, field: *const c_char, output: *mut u8) -> bool {
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_bIsHLTV");
     let slot = unsafe { entity_index((*object).entity_handle) } - 1;
     unsafe { *output = u8::from(player(slot, |player| player.hltv)) };
     true
 }
-unsafe extern "C" fn read(object: *const S2RSchemaObject, _: S2RSchemaValueType, output: *mut u8, size: u32) -> bool {
+unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, output: *mut u8, size: u32) -> bool {
     assert_eq!(size, 1);
     let object = unsafe { &*object };
     assert_eq!(object.path_length, 1);
@@ -132,7 +132,7 @@ unsafe extern "C" fn read(object: *const S2RSchemaObject, _: S2RSchemaValueType,
     unsafe { *output = value };
     true
 }
-unsafe extern "C" fn read_string(object: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
+unsafe extern "C" fn read_string(object: *const RSSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
     READS.with_borrow_mut(|reads| reads.name += 1);
     let slot = unsafe { entity_index((*object).entity_handle) } - 1;
     player(slot, |player| {
@@ -171,33 +171,33 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         }};
     }
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => table!(S2RPlayerApi, get_controller_handle: Some(controller), get_pawn_handle: Some(pawn),
+        b"RSPlayerApi" => table!(RSPlayerApi, get_controller_handle: Some(controller), get_pawn_handle: Some(pawn),
             get_max_players: Some(max_players), is_connected: Some(connected), is_in_game: Some(in_game),
             is_fake_client: Some(bot), get_userid: Some(userid), get_steamid: Some(steam), find_picker_entity: Some(aim)),
-        b"S2RSchemaApi" => table!(S2RSchemaApi, schema_get_bool: Some(get_bool), schema_read: Some(read),
+        b"RSSchemaApi" => table!(RSSchemaApi, schema_get_bool: Some(get_bool), schema_read: Some(read),
             schema_read_string: Some(read_string), schema_is_valid: Some(valid), schema_get_handle: Some(get_handle)),
-        b"S2RAdminApi" => table!(S2RAdminApi, can_target: Some(can_target)),
-        b"S2REntityApi" => table!(S2REntityApi, ent_handle_to_index: Some(entity_index)),
-        b"S2RConsoleApi" => table!(S2RConsoleApi, print_to_client: Some(print), print_to_server: Some(print_server)),
-        b"S2RTranslationApi" => table!(S2RTranslationApi, find_for_player: Some(translate)),
-        b"S2RListenerApi" => {
-            static TABLE: S2RListenerApi = S2RListenerApi {
+        b"RSAdminApi" => table!(RSAdminApi, can_target: Some(can_target)),
+        b"RSEntityApi" => table!(RSEntityApi, ent_handle_to_index: Some(entity_index)),
+        b"RSConsoleApi" => table!(RSConsoleApi, print_to_client: Some(print), print_to_server: Some(print_server)),
+        b"RSTranslationApi" => table!(RSTranslationApi, find_for_player: Some(translate)),
+        b"RSListenerApi" => {
+            static TABLE: RSListenerApi = RSListenerApi {
                 unregister_listener: None,
                 register_listener_with_priority: None,
             };
             std::ptr::from_ref(&TABLE).cast()
         }
-        b"S2REventApi" => table!(S2REventApi),
-        b"S2RCommandApi" => table!(S2RCommandApi),
-        b"S2RTimerApi" => table!(S2RTimerApi),
-        b"S2RConVarApi" => table!(S2RConVarApi),
-        b"S2RTransmitApi" => table!(S2RTransmitApi),
-        b"S2RUserMessageApi" => table!(S2RUserMessageApi),
-        b"S2REngineApi" => table!(S2REngineApi),
-        b"S2RKeyValuesApi" => table!(S2RKeyValuesApi),
-        b"S2RCustomHudApi" => table!(S2RCustomHudApi),
-        b"S2RTraceApi" => table!(S2RTraceApi),
-        b"S2RNavMeshApi" => table!(S2RNavMeshApi),
+        b"RSEventApi" => table!(RSEventApi),
+        b"RSCommandApi" => table!(RSCommandApi),
+        b"RSTimerApi" => table!(RSTimerApi),
+        b"RSConVarApi" => table!(RSConVarApi),
+        b"RSTransmitApi" => table!(RSTransmitApi),
+        b"RSUserMessageApi" => table!(RSUserMessageApi),
+        b"RSEngineApi" => table!(RSEngineApi),
+        b"RSKeyValuesApi" => table!(RSKeyValuesApi),
+        b"RSCustomHudApi" => table!(RSCustomHudApi),
+        b"RSTraceApi" => table!(RSTraceApi),
+        b"RSNavMeshApi" => table!(RSNavMeshApi),
         _ => std::ptr::null(),
     }
 }
@@ -245,7 +245,7 @@ impl Fixture {
         TRANSLATIONS.with_borrow_mut(Vec::clear);
         AIM.replace(-1);
         assert!(unsafe {
-            source2rust_host::init_host(&S2RHostApi {
+            source2rust_host::init_host(&RSHostApi {
                 version: API_VERSION as i32,
                 get_interface: interface,
                 log,
@@ -435,11 +435,11 @@ fn broad_selectors_do_not_read_unneeded_fields_or_check_immunity_twice() {
 }
 
 fn with_command(slot: i32, context: i32, target: Option<&CStr>, call: impl FnOnce(&CommandInfo<'_>)) {
-    let values = [c"s2r_target".as_ptr(), target.unwrap_or(c"").as_ptr()];
-    let raw = S2RCommandArgs {
+    let values = [c"rs_target".as_ptr(), target.unwrap_or(c"").as_ptr()];
+    let raw = RSCommandArgs {
         count: if target.is_some() { 2 } else { 1 },
         values: values.as_ptr(),
-        command_line: c"s2r_target".as_ptr(),
+        command_line: c"rs_target".as_ptr(),
         args_string: target.unwrap_or(c"").as_ptr(),
     };
     unsafe { source2rust_host::events::commands::with_arguments(&raw, |args| call(&CommandInfo::new(slot, context, args))) };
@@ -477,7 +477,7 @@ fn command_helpers_reply_to_errors_and_return_targets_on_success() {
             output[1],
             (0, console::HudDestination::Console as i32, "Localized target error\n".into())
         );
-        assert_eq!(output[2], (-1, 0, "Usage: s2r_target (requires at least 1 arguments)\n".into()));
+        assert_eq!(output[2], (-1, 0, "Usage: rs_target (requires at least 1 arguments)\n".into()));
     });
     PLAYERS.with_borrow_mut(|players| players[0].controller = -1);
     with_command(0, COMMAND_CONTEXT_CHAT, Some(c"Protected"), |command| {

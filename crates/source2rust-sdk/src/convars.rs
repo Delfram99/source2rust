@@ -5,10 +5,10 @@
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
 //!
-//! let enabled = ConVar::create_bool("s2r_enabled", true, "Enable the plugin", ConVarFlags::NOTIFY);
-//! let limit = ConVar::create_i32("s2r_limit", 10, "Player limit", ConVarFlags::empty(), Some(1), Some(64));
-//! let speed = ConVar::create_f32("s2r_speed", 1.0, "Speed multiplier", ConVarFlags::empty(), Some(0.1), None);
-//! let prefix = ConVar::create_string("s2r_prefix", "[S2R]", "Chat prefix", ConVarFlags::empty());
+//! let enabled = ConVar::create_bool("rs_enabled", true, "Enable the plugin", ConVarFlags::NOTIFY);
+//! let limit = ConVar::create_i32("rs_limit", 10, "Player limit", ConVarFlags::empty(), Some(1), Some(64));
+//! let speed = ConVar::create_f32("rs_speed", 1.0, "Speed multiplier", ConVarFlags::empty(), Some(0.1), None);
+//! let prefix = ConVar::create_string("rs_prefix", "[RS]", "Chat prefix", ConVarFlags::empty());
 //!
 //! let hook = limit.on_change(|convar, old, new| info!("Limit: {old} -> {new} (value={})", convar.get_i32()));
 //! limit.set_i32(20);
@@ -29,8 +29,8 @@
 //!
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
-//! let offset = ConVar::create_vector("s2r_offset", Vector::new(0.0, 0.0, 64.0), "Spawn offset", ConVarFlags::empty());
-//! assert_eq!(offset.name(), "s2r_offset");
+//! let offset = ConVar::create_vector("rs_offset", Vector::new(0.0, 0.0, 64.0), "Spawn offset", ConVarFlags::empty());
+//! assert_eq!(offset.name(), "rs_offset");
 //! assert_eq!(offset.value_type(), ConVarType::Vector3);
 //! let mut value = offset.get_vector(); // A local copy, not a reference into engine memory.
 //! value.z += 16.0;

@@ -257,12 +257,12 @@ const char* EventGetName(void* event)
     return event ? static_cast<IGameEvent*>(event)->GetName() : "";
 }
 
-bool HookEvent(const char* name, int32_t mode, S2REventCallback callback)
+bool HookEvent(const char* name, int32_t mode, RSEventCallback callback)
 {
     return g_Events.Hook(name, mode, callback);
 }
 
-bool UnhookEvent(const char* name, int32_t mode, S2REventCallback callback)
+bool UnhookEvent(const char* name, int32_t mode, RSEventCallback callback)
 {
     return g_Events.Unhook(name, mode, callback);
 }

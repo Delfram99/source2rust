@@ -190,7 +190,7 @@ pub fn error(input: TokenStream) -> TokenStream {
 
 /// Registers a typed command automatically on plugin load.
 ///
-/// Syntax: `#[console_command("s2r_name", "Description")]`. The handler receives
+/// Syntax: `#[console_command("rs_name", "Description")]`. The handler receives
 /// `Option<PlayerController>` and `&CommandInfo` from the selected SDK.
 /// Place `command_helper` and `requires_permissions` below this attribute.
 /// Plugin unload removes the command; see the SDK `commands` module for examples.

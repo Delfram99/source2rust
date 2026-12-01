@@ -69,7 +69,7 @@ bool CollectionElement(Value& value, uint32_t index)
 
 using namespace detail;
 
-bool CollectionCount(const S2RSchemaObject* path, uint32_t* count)
+bool CollectionCount(const RSSchemaObject* path, uint32_t* count)
 {
     Value value;
     uint32_t size;
@@ -80,7 +80,7 @@ bool CollectionCount(const S2RSchemaObject* path, uint32_t* count)
     return true;
 }
 
-bool CollectionEdit(const S2RSchemaObject* path, S2RSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState)
+bool CollectionEdit(const RSSchemaObject* path, RSSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;
@@ -95,20 +95,20 @@ bool CollectionEdit(const S2RSchemaObject* path, S2RSchemaCollectionAction actio
     SchemaCollectionManipulatorAction_t operation;
     switch (action)
     {
-        case S2RSchemaCollectionAction::Resize:
+        case RSSchemaCollectionAction::Resize:
             operation = SCHEMA_COLLECTION_MANIPULATOR_ACTION_SET_COUNT;
             break;
-        case S2RSchemaCollectionAction::Insert:
+        case RSSchemaCollectionAction::Insert:
             if (index > size || count > INT_MAX - size)
                 return false;
             operation = SCHEMA_COLLECTION_MANIPULATOR_ACTION_INSERT_BEFORE;
             break;
-        case S2RSchemaCollectionAction::Remove:
+        case RSSchemaCollectionAction::Remove:
             if (index > size || count > size - index)
                 return false;
             operation = SCHEMA_COLLECTION_MANIPULATOR_ACTION_REMOVE_MULTIPLE;
             break;
-        case S2RSchemaCollectionAction::Swap:
+        case RSSchemaCollectionAction::Swap:
             if (index >= size || count >= size)
                 return false;
             operation = SCHEMA_COLLECTION_MANIPULATOR_ACTION_SWAP_ELEMENTS;

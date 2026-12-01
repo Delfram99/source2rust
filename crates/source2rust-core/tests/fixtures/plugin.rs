@@ -3,8 +3,8 @@
 use source2rust_sdk::prelude::*;
 use std::cell::Cell;
 
-const NAME: &str = env!("S2R_TEST_NAME");
-const KIND: &str = env!("S2R_TEST_KIND");
+const NAME: &str = env!("RS_TEST_NAME");
+const KIND: &str = env!("RS_TEST_KIND");
 
 thread_local! {
     static ADDED: Cell<bool> = const { Cell::new(false) };
@@ -13,7 +13,7 @@ thread_local! {
 }
 
 plugin! {
-    name: env!("S2R_TEST_NAME"),
+    name: env!("RS_TEST_NAME"),
     version: "1.0.0",
     author: "tests",
     description: "Plugin loader integration fixture",

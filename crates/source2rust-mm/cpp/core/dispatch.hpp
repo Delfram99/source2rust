@@ -24,7 +24,7 @@ struct ListenerCollector
     explicit ListenerCollector(int32_t listenerId)
         : callbacks(callbacksStack),
           owners(ownersStack),
-          total(s2r_listener_collect(listenerId, callbacksStack, ownersStack, kStackSize))
+          total(rs_listener_collect(listenerId, callbacksStack, ownersStack, kStackSize))
     {
         if (total > kStackSize)
         {
@@ -32,7 +32,7 @@ struct ListenerCollector
             callbacksHeap.resize(capacity);
             ownersHeap.resize(capacity);
 
-            const std::size_t collected = s2r_listener_collect(listenerId, callbacksHeap.data(), ownersHeap.data(), capacity);
+            const std::size_t collected = rs_listener_collect(listenerId, callbacksHeap.data(), ownersHeap.data(), capacity);
             total = collected < capacity ? collected : capacity;
             callbacks = callbacksHeap.data();
             owners = ownersHeap.data();
@@ -43,13 +43,13 @@ struct ListenerCollector
 class ActivePluginScope
 {
 public:
-    explicit ActivePluginScope(std::uintptr_t pluginId) : m_Previous(s2r_plugin_set_active(pluginId))
+    explicit ActivePluginScope(std::uintptr_t pluginId) : m_Previous(rs_plugin_set_active(pluginId))
     {
     }
 
     ~ActivePluginScope()
     {
-        s2r_plugin_set_active(m_Previous);
+        rs_plugin_set_active(m_Previous);
     }
 
     ActivePluginScope(const ActivePluginScope&) = delete;
@@ -60,9 +60,9 @@ private:
 };
 
 template <typename Fn, typename... Args>
-inline void S2RDispatchListeners(int32_t listenerId, Args... args)
+inline void RSDispatchListeners(int32_t listenerId, Args... args)
 {
-    if (s2r_listener_count(listenerId) == 0)
+    if (rs_listener_count(listenerId) == 0)
         return;
 
     ListenerCollector listeners(listenerId);
@@ -75,9 +75,9 @@ inline void S2RDispatchListeners(int32_t listenerId, Args... args)
 }
 
 template <typename Fn, typename... Args>
-inline int32_t S2RDispatchHook(int32_t listenerId, Args... args)
+inline int32_t RSDispatchHook(int32_t listenerId, Args... args)
 {
-    if (s2r_listener_count(listenerId) == 0)
+    if (rs_listener_count(listenerId) == 0)
         return HOOK_CONTINUE;
 
     ListenerCollector listeners(listenerId);

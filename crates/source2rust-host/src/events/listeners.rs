@@ -29,14 +29,14 @@ pub struct ListenerHandle {
 
 /// Callback-scoped engine resource manifest. Resources are added immediately.
 pub struct ResourceManifest<'a> {
-    raw: &'a source2rust_abi::S2RResourceManifest,
+    raw: &'a source2rust_abi::RSResourceManifest,
     _thread: PhantomData<Rc<()>>,
 }
 
 impl<'a> ResourceManifest<'a> {
     /// # Safety
     /// The manifest and its callback must remain valid for the entire borrow.
-    pub unsafe fn from_raw(raw: &'a source2rust_abi::S2RResourceManifest) -> Self {
+    pub unsafe fn from_raw(raw: &'a source2rust_abi::RSResourceManifest) -> Self {
         Self { raw, _thread: PhantomData }
     }
 

@@ -6,20 +6,20 @@
 namespace source2rust::schema_access
 {
 
-bool Read(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue);
-bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* value, bool changeState);
-bool ReadHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t* outValue);
-bool WriteHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t value, bool changeState);
-bool IsValid(const S2RSchemaObject* object, const char* className);
-void* ResolveObjectPointer(const S2RSchemaObject* object, const char* className);
+bool Read(const RSSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue);
+bool Write(const RSSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* value, bool changeState);
+bool ReadHandle(const RSSchemaObject* object, const char* className, const char* fieldName, int32_t* outValue);
+bool WriteHandle(const RSSchemaObject* object, const char* className, const char* fieldName, int32_t value, bool changeState);
+bool IsValid(const RSSchemaObject* object, const char* className);
+void* ResolveObjectPointer(const RSSchemaObject* object, const char* className);
 
-bool ReadValue(const S2RSchemaObject* value, S2RSchemaValueType kind, uint8_t* output, uint32_t size);
-bool WriteValue(const S2RSchemaObject* value, S2RSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState);
-bool ReadString(const S2RSchemaObject* value, uint8_t* output, uint32_t capacity, uint32_t* length);
-bool WriteString(const S2RSchemaObject* value, const char* input, bool changeState);
-bool CollectionCount(const S2RSchemaObject* value, uint32_t* count);
-bool CollectionEdit(const S2RSchemaObject* value, S2RSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState);
-bool StateChanged(const S2RSchemaObject* value);
+bool ReadValue(const RSSchemaObject* value, RSSchemaValueType kind, uint8_t* output, uint32_t size);
+bool WriteValue(const RSSchemaObject* value, RSSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState);
+bool ReadString(const RSSchemaObject* value, uint8_t* output, uint32_t capacity, uint32_t* length);
+bool WriteString(const RSSchemaObject* value, const char* input, bool changeState);
+bool CollectionCount(const RSSchemaObject* value, uint32_t* count);
+bool CollectionEdit(const RSSchemaObject* value, RSSchemaCollectionAction action, uint32_t index, uint32_t count, bool changeState);
+bool StateChanged(const RSSchemaObject* value);
 
 // Initialize before loading plugins; shut down only after their workers have stopped.
 bool InitializeMetadata();

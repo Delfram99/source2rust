@@ -10,10 +10,10 @@ const PAWN: i32 = 0x92340045_u32 as i32;
 const WEAPON: i32 = 0x94350046_u32 as i32;
 
 unsafe extern "C" fn accept_entity_input(
-    object: *const S2RSchemaObject,
+    object: *const RSSchemaObject,
     input: *const c_char,
-    activator: *const S2RSchemaObject,
-    caller: *const S2RSchemaObject,
+    activator: *const RSSchemaObject,
+    caller: *const RSSchemaObject,
     value: *const c_char,
 ) -> bool {
     unsafe {
@@ -28,7 +28,7 @@ unsafe extern "C" fn accept_entity_input(
 }
 
 unsafe extern "C" fn teleport_entity(
-    object: *const S2RSchemaObject,
+    object: *const RSSchemaObject,
     position: *const f32,
     angles: *const f32,
     velocity: *const f32,
@@ -44,7 +44,7 @@ unsafe extern "C" fn teleport_entity(
 
 #[test]
 fn entity_inputs_keep_optional_objects_and_teleport_components_distinct() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -76,15 +76,15 @@ struct NativeEntityState {
     calls: usize,
     collision_group: u8,
     collision_updates: usize,
-    damage: Option<([i32; 4], S2RDamageParams)>,
+    damage: Option<([i32; 4], RSDamageParams)>,
 }
 
 unsafe extern "C" fn take_damage(
-    object: *const S2RSchemaObject,
-    inflictor: *const S2RSchemaObject,
-    attacker: *const S2RSchemaObject,
-    ability: *const S2RSchemaObject,
-    params: *const S2RDamageParams,
+    object: *const RSSchemaObject,
+    inflictor: *const RSSchemaObject,
+    attacker: *const RSSchemaObject,
+    ability: *const RSSchemaObject,
+    params: *const RSDamageParams,
 ) -> bool {
     let actors = [object, inflictor, attacker, ability].map(|actor| {
         if actor.is_null() {
@@ -108,7 +108,7 @@ fn damage_uses_one_call_with_typed_actors_and_optional_parameters() {
         wrappers::CBaseEntity,
     };
 
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
@@ -152,13 +152,13 @@ fn damage_uses_one_call_with_typed_actors_and_optional_parameters() {
 
     LIVE.set(false);
     assert_eq!(
-        __host::entities::take_damage(pawn.schema(), None, None, None, &S2RDamageParams::default()),
+        __host::entities::take_damage(pawn.schema(), None, None, None, &RSDamageParams::default()),
         Err(ApiError::EntityOperationFailed),
     );
     assert!(std::panic::catch_unwind(|| pawn.take_damage(&damage)).is_err());
     __host::clear_host();
     assert_eq!(
-        __host::entities::take_damage(pawn.schema(), None, None, None, &S2RDamageParams::default()),
+        __host::entities::take_damage(pawn.schema(), None, None, None, &RSDamageParams::default()),
         Err(ApiError::NotInitialized),
     );
 }
@@ -185,7 +185,7 @@ unsafe extern "C" fn controller(slot: i32) -> i32 {
     if slot == 1 { CONTROLLER } else { -1 }
 }
 
-unsafe fn object_path(object: *const S2RSchemaObject) -> i32 {
+unsafe fn object_path(object: *const RSSchemaObject) -> i32 {
     let object = unsafe { &*object };
     let path = if object.path_length == 0 {
         &[]
@@ -214,7 +214,7 @@ unsafe fn object_path(object: *const S2RSchemaObject) -> i32 {
     object.entity_handle
 }
 
-unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char) -> bool {
+unsafe extern "C" fn valid(object: *const RSSchemaObject, class: *const c_char) -> bool {
     let handle = unsafe { object_path(object) };
     if unsafe { CStr::from_ptr(class) } == c"CSkeletonInstance" && !HAS_SKELETON.get() {
         return false;
@@ -230,7 +230,7 @@ unsafe extern "C" fn valid(object: *const S2RSchemaObject, class: *const c_char)
     handle == CONTROLLER || ((handle == CONTROLLER + 1 || handle == PAWN || handle == WEAPON) && LIVE.get())
 }
 
-unsafe extern "C" fn set_collision_group(object: *const S2RSchemaObject, group: u8) -> bool {
+unsafe extern "C" fn set_collision_group(object: *const RSSchemaObject, group: u8) -> bool {
     if unsafe { object_path(object) } != PAWN || !LIVE.get() {
         return false;
     }
@@ -241,7 +241,7 @@ unsafe extern "C" fn set_collision_group(object: *const S2RSchemaObject, group: 
     true
 }
 
-unsafe extern "C" fn collision_rules_changed(object: *const S2RSchemaObject) -> bool {
+unsafe extern "C" fn collision_rules_changed(object: *const RSSchemaObject) -> bool {
     if unsafe { object_path(object) } != PAWN || !LIVE.get() {
         return false;
     }
@@ -249,7 +249,7 @@ unsafe extern "C" fn collision_rules_changed(object: *const S2RSchemaObject) -> 
     true
 }
 
-unsafe extern "C" fn read_model(object: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
+unsafe extern "C" fn read_model(object: *const RSSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
     assert_eq!(unsafe { object_path(object) }, PAWN);
     PATH.with_borrow(|path| {
         let expected = [
@@ -274,7 +274,7 @@ unsafe extern "C" fn read_model(object: *const S2RSchemaObject, output: *mut u8,
     })
 }
 
-unsafe extern "C" fn get_handle(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut i32) -> bool {
+unsafe extern "C" fn get_handle(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, out: *mut i32) -> bool {
     assert_eq!(unsafe { object_path(object) }, CONTROLLER);
     assert_eq!(unsafe { CStr::from_ptr(class) }, c"CBasePlayerController");
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_hPawn");
@@ -282,7 +282,7 @@ unsafe extern "C" fn get_handle(object: *const S2RSchemaObject, class: *const c_
     true
 }
 
-unsafe extern "C" fn get_int(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut i32) -> bool {
+unsafe extern "C" fn get_int(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, out: *mut i32) -> bool {
     let handle = unsafe { object_path(object) };
     assert_eq!(unsafe { CStr::from_ptr(class) }, c"CBaseEntity");
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_iHealth");
@@ -293,7 +293,7 @@ unsafe extern "C" fn get_int(object: *const S2RSchemaObject, class: *const c_cha
     true
 }
 
-unsafe extern "C" fn set_int(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, value: i32, change: bool) -> bool {
+unsafe extern "C" fn set_int(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, value: i32, change: bool) -> bool {
     let mut old = 0;
     if !unsafe { get_int(object, class, field, &mut old) } {
         return false;
@@ -305,7 +305,7 @@ unsafe extern "C" fn set_int(object: *const S2RSchemaObject, class: *const c_cha
 }
 
 unsafe extern "C" fn set_float(
-    object: *const S2RSchemaObject,
+    object: *const RSSchemaObject,
     class: *const c_char,
     field: *const c_char,
     value: f32,
@@ -332,7 +332,7 @@ unsafe extern "C" fn set_float(
     true
 }
 
-unsafe extern "C" fn get_bool(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut u8) -> bool {
+unsafe extern "C" fn get_bool(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, out: *mut u8) -> bool {
     assert_eq!(unsafe { object_path(object) }, PAWN);
     assert_eq!(unsafe { CStr::from_ptr(class) }, c"CBaseEntity");
     assert_eq!(unsafe { CStr::from_ptr(field) }, c"m_bTakesDamage");
@@ -343,7 +343,7 @@ unsafe extern "C" fn get_bool(object: *const S2RSchemaObject, class: *const c_ch
     true
 }
 
-unsafe extern "C" fn set_bool(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, value: u8, change: bool) -> bool {
+unsafe extern "C" fn set_bool(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, value: u8, change: bool) -> bool {
     let mut old = 0;
     if !unsafe { get_bool(object, class, field, &mut old) } {
         return false;
@@ -354,7 +354,7 @@ unsafe extern "C" fn set_bool(object: *const S2RSchemaObject, class: *const c_ch
     true
 }
 
-static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+static PLAYER: std::sync::LazyLock<RSPlayerApi> = std::sync::LazyLock::new(|| RSPlayerApi {
     get_controller_handle: Some(controller),
     change_team: Some(change_team),
     get_voice_flags: Some(get_voice_flags),
@@ -370,7 +370,7 @@ thread_local! {
     static VOICE_CALLS: Cell<u32> = const { Cell::new(0) };
 }
 
-unsafe extern "C" fn get_voice_flags(object: *const S2RSchemaObject, out: *mut u8) -> bool {
+unsafe extern "C" fn get_voice_flags(object: *const RSSchemaObject, out: *mut u8) -> bool {
     assert_eq!(unsafe { object_path(object) }, CONTROLLER);
     VOICE_CALLS.set(VOICE_CALLS.get() + 1);
     if !LIVE.get() {
@@ -380,7 +380,7 @@ unsafe extern "C" fn get_voice_flags(object: *const S2RSchemaObject, out: *mut u
     true
 }
 
-unsafe extern "C" fn set_voice_flags(object: *const S2RSchemaObject, flags: u8) -> bool {
+unsafe extern "C" fn set_voice_flags(object: *const RSSchemaObject, flags: u8) -> bool {
     assert_eq!(unsafe { object_path(object) }, CONTROLLER);
     VOICE_CALLS.set(VOICE_CALLS.get() + 1);
     if !LIVE.get() {
@@ -390,7 +390,7 @@ unsafe extern "C" fn set_voice_flags(object: *const S2RSchemaObject, flags: u8) 
     true
 }
 
-unsafe extern "C" fn get_listen_override(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, out: *mut u8) -> bool {
+unsafe extern "C" fn get_listen_override(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, out: *mut u8) -> bool {
     assert_eq!(unsafe { object_path(receiver) }, CONTROLLER);
     assert_eq!(unsafe { object_path(sender) }, CONTROLLER + 1);
     VOICE_CALLS.set(VOICE_CALLS.get() + 1);
@@ -401,7 +401,7 @@ unsafe extern "C" fn get_listen_override(receiver: *const S2RSchemaObject, sende
     true
 }
 
-unsafe extern "C" fn set_listen_override(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: u8) -> bool {
+unsafe extern "C" fn set_listen_override(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, value: u8) -> bool {
     assert_eq!(unsafe { object_path(receiver) }, CONTROLLER);
     assert_eq!(unsafe { object_path(sender) }, CONTROLLER + 1);
     VOICE_CALLS.set(VOICE_CALLS.get() + 1);
@@ -416,7 +416,7 @@ unsafe extern "C" fn set_listen_override(receiver: *const S2RSchemaObject, sende
 fn voice_settings_preserve_flags_direction_and_native_failures() {
     use source2rust_cs2::players::{ListenOverride, VoiceFlags};
     use source2rust_cs2::schema::wrappers;
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -454,7 +454,7 @@ fn voice_settings_preserve_flags_direction_and_native_failures() {
     __host::clear_host();
 }
 
-unsafe extern "C" fn set_model(object: *const S2RSchemaObject, model: *const c_char) -> bool {
+unsafe extern "C" fn set_model(object: *const RSSchemaObject, model: *const c_char) -> bool {
     if unsafe { object_path(object) } != PAWN || !LIVE.get() {
         return false;
     }
@@ -463,12 +463,12 @@ unsafe extern "C" fn set_model(object: *const S2RSchemaObject, model: *const c_c
     true
 }
 
-unsafe fn live_entity(object: *const S2RSchemaObject) -> Option<i32> {
+unsafe fn live_entity(object: *const RSSchemaObject) -> Option<i32> {
     let handle = unsafe { object_path(object) };
     (LIVE.get() && matches!(handle, CONTROLLER | PAWN)).then_some(handle)
 }
 
-unsafe extern "C" fn set_gravity(object: *const S2RSchemaObject, scale: f32) -> bool {
+unsafe extern "C" fn set_gravity(object: *const RSSchemaObject, scale: f32) -> bool {
     if unsafe { live_entity(object) }.is_none() {
         return false;
     }
@@ -479,7 +479,7 @@ unsafe extern "C" fn set_gravity(object: *const S2RSchemaObject, scale: f32) -> 
     true
 }
 
-unsafe extern "C" fn set_entity_name(object: *const S2RSchemaObject, name: *const c_char) -> bool {
+unsafe extern "C" fn set_entity_name(object: *const RSSchemaObject, name: *const c_char) -> bool {
     if unsafe { live_entity(object) }.is_none() {
         return false;
     }
@@ -490,7 +490,7 @@ unsafe extern "C" fn set_entity_name(object: *const S2RSchemaObject, name: *cons
     true
 }
 
-unsafe extern "C" fn emit_sound_params(object: *const S2RSchemaObject, sound: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool {
+unsafe extern "C" fn emit_sound_params(object: *const RSSchemaObject, sound: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool {
     if unsafe { live_entity(object) }.is_none() {
         return false;
     }
@@ -501,7 +501,7 @@ unsafe extern "C" fn emit_sound_params(object: *const S2RSchemaObject, sound: *c
     true
 }
 
-unsafe extern "C" fn change_team(object: *const S2RSchemaObject, team: i32) -> bool {
+unsafe extern "C" fn change_team(object: *const RSSchemaObject, team: i32) -> bool {
     if unsafe { live_entity(object) } != Some(CONTROLLER) {
         return false;
     }
@@ -512,7 +512,7 @@ unsafe extern "C" fn change_team(object: *const S2RSchemaObject, team: i32) -> b
     true
 }
 
-unsafe extern "C" fn is_player_pawn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool {
+unsafe extern "C" fn is_player_pawn(object: *const RSSchemaObject, out_value: *mut u8) -> bool {
     let Some(handle) = (unsafe { live_entity(object) }) else {
         return false;
     };
@@ -520,7 +520,7 @@ unsafe extern "C" fn is_player_pawn(object: *const S2RSchemaObject, out_value: *
     true
 }
 
-unsafe extern "C" fn is_player_controller(object: *const S2RSchemaObject, out_value: *mut u8) -> bool {
+unsafe extern "C" fn is_player_controller(object: *const RSSchemaObject, out_value: *mut u8) -> bool {
     let Some(handle) = (unsafe { live_entity(object) }) else {
         return false;
     };
@@ -528,12 +528,12 @@ unsafe extern "C" fn is_player_controller(object: *const S2RSchemaObject, out_va
     true
 }
 
-static LISTENER: S2RListenerApi = S2RListenerApi {
+static LISTENER: RSListenerApi = RSListenerApi {
     unregister_listener: None,
     register_listener_with_priority: Some(register_listener),
 };
 
-static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
+static SCHEMA: LazyLock<RSSchemaApi> = LazyLock::new(|| RSSchemaApi {
     schema_get_int: Some(get_int),
     schema_set_int: Some(set_int),
     schema_set_float: Some(set_float),
@@ -542,30 +542,30 @@ static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
     schema_get_handle: Some(get_handle),
     schema_is_valid: Some(valid),
     schema_read_string: Some(read_model),
-    ..S2RSchemaApi::default()
+    ..RSSchemaApi::default()
 });
 
-static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+static EVENT: LazyLock<RSEventApi> = LazyLock::new(RSEventApi::default);
 
-static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
+static COMMAND: LazyLock<RSCommandApi> = LazyLock::new(RSCommandApi::default);
 
-static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
+static CONSOLE: LazyLock<RSConsoleApi> = LazyLock::new(RSConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_void {
-    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
-    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
+    static CONVAR: LazyLock<source2rust_abi::RSConVarApi> = LazyLock::new(source2rust_abi::RSConVarApi::default);
+    static TIMER: LazyLock<RSTimerApi> = LazyLock::new(RSTimerApi::default);
     assert_eq!(version, 1);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
-        b"S2RListenerApi" => (&raw const LISTENER).cast(),
-        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
-        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
-        b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
-        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
-        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
-        b"S2REntityApi" => {
-            static ENTITY: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
+        b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
+        b"RSListenerApi" => (&raw const LISTENER).cast(),
+        b"RSSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
+        b"RSEventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"RSCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
+        b"RSConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
+        b"RSTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"RSConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"RSEntityApi" => {
+            static ENTITY: LazyLock<RSEntityApi> = LazyLock::new(|| RSEntityApi {
                 take_damage: Some(take_damage),
                 set_model: Some(set_model),
                 set_gravity: Some(set_gravity),
@@ -586,34 +586,34 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
             });
             std::ptr::from_ref(&*ENTITY).cast()
         }
-        b"S2RTransmitApi" => {
-            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+        b"RSTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::RSTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
-        b"S2RKeyValuesApi" => {
-            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
-            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        b"RSKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::RSKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::RSKeyValuesApi).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(|| source2rust_abi::S2RCustomHudApi {
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::RSCustomHudApi {
                     create: Some(custom_hud_test::create),
                     set_has_class: Some(custom_hud_test::set_class),
                     set_dialog_variable_string: Some(custom_hud_test::set_variable),
@@ -622,18 +622,18 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 });
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
-        b"S2REngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
-                std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
+        b"RSEngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::RSEngineApi {
                     emit_sound: Some(emit_sound_params),
                     dispatch_particle: Some(interaction_tests::particle),
                     ..Default::default()
                 });
             std::ptr::from_ref(&*ENGINE).cast()
         }
-        b"S2RUserMessageApi" => {
-            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+        b"RSUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::RSUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
         _ => std::ptr::null(),
@@ -646,7 +646,7 @@ mod interaction_tests {
         static TOUCH_CALLS: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
     }
 
-    pub(super) unsafe extern "C" fn touch<const PHASE: u8>(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool {
+    pub(super) unsafe extern "C" fn touch<const PHASE: u8>(object: *const RSSchemaObject, other: *const RSSchemaObject) -> bool {
         assert_eq!(unsafe { object_path(object) }, PAWN);
         assert_eq!(unsafe { object_path(other) }, CONTROLLER);
         if !LIVE.get() {
@@ -658,7 +658,7 @@ mod interaction_tests {
 
     #[test]
     fn touch_methods_dispatch_each_phase_once_and_preserve_operand_order() {
-        let host = S2RHostApi {
+        let host = RSHostApi {
             version: 1,
             get_interface: interface,
             log,
@@ -688,10 +688,10 @@ mod interaction_tests {
     }
 
     pub(super) unsafe extern "C" fn queue_input(
-        object: *const S2RSchemaObject,
+        object: *const RSSchemaObject,
         input: *const c_char,
-        activator: *const S2RSchemaObject,
-        caller: *const S2RSchemaObject,
+        activator: *const RSSchemaObject,
+        caller: *const RSSchemaObject,
         value: *const c_char,
         delay: f32,
     ) -> bool {
@@ -699,7 +699,7 @@ mod interaction_tests {
         unsafe { accept_entity_input(object, input, activator, caller, value) }
     }
 
-    pub(super) unsafe extern "C" fn set_owner(object: *const S2RSchemaObject, owner: *const S2RSchemaObject) -> bool {
+    pub(super) unsafe extern "C" fn set_owner(object: *const RSSchemaObject, owner: *const RSSchemaObject) -> bool {
         assert_eq!(unsafe { object_path(object) }, PAWN);
         if !owner.is_null() {
             assert_eq!(unsafe { object_path(owner) }, CONTROLLER);
@@ -709,8 +709,8 @@ mod interaction_tests {
     }
 
     pub(super) unsafe extern "C" fn passes_filters(
-        object: *const S2RSchemaObject,
-        other: *const S2RSchemaObject,
+        object: *const RSSchemaObject,
+        other: *const RSSchemaObject,
         out_value: *mut u8,
     ) -> bool {
         assert_eq!(unsafe { object_path(object) }, WEAPON);
@@ -723,7 +723,7 @@ mod interaction_tests {
     }
 
     pub(super) unsafe extern "C" fn particle(
-        object: *const S2RSchemaObject,
+        object: *const RSSchemaObject,
         name: *const c_char,
         attachment: i32,
         point: i8,
@@ -740,7 +740,7 @@ mod interaction_tests {
 
     #[test]
     fn nullable_owner_queued_input_and_filter_rejection_cross_the_abi() {
-        let host = S2RHostApi {
+        let host = RSHostApi {
             version: 1,
             get_interface: interface,
             log,
@@ -789,7 +789,7 @@ mod custom_hud_test {
         WEAPON
     }
 
-    unsafe fn target(object: *const S2RSchemaObject, player: *const S2RSchemaObject) -> usize {
+    unsafe fn target(object: *const RSSchemaObject, player: *const RSSchemaObject) -> usize {
         assert_eq!(unsafe { (*object).entity_handle }, WEAPON);
         let handle = unsafe { player.as_ref() }.map_or(-1, |player| player.entity_handle);
         assert!(handle == -1 || handle == CONTROLLER);
@@ -798,8 +798,8 @@ mod custom_hud_test {
     }
 
     pub(super) unsafe extern "C" fn set_class(
-        object: *const S2RSchemaObject,
-        player: *const S2RSchemaObject,
+        object: *const RSSchemaObject,
+        player: *const RSSchemaObject,
         panel: *const c_char,
         class: *const c_char,
         enabled: bool,
@@ -812,8 +812,8 @@ mod custom_hud_test {
     }
 
     pub(super) unsafe extern "C" fn set_variable(
-        object: *const S2RSchemaObject,
-        player: *const S2RSchemaObject,
+        object: *const RSSchemaObject,
+        player: *const RSSchemaObject,
         panel: *const c_char,
         variable: *const c_char,
         value: *const c_char,
@@ -825,7 +825,7 @@ mod custom_hud_test {
         SUCCESS.get()
     }
 
-    pub(super) unsafe extern "C" fn set_capture(object: *const S2RSchemaObject, player: *const S2RSchemaObject, enabled: bool) -> bool {
+    pub(super) unsafe extern "C" fn set_capture(object: *const RSSchemaObject, player: *const RSSchemaObject, enabled: bool) -> bool {
         let index = unsafe { target(object, player) };
         let mut states = CAPTURE.get();
         states[index] = enabled;
@@ -833,7 +833,7 @@ mod custom_hud_test {
         SUCCESS.get()
     }
 
-    pub(super) unsafe extern "C" fn get_capture(object: *const S2RSchemaObject, player: *const S2RSchemaObject, output: *mut u8) -> bool {
+    pub(super) unsafe extern "C" fn get_capture(object: *const RSSchemaObject, player: *const RSSchemaObject, output: *mut u8) -> bool {
         let index = unsafe { target(object, player) };
         if SUCCESS.get() {
             unsafe { output.write(u8::from(CAPTURE.get()[index])) };
@@ -845,7 +845,7 @@ mod custom_hud_test {
 
     #[test]
     fn global_and_player_hud_state_and_read_failures_stay_distinct() {
-        let host = S2RHostApi {
+        let host = RSHostApi {
             version: 1,
             get_interface: interface,
             log,
@@ -900,7 +900,7 @@ fn schema_callback(read: bool, _: bool, _: bool) {
 
 #[test]
 fn native_entity_operations_preserve_arguments_and_distinguish_false_from_failure() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -967,7 +967,7 @@ fn native_entity_operations_preserve_arguments_and_distinguish_false_from_failur
 fn derived_components_vdata_and_collision_operations() {
     use source2rust_cs2::schema::wrappers::{CCSPlayer_WeaponServices, CCSWeaponBase, CCSWeaponBaseVData};
 
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -1006,7 +1006,7 @@ fn derived_components_vdata_and_collision_operations() {
 
 #[test]
 fn generated_player_fields_inheritance_and_component_paths() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -1081,7 +1081,7 @@ fn generated_player_fields_inheritance_and_component_paths() {
 #[test]
 fn trace_result_keeps_shape_body_and_surface_distinct() {
     use source2rust_cs2::trace::{RayType, TraceResult};
-    let result = TraceResult::from(source2rust_abi::S2RTraceResult {
+    let result = TraceResult::from(source2rust_abi::RSTraceResult {
         fraction: 0.25,
         entity_handle: -1,
         hit_offset: 3.0,

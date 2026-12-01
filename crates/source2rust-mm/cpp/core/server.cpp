@@ -43,57 +43,57 @@ void Source2RustPlugin::RemoveServerHooks()
 KHook::Return<bool> Source2RustPlugin::Hook_SpawnServer(INetworkGameServer*, const char* mapName)
 {
     if (KHook::GetCurrentReturn<bool>())
-        S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_SPAWN, mapName);
+        RSDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_SPAWN, mapName);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<bool> Source2RustPlugin::Hook_ActivateServer(INetworkGameServer*)
 {
     if (KHook::GetCurrentReturn<bool>())
-        S2RDispatchListeners<void (*)()>(LISTENER_ON_SERVER_ACTIVATE);
+        RSDispatchListeners<void (*)()>(LISTENER_ON_SERVER_ACTIVATE);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_PreWorldUpdate(IServerGameDLL*, bool simulating)
 {
-    s2r_engine_run_tasks(true);
-    S2RDispatchListeners<void (*)(bool)>(LISTENER_ON_PRE_WORLD_UPDATE, simulating);
+    rs_engine_run_tasks(true);
+    RSDispatchListeners<void (*)(bool)>(LISTENER_ON_PRE_WORLD_UPDATE, simulating);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_UpdateWhenNotInGame(IServerGameDLL*, float frameTime)
 {
-    S2RDispatchListeners<void (*)(float)>(LISTENER_ON_UPDATE_WHEN_NOT_IN_GAME, frameTime);
+    RSDispatchListeners<void (*)(float)>(LISTENER_ON_UPDATE_WHEN_NOT_IN_GAME, frameTime);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_OnHostNameChanged(IServerGameDLL*, const char* hostname)
 {
-    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_HOST_NAME_CHANGED, hostname);
+    RSDispatchListeners<void (*)(const char*)>(LISTENER_ON_HOST_NAME_CHANGED, hostname);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_GameServerSteamAPIActivated(IServerGameDLL*)
 {
-    S2RDispatchListeners<void (*)()>(LISTENER_ON_STEAM_API_ACTIVATED);
+    RSDispatchListeners<void (*)()>(LISTENER_ON_STEAM_API_ACTIVATED);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_GameServerSteamAPIDeactivated(IServerGameDLL*)
 {
-    S2RDispatchListeners<void (*)()>(LISTENER_ON_STEAM_API_DEACTIVATED);
+    RSDispatchListeners<void (*)()>(LISTENER_ON_STEAM_API_DEACTIVATED);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_PreFatalShutdown(const IServerGameDLL*)
 {
-    S2RDispatchListeners<void (*)()>(LISTENER_ON_PRE_FATAL_SHUTDOWN);
+    RSDispatchListeners<void (*)()>(LISTENER_ON_PRE_FATAL_SHUTDOWN);
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_ServerHibernationUpdate(IServerGameDLL*, bool hibernating)
 {
-    S2RDispatchListeners<void (*)(bool)>(LISTENER_ON_SERVER_HIBERNATION_UPDATE, hibernating);
+    RSDispatchListeners<void (*)(bool)>(LISTENER_ON_SERVER_HIBERNATION_UPDATE, hibernating);
     return {KHook::Action::Ignore};
 }
 

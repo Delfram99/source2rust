@@ -76,7 +76,7 @@ use source2rust_sdk::players::Player;
 #[derive(Debug, Clone)]
 #[must_use]
 pub struct Damage<'a> {
-    pub(crate) params: source2rust_abi::S2RDamageParams,
+    pub(crate) params: source2rust_abi::RSDamageParams,
     pub(crate) attacker: Option<&'a CBaseEntity>,
     pub(crate) inflictor: Option<&'a CBaseEntity>,
     pub(crate) ability: Option<&'a CBaseEntity>,
@@ -86,7 +86,7 @@ impl<'a> Damage<'a> {
     /// Builds generic world damage with this amount; the engine is accessed only when applied.
     pub fn new(amount: f32) -> Self {
         Self {
-            params: source2rust_abi::S2RDamageParams {
+            params: source2rust_abi::RSDamageParams {
                 damage: amount,
                 ..Default::default()
             },

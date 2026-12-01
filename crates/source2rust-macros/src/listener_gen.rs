@@ -45,7 +45,7 @@ pub(crate) fn expand_attribute(event: Ident, function: ItemFn) -> syn::Result<To
 
         #(#[#configuration])*
         const _: () = {
-            fn __s2r_register_listener() -> ::core::result::Result<
+            fn __rs_register_listener() -> ::core::result::Result<
                 #sdk::listeners::ListenerHandle,
                 #sdk::ApiError,
             > {
@@ -54,7 +54,7 @@ pub(crate) fn expand_attribute(event: Ident, function: ItemFn) -> syn::Result<To
 
             #sdk::__host::__inventory::submit! {
                 #sdk::__host::events::listeners::ListenerRegistration {
-                    register: __s2r_register_listener,
+                    register: __rs_register_listener,
                 }
             }
         };
@@ -137,7 +137,7 @@ fn data(name: &str, ty: &str, mutable: bool) -> Argument {
     let sdk = crate::sdk_path();
     let name = Ident::new(name, Span::mixed_site());
     let ty = Ident::new(ty, Span::call_site());
-    let abi = Ident::new(&format!("S2R{ty}"), Span::call_site());
+    let abi = Ident::new(&format!("RS{ty}"), Span::call_site());
     if mutable {
         Argument {
             abi_type: quote!(*mut #sdk::__abi::#abi),
@@ -312,7 +312,7 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
                 player(),
                 Argument {
                     name: Ident::new("info", Span::call_site()),
-                    abi_type: quote!(*mut #sdk::__abi::S2RTransmitInfo),
+                    abi_type: quote!(*mut #sdk::__abi::RSTransmitInfo),
                     rust_type: quote!(#sdk::listeners::TransmitInfo<'_>),
                     value: quote!(unsafe { #sdk::listeners::TransmitInfo::from_raw(&mut *info) }),
                 },
@@ -322,7 +322,7 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
             "LISTENER_ON_BUILD_GAME_SESSION_MANIFEST",
             vec![Argument {
                 name: Ident::new("manifest", Span::call_site()),
-                abi_type: quote!(*const #sdk::__abi::S2RResourceManifest),
+                abi_type: quote!(*const #sdk::__abi::RSResourceManifest),
                 rust_type: quote!(#sdk::listeners::ResourceManifest<'_>),
                 value: quote!(unsafe { #sdk::listeners::ResourceManifest::from_raw(&*manifest) }),
             }],
@@ -366,7 +366,7 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
 
     Ok(quote! {{
         #[allow(unsafe_code)]
-        unsafe extern "C" fn __s2r_listener_callback(#(#parameters),*) -> #abi_return {
+        unsafe extern "C" fn __rs_listener_callback(#(#parameters),*) -> #abi_return {
             #sdk::__runtime::panic_guard::catch_or_default(stringify!(#id), || {
                 let handler: fn(#(#types),*) -> #rust_return = #handler;
                 #result
@@ -376,7 +376,7 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
         unsafe {
             #sdk::__host::events::listeners::register(
                 #sdk::__abi::#id,
-                __s2r_listener_callback as *const ::core::ffi::c_void,
+                __rs_listener_callback as *const ::core::ffi::c_void,
                 #priority,
             )
         }

@@ -1,13 +1,13 @@
 //! ABI layout registry for matching C++ declarations.
 
 use crate::{
-    S2RAdminApi, S2RColor, S2RCommandApi, S2RCommandArgs, S2RConVarApi, S2RConsoleApi, S2RCustomHudApi, S2RDamageInfo, S2RDamageParams,
-    S2RDamageResult, S2REngineApi, S2REntityApi, S2REntityOutput, S2REventApi, S2REventContext, S2RExtensionApi, S2RGameDataApi,
-    S2RHostApi, S2RInterfaceApi, S2RInterfaceBuffer, S2RInterfaceBytes, S2RKeyValuesApi, S2RListenerApi, S2RMenuApi, S2RNativeCall,
-    S2RNativeConVarApi, S2RNativeEngineApi, S2RNativeFunctionApi, S2RNativePluginContextApi, S2RNativeValue, S2RNavArea, S2RNavAreaData,
-    S2RNavMeshApi, S2RPlayerApi, S2RPluginApi, S2RPluginInfo, S2RResourceManifest, S2RSchemaApi, S2RSchemaField, S2RSchemaObject,
-    S2RTimerApi, S2RTraceApi, S2RTraceOptions, S2RTraceResult, S2RTranslationApi, S2RTransmitApi, S2RTransmitInfo, S2RTypedHookApi,
-    S2RTypedHookCall, S2RUserCmd, S2RUserMessageApi,
+    RSAdminApi, RSColor, RSCommandApi, RSCommandArgs, RSConVarApi, RSConsoleApi, RSCustomHudApi, RSDamageInfo, RSDamageParams,
+    RSDamageResult, RSEngineApi, RSEntityApi, RSEntityOutput, RSEventApi, RSEventContext, RSExtensionApi, RSGameDataApi,
+    RSHostApi, RSInterfaceApi, RSInterfaceBuffer, RSInterfaceBytes, RSKeyValuesApi, RSListenerApi, RSMenuApi, RSNativeCall,
+    RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi, RSNativeValue, RSNavArea, RSNavAreaData,
+    RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSResourceManifest, RSSchemaApi, RSSchemaField, RSSchemaObject,
+    RSTimerApi, RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo, RSTypedHookApi,
+    RSTypedHookCall, RSUserCmd, RSUserMessageApi,
 };
 
 pub struct AbiField {
@@ -41,7 +41,7 @@ macro_rules! abi_struct {
 }
 
 pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
-    abi_struct!(S2RExtensionApi {
+    abi_struct!(RSExtensionApi {
         size,
         version,
         on_load,
@@ -50,25 +50,25 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         is_busy,
         clear_plugin
     }),
-    abi_struct!(S2RNativeEngineApi { sdk_abi, get_global }),
-    abi_struct!(S2RNativeConVarApi { hook_global, unhook }),
-    abi_struct!(S2RNativePluginContextApi {
+    abi_struct!(RSNativeEngineApi { sdk_abi, get_global }),
+    abi_struct!(RSNativeConVarApi { hook_global, unhook }),
+    abi_struct!(RSNativePluginContextApi {
         active,
         can_register,
         invoke
     }),
-    abi_struct!(S2RHostApi {
+    abi_struct!(RSHostApi {
         version,
         get_interface,
         log,
     }),
-    abi_struct!(S2RPluginInfo {
+    abi_struct!(RSPluginInfo {
         name,
         version,
         author,
         description,
     }),
-    abi_struct!(S2RPluginApi {
+    abi_struct!(RSPluginApi {
         version,
         struct_size,
         info,
@@ -76,7 +76,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         on_unload,
         on_finalize,
     }),
-    abi_struct!(S2RPlayerApi {
+    abi_struct!(RSPlayerApi {
         get_controller_handle,
         get_pawn_handle,
         get_current_pawn_handle,
@@ -135,11 +135,11 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_listen_override,
         set_listen_override,
     }),
-    abi_struct!(S2RListenerApi {
+    abi_struct!(RSListenerApi {
         register_listener_with_priority,
         unregister_listener,
     }),
-    abi_struct!(S2RSchemaApi {
+    abi_struct!(RSSchemaApi {
         schema_get_int,
         schema_get_float,
         schema_get_bool,
@@ -163,7 +163,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         schema_has_field,
         schema_is_networked,
     }),
-    abi_struct!(S2REventApi {
+    abi_struct!(RSEventApi {
         hook_event,
         unhook_event,
         create_event,
@@ -193,13 +193,13 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         clear_plugin_events,
         event_get_name,
     }),
-    abi_struct!(S2RCommandArgs {
+    abi_struct!(RSCommandArgs {
         count,
         values,
         command_line,
         args_string
     }),
-    abi_struct!(S2RCommandApi {
+    abi_struct!(RSCommandApi {
         register_command,
         add_command_listener,
         remove_command_listener,
@@ -208,7 +208,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         clear_plugin_commands,
         remove_command,
     }),
-    abi_struct!(S2RAdminApi {
+    abi_struct!(RSAdminApi {
         create_admin,
         remove_admin,
         create_auth_method,
@@ -258,7 +258,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         can_admin_target,
         can_target,
     }),
-    abi_struct!(S2RConsoleApi {
+    abi_struct!(RSConsoleApi {
         print_to_server,
         print_to_client,
         print_to_all_clients,
@@ -266,13 +266,13 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         print_center_html_all,
         enable_html_hud_fix,
     }),
-    abi_struct!(S2RTimerApi {
+    abi_struct!(RSTimerApi {
         create_timer,
         kill_timer,
         reschedule_timer,
         clear_plugin,
     }),
-    abi_struct!(S2RConVarApi {
+    abi_struct!(RSConVarApi {
         create_convar_bool,
         create_convar_i32,
         create_convar_f32,
@@ -302,7 +302,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         get_convar_vector,
         set_convar_vector,
     }),
-    abi_struct!(S2REntityApi {
+    abi_struct!(RSEntityApi {
         set_model,
         set_gravity,
         set_entity_name,
@@ -353,14 +353,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         variant_set_string,
         spawn_entity_by_classname,
     }),
-    abi_struct!(S2RDamageParams {
+    abi_struct!(RSDamageParams {
         damage,
         damage_type,
         damage_flags,
         force,
         position
     }),
-    abi_struct!(S2REntityOutput {
+    abi_struct!(RSEntityOutput {
         output,
         class_name,
         name,
@@ -369,7 +369,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         value,
         delay
     }),
-    abi_struct!(S2RTransmitApi {
+    abi_struct!(RSTransmitApi {
         transmit_set_entity,
         transmit_clear_entity,
         transmit_is_entity_set,
@@ -385,7 +385,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         transmit_get_player_slot,
         transmit_is_full_update,
     }),
-    abi_struct!(S2RUserMessageApi {
+    abi_struct!(RSUserMessageApi {
         umsg_create,
         umsg_destroy,
         umsg_send,
@@ -412,7 +412,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         umsg_get_type_name,
         umsg_get_sender,
     }),
-    abi_struct!(S2REngineApi {
+    abi_struct!(RSEngineApi {
         get_current_map,
         is_map_valid,
         get_game_time,
@@ -451,7 +451,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         clear_plugin_resources,
         run_on_tick,
     }),
-    abi_struct!(S2RKeyValuesApi {
+    abi_struct!(RSKeyValuesApi {
         kv_create,
         kv_destroy,
         kv_make_copy,
@@ -486,14 +486,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         entity_kv_get_string,
         entity_kv_set_string,
     }),
-    abi_struct!(S2RCustomHudApi {
+    abi_struct!(RSCustomHudApi {
         create,
         set_has_class,
         set_dialog_variable_string,
         set_input_capture_enabled,
         is_input_capture_enabled,
     }),
-    abi_struct!(S2RTraceApi {
+    abi_struct!(RSTraceApi {
         trace_shape,
         trace_end_shape,
         trace_hull_shape,
@@ -501,14 +501,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         check_area_overlapping_entity,
         get_entity_world_space_aabb
     }),
-    abi_struct!(S2RNavMeshApi {
+    abi_struct!(RSNavMeshApi {
         get_all_nav_areas,
         get_closest_nav_area,
         get_nav_area_data
     }),
-    abi_struct!(S2RTranslationApi { find, find_for_player }),
-    abi_struct!(S2RMenuApi { acquire, release }),
-    abi_struct!(S2RGameDataApi {
+    abi_struct!(RSTranslationApi { find, find_for_player }),
+    abi_struct!(RSMenuApi { acquire, release }),
+    abi_struct!(RSGameDataApi {
         load,
         close,
         get_offset,
@@ -518,23 +518,23 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         resolve_signature,
         clear_plugin
     }),
-    abi_struct!(S2RInterfaceApi {
+    abi_struct!(RSInterfaceApi {
         register_interface,
         find,
         invoke
     }),
-    abi_struct!(S2RInterfaceBytes { data, length }),
-    abi_struct!(S2RInterfaceBuffer { context, write }),
-    abi_struct!(S2RNavArea { generation, index, id }),
-    abi_struct!(S2RNavAreaData {
+    abi_struct!(RSInterfaceBytes { data, length }),
+    abi_struct!(RSInterfaceBuffer { context, write }),
+    abi_struct!(RSNavArea { generation, index, id }),
+    abi_struct!(RSNavAreaData {
         id,
         center,
         normal,
         min,
         max
     }),
-    abi_struct!(S2RColor { r, g, b, a }),
-    abi_struct!(S2RDamageInfo {
+    abi_struct!(RSColor { r, g, b, a }),
+    abi_struct!(RSDamageInfo {
         inflictor,
         attacker,
         ability,
@@ -550,7 +550,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         objects_penetrated,
         friendly_fire_reduction,
     }),
-    abi_struct!(S2RDamageResult {
+    abi_struct!(RSDamageResult {
         health_lost,
         health_before,
         damage_dealt,
@@ -559,7 +559,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         total_damage_dealt,
         was_suppressed,
     }),
-    abi_struct!(S2RUserCmd {
+    abi_struct!(RSUserCmd {
         command_number,
         client_tick,
         prediction_offset_ticks_x256,
@@ -580,26 +580,26 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         attack2_history_index,
         left_hand_desired,
     }),
-    abi_struct!(S2RTransmitInfo { info_handle }),
-    abi_struct!(S2RResourceManifest { context, add_resource }),
-    abi_struct!(S2RSchemaField {
+    abi_struct!(RSTransmitInfo { info_handle }),
+    abi_struct!(RSResourceManifest { context, add_resource }),
+    abi_struct!(RSSchemaField {
         class_name,
         field_name,
         index
     }),
-    abi_struct!(S2RSchemaObject {
+    abi_struct!(RSSchemaObject {
         entity_handle,
         path,
         path_length
     }),
-    abi_struct!(S2REventContext { dont_broadcast }),
-    abi_struct!(S2RTraceOptions {
+    abi_struct!(RSEventContext { dont_broadcast }),
+    abi_struct!(RSTraceOptions {
         ignore,
         interacts_as,
         interacts_with,
         interacts_exclude
     }),
-    abi_struct!(S2RTraceResult {
+    abi_struct!(RSTraceResult {
         start,
         end,
         normal,
@@ -621,13 +621,13 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         body,
         shape
     }),
-    abi_struct!(S2RNativeValue { bits }),
-    abi_struct!(S2RTypedHookApi {
+    abi_struct!(RSNativeValue { bits }),
+    abi_struct!(RSTypedHookApi {
         hook,
         unhook,
         clear_plugin
     }),
-    abi_struct!(S2RTypedHookCall {
+    abi_struct!(RSTypedHookCall {
         entity,
         other,
         activator,
@@ -638,14 +638,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         result,
         result_changed
     }),
-    abi_struct!(S2RNativeCall {
+    abi_struct!(RSNativeCall {
         arguments,
         result,
         post,
         arguments_changed,
         return_changed
     }),
-    abi_struct!(S2RNativeFunctionApi {
+    abi_struct!(RSNativeFunctionApi {
         create,
         create_virtual,
         close,

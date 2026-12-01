@@ -30,12 +30,12 @@ CEntityInstance* Controller(int32_t slot)
     return system ? system->GetPlayerController(CPlayerSlot(slot)) : nullptr;
 }
 
-CEntityInstance* Controller(const S2RSchemaObject* object)
+CEntityInstance* Controller(const RSSchemaObject* object)
 {
     return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, "CCSPlayerController"));
 }
 
-int ConnectedSlot(const S2RSchemaObject* object)
+int ConnectedSlot(const RSSchemaObject* object)
 {
     auto* controller = Controller(object);
     if (!controller)
@@ -44,7 +44,7 @@ int ConnectedSlot(const S2RSchemaObject* object)
     return ValidSlot(slot) && gPlugin.IsClientConnected(slot) ? slot : -1;
 }
 
-CEntityInstance* Entity(const S2RSchemaObject* object, const char* className)
+CEntityInstance* Entity(const RSSchemaObject* object, const char* className)
 {
     return static_cast<CEntityInstance*>(schema_access::ResolveObjectPointer(object, className));
 }
@@ -80,7 +80,7 @@ bool IsPlayerConnected(int32_t slot) noexcept
     return ValidSlot(slot) && gPlugin.IsClientConnected(slot);
 }
 
-bool GetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t* flags) noexcept
+bool GetPlayerVoiceFlags(const RSSchemaObject* object, uint8_t* flags) noexcept
 {
     const int slot = ConnectedSlot(object);
     if (slot < 0 || !flags)
@@ -89,7 +89,7 @@ bool GetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t* flags) noexcept
     return true;
 }
 
-bool SetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t flags) noexcept
+bool SetPlayerVoiceFlags(const RSSchemaObject* object, uint8_t flags) noexcept
 {
     constexpr auto validFlags = VOICE_MUTED | VOICE_ALL | VOICE_LISTEN_ALL | VOICE_TEAM | VOICE_LISTEN_TEAM;
     const int slot = ConnectedSlot(object);
@@ -99,7 +99,7 @@ bool SetPlayerVoiceFlags(const S2RSchemaObject* object, uint8_t flags) noexcept
     return true;
 }
 
-bool GetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t* value) noexcept
+bool GetPlayerListenOverride(const RSSchemaObject* receiver, const RSSchemaObject* sender, uint8_t* value) noexcept
 {
     const int receiverSlot = ConnectedSlot(receiver);
     const int senderSlot = ConnectedSlot(sender);
@@ -109,7 +109,7 @@ bool GetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObj
     return true;
 }
 
-bool SetPlayerListenOverride(const S2RSchemaObject* receiver, const S2RSchemaObject* sender, uint8_t value) noexcept
+bool SetPlayerListenOverride(const RSSchemaObject* receiver, const RSSchemaObject* sender, uint8_t value) noexcept
 {
     const int receiverSlot = ConnectedSlot(receiver);
     const int senderSlot = ConnectedSlot(sender);
@@ -192,7 +192,7 @@ const char* GetPlayerLanguage(int32_t slot) noexcept
     return gPlugin.ClientLanguage(slot);
 }
 
-bool ChangePlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
+bool ChangePlayerTeam(const RSSchemaObject* object, int32_t team) noexcept
 {
     auto* controller = Controller(object);
     if (!controller || team < 0 || team > 3)
@@ -201,7 +201,7 @@ bool ChangePlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
     return true;
 }
 
-bool SwitchPlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
+bool SwitchPlayerTeam(const RSSchemaObject* object, int32_t team) noexcept
 {
     auto* controller = Controller(object);
     if (!controller || team < 1 || team > 3)
@@ -209,19 +209,19 @@ bool SwitchPlayerTeam(const S2RSchemaObject* object, int32_t team) noexcept
     return players::SwitchTeam(controller, team);
 }
 
-bool RespawnPlayer(const S2RSchemaObject* object) noexcept
+bool RespawnPlayer(const RSSchemaObject* object) noexcept
 {
     auto* controller = Controller(object);
     return controller && players::Respawn(controller);
 }
 
-bool CommitPlayerSuicide(const S2RSchemaObject* object, bool explode, bool force) noexcept
+bool CommitPlayerSuicide(const RSSchemaObject* object, bool explode, bool force) noexcept
 {
     auto* controller = Controller(object);
     return controller && players::CommitSuicide(controller, explode, force);
 }
 
-bool TeleportPlayer(const S2RSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
+bool TeleportPlayer(const RSSchemaObject* object, const float* position, const float* angles, const float* velocity) noexcept
 {
     auto* controller = Controller(object);
     if (!controller)
@@ -237,7 +237,7 @@ bool TeleportPlayer(const S2RSchemaObject* object, const float* position, const 
     return players::Teleport(controller, position ? &pos : nullptr, angles ? &ang : nullptr, velocity ? &vel : nullptr);
 }
 
-bool SetPlayerPawn(const S2RSchemaObject* object, const S2RSchemaObject* pawn_object) noexcept
+bool SetPlayerPawn(const RSSchemaObject* object, const RSSchemaObject* pawn_object) noexcept
 {
     auto* controller = Controller(object);
     if (!controller)
@@ -249,20 +249,20 @@ bool SetPlayerPawn(const S2RSchemaObject* object, const S2RSchemaObject* pawn_ob
     return true;
 }
 
-int32_t FindPlayerPickerEntity(const S2RSchemaObject* object) noexcept
+int32_t FindPlayerPickerEntity(const RSSchemaObject* object) noexcept
 {
     auto* controller = Controller(object);
     return controller ? Handle(players::FindPickerEntity(controller)) : INVALID_EHANDLE_INDEX;
 }
 
-bool EquipPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weaponObject) noexcept
+bool EquipPlayerWeapon(const RSSchemaObject* object, const RSSchemaObject* weaponObject) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weaponObject, "CBasePlayerWeapon");
     return controller && weapon && players::EquipWeapon(controller, weapon);
 }
 
-bool SnapPlayerViewAngles(const S2RSchemaObject* object, const float* angles) noexcept
+bool SnapPlayerViewAngles(const RSSchemaObject* object, const float* angles) noexcept
 {
     auto* pawn = Entity(object, "CBasePlayerPawn");
     if (!pawn || !angles)
@@ -272,42 +272,42 @@ bool SnapPlayerViewAngles(const S2RSchemaObject* object, const float* angles) no
     return true;
 }
 
-bool DropPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+bool DropPlayerWeapon(const RSSchemaObject* object, const RSSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
     return controller && weapon && players::DropWeapon(controller, weapon);
 }
 
-bool RemovePlayerWeaponItem(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+bool RemovePlayerWeaponItem(const RSSchemaObject* object, const RSSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
     return controller && weapon && players::RemoveWeaponItem(controller, weapon);
 }
 
-bool CanPlayerUseWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+bool CanPlayerUseWeapon(const RSSchemaObject* object, const RSSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
     return controller && weapon && players::CanUseWeapon(controller, weapon);
 }
 
-bool SelectPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+bool SelectPlayerWeapon(const RSSchemaObject* object, const RSSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
     return controller && weapon && players::SelectWeapon(controller, weapon);
 }
 
-bool SwitchPlayerWeapon(const S2RSchemaObject* object, const S2RSchemaObject* weapon_object) noexcept
+bool SwitchPlayerWeapon(const RSSchemaObject* object, const RSSchemaObject* weapon_object) noexcept
 {
     auto* controller = Controller(object);
     auto* weapon = Entity(weapon_object, "CBasePlayerWeapon");
     return controller && weapon && players::SwitchWeapon(controller, weapon);
 }
 
-int32_t GivePlayerNamedItem(const S2RSchemaObject* object, const char* name) noexcept
+int32_t GivePlayerNamedItem(const RSSchemaObject* object, const char* name) noexcept
 {
     auto* controller = Controller(object);
     if (!controller || !name || !*name)
@@ -315,7 +315,7 @@ int32_t GivePlayerNamedItem(const S2RSchemaObject* object, const char* name) noe
     return Handle(players::GiveNamedItem(controller, name));
 }
 
-bool RemoveAllPlayerItems(const S2RSchemaObject* object, bool remove_suit) noexcept
+bool RemoveAllPlayerItems(const RSSchemaObject* object, bool remove_suit) noexcept
 {
     auto* controller = Controller(object);
     return controller && players::RemoveAllItems(controller, remove_suit);

@@ -1,6 +1,6 @@
 use std::{ffi::c_void, marker::PhantomData, rc::Rc};
 
-use source2rust_abi::S2REntityKeyValueType as ValueType;
+use source2rust_abi::RSEntityKeyValueType as ValueType;
 
 use crate::{ApiError, host};
 

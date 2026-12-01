@@ -14,13 +14,13 @@ namespace source2rust::schema_access
 namespace detail
 {
 
-bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size)
+bool CompatibleValue(const Value& value, RSSchemaValueType kind, uint32_t size)
 {
     auto* type = value.type;
     if (!type)
         return false;
 
-    if (kind == S2RSchemaValueType::Float32 && size == 4 && value.size == 8 && type->IsTypeByName("CNetworkedQuantizedFloat"))
+    if (kind == RSSchemaValueType::Float32 && size == 4 && value.size == 8 && type->IsTypeByName("CNetworkedQuantizedFloat"))
         return true;
 
     if (value.size != static_cast<int>(size))
@@ -28,65 +28,65 @@ bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size)
 
     switch (kind)
     {
-        case S2RSchemaValueType::Int8:
+        case RSSchemaValueType::Int8:
             return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT8) || type->IsTypeByName("AttachmentHandle_t"));
-        case S2RSchemaValueType::UInt8:
+        case RSSchemaValueType::UInt8:
             return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT8) || type->IsTypeByName("AmmoIndex_t") || type->IsTypeByName("CBitVec< 64 >") ||
                                  type->IsTypeByName("CTypedBitVec< 64 >"));
-        case S2RSchemaValueType::Int16:
+        case RSSchemaValueType::Int16:
             return size == 2 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT16));
-        case S2RSchemaValueType::UInt16:
+        case RSSchemaValueType::UInt16:
             return size == 2 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT16));
-        case S2RSchemaValueType::Int32:
+        case RSSchemaValueType::Int32:
             return size == 4 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT32) || type->IsTypeByName("GameTick_t") || type->IsTypeByName("CPlayerSlot") ||
                                  type->IsTypeByName("CSplitScreenSlot") || type->IsTypeByName("HSequence"));
-        case S2RSchemaValueType::UInt32:
+        case RSSchemaValueType::UInt32:
             return size == 4 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT32));
-        case S2RSchemaValueType::Int64:
+        case RSSchemaValueType::Int64:
             return size == 8 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_INT64));
-        case S2RSchemaValueType::UInt64:
+        case RSSchemaValueType::UInt64:
             return size == 8 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_UINT64));
-        case S2RSchemaValueType::Float32:
+        case RSSchemaValueType::Float32:
             return size == 4 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_FLOAT32) || type->IsTypeByName("GameTime_t"));
-        case S2RSchemaValueType::Float64:
+        case RSSchemaValueType::Float64:
             return size == 8 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_FLOAT64));
-        case S2RSchemaValueType::Bool:
+        case RSSchemaValueType::Bool:
             return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_BOOL));
-        case S2RSchemaValueType::Char:
+        case RSSchemaValueType::Char:
             return size == 1 && (type->IsBuiltinType(SCHEMA_BUILTIN_TYPE_CHAR));
-        case S2RSchemaValueType::Enum8:
+        case RSSchemaValueType::Enum8:
             return size == 1 && type->ReinterpretAs<CSchemaType_DeclaredEnum>();
-        case S2RSchemaValueType::Enum16:
+        case RSSchemaValueType::Enum16:
             return size == 2 && type->ReinterpretAs<CSchemaType_DeclaredEnum>();
-        case S2RSchemaValueType::Enum32:
+        case RSSchemaValueType::Enum32:
             return size == 4 && type->ReinterpretAs<CSchemaType_DeclaredEnum>();
-        case S2RSchemaValueType::Enum64:
+        case RSSchemaValueType::Enum64:
             return size == 8 && type->ReinterpretAs<CSchemaType_DeclaredEnum>();
-        case S2RSchemaValueType::Vector2D:
+        case RSSchemaValueType::Vector2D:
             return size == 8 && (type->IsTypeByName("Vector2D"));
-        case S2RSchemaValueType::Vector:
+        case RSSchemaValueType::Vector:
             return size == 12 && (type->IsTypeByName("Vector") || type->IsTypeByName("VectorWS") || type->IsTypeByName("RotationVector"));
-        case S2RSchemaValueType::Vector4D:
+        case RSSchemaValueType::Vector4D:
             return size == 16 && (type->IsTypeByName("Vector4D"));
-        case S2RSchemaValueType::QAngle:
+        case RSSchemaValueType::QAngle:
             return size == 12 && (type->IsTypeByName("QAngle"));
-        case S2RSchemaValueType::Quaternion:
+        case RSSchemaValueType::Quaternion:
             return size == 16 && (type->IsTypeByName("Quaternion"));
-        case S2RSchemaValueType::Color:
+        case RSSchemaValueType::Color:
             return size == 4 && (type->IsTypeByName("Color"));
-        case S2RSchemaValueType::Transform:
+        case RSSchemaValueType::Transform:
             return size == 32 && (type->IsTypeByName("CTransform") || type->IsTypeByName("CTransformWS"));
-        case S2RSchemaValueType::Matrix3x4:
+        case RSSchemaValueType::Matrix3x4:
             return size == 48 && (type->IsTypeByName("matrix3x4_t"));
-        case S2RSchemaValueType::StringToken:
+        case RSSchemaValueType::StringToken:
             return size == 4 && (type->IsTypeByName("CUtlStringToken"));
-        case S2RSchemaValueType::EntityIndex:
+        case RSSchemaValueType::EntityIndex:
             return size == 4 && (type->IsTypeByName("CEntityIndex"));
-        case S2RSchemaValueType::WorldGroupId:
+        case RSSchemaValueType::WorldGroupId:
             return size == 4 && (type->IsTypeByName("WorldGroupId_t"));
-        case S2RSchemaValueType::EntityHandle:
+        case RSSchemaValueType::EntityHandle:
             return size == 4 && (HandleClass(type, value.size) || type->IsTypeByName("CEntityHandle"));
-        case S2RSchemaValueType::ResourceHandle:
+        case RSSchemaValueType::ResourceHandle:
         {
             const char* name = type->m_sTypeName.String();
             return size == 8 && name &&
@@ -101,14 +101,14 @@ bool CompatibleValue(const Value& value, S2RSchemaValueType kind, uint32_t size)
 
 using namespace detail;
 
-bool detail::ReadResolved(const Value& value, S2RSchemaValueType kind, uint8_t* output, uint32_t size)
+bool detail::ReadResolved(const Value& value, RSSchemaValueType kind, uint8_t* output, uint32_t size)
 {
     if (!output || !CompatibleValue(value, kind, size))
         return false;
 
-    if (kind == S2RSchemaValueType::Bool)
+    if (kind == RSSchemaValueType::Bool)
         *output = *value.address != 0;
-    else if (kind == S2RSchemaValueType::Transform)
+    else if (kind == RSSchemaValueType::Transform)
     {
         // The aligned position has padding before the quaternion.
         std::memcpy(output, value.address, 12);
@@ -121,12 +121,12 @@ bool detail::ReadResolved(const Value& value, S2RSchemaValueType kind, uint8_t* 
     return true;
 }
 
-bool detail::WriteResolved(const Value& value, S2RSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState)
+bool detail::WriteResolved(const Value& value, RSSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState)
 {
-    if (!input || kind == S2RSchemaValueType::ResourceHandle || !CompatibleValue(value, kind, size) || !CanNotify(value, changeState))
+    if (!input || kind == RSSchemaValueType::ResourceHandle || !CompatibleValue(value, kind, size) || !CanNotify(value, changeState))
         return false;
 
-    if (kind == S2RSchemaValueType::EntityHandle)
+    if (kind == RSSchemaValueType::EntityHandle)
     {
         int32_t handle;
         std::memcpy(&handle, input, sizeof(handle));
@@ -143,9 +143,9 @@ bool detail::WriteResolved(const Value& value, S2RSchemaValueType kind, const ui
         }
     }
 
-    if (kind == S2RSchemaValueType::Bool)
+    if (kind == RSSchemaValueType::Bool)
         *value.address = *input != 0;
-    else if (kind == S2RSchemaValueType::Transform)
+    else if (kind == RSSchemaValueType::Transform)
     {
         std::memcpy(value.address, input, 12);
         std::memcpy(value.address + 16, input + 16, 16);
@@ -159,13 +159,13 @@ bool detail::WriteResolved(const Value& value, S2RSchemaValueType kind, const ui
     return true;
 }
 
-bool ReadValue(const S2RSchemaObject* path, S2RSchemaValueType kind, uint8_t* output, uint32_t size)
+bool ReadValue(const RSSchemaObject* path, RSSchemaValueType kind, uint8_t* output, uint32_t size)
 {
     Value value;
     return ResolveValue(path, value) && ReadResolved(value, kind, output, size);
 }
 
-bool WriteValue(const S2RSchemaObject* path, S2RSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState)
+bool WriteValue(const RSSchemaObject* path, RSSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;
@@ -210,7 +210,7 @@ StringStorage Storage(const Value& value)
 
 }  // namespace
 
-bool ReadString(const S2RSchemaObject* path, uint8_t* output, uint32_t capacity, uint32_t* length)
+bool ReadString(const RSSchemaObject* path, uint8_t* output, uint32_t capacity, uint32_t* length)
 {
     Value value;
     if (!length || !ResolveValue(path, value))
@@ -257,7 +257,7 @@ bool ReadString(const S2RSchemaObject* path, uint8_t* output, uint32_t capacity,
     return true;
 }
 
-bool WriteString(const S2RSchemaObject* path, const char* input, bool changeState)
+bool WriteString(const RSSchemaObject* path, const char* input, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;

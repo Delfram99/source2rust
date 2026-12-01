@@ -58,7 +58,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
 
     Ok(quote_spanned! {Span::mixed_site()=> {
         #[allow(unsafe_code)]
-        unsafe extern "C" fn __s2r_output_callback(pointer: *const #sdk::__abi::S2REntityOutput) -> i32 {
+        unsafe extern "C" fn __rs_output_callback(pointer: *const #sdk::__abi::RSEntityOutput) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("entity_output", || {
                 unsafe { #sdk::__host::events::entity_outputs::with_output(pointer, |output, value| {
                     let output = #sdk::entity_outputs::CEntityIOOutput::from(output);
@@ -75,7 +75,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         #[allow(unsafe_code)]
         unsafe {
             #sdk::__host::events::entity_outputs::register(
-                #classname, #output, #sdk::events::HookMode::#mode as i32, __s2r_output_callback,
+                #classname, #output, #sdk::events::HookMode::#mode as i32, __rs_output_callback,
             )
         }
     }})
@@ -136,12 +136,12 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
 
         #(#[#configuration])*
         const _: () = {
-            fn __s2r_register_output() -> ::core::result::Result<#sdk::entity_outputs::EntityOutputHook, #sdk::ApiError> {
+            fn __rs_register_output() -> ::core::result::Result<#sdk::entity_outputs::EntityOutputHook, #sdk::ApiError> {
                 #registration
             }
 
             #sdk::__host::__inventory::submit! {
-                #sdk::__host::events::entity_outputs::EntityOutputRegistration { register: __s2r_register_output }
+                #sdk::__host::events::entity_outputs::EntityOutputRegistration { register: __rs_register_output }
             }
         };
     })

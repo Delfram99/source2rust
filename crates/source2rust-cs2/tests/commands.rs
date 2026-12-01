@@ -7,8 +7,8 @@ use source2rust_cs2::prelude::*;
 
 thread_local! {
     static REQUIREMENTS: RefCell<Vec<(String, u32, String)>> = const { RefCell::new(Vec::new()) };
-    static COMMANDS: RefCell<Vec<(String, S2RCommandCallback)>> = const { RefCell::new(Vec::new()) };
-    static LISTENERS: RefCell<Vec<(String, i32, S2RCommandListenerCallback)>> = const { RefCell::new(Vec::new()) };
+    static COMMANDS: RefCell<Vec<(String, RSCommandCallback)>> = const { RefCell::new(Vec::new()) };
+    static LISTENERS: RefCell<Vec<(String, i32, RSCommandListenerCallback)>> = const { RefCell::new(Vec::new()) };
     static CALLS: Cell<usize> = const { Cell::new(0) };
     static ERRORS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static WARNINGS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
@@ -44,7 +44,7 @@ unsafe extern "C" fn find_translation(_: *const c_char, language: *const c_char,
 unsafe extern "C" fn register(
     name: *const c_char,
     _: *const c_char,
-    callback: S2RCommandCallback,
+    callback: RSCommandCallback,
     flags: u32,
     group: *const c_char,
 ) -> bool {
@@ -58,7 +58,7 @@ unsafe extern "C" fn register(
     COMMANDS.with_borrow_mut(|commands| commands.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), callback)));
     true
 }
-unsafe extern "C" fn listen(name: *const c_char, mode: i32, callback: S2RCommandListenerCallback) -> bool {
+unsafe extern "C" fn listen(name: *const c_char, mode: i32, callback: RSCommandListenerCallback) -> bool {
     LISTENERS.with_borrow_mut(|listeners| listeners.push((unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned(), mode, callback)));
     true
 }
@@ -119,7 +119,7 @@ unsafe extern "C" fn fake_client_command(slot: i32, command: *const c_char) {
     CLIENT_COMMANDS.with_borrow_mut(|commands| commands.push((true, slot, command)));
 }
 
-static PLAYER_API: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+static PLAYER_API: std::sync::LazyLock<RSPlayerApi> = std::sync::LazyLock::new(|| RSPlayerApi {
     get_controller_handle: Some(player_handle),
     get_max_players: Some(max_players),
     is_in_game: Some(in_game),
@@ -129,24 +129,24 @@ static PLAYER_API: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(
     ..Default::default()
 });
 
-static LISTENER_API: S2RListenerApi = S2RListenerApi {
+static LISTENER_API: RSListenerApi = RSListenerApi {
     unregister_listener: None,
     register_listener_with_priority: None,
 };
 
-static SCHEMA_API: LazyLock<S2RSchemaApi> = LazyLock::new(S2RSchemaApi::default);
+static SCHEMA_API: LazyLock<RSSchemaApi> = LazyLock::new(RSSchemaApi::default);
 
-static EVENT_API: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+static EVENT_API: LazyLock<RSEventApi> = LazyLock::new(RSEventApi::default);
 
-static COMMAND_API: LazyLock<S2RCommandApi> = LazyLock::new(|| S2RCommandApi {
+static COMMAND_API: LazyLock<RSCommandApi> = LazyLock::new(|| RSCommandApi {
     register_command: Some(register),
     add_command_listener: Some(listen),
     client_command: Some(client_command),
     fake_client_command: Some(fake_client_command),
-    ..S2RCommandApi::default()
+    ..RSCommandApi::default()
 });
 
-static CONSOLE_API: S2RConsoleApi = S2RConsoleApi {
+static CONSOLE_API: RSConsoleApi = RSConsoleApi {
     print_to_server: Some(print_to_server),
     print_to_client: Some(print_to_client),
     print_to_all_clients: Some(print_to_all_clients),
@@ -156,61 +156,61 @@ static CONSOLE_API: S2RConsoleApi = S2RConsoleApi {
 };
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
-    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
-    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
+    static CONVAR: LazyLock<source2rust_abi::RSConVarApi> = LazyLock::new(source2rust_abi::RSConVarApi::default);
+    static TIMER: LazyLock<RSTimerApi> = LazyLock::new(RSTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER_API).cast(),
-        b"S2RListenerApi" => (&raw const LISTENER_API).cast(),
-        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA_API).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT_API).cast(),
-        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND_API).cast(),
-        b"S2RConsoleApi" => (&raw const CONSOLE_API).cast(),
-        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
-        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
-        b"S2REntityApi" => {
-            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+        b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER_API).cast(),
+        b"RSListenerApi" => (&raw const LISTENER_API).cast(),
+        b"RSSchemaApi" => std::ptr::from_ref(&*SCHEMA_API).cast(),
+        b"RSEventApi" => std::ptr::from_ref(&*EVENT_API).cast(),
+        b"RSCommandApi" => std::ptr::from_ref(&*COMMAND_API).cast(),
+        b"RSConsoleApi" => (&raw const CONSOLE_API).cast(),
+        b"RSTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"RSConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"RSEntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::RSEntityApi> = LazyLock::new(source2rust_abi::RSEntityApi::default);
             std::ptr::from_ref(&*ENTITY).cast()
         }
-        b"S2RTransmitApi" => {
-            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+        b"RSTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::RSTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
-        b"S2RKeyValuesApi" => {
-            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
-            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        b"RSKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::RSKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::RSKeyValuesApi).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> = std::sync::LazyLock::new(|| S2RTranslationApi {
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> = std::sync::LazyLock::new(|| RSTranslationApi {
                 find_for_player: Some(translate),
                 find: Some(find_translation),
             });
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSCustomHudApi::default);
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
-        b"S2REngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2REngineApi::default);
+        b"RSEngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSEngineApi::default);
             std::ptr::from_ref(&*ENGINE).cast()
         }
-        b"S2RUserMessageApi" => {
-            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+        b"RSUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::RSUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
         _ => std::ptr::null(),
@@ -224,7 +224,7 @@ unsafe extern "C" fn log(level: u32, message: *const c_char) {
     }
 }
 
-#[console_command("s2r_test", "Test parsed arguments")]
+#[console_command("rs_test", "Test parsed arguments")]
 #[command_helper(min_args = 2, usage = "<text> <number>", who_can_execute = ServerOnly)]
 fn test_command(player: Option<CCSPlayerController>, args: CommandArgs) {
     assert!(player.is_none());
@@ -235,18 +235,18 @@ fn test_command(player: Option<CCSPlayerController>, args: CommandArgs) {
     CALLS.set(CALLS.get() + 1);
 }
 
-#[console_command("s2r_client", "Requires a player")]
+#[console_command("rs_client", "Requires a player")]
 fn client_only(_: CCSPlayerController, _: &str) {
     panic!("must not run from server console");
 }
 
-#[console_command("s2r_echo", "Reply to the caller")]
+#[console_command("rs_echo", "Reply to the caller")]
 #[command_helper(min_args = 1, usage = "<message>")]
 fn echo(_: Option<CCSPlayerController>, command: &CommandInfo) {
     command.reply(command.args());
 }
 
-#[console_command("s2r_translated", "Localized reply")]
+#[console_command("rs_translated", "Localized reply")]
 fn translated_reply(_: Option<CCSPlayerController>, command: &CommandInfo) {
     if let Some(language) = command.arguments().get(0) {
         command.reply(translations::CORE.t("greeting", language, &[&"Player"]));
@@ -255,7 +255,7 @@ fn translated_reply(_: Option<CCSPlayerController>, command: &CommandInfo) {
     }
 }
 
-#[console_command("s2r_translated_all", "Localized broadcast")]
+#[console_command("rs_translated_all", "Localized broadcast")]
 fn translated_broadcast(_: Option<CCSPlayerController>, command: &CommandInfo) {
     if let Some(language) = command.arguments().get(0) {
         console::print_to_chat_all(translations::CORE.t("greeting", language, &[&"Player"]));
@@ -264,7 +264,7 @@ fn translated_broadcast(_: Option<CCSPlayerController>, command: &CommandInfo) {
     }
 }
 
-#[console_command("s2r_invalid_translation", "Check translation failures")]
+#[console_command("rs_invalid_translation", "Check translation failures")]
 fn invalid_translation(_: Option<CCSPlayerController>, command: &CommandInfo) {
     command.reply(translations::CORE.message(command.args(), &[]));
 }
@@ -288,7 +288,7 @@ fn invalid_output(_: Option<CCSPlayerController>, _: &commands::CommandInfo) -> 
 #[test]
 fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     assert!(unsafe {
-        source2rust_host::init_host(&S2RHostApi {
+        source2rust_host::init_host(&RSHostApi {
             version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
@@ -298,19 +298,19 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     hook_command_listener!("panic", panicking);
     hook_command_listener!("api_error", invalid_output);
 
-    let values = [c"s2r_test".as_ptr(), c"quoted value".as_ptr(), c"42".as_ptr()];
-    let args = S2RCommandArgs {
+    let values = [c"rs_test".as_ptr(), c"quoted value".as_ptr(), c"42".as_ptr()];
+    let args = RSCommandArgs {
         count: 3,
         values: values.as_ptr(),
-        command_line: c"s2r_test \"quoted value\" 42".as_ptr(),
+        command_line: c"rs_test \"quoted value\" 42".as_ptr(),
         args_string: c"\"quoted value\" 42".as_ptr(),
     };
     let command = |name| COMMANDS.with_borrow(|commands| commands.iter().find(|(registered, _)| registered == name).unwrap().1.unwrap());
     for slot in [0, 7] {
         for context in [COMMAND_CONTEXT_CHAT, COMMAND_CONTEXT_CONSOLE] {
             unsafe {
-                command("s2r_test")(slot, context, &args);
-                command("s2r_test")(slot, context, &S2RCommandArgs { count: 1, ..args });
+                command("rs_test")(slot, context, &args);
+                command("rs_test")(slot, context, &RSCommandArgs { count: 1, ..args });
             }
         }
     }
@@ -318,8 +318,8 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     OUTPUT.with_borrow(|messages| assert!(messages.is_empty(), "server-only commands must not reply to players"));
     ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "server-only callbacks must not run for players"));
     unsafe {
-        command("s2r_test")(-1, COMMAND_CONTEXT_CONSOLE, &args);
-        command("s2r_client")(-1, COMMAND_CONTEXT_CONSOLE, &args);
+        command("rs_test")(-1, COMMAND_CONTEXT_CONSOLE, &args);
+        command("rs_client")(-1, COMMAND_CONTEXT_CONSOLE, &args);
     }
     assert_eq!(CALLS.get(), 1);
     OUTPUT.with_borrow(|messages| {
@@ -330,12 +330,12 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     });
 
     OUTPUT.with_borrow_mut(Vec::clear);
-    let echo = command("s2r_echo");
-    let values = [c"s2r_echo".as_ptr(), c"hello 100%".as_ptr()];
-    let missing = S2RCommandArgs {
+    let echo = command("rs_echo");
+    let values = [c"rs_echo".as_ptr(), c"hello 100%".as_ptr()];
+    let missing = RSCommandArgs {
         count: 1,
         values: values.as_ptr(),
-        command_line: c"s2r_echo".as_ptr(),
+        command_line: c"rs_echo".as_ptr(),
         args_string: c"".as_ptr(),
     };
     unsafe {
@@ -345,9 +345,9 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         echo(
             7,
             COMMAND_CONTEXT_CHAT,
-            &S2RCommandArgs {
+            &RSCommandArgs {
                 count: 2,
-                command_line: c"s2r_echo hello 100%".as_ptr(),
+                command_line: c"rs_echo hello 100%".as_ptr(),
                 args_string: c"hello 100%".as_ptr(),
                 ..missing
             },
@@ -357,20 +357,20 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
         assert_eq!(
             output.as_slice(),
             &[
-                (7, 3, "Usage: s2r_echo <message>".to_owned()),
-                (7, 2, "Usage: s2r_echo <message>\n".to_owned()),
-                (-1, 0, "Usage: s2r_echo <message>\n".to_owned()),
+                (7, 3, "Usage: rs_echo <message>".to_owned()),
+                (7, 2, "Usage: rs_echo <message>\n".to_owned()),
+                (-1, 0, "Usage: rs_echo <message>\n".to_owned()),
                 (7, 3, "hello 100%".to_owned()),
             ]
         )
     });
     ERRORS.with_borrow(|errors| assert!(errors.is_empty(), "unexpected callback errors: {errors:?}"));
     OUTPUT.with_borrow_mut(Vec::clear);
-    let values = [c"s2r_echo".as_ptr(), c"{GrEeN}Ready{default}".as_ptr()];
-    let colored = S2RCommandArgs {
+    let values = [c"rs_echo".as_ptr(), c"{GrEeN}Ready{default}".as_ptr()];
+    let colored = RSCommandArgs {
         count: 2,
         values: values.as_ptr(),
-        command_line: c"s2r_echo {GrEeN}Ready{default}".as_ptr(),
+        command_line: c"rs_echo {GrEeN}Ready{default}".as_ptr(),
         args_string: values[1],
     };
     unsafe {
@@ -485,7 +485,7 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
 #[test]
 fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_language() {
     assert!(unsafe {
-        source2rust_host::init_host(&S2RHostApi {
+        source2rust_host::init_host(&RSHostApi {
             version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
@@ -506,9 +506,9 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
     console::print_to_chat(&player, lang.message("greeting", &[&"Player"]));
     console::print_to_server(lang.message("greeting", &[&"Player"]));
     console::print_center_html(&player, lang.message("greeting", &[&"Player"]), 3);
-    let command = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "s2r_translated").unwrap().1.unwrap());
-    let values = [c"s2r_translated".as_ptr()];
-    let args = S2RCommandArgs {
+    let command = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "rs_translated").unwrap().1.unwrap());
+    let values = [c"rs_translated".as_ptr()];
+    let args = RSCommandArgs {
         count: 1,
         values: values.as_ptr(),
         command_line: values[0],
@@ -532,13 +532,13 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
     HTML.with_borrow(|output| assert_eq!(output.as_slice(), &[(7, "{green}Hallo, Player!".into(), 3)]));
 
     OUTPUT.with_borrow_mut(Vec::clear);
-    let broadcast = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "s2r_translated_all").unwrap().1.unwrap());
+    let broadcast = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "rs_translated_all").unwrap().1.unwrap());
     for language in [c"en", c"de"] {
-        let values = [c"s2r_translated_all".as_ptr(), language.as_ptr()];
-        let explicit = S2RCommandArgs {
+        let values = [c"rs_translated_all".as_ptr(), language.as_ptr()];
+        let explicit = RSCommandArgs {
             count: 2,
             values: values.as_ptr(),
-            command_line: c"s2r_translated_all".as_ptr(),
+            command_line: c"rs_translated_all".as_ptr(),
             args_string: language.as_ptr(),
         };
         unsafe {
@@ -629,7 +629,7 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
     let invalid = COMMANDS.with_borrow(|commands| {
         commands
             .iter()
-            .find(|(name, _)| name == "s2r_invalid_translation")
+            .find(|(name, _)| name == "rs_invalid_translation")
             .unwrap()
             .1
             .unwrap()
@@ -639,7 +639,7 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
             invalid(
                 7,
                 COMMAND_CONTEXT_CHAT,
-                &S2RCommandArgs {
+                &RSCommandArgs {
                     args_string: key.as_ptr(),
                     ..args
                 },
@@ -658,7 +658,7 @@ fn translated_output_uses_recipient_language_and_formats_once_per_broadcast_lang
 #[test]
 fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
     assert!(unsafe {
-        source2rust_host::init_host(&S2RHostApi {
+        source2rust_host::init_host(&RSHostApi {
             version: source2rust_abi::API_VERSION as i32,
             get_interface: interface,
             log,
@@ -708,8 +708,8 @@ fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
     source2rust_host::clear_host();
 }
 
-#[console_command("s2r_protected", "Protected command")]
-#[console_command("s2r_protected_alias", "Protected alias")]
+#[console_command("rs_protected", "Protected command")]
+#[console_command("rs_protected_alias", "Protected alias")]
 #[requires_permissions(AdminFlags::KICK | AdminFlags::BAN)]
 #[command_helper(group = "moderation")]
 fn protected(_player: Option<CCSPlayerController>, _info: &CommandInfo) {}
@@ -717,7 +717,7 @@ fn protected(_player: Option<CCSPlayerController>, _info: &CommandInfo) {}
 #[test]
 fn command_macros_and_manual_registration_pass_permissions_to_the_host() {
     assert!(unsafe {
-        source2rust_host::init_host(&S2RHostApi {
+        source2rust_host::init_host(&RSHostApi {
             version: API_VERSION as i32,
             get_interface: interface,
             log,
@@ -725,23 +725,23 @@ fn command_macros_and_manual_registration_pass_permissions_to_the_host() {
     });
     source2rust_host::events::commands::register_all().unwrap();
     commands::register_admin_command(
-        "s2r_manual_admin",
+        "rs_manual_admin",
         "Manual",
         on_command!(|_: Option<CCSPlayerController>, _: &str| {}),
         AdminFlags::CUSTOM1,
         "tools",
     );
-    register_command!("s2r_manual_public", "Public", |_: Option<CCSPlayerController>, _: &str| {});
+    register_command!("rs_manual_public", "Public", |_: Option<CCSPlayerController>, _: &str| {});
     REQUIREMENTS.with_borrow(|requirements| {
-        for name in ["s2r_protected", "s2r_protected_alias"] {
+        for name in ["rs_protected", "rs_protected_alias"] {
             let (_, flags, group) = requirements.iter().find(|entry| entry.0 == name).unwrap();
             assert_eq!(*flags, (AdminFlags::KICK | AdminFlags::BAN).bits());
             assert_eq!(group, "moderation");
         }
-        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "s2r_manual_admin").unwrap();
+        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "rs_manual_admin").unwrap();
         assert_eq!(*flags, 1 << 15);
         assert_eq!(group, "tools");
-        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "s2r_manual_public").unwrap();
+        let (_, flags, group) = requirements.iter().find(|entry| entry.0 == "rs_manual_public").unwrap();
         assert_eq!(*flags, 0);
         assert!(group.is_empty());
     });

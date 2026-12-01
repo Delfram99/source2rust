@@ -466,8 +466,8 @@ pub fn native_hook_probes(root: Entity<'_>, config: &Config) -> Result<String> {
     let mut source = String::from(
         r#"
 #include <type_traits>
-template<class T, class = void> struct S2RHookType { static constexpr bool returns = false; };
-template<class T> struct S2RHookType<T, std::void_t<decltype(sizeof(T))>> {
+template<class T, class = void> struct RSHookType { static constexpr bool returns = false; };
+template<class T> struct RSHookType<T, std::void_t<decltype(sizeof(T))>> {
     static constexpr bool returns = std::is_default_constructible_v<T> && std::is_copy_constructible_v<T>
         && std::is_copy_assignable_v<T> && std::is_nothrow_destructible_v<T>;
 };
@@ -479,7 +479,7 @@ template<class T> struct S2RHookType<T, std::void_t<decltype(sizeof(T))>> {
         if result.get_kind() == TypeKind::Record {
             writeln!(
                 source,
-                "inline constexpr bool S2RHookReturn_{hash} = S2RHookType<{}>::returns;",
+                "inline constexpr bool RSHookReturn_{hash} = RSHookType<{}>::returns;",
                 result.get_display_name()
             )?;
         }
@@ -488,7 +488,7 @@ template<class T> struct S2RHookType<T, std::void_t<decltype(sizeof(T))>> {
             if matches!(ty.get_kind(), TypeKind::Record | TypeKind::LValueReference) && template_arguments_complete(ty) {
                 writeln!(
                     source,
-                    "inline constexpr bool S2RHookArgument_{hash}_{i} = S2RHookType<std::remove_reference_t<{}>>::returns;",
+                    "inline constexpr bool RSHookArgument_{hash}_{i} = RSHookType<std::remove_reference_t<{}>>::returns;",
                     ty.get_display_name()
                 )?;
             }
@@ -584,7 +584,7 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         let hash = format!("{:x}", Sha256::digest(declaration.as_bytes()));
         if result.get_kind() == TypeKind::Record {
             let probe = declarations
-                .get(&format!("S2RHookReturn_{hash}"))
+                .get(&format!("RSHookReturn_{hash}"))
                 .ok_or("missing virtual hook return probe")?;
             if !matches!(
                 probe.evaluate(),
@@ -609,7 +609,7 @@ using {id}_Method = {id}_Result ({owner}::*)({signature}){const_};
 using {id}_Callback = int (*)(void*, bool, {owner}*{callback_args}, {id}_Result*);
 inline uint64_t {id}({owner}* sample, bool whole_vtable, bool post, bool any_thread, {id}_Callback callback, void* data, void (*release)(void*))
 {{
-#ifdef S2R_BINDINGS_PARSE
+#ifdef RS_BINDINGS_PARSE
     return 0;
 #else
     return source2rust::raw_sdk::SubscribeNativeHook(static_cast<{id}_Method>(&{qualified}), sample, whole_vtable, post, any_thread, callback, data, release);

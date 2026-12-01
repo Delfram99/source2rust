@@ -2,15 +2,15 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::ffi::c_void;
 
-use source2rust_abi::{S2RTimerCallback, S2RTimerDrop, TIMER_FLAG_REPEAT, TIMER_FLAG_STOP_ON_MAP_CHANGE};
+use source2rust_abi::{RSTimerCallback, RSTimerDrop, TIMER_FLAG_REPEAT, TIMER_FLAG_STOP_ON_MAP_CHANGE};
 
 use crate::plugins::{ActivePlugin, active_plugin};
 
 struct Callback {
     owner: usize,
-    call: S2RTimerCallback,
+    call: RSTimerCallback,
     data: *mut c_void,
-    release: S2RTimerDrop,
+    release: RSTimerDrop,
 }
 
 impl Drop for Callback {
@@ -53,7 +53,7 @@ thread_local! {
     static CLEARING: RefCell<Vec<usize>> = const { RefCell::new(Vec::new()) };
 }
 
-pub(crate) fn create(delay: f64, callback: S2RTimerCallback, data: *mut c_void, flags: u32, release: S2RTimerDrop) -> usize {
+pub(crate) fn create(delay: f64, callback: RSTimerCallback, data: *mut c_void, flags: u32, release: RSTimerDrop) -> usize {
     let owner = active_plugin();
     let clearing = CLEARING.with_borrow(|owners| owners.contains(&0) || owners.contains(&owner));
     if !crate::plugins::can_register(owner)

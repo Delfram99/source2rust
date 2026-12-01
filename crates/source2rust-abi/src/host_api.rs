@@ -2,7 +2,7 @@ use core::ffi::{c_char, c_void};
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RHostApi {
+pub struct RSHostApi {
     pub version: i32,
     pub get_interface: unsafe extern "C" fn(name: *const c_char, version: i32) -> *const c_void,
     pub log: unsafe extern "C" fn(level: u32, message: *const c_char),
@@ -14,22 +14,22 @@ pub struct S2RHostApi {
 /// Lifecycle callbacks have no active plugin. is_busy must be a side-effect-free query.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RExtensionApi {
+pub struct RSExtensionApi {
     pub size: u32,
     pub version: u32,
-    pub on_load: Option<unsafe extern "C" fn(host: *const S2RHostApi) -> bool>,
+    pub on_load: Option<unsafe extern "C" fn(host: *const RSHostApi) -> bool>,
     pub on_unload: Option<unsafe extern "C" fn()>,
     pub get_interface: Option<unsafe extern "C" fn(name: *const c_char) -> *const c_void>,
     pub is_busy: Option<unsafe extern "C" fn() -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(owner: usize)>,
 }
 
-pub type S2RGetExtensionApi = unsafe extern "C" fn(version: u32) -> *const S2RExtensionApi;
+pub type RSGetExtensionApi = unsafe extern "C" fn(version: u32) -> *const RSExtensionApi;
 
 /// Borrowed engine globals, available to any native extension. Check sdk_abi before use.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RNativeEngineApi {
+pub struct RSNativeEngineApi {
     pub sdk_abi: *const c_char,
     pub get_global: unsafe extern "C" fn(name: *const c_char) -> *mut c_void,
 }
@@ -40,51 +40,51 @@ pub struct S2RNativeEngineApi {
 /// invoke requires a live owner obtained from active; callbacks must not unwind.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RNativePluginContextApi {
+pub struct RSNativePluginContextApi {
     pub active: unsafe extern "C" fn() -> usize,
     pub can_register: unsafe extern "C" fn(usize) -> bool,
     pub invoke: unsafe extern "C" fn(usize, unsafe extern "C" fn(*mut c_void), *mut c_void),
 }
 
-pub type S2RNativeConVarCallback = unsafe extern "C" fn(*mut c_void, *mut c_void, i32, *const c_char, *const c_char, *mut c_void);
+pub type RSNativeConVarCallback = unsafe extern "C" fn(*mut c_void, *mut c_void, i32, *const c_char, *const c_char, *mut c_void);
 
 /// Raw ConVar subscriptions owned by the calling plugin, with deferred callback cleanup.
 /// A nonzero token transfers data ownership; failure leaves it with the caller.
 /// Callback arguments are borrowed for that invocation. release runs once after the last active callback.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RNativeConVarApi {
-    pub hook_global: unsafe extern "C" fn(*mut c_void, S2RNativeConVarCallback, *mut c_void, unsafe extern "C" fn(*mut c_void)) -> usize,
+pub struct RSNativeConVarApi {
+    pub hook_global: unsafe extern "C" fn(*mut c_void, RSNativeConVarCallback, *mut c_void, unsafe extern "C" fn(*mut c_void)) -> usize,
     pub unhook: unsafe extern "C" fn(*mut c_void, usize) -> bool,
 }
 
-pub const IFACE_PLAYER: &[u8] = b"S2RPlayerApi\0";
-pub const IFACE_LISTENER: &[u8] = b"S2RListenerApi\0";
-pub const IFACE_SCHEMA: &[u8] = b"S2RSchemaApi\0";
-pub const IFACE_EVENT: &[u8] = b"S2REventApi\0";
-pub const IFACE_COMMAND: &[u8] = b"S2RCommandApi\0";
-pub const IFACE_ADMIN: &[u8] = b"S2RAdminApi\0";
-pub const IFACE_CONSOLE: &[u8] = b"S2RConsoleApi\0";
-pub const IFACE_TIMER: &[u8] = b"S2RTimerApi\0";
-pub const IFACE_CONVAR: &[u8] = b"S2RConVarApi\0";
-pub const IFACE_ENTITY: &[u8] = b"S2REntityApi\0";
-pub const IFACE_TRANSMIT: &[u8] = b"S2RTransmitApi\0";
-pub const IFACE_USER_MESSAGE: &[u8] = b"S2RUserMessageApi\0";
-pub const IFACE_ENGINE: &[u8] = b"S2REngineApi\0";
-pub const IFACE_KEYVALUES: &[u8] = b"S2RKeyValuesApi\0";
-pub const IFACE_CUSTOM_HUD: &[u8] = b"S2RCustomHudApi\0";
-pub const IFACE_TRACE: &[u8] = b"S2RTraceApi\0";
-pub const IFACE_NAV_MESH: &[u8] = b"S2RNavMeshApi\0";
-pub const IFACE_TRANSLATION: &[u8] = b"S2RTranslationApi\0";
-pub const IFACE_MENU: &[u8] = b"S2RMenuApi\0";
-pub const IFACE_GAMEDATA: &[u8] = b"S2RGameDataApi\0";
-pub const IFACE_INTERFACE: &[u8] = b"S2RInterfaceApi\0";
-pub const IFACE_NATIVE_FUNCTION: &[u8] = b"S2RNativeFunctionApi\0";
-pub const IFACE_TYPED_HOOK: &[u8] = b"S2RTypedHookApi\0";
+pub const IFACE_PLAYER: &[u8] = b"RSPlayerApi\0";
+pub const IFACE_LISTENER: &[u8] = b"RSListenerApi\0";
+pub const IFACE_SCHEMA: &[u8] = b"RSSchemaApi\0";
+pub const IFACE_EVENT: &[u8] = b"RSEventApi\0";
+pub const IFACE_COMMAND: &[u8] = b"RSCommandApi\0";
+pub const IFACE_ADMIN: &[u8] = b"RSAdminApi\0";
+pub const IFACE_CONSOLE: &[u8] = b"RSConsoleApi\0";
+pub const IFACE_TIMER: &[u8] = b"RSTimerApi\0";
+pub const IFACE_CONVAR: &[u8] = b"RSConVarApi\0";
+pub const IFACE_ENTITY: &[u8] = b"RSEntityApi\0";
+pub const IFACE_TRANSMIT: &[u8] = b"RSTransmitApi\0";
+pub const IFACE_USER_MESSAGE: &[u8] = b"RSUserMessageApi\0";
+pub const IFACE_ENGINE: &[u8] = b"RSEngineApi\0";
+pub const IFACE_KEYVALUES: &[u8] = b"RSKeyValuesApi\0";
+pub const IFACE_CUSTOM_HUD: &[u8] = b"RSCustomHudApi\0";
+pub const IFACE_TRACE: &[u8] = b"RSTraceApi\0";
+pub const IFACE_NAV_MESH: &[u8] = b"RSNavMeshApi\0";
+pub const IFACE_TRANSLATION: &[u8] = b"RSTranslationApi\0";
+pub const IFACE_MENU: &[u8] = b"RSMenuApi\0";
+pub const IFACE_GAMEDATA: &[u8] = b"RSGameDataApi\0";
+pub const IFACE_INTERFACE: &[u8] = b"RSInterfaceApi\0";
+pub const IFACE_NATIVE_FUNCTION: &[u8] = b"RSNativeFunctionApi\0";
+pub const IFACE_TYPED_HOOK: &[u8] = b"RSTypedHookApi\0";
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RPlayerApi {
+pub struct RSPlayerApi {
     pub get_controller_handle: Option<unsafe extern "C" fn(slot: i32) -> i32>,
     pub get_pawn_handle: Option<unsafe extern "C" fn(slot: i32) -> i32>,
     pub get_current_pawn_handle: Option<unsafe extern "C" fn(slot: i32) -> i32>,
@@ -95,24 +95,24 @@ pub struct S2RPlayerApi {
     pub get_max_players: Option<unsafe extern "C" fn() -> i32>,
     pub get_count: Option<unsafe extern "C" fn() -> i32>,
     pub kick: Option<unsafe extern "C" fn(slot: i32, reason: *const c_char) -> bool>,
-    pub switch_team: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, team: i32) -> bool>,
-    pub change_team: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, team: i32) -> bool>,
-    pub respawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
-    pub commit_suicide: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, explode: bool, force: bool) -> bool>,
+    pub switch_team: Option<unsafe extern "C" fn(object: *const RSSchemaObject, team: i32) -> bool>,
+    pub change_team: Option<unsafe extern "C" fn(object: *const RSSchemaObject, team: i32) -> bool>,
+    pub respawn: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> bool>,
+    pub commit_suicide: Option<unsafe extern "C" fn(object: *const RSSchemaObject, explode: bool, force: bool) -> bool>,
     pub teleport: Option<
-        unsafe extern "C" fn(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
+        unsafe extern "C" fn(object: *const RSSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
     >,
-    pub set_pawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, pawn: *const S2RSchemaObject) -> bool>,
-    pub find_picker_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> i32>,
-    pub snap_view_angles: Option<unsafe extern "C" fn(pawn: *const S2RSchemaObject, angles: *const f32) -> bool>,
-    pub equip_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub drop_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub remove_weapon_item: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub can_use_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub select_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub switch_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, weapon: *const S2RSchemaObject) -> bool>,
-    pub give_named_item: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char) -> i32>,
-    pub remove_all_items: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, remove_suit: bool) -> bool>,
+    pub set_pawn: Option<unsafe extern "C" fn(object: *const RSSchemaObject, pawn: *const RSSchemaObject) -> bool>,
+    pub find_picker_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> i32>,
+    pub snap_view_angles: Option<unsafe extern "C" fn(pawn: *const RSSchemaObject, angles: *const f32) -> bool>,
+    pub equip_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub drop_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub remove_weapon_item: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub can_use_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub select_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub switch_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, weapon: *const RSSchemaObject) -> bool>,
+    pub give_named_item: Option<unsafe extern "C" fn(object: *const RSSchemaObject, name: *const c_char) -> i32>,
+    pub remove_all_items: Option<unsafe extern "C" fn(object: *const RSSchemaObject, remove_suit: bool) -> bool>,
     pub get_ip: Option<unsafe extern "C" fn(slot: i32) -> *const c_char>,
     pub is_in_game: Option<unsafe extern "C" fn(slot: i32) -> bool>,
     pub ban: Option<unsafe extern "C" fn(slot: i32, duration: f32, kick: bool) -> bool>,
@@ -140,17 +140,17 @@ pub struct S2RPlayerApi {
     pub is_loopback: Option<unsafe extern "C" fn(slot: i32) -> bool>,
     pub is_localhost: Option<unsafe extern "C" fn(slot: i32) -> bool>,
     pub is_playback: Option<unsafe extern "C" fn(slot: i32) -> bool>,
-    pub get_voice_flags: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, flags: *mut u8) -> bool>,
-    pub set_voice_flags: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, flags: u8) -> bool>,
+    pub get_voice_flags: Option<unsafe extern "C" fn(object: *const RSSchemaObject, flags: *mut u8) -> bool>,
+    pub set_voice_flags: Option<unsafe extern "C" fn(object: *const RSSchemaObject, flags: u8) -> bool>,
     pub get_listen_override:
-        Option<unsafe extern "C" fn(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: *mut u8) -> bool>,
+        Option<unsafe extern "C" fn(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, value: *mut u8) -> bool>,
     pub set_listen_override:
-        Option<unsafe extern "C" fn(receiver: *const S2RSchemaObject, sender: *const S2RSchemaObject, value: u8) -> bool>,
+        Option<unsafe extern "C" fn(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, value: u8) -> bool>,
 }
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RListenerApi {
+pub struct RSListenerApi {
     pub register_listener_with_priority: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void, priority: i32) -> bool>,
     pub unregister_listener: Option<unsafe extern "C" fn(listener_id: i32, callback: *const c_void) -> bool>,
 }
@@ -158,7 +158,7 @@ pub struct S2RListenerApi {
 /// Value layouts accepted by schema field accessors.
 #[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2RSchemaValueType {
+pub enum RSSchemaValueType {
     Int8,
     UInt8,
     Int16,
@@ -192,7 +192,7 @@ pub enum S2RSchemaValueType {
 
 #[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2RSchemaCollectionAction {
+pub enum RSSchemaCollectionAction {
     Resize,
     Insert,
     Remove,
@@ -201,7 +201,7 @@ pub enum S2RSchemaCollectionAction {
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RSchemaField {
+pub struct RSSchemaField {
     pub class_name: *const c_char,
     pub field_name: *const c_char,
     pub index: i32,
@@ -209,9 +209,9 @@ pub struct S2RSchemaField {
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RSchemaObject {
+pub struct RSSchemaObject {
     pub entity_handle: i32,
-    pub path: *const S2RSchemaField,
+    pub path: *const RSSchemaField,
     pub path_length: u32,
 }
 
@@ -219,10 +219,10 @@ pub struct S2RSchemaObject {
 /// Boolean field values use bytes: getters write 0/1, setters treat nonzero as true.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RSchemaApi {
+pub struct RSSchemaApi {
     pub schema_get_int: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             out_value: *mut i32,
@@ -230,7 +230,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_get_float: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             out_value: *mut f32,
@@ -238,7 +238,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_get_bool: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             out_value: *mut u8,
@@ -246,7 +246,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_int: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: i32,
@@ -255,7 +255,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_float: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: f32,
@@ -264,7 +264,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_bool: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: u8,
@@ -273,7 +273,7 @@ pub struct S2RSchemaApi {
     >,
     pub schema_get_handle: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             out_value: *mut i32,
@@ -281,20 +281,20 @@ pub struct S2RSchemaApi {
     >,
     pub schema_set_handle: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class_name: *const c_char,
             field_name: *const c_char,
             value: i32,
             change_state: bool,
         ) -> bool,
     >,
-    pub schema_is_valid: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, class_name: *const c_char) -> bool>,
+    pub schema_is_valid: Option<unsafe extern "C" fn(object: *const RSSchemaObject, class_name: *const c_char) -> bool>,
     pub schema_read:
-        Option<unsafe extern "C" fn(value: *const S2RSchemaObject, kind: S2RSchemaValueType, output: *mut u8, size: u32) -> bool>,
+        Option<unsafe extern "C" fn(value: *const RSSchemaObject, kind: RSSchemaValueType, output: *mut u8, size: u32) -> bool>,
     pub schema_write: Option<
         unsafe extern "C" fn(
-            value: *const S2RSchemaObject,
-            kind: S2RSchemaValueType,
+            value: *const RSSchemaObject,
+            kind: RSSchemaValueType,
             input: *const u8,
             size: u32,
             change_state: bool,
@@ -304,19 +304,19 @@ pub struct S2RSchemaApi {
     /// A short buffer returns false and sets the required length without writing bytes.
     /// Other failures leave both outputs unchanged.
     pub schema_read_string:
-        Option<unsafe extern "C" fn(value: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
-    pub schema_write_string: Option<unsafe extern "C" fn(value: *const S2RSchemaObject, input: *const c_char, change_state: bool) -> bool>,
-    pub schema_collection_count: Option<unsafe extern "C" fn(value: *const S2RSchemaObject, count: *mut u32) -> bool>,
+        Option<unsafe extern "C" fn(value: *const RSSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
+    pub schema_write_string: Option<unsafe extern "C" fn(value: *const RSSchemaObject, input: *const c_char, change_state: bool) -> bool>,
+    pub schema_collection_count: Option<unsafe extern "C" fn(value: *const RSSchemaObject, count: *mut u32) -> bool>,
     pub schema_collection_edit: Option<
         unsafe extern "C" fn(
-            value: *const S2RSchemaObject,
-            action: S2RSchemaCollectionAction,
+            value: *const RSSchemaObject,
+            action: RSSchemaCollectionAction,
             index: u32,
             count: u32,
             change_state: bool,
         ) -> bool,
     >,
-    pub schema_state_changed: Option<unsafe extern "C" fn(value: *const S2RSchemaObject) -> bool>,
+    pub schema_state_changed: Option<unsafe extern "C" fn(value: *const RSSchemaObject) -> bool>,
     /// The following five layout queries read an immutable snapshot and may run on any thread.
     pub schema_get_offset: Option<unsafe extern "C" fn(class_name: *const c_char, field_name: *const c_char, output: *mut i32) -> bool>,
     pub schema_get_class_size: Option<unsafe extern "C" fn(class_name: *const c_char, output: *mut i32) -> bool>,
@@ -329,19 +329,19 @@ pub struct S2RSchemaApi {
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2REventContext {
+pub struct RSEventContext {
     pub dont_broadcast: bool,
 }
 
-pub type S2REventCallback = unsafe extern "C" fn(event: *mut c_void, context: *mut S2REventContext) -> i32;
+pub type RSEventCallback = unsafe extern "C" fn(event: *mut c_void, context: *mut RSEventContext) -> i32;
 
 #[repr(C)]
 /// Event pointers are borrowed except those returned by `create_event`.
 /// `fire_event` and `cancel_event` consume created events. Returned strings are borrowed until the next mutation.
 #[derive(Clone, Copy, Default)]
-pub struct S2REventApi {
-    pub hook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: S2REventCallback) -> bool>,
-    pub unhook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: S2REventCallback) -> bool>,
+pub struct RSEventApi {
+    pub hook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: RSEventCallback) -> bool>,
+    pub unhook_event: Option<unsafe extern "C" fn(name: *const c_char, mode: i32, callback: RSEventCallback) -> bool>,
     pub create_event: Option<unsafe extern "C" fn(name: *const c_char, force: bool) -> *mut c_void>,
     pub fire_event: Option<unsafe extern "C" fn(event: *mut c_void, dont_broadcast: bool) -> bool>,
     pub cancel_event: Option<unsafe extern "C" fn(event: *mut c_void) -> bool>,
@@ -373,32 +373,32 @@ pub struct S2REventApi {
 /// Strings and argument pointers are borrowed for the duration of the callback.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RCommandArgs {
+pub struct RSCommandArgs {
     pub count: i32,
     pub values: *const *const c_char,
     pub command_line: *const c_char,
     pub args_string: *const c_char,
 }
 
-pub type S2RCommandCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const S2RCommandArgs)>;
-pub type S2RCommandListenerCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const S2RCommandArgs) -> i32>;
+pub type RSCommandCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const RSCommandArgs)>;
+pub type RSCommandListenerCallback = Option<unsafe extern "C" fn(slot: i32, context: i32, args: *const RSCommandArgs) -> i32>;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RCommandApi {
+pub struct RSCommandApi {
     pub register_command: Option<
         unsafe extern "C" fn(
             name: *const c_char,
             description: *const c_char,
-            callback: S2RCommandCallback,
+            callback: RSCommandCallback,
             flags: u32,
             group: *const c_char,
         ) -> bool,
     >,
     pub add_command_listener:
-        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: S2RCommandListenerCallback) -> bool>,
+        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: RSCommandListenerCallback) -> bool>,
     pub remove_command_listener:
-        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: S2RCommandListenerCallback) -> bool>,
+        Option<unsafe extern "C" fn(name: *const c_char, hook_mode: i32, callback: RSCommandListenerCallback) -> bool>,
     pub client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
     pub fake_client_command: Option<unsafe extern "C" fn(slot: i32, command: *const c_char)>,
     pub clear_plugin_commands: Option<unsafe extern "C" fn(plugin_id: usize)>,
@@ -409,7 +409,7 @@ pub struct S2RCommandApi {
 /// Portion of the admin cache rebuilt by provider plugins.
 #[repr(u32)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum S2RAdminCachePart {
+pub enum RSAdminCachePart {
     /// Global command and command-group flag overrides.
     Overrides = 0,
     /// Group records; clearing this part also invalidates admin records.
@@ -420,7 +420,7 @@ pub enum S2RAdminCachePart {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RAdminApi {
+pub struct RSAdminApi {
     pub create_admin: Option<unsafe extern "C" fn(name: *const c_char) -> u64>,
     pub remove_admin: Option<unsafe extern "C" fn(id: u64) -> bool>,
     pub create_auth_method: Option<unsafe extern "C" fn(name: *const c_char) -> bool>,
@@ -473,7 +473,7 @@ pub struct S2RAdminApi {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RConsoleApi {
+pub struct RSConsoleApi {
     pub print_to_server: Option<unsafe extern "C" fn(message: *const c_char)>,
     pub print_to_client: Option<unsafe extern "C" fn(slot: i32, destination: i32, message: *const c_char)>,
     pub print_to_all_clients: Option<unsafe extern "C" fn(destination: i32, message: *const c_char)>,
@@ -482,19 +482,19 @@ pub struct S2RConsoleApi {
     pub enable_html_hud_fix: Option<unsafe extern "C" fn()>,
 }
 
-pub type S2RTimerCallback = unsafe extern "C" fn(timer_id: usize, user_data: *mut c_void) -> bool;
-pub type S2RTimerDrop = unsafe extern "C" fn(user_data: *mut c_void);
+pub type RSTimerCallback = unsafe extern "C" fn(timer_id: usize, user_data: *mut c_void) -> bool;
+pub type RSTimerDrop = unsafe extern "C" fn(user_data: *mut c_void);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RTimerApi {
+pub struct RSTimerApi {
     pub create_timer: Option<
         unsafe extern "C" fn(
             delay: f64,
-            callback: S2RTimerCallback,
+            callback: RSTimerCallback,
             user_data: *mut c_void,
             flags: u32,
-            drop_callback: S2RTimerDrop,
+            drop_callback: RSTimerDrop,
         ) -> usize,
     >,
     pub kill_timer: Option<unsafe extern "C" fn(timer_id: usize) -> bool>,
@@ -502,15 +502,15 @@ pub struct S2RTimerApi {
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
 }
 
-pub type S2RConVarChangeCallback =
+pub type RSConVarChangeCallback =
     unsafe extern "C" fn(handle: u64, old_value: *const c_char, new_value: *const c_char, user_data: *mut c_void);
-pub type S2RConVarQueryCallback =
+pub type RSConVarQueryCallback =
     unsafe extern "C" fn(slot: i32, status: i32, name: *const c_char, value: *const c_char, user_data: *mut c_void);
-pub type S2RConVarDrop = unsafe extern "C" fn(user_data: *mut c_void);
+pub type RSConVarDrop = unsafe extern "C" fn(user_data: *mut c_void);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RConVarApi {
+pub struct RSConVarApi {
     pub create_convar_bool: Option<unsafe extern "C" fn(name: *const c_char, description: *const c_char, value: bool, flags: u64) -> u64>,
     pub create_convar_i32: Option<
         unsafe extern "C" fn(
@@ -550,13 +550,13 @@ pub struct S2RConVarApi {
         unsafe extern "C" fn(
             slot: i32,
             name: *const c_char,
-            callback: S2RConVarQueryCallback,
+            callback: RSConVarQueryCallback,
             user_data: *mut c_void,
-            drop_callback: S2RConVarDrop,
+            drop_callback: RSConVarDrop,
         ) -> bool,
     >,
     pub hook_convar_change: Option<
-        unsafe extern "C" fn(handle: u64, callback: S2RConVarChangeCallback, user_data: *mut c_void, drop_callback: S2RConVarDrop) -> usize,
+        unsafe extern "C" fn(handle: u64, callback: RSConVarChangeCallback, user_data: *mut c_void, drop_callback: RSConVarDrop) -> usize,
     >,
     pub unhook_convar_change: Option<unsafe extern "C" fn(hook_id: usize) -> bool>,
     pub replicate_convar_to_client: Option<unsafe extern "C" fn(slot: i32, name: *const c_char, value: *const c_char) -> bool>,
@@ -577,7 +577,7 @@ pub struct S2RConVarApi {
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default)]
-pub struct S2RDamageParams {
+pub struct RSDamageParams {
     pub damage: f32,
     pub damage_type: u32,
     pub damage_flags: u64,
@@ -586,7 +586,7 @@ pub struct S2RDamageParams {
 }
 
 #[repr(C)]
-pub struct S2REntityOutput {
+pub struct RSEntityOutput {
     pub output: *mut c_void,
     pub class_name: *const c_char,
     pub name: *const c_char,
@@ -596,98 +596,98 @@ pub struct S2REntityOutput {
     pub delay: f32,
 }
 
-pub type S2REntityOutputCallback = unsafe extern "C" fn(output: *const S2REntityOutput) -> i32;
+pub type RSEntityOutputCallback = unsafe extern "C" fn(output: *const RSEntityOutput) -> i32;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2REntityApi {
-    pub set_model: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, model: *const c_char) -> bool>,
-    pub set_gravity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, scale: f32) -> bool>,
-    pub set_entity_name: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char) -> bool>,
-    pub is_entity_player_pawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
-    pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
-    pub set_collision_group: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, group: u8) -> bool>,
-    pub collision_rules_changed: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+pub struct RSEntityApi {
+    pub set_model: Option<unsafe extern "C" fn(object: *const RSSchemaObject, model: *const c_char) -> bool>,
+    pub set_gravity: Option<unsafe extern "C" fn(object: *const RSSchemaObject, scale: f32) -> bool>,
+    pub set_entity_name: Option<unsafe extern "C" fn(object: *const RSSchemaObject, name: *const c_char) -> bool>,
+    pub is_entity_player_pawn: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut u8) -> bool>,
+    pub is_entity_player_controller: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut u8) -> bool>,
+    pub set_collision_group: Option<unsafe extern "C" fn(object: *const RSSchemaObject, group: u8) -> bool>,
+    pub collision_rules_changed: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> bool>,
     pub ent_index_to_handle: Option<unsafe extern "C" fn(entity_index: i32) -> i32>,
     pub ent_handle_to_index: Option<unsafe extern "C" fn(entity_handle: i32) -> i32>,
     pub is_valid_entity: Option<unsafe extern "C" fn(entity_handle: i32) -> bool>,
-    pub get_entity_handle: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> i32>,
-    pub get_entity_classname: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *const c_char>,
-    pub get_entity_name: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *const c_char>,
+    pub get_entity_handle: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> i32>,
+    pub get_entity_classname: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> *const c_char>,
+    pub get_entity_name: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> *const c_char>,
     pub find_entity_by_classname: Option<unsafe extern "C" fn(start_handle: i32, classname: *const c_char) -> i32>,
     pub find_entity_by_name: Option<unsafe extern "C" fn(start_handle: i32, name: *const c_char) -> i32>,
     pub get_first_active_entity: Option<unsafe extern "C" fn() -> i32>,
     pub get_next_active_entity: Option<unsafe extern "C" fn(entity_handle: i32) -> i32>,
     pub create_entity_by_name: Option<unsafe extern "C" fn(classname: *const c_char) -> i32>,
-    pub dispatch_spawn: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, key_values: u64) -> bool>,
-    pub remove_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> bool>,
+    pub dispatch_spawn: Option<unsafe extern "C" fn(object: *const RSSchemaObject, key_values: u64) -> bool>,
+    pub remove_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> bool>,
     /// Applies damage through the engine, including damage listeners.
     /// A missing inflictor uses the attacker or world; a missing attacker uses the inflictor.
     pub take_damage: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
-            inflictor: *const S2RSchemaObject,
-            attacker: *const S2RSchemaObject,
-            ability: *const S2RSchemaObject,
-            params: *const S2RDamageParams,
+            object: *const RSSchemaObject,
+            inflictor: *const RSSchemaObject,
+            attacker: *const RSSchemaObject,
+            ability: *const RSSchemaObject,
+            params: *const RSDamageParams,
         ) -> bool,
     >,
     pub queue_entity_input: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             input_name: *const c_char,
-            activator: *const S2RSchemaObject,
-            caller: *const S2RSchemaObject,
+            activator: *const RSSchemaObject,
+            caller: *const RSSchemaObject,
             value: *const c_char,
             delay: f32,
         ) -> bool,
     >,
-    pub set_entity_owner: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, owner: *const S2RSchemaObject) -> bool>,
-    pub set_ground_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, ground: *const S2RSchemaObject) -> bool>,
+    pub set_entity_owner: Option<unsafe extern "C" fn(object: *const RSSchemaObject, owner: *const RSSchemaObject) -> bool>,
+    pub set_ground_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject, ground: *const RSSchemaObject) -> bool>,
     pub passes_trigger_filters:
-        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+        Option<unsafe extern "C" fn(object: *const RSSchemaObject, other: *const RSSchemaObject, out_value: *mut u8) -> bool>,
     pub use_entity: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
-            activator: *const S2RSchemaObject,
-            caller: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
+            activator: *const RSSchemaObject,
+            caller: *const RSSchemaObject,
             value: *const c_char,
             output_id: i32,
         ) -> bool,
     >,
-    pub start_touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
-    pub touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
-    pub end_touch_entity: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, other: *const S2RSchemaObject) -> bool>,
+    pub start_touch_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject, other: *const RSSchemaObject) -> bool>,
+    pub touch_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject, other: *const RSSchemaObject) -> bool>,
+    pub end_touch_entity: Option<unsafe extern "C" fn(object: *const RSSchemaObject, other: *const RSSchemaObject) -> bool>,
     pub accept_entity_input: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             input_name: *const c_char,
-            activator: *const S2RSchemaObject,
-            caller: *const S2RSchemaObject,
+            activator: *const RSSchemaObject,
+            caller: *const RSSchemaObject,
             value: *const c_char,
         ) -> bool,
     >,
-    pub set_entity_move_type: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, move_type: i32) -> bool>,
+    pub set_entity_move_type: Option<unsafe extern "C" fn(object: *const RSSchemaObject, move_type: i32) -> bool>,
     pub teleport_entity: Option<
-        unsafe extern "C" fn(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
+        unsafe extern "C" fn(object: *const RSSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool,
     >,
-    pub is_entity_weapon: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+    pub is_entity_weapon: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut u8) -> bool>,
     pub entity_classname_matches:
-        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, name: *const c_char, out_value: *mut u8) -> bool>,
-    pub entity_get_raw_ptr: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *mut c_void>,
+        Option<unsafe extern "C" fn(object: *const RSSchemaObject, name: *const c_char, out_value: *mut u8) -> bool>,
+    pub entity_get_raw_ptr: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> *mut c_void>,
     pub get_weapon_vdata_from_key: Option<unsafe extern "C" fn(name: *const c_char) -> *mut c_void>,
-    pub get_weapon_vdata: Option<unsafe extern "C" fn(object: *const S2RSchemaObject) -> *mut c_void>,
-    pub get_weapon_type: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
-    pub get_weapon_category: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
-    pub get_weapon_gear_slot: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, out_value: *mut i32) -> bool>,
+    pub get_weapon_vdata: Option<unsafe extern "C" fn(object: *const RSSchemaObject) -> *mut c_void>,
+    pub get_weapon_type: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut i32) -> bool>,
+    pub get_weapon_category: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut i32) -> bool>,
+    pub get_weapon_gear_slot: Option<unsafe extern "C" fn(object: *const RSSchemaObject, out_value: *mut i32) -> bool>,
     pub hook_entity_output:
-        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool>,
+        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: RSEntityOutputCallback) -> bool>,
     pub unhook_entity_output:
-        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool>,
+        Option<unsafe extern "C" fn(classname: *const c_char, output: *const c_char, mode: i32, callback: RSEntityOutputCallback) -> bool>,
     pub clear_plugin_entity_outputs: Option<unsafe extern "C" fn(plugin_id: usize)>,
     pub variant_get_type: Option<unsafe extern "C" fn(value: *const c_void) -> i32>,
-    pub variant_read: Option<unsafe extern "C" fn(value: *const c_void, kind: S2RSchemaValueType, output: *mut u8, size: u32) -> bool>,
-    pub variant_write: Option<unsafe extern "C" fn(value: *mut c_void, kind: S2RSchemaValueType, input: *const u8, size: u32) -> bool>,
+    pub variant_read: Option<unsafe extern "C" fn(value: *const c_void, kind: RSSchemaValueType, output: *mut u8, size: u32) -> bool>,
+    pub variant_write: Option<unsafe extern "C" fn(value: *mut c_void, kind: RSSchemaValueType, input: *const u8, size: u32) -> bool>,
     /// Copies bytes without a terminator. A short buffer returns false and sets the required length.
     pub variant_get_string:
         Option<unsafe extern "C" fn(value: *const c_void, output: *mut u8, capacity: usize, length: *mut usize) -> bool>,
@@ -698,7 +698,7 @@ pub struct S2REntityApi {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RTransmitApi {
+pub struct RSTransmitApi {
     pub transmit_set_entity: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
     pub transmit_clear_entity: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32)>,
     pub transmit_is_entity_set: Option<unsafe extern "C" fn(info_handle: u64, entity_handle: i32) -> bool>,
@@ -715,11 +715,11 @@ pub struct S2RTransmitApi {
     pub transmit_is_full_update: Option<unsafe extern "C" fn(info_handle: u64) -> bool>,
 }
 
-pub type S2RUserMessageCallback = unsafe extern "C" fn(message: u64) -> i32;
+pub type RSUserMessageCallback = unsafe extern "C" fn(message: u64) -> i32;
 
 #[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2RUserMessageValueType {
+pub enum RSUserMessageValueType {
     Int32,
     Int64,
     UInt32,
@@ -735,7 +735,7 @@ pub enum S2RUserMessageValueType {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RUserMessageApi {
+pub struct RSUserMessageApi {
     pub umsg_create: Option<unsafe extern "C" fn(name: *const c_char) -> u64>,
     pub umsg_destroy: Option<unsafe extern "C" fn(message: u64) -> bool>,
     pub umsg_send: Option<unsafe extern "C" fn(message: u64) -> bool>,
@@ -751,7 +751,7 @@ pub struct S2RUserMessageApi {
             message: u64,
             field: *const c_char,
             index: i32,
-            kind: S2RUserMessageValueType,
+            kind: RSUserMessageValueType,
             output: *mut u8,
             size: u32,
         ) -> bool,
@@ -761,7 +761,7 @@ pub struct S2RUserMessageApi {
             message: u64,
             field: *const c_char,
             index: i32,
-            kind: S2RUserMessageValueType,
+            kind: RSUserMessageValueType,
             input: *const u8,
             size: u32,
         ) -> bool,
@@ -778,8 +778,8 @@ pub struct S2RUserMessageApi {
     pub umsg_add_message: Option<unsafe extern "C" fn(message: u64, field: *const c_char, index: *mut i32) -> bool>,
     pub umsg_clear_field: Option<unsafe extern "C" fn(message: u64, field: *const c_char) -> bool>,
     pub umsg_debug_string: Option<unsafe extern "C" fn(message: u64, output: *mut u8, capacity: u32, length: *mut u32) -> bool>,
-    pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool>,
-    pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: S2RUserMessageCallback) -> bool>,
+    pub umsg_hook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: RSUserMessageCallback) -> bool>,
+    pub umsg_unhook: Option<unsafe extern "C" fn(message_id: i32, mode: i32, incoming: bool, callback: RSUserMessageCallback) -> bool>,
     pub clear_plugin: Option<unsafe extern "C" fn(plugin_id: usize)>,
     pub umsg_create_by_id: Option<unsafe extern "C" fn(message_id: i32) -> u64>,
     /// Borrows the full protobuf type name for the valid message; null on an invalid handle.
@@ -788,12 +788,12 @@ pub struct S2RUserMessageApi {
     pub umsg_get_sender: Option<unsafe extern "C" fn(message: u64) -> i32>,
 }
 
-pub type S2REngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);
-pub type S2RCreateInterfaceFn = unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void;
+pub type RSEngineTaskFn = unsafe extern "C" fn(user_data: *mut c_void);
+pub type RSCreateInterfaceFn = unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void;
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2REngineApi {
+pub struct RSEngineApi {
     pub get_current_map: Option<unsafe extern "C" fn() -> *const c_char>,
     pub is_map_valid: Option<unsafe extern "C" fn(map: *const c_char) -> bool>,
     pub get_game_time: Option<unsafe extern "C" fn() -> f32>,
@@ -814,12 +814,12 @@ pub struct S2REngineApi {
     pub get_game_total_rounds_played: Option<unsafe extern "C" fn(rounds: *mut i32) -> bool>,
     pub terminate_round: Option<unsafe extern "C" fn(delay: f32, reason: i32) -> bool>,
     pub emit_sound: Option<
-        unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool,
+        unsafe extern "C" fn(object: *const RSSchemaObject, sound_name: *const c_char, pitch: i32, volume: f32, delay: f32) -> bool,
     >,
-    pub stop_sound: Option<unsafe extern "C" fn(object: *const S2RSchemaObject, sound_name: *const c_char) -> bool>,
+    pub stop_sound: Option<unsafe extern "C" fn(object: *const RSSchemaObject, sound_name: *const c_char) -> bool>,
     pub dispatch_particle: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             name: *const c_char,
             attachment: i32,
             attachment_point: i8,
@@ -849,25 +849,25 @@ pub struct S2REngineApi {
             synthetic: bool,
         ) -> Option<unsafe extern "C" fn(name: *const c_char, status: *mut i32) -> *mut c_void>,
     >,
-    pub match_interface: Option<unsafe extern "C" fn(factory: S2RCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void>,
+    pub match_interface: Option<unsafe extern "C" fn(factory: RSCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void>,
     pub get_tick_interval: Option<unsafe extern "C" fn() -> f64>,
     pub get_ticked_time: Option<unsafe extern "C" fn() -> f64>,
     pub is_dedicated_server: Option<unsafe extern "C" fn() -> bool>,
     pub get_server_language: Option<unsafe extern "C" fn() -> *const c_char>,
     pub get_follow_cs2_guidelines: Option<unsafe extern "C" fn() -> bool>,
-    pub next_frame: Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+    pub next_frame: Option<unsafe extern "C" fn(callback: RSEngineTaskFn, user_data: *mut c_void, drop_callback: RSEngineTaskFn) -> bool>,
     pub next_world_update:
-        Option<unsafe extern "C" fn(callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+        Option<unsafe extern "C" fn(callback: RSEngineTaskFn, user_data: *mut c_void, drop_callback: RSEngineTaskFn) -> bool>,
     pub clear_plugin_resources: Option<unsafe extern "C" fn(plugin_id: usize)>,
     /// Game-thread registration. Executes on the first scheduler pass at or after tick;
     /// map end or plugin unload releases pending callbacks without invoking them.
     pub run_on_tick:
-        Option<unsafe extern "C" fn(tick: i32, callback: S2REngineTaskFn, user_data: *mut c_void, drop_callback: S2REngineTaskFn) -> bool>,
+        Option<unsafe extern "C" fn(tick: i32, callback: RSEngineTaskFn, user_data: *mut c_void, drop_callback: RSEngineTaskFn) -> bool>,
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct S2RColor {
+pub struct RSColor {
     pub r: u8,
     pub g: u8,
     pub b: u8,
@@ -877,7 +877,7 @@ pub struct S2RColor {
 /// Scalars use their native widths, bool uses u8, and math values use packed component arrays.
 #[repr(u32)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum S2REntityKeyValueType {
+pub enum RSEntityKeyValueType {
     Bool,
     Int32,
     UInt32,
@@ -901,7 +901,7 @@ pub enum S2REntityKeyValueType {
 /// Entity KV handles own references to CEntityKeyValues and use a separate release function.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RKeyValuesApi {
+pub struct RSKeyValuesApi {
     pub kv_create: Option<unsafe extern "C" fn(name: *const c_char) -> u64>,
     pub kv_destroy: Option<unsafe extern "C" fn(handle: u64)>,
     pub kv_make_copy: Option<unsafe extern "C" fn(handle: u64) -> u64>,
@@ -920,13 +920,13 @@ pub struct S2RKeyValuesApi {
     pub kv_get_float: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: f32) -> f32>,
     pub kv_get_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: *const c_char) -> *const c_char>,
     pub kv_get_bool: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: bool) -> bool>,
-    pub kv_get_color: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: S2RColor) -> S2RColor>,
+    pub kv_get_color: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: RSColor) -> RSColor>,
     pub kv_get_ptr: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: *mut c_void) -> *mut c_void>,
     pub kv_set_int: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: i32)>,
     pub kv_set_float: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: f32)>,
     pub kv_set_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: *const c_char)>,
     pub kv_set_bool: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: bool)>,
-    pub kv_set_color: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: S2RColor)>,
+    pub kv_set_color: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: RSColor)>,
     pub kv_set_ptr: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: *mut c_void)>,
 
     pub entity_kv_create: Option<unsafe extern "C" fn() -> u64>,
@@ -934,22 +934,22 @@ pub struct S2RKeyValuesApi {
     pub entity_kv_has_value: Option<unsafe extern "C" fn(handle: u64, key: *const c_char) -> bool>,
     /// `value` points to the type selected by `kind`: the default on input, the result on output.
     pub entity_kv_get_value:
-        Option<unsafe extern "C" fn(handle: u64, key: *const c_char, kind: S2REntityKeyValueType, value: *mut c_void) -> bool>,
+        Option<unsafe extern "C" fn(handle: u64, key: *const c_char, kind: RSEntityKeyValueType, value: *mut c_void) -> bool>,
     pub entity_kv_set_value:
-        Option<unsafe extern "C" fn(handle: u64, key: *const c_char, kind: S2REntityKeyValueType, value: *const c_void) -> bool>,
+        Option<unsafe extern "C" fn(handle: u64, key: *const c_char, kind: RSEntityKeyValueType, value: *const c_void) -> bool>,
     pub entity_kv_get_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, default_value: *const c_char) -> *const c_char>,
     pub entity_kv_set_string: Option<unsafe extern "C" fn(handle: u64, key: *const c_char, value: *const c_char)>,
 }
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RCustomHudApi {
+pub struct RSCustomHudApi {
     pub create: Option<unsafe extern "C" fn(layout: *const c_char, target_name: *const c_char) -> i32>,
     /// A null `player` selects the global layout state.
     pub set_has_class: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
-            player: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
+            player: *const RSSchemaObject,
             panel: *const c_char,
             class_name: *const c_char,
             enabled: bool,
@@ -957,23 +957,23 @@ pub struct S2RCustomHudApi {
     >,
     pub set_dialog_variable_string: Option<
         unsafe extern "C" fn(
-            object: *const S2RSchemaObject,
-            player: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
+            player: *const RSSchemaObject,
             panel: *const c_char,
             variable: *const c_char,
             value: *const c_char,
         ) -> bool,
     >,
     pub set_input_capture_enabled:
-        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, player: *const S2RSchemaObject, enabled: bool) -> bool>,
+        Option<unsafe extern "C" fn(object: *const RSSchemaObject, player: *const RSSchemaObject, enabled: bool) -> bool>,
     pub is_input_capture_enabled:
-        Option<unsafe extern "C" fn(object: *const S2RSchemaObject, player: *const S2RSchemaObject, out_value: *mut u8) -> bool>,
+        Option<unsafe extern "C" fn(object: *const RSSchemaObject, player: *const RSSchemaObject, out_value: *mut u8) -> bool>,
 }
 
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RTraceOptions {
-    pub ignore: *const S2RSchemaObject,
+pub struct RSTraceOptions {
+    pub ignore: *const RSSchemaObject,
     pub interacts_as: u64,
     pub interacts_with: u64,
     pub interacts_exclude: u64,
@@ -981,7 +981,7 @@ pub struct S2RTraceOptions {
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default)]
-pub struct S2RTraceResult {
+pub struct RSTraceResult {
     pub start: [f32; 3],
     pub end: [f32; 3],
     pub normal: [f32; 3],
@@ -1006,12 +1006,12 @@ pub struct S2RTraceResult {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RTraceApi {
+pub struct RSTraceApi {
     pub trace_shape: Option<
-        unsafe extern "C" fn(start: *const f32, angles: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+        unsafe extern "C" fn(start: *const f32, angles: *const f32, options: *const RSTraceOptions, result: *mut RSTraceResult) -> bool,
     >,
     pub trace_end_shape: Option<
-        unsafe extern "C" fn(start: *const f32, end: *const f32, options: *const S2RTraceOptions, result: *mut S2RTraceResult) -> bool,
+        unsafe extern "C" fn(start: *const f32, end: *const f32, options: *const RSTraceOptions, result: *mut RSTraceResult) -> bool,
     >,
     pub trace_hull_shape: Option<
         unsafe extern "C" fn(
@@ -1019,20 +1019,20 @@ pub struct S2RTraceApi {
             end: *const f32,
             mins: *const f32,
             maxs: *const f32,
-            options: *const S2RTraceOptions,
-            result: *mut S2RTraceResult,
+            options: *const RSTraceOptions,
+            result: *mut RSTraceResult,
         ) -> bool,
     >,
     pub point_contents: Option<unsafe extern "C" fn(position: *const f32, mask: u64, result: *mut u64) -> bool>,
     pub check_area_overlapping_entity: Option<
-        unsafe extern "C" fn(area: *const S2RNavArea, entity: *const S2RSchemaObject, extrude_hull_height: bool, result: *mut u8) -> bool,
+        unsafe extern "C" fn(area: *const RSNavArea, entity: *const RSSchemaObject, extrude_hull_height: bool, result: *mut u8) -> bool,
     >,
-    pub get_entity_world_space_aabb: Option<unsafe extern "C" fn(entity: *const S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool>,
+    pub get_entity_world_space_aabb: Option<unsafe extern "C" fn(entity: *const RSSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool>,
 }
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct S2RNavArea {
+pub struct RSNavArea {
     pub generation: u64,
     pub index: u32,
     pub id: u32,
@@ -1040,7 +1040,7 @@ pub struct S2RNavArea {
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default)]
-pub struct S2RNavAreaData {
+pub struct RSNavAreaData {
     pub id: u32,
     pub center: [f32; 3],
     pub normal: [f32; 3],
@@ -1050,18 +1050,18 @@ pub struct S2RNavAreaData {
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RNavMeshApi {
-    pub get_all_nav_areas: Option<unsafe extern "C" fn(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool>,
+pub struct RSNavMeshApi {
+    pub get_all_nav_areas: Option<unsafe extern "C" fn(areas: *mut RSNavArea, capacity: u32, count: *mut u32) -> bool>,
     pub get_closest_nav_area:
-        Option<unsafe extern "C" fn(position: *const f32, maximum_distance: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool>,
-    pub get_nav_area_data: Option<unsafe extern "C" fn(area: *const S2RNavArea, data: *mut S2RNavAreaData) -> bool>,
+        Option<unsafe extern "C" fn(position: *const f32, maximum_distance: f32, area: *mut RSNavArea, distance: *mut f32) -> bool>,
+    pub get_nav_area_data: Option<unsafe extern "C" fn(area: *const RSNavArea, data: *mut RSNavAreaData) -> bool>,
 }
 
 /// Lookups return UTF-8 text borrowed until core shutdown, or null for a missing key.
 /// A null/empty language selects the server language. No ownership crosses the ABI.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RTranslationApi {
+pub struct RSTranslationApi {
     pub find: Option<unsafe extern "C" fn(catalog: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char>,
     pub find_for_player: Option<unsafe extern "C" fn(catalog: *const c_char, slot: i32, key: *const c_char) -> *const c_char>,
 }
@@ -1069,7 +1069,7 @@ pub struct S2RTranslationApi {
 /// Coordinates menu ownership across plugin libraries. Text and callbacks stay in each SDK.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RMenuApi {
+pub struct RSMenuApi {
     pub acquire: Option<unsafe extern "C" fn(slot: i32, controller: i32, close: unsafe extern "C" fn(i32, i32)) -> bool>,
     pub release: Option<unsafe extern "C" fn(slot: i32, controller: i32)>,
 }
@@ -1077,7 +1077,7 @@ pub struct S2RMenuApi {
 /// Parsed gamedata owned by the calling plugin. Strings remain borrowed until close/unload.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RGameDataApi {
+pub struct RSGameDataApi {
     pub load: Option<unsafe extern "C" fn(file: *const c_char, error: *mut c_char, maxlen: usize) -> u64>,
     pub close: Option<unsafe extern "C" fn(handle: u64)>,
     pub get_offset: Option<unsafe extern "C" fn(handle: u64, name: *const c_char, value: *mut i32) -> bool>,
@@ -1094,7 +1094,7 @@ pub const NATIVE_MAX_ARGUMENTS: usize = 16;
 /// Scalar x64 C ABI types. References and C strings use Pointer; aggregates and varargs are unsupported.
 #[repr(u32)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum S2RNativeType {
+pub enum RSNativeType {
     Void,
     Bool,
     Int8,
@@ -1113,48 +1113,48 @@ pub enum S2RNativeType {
 /// Invocation-local scalar storage, with native bytes in the low-address portion.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RNativeValue {
+pub struct RSNativeValue {
     pub bits: u64,
 }
 
 /// Borrowed only during a native hook callback. Parameter writes are applied in Pre only.
 #[repr(C)]
-pub struct S2RNativeCall {
-    pub arguments: *mut S2RNativeValue,
-    pub result: S2RNativeValue,
+pub struct RSNativeCall {
+    pub arguments: *mut RSNativeValue,
+    pub result: RSNativeValue,
     pub post: bool,
     pub arguments_changed: bool,
     pub return_changed: bool,
 }
 
-pub type S2RNativeHookCallback = unsafe extern "C" fn(data: *mut c_void, call: *mut S2RNativeCall) -> i32;
-pub type S2RNativeHookDrop = unsafe extern "C" fn(data: *mut c_void);
+pub type RSNativeHookCallback = unsafe extern "C" fn(data: *mut c_void, call: *mut RSNativeCall) -> i32;
+pub type RSNativeHookDrop = unsafe extern "C" fn(data: *mut c_void);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RNativeFunctionApi {
+pub struct RSNativeFunctionApi {
     pub create:
-        Option<unsafe extern "C" fn(address: *mut c_void, arguments: *const S2RNativeType, count: usize, result: S2RNativeType) -> u64>,
+        Option<unsafe extern "C" fn(address: *mut c_void, arguments: *const RSNativeType, count: usize, result: RSNativeType) -> u64>,
     pub create_virtual: Option<
         unsafe extern "C" fn(
             vtable: *mut *mut c_void,
             index: usize,
             instance: *mut c_void,
-            arguments: *const S2RNativeType,
+            arguments: *const RSNativeType,
             count: usize,
-            result: S2RNativeType,
+            result: RSNativeType,
         ) -> u64,
     >,
     pub close: Option<unsafe extern "C" fn(function: u64)>,
     pub invoke:
-        Option<unsafe extern "C" fn(function: u64, arguments: *const S2RNativeValue, result: *mut S2RNativeValue, bypass: bool) -> bool>,
+        Option<unsafe extern "C" fn(function: u64, arguments: *const RSNativeValue, result: *mut RSNativeValue, bypass: bool) -> bool>,
     pub hook: Option<
         unsafe extern "C" fn(
             function: u64,
             post: bool,
             data: *mut c_void,
-            callback: S2RNativeHookCallback,
-            release: S2RNativeHookDrop,
+            callback: RSNativeHookCallback,
+            release: RSNativeHookDrop,
         ) -> u64,
     >,
     pub unhook: Option<unsafe extern "C" fn(hook: u64) -> bool>,
@@ -1165,7 +1165,7 @@ pub struct S2RNativeFunctionApi {
 /// Strings and the variant are borrowed for this callback only. Entity handles include serials.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub struct S2RTypedHookCall {
+pub struct RSTypedHookCall {
     pub entity: i32,
     pub other: i32,
     pub activator: i32,
@@ -1177,12 +1177,12 @@ pub struct S2RTypedHookCall {
     pub result_changed: bool,
 }
 
-pub type S2RTypedHookCallback = unsafe extern "C" fn(*mut c_void, *mut S2RTypedHookCall) -> i32;
-pub type S2RTypedHookDrop = unsafe extern "C" fn(*mut c_void);
+pub type RSTypedHookCallback = unsafe extern "C" fn(*mut c_void, *mut RSTypedHookCall) -> i32;
+pub type RSTypedHookDrop = unsafe extern "C" fn(*mut c_void);
 
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
-pub struct S2RTypedHookApi {
+pub struct RSTypedHookApi {
     pub hook: Option<
         unsafe extern "C" fn(
             point: u32,
@@ -1191,8 +1191,8 @@ pub struct S2RTypedHookApi {
             class_name: *const c_char,
             post: bool,
             data: *mut c_void,
-            callback: S2RTypedHookCallback,
-            release: S2RTypedHookDrop,
+            callback: RSTypedHookCallback,
+            release: RSTypedHookDrop,
         ) -> u64,
     >,
     pub unhook: Option<unsafe extern "C" fn(u64) -> bool>,

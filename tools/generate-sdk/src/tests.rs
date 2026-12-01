@@ -820,9 +820,9 @@ pub extern "C" fn run_sdk_client(updated: bool, missing_destructor: bool) -> boo
     std::panic::catch_unwind(|| check_sdk(updated, missing_destructor)).is_ok()
 }
 fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
-    assert!(fixture_interface(c"S2R.Sdk.cs2.Api002".as_ptr()).is_null());
-    assert!(fixture_interface(c"S2R.Sdk.deadlock.Api001".as_ptr()).is_null());
-    assert!(fixture_interface(c"S2R.Sdk.dota2.Api001".as_ptr()).is_null());
+    assert!(fixture_interface(c"RS.Sdk.cs2.Api002".as_ptr()).is_null());
+    assert!(fixture_interface(c"RS.Sdk.deadlock.Api001".as_ptr()).is_null());
+    assert!(fixture_interface(c"RS.Sdk.dota2.Api001".as_ptr()).is_null());
     assert_eq!(SDK_GAME, "cs2");
     assert!(!fixture_dispatching());
     let sdk = Sdk::connect().unwrap();
@@ -1628,7 +1628,7 @@ fn extended_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20", "-DS2R_BINDINGS_PARSE"])
+            .arguments(&["-x", "c++", "-std=c++20", "-DRS_BINDINGS_PARSE"])
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };

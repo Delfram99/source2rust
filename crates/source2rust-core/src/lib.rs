@@ -1,7 +1,7 @@
 #![deny(unsafe_code)]
 //! Internal Rust core linked into the native MetaMod plugin.
 
-use source2rust_abi::S2RHostApi;
+use source2rust_abi::RSHostApi;
 use std::path::Path;
 
 mod admin;
@@ -23,7 +23,7 @@ mod tasks;
 #[allow(unsafe_code)]
 mod timers;
 
-pub(crate) fn start(host: &S2RHostApi, base_dir: &Path, late: bool) -> bool {
+pub(crate) fn start(host: &RSHostApi, base_dir: &Path, late: bool) -> bool {
     if !logging::initialize(*host) {
         return false;
     }

@@ -101,7 +101,7 @@ fn run() -> BuildResult<()> {
     } else {
         let manifest = serde_json::json!({
             "name": format!("sdk-{game}"),
-            "interfaces": [format!("S2R.Sdk.{game}.Api001"), format!("S2R.Sdk.{game}.Diagnostics001")],
+            "interfaces": [format!("RS.Sdk.{game}.Api001"), format!("RS.Sdk.{game}.Diagnostics001")],
             "dependencies": [],
         });
         fs::write(out.join("extension.json"), serde_json::to_vec_pretty(&manifest)?)?;
@@ -133,7 +133,7 @@ fn write_bindings_header(
         generated.join("sdk_bindings.hpp"),
         format!(
             "#pragma once\n\
-             #define S2R_BINDINGS_INCLUDE {include:?}\n\
+             #define RS_BINDINGS_INCLUDE {include:?}\n\
              constexpr bool kBuiltinAdapters = {builtin_adapters};\n\
              constexpr bool kGeneratedListeners = {generated_listeners};\n"
         ),

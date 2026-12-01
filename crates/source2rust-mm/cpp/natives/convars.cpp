@@ -74,7 +74,7 @@ bool Write(uint64_t handle, T value)
     return true;
 }
 
-uintptr_t HookConVar(void* self, S2RNativeConVarCallback callback, void* data, void (*release)(void*))
+uintptr_t HookConVar(void* self, RSNativeConVarCallback callback, void* data, void (*release)(void*))
 {
     return self && self == g_pCVar ? g_ConVars.HookGlobal(callback, data, release) : 0;
 }
@@ -85,9 +85,9 @@ bool UnhookConVar(void* self, uintptr_t token)
 }
 }  // namespace
 
-const S2RNativeConVarApi* NativeConVarApi() noexcept
+const RSNativeConVarApi* NativeConVarApi() noexcept
 {
-    static const S2RNativeConVarApi api{&HookConVar, &UnhookConVar};
+    static const RSNativeConVarApi api{&HookConVar, &UnhookConVar};
     return &api;
 }
 
@@ -248,12 +248,12 @@ const char* GetClientConVarValue(int32_t slot, const char* name)
     return g_pEngineServer->GetClientConVarValue(CPlayerSlot(slot), name);
 }
 
-bool QueryClientConVarValue(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release)
+bool QueryClientConVarValue(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release)
 {
     return g_ConVars.Query(slot, name, callback, data, release);
 }
 
-uintptr_t HookConVarChange(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release)
+uintptr_t HookConVarChange(uint64_t handle, RSConVarChangeCallback callback, void* data, RSConVarDrop release)
 {
     return g_ConVars.Hook(handle, callback, data, release);
 }

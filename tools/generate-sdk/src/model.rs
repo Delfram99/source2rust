@@ -421,7 +421,7 @@ pub fn constant_probes(root: Entity<'_>, config: &mut Config) -> Result<String> 
                 continue;
             }
             let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
-            let probe = format!("S2RConstant_{}", &hash[..16]);
+            let probe = format!("RSConstant_{}", &hash[..16]);
             source.push_str(&format!(
                 "\ninline constexpr auto {probe} = ({name});\nusing {probe}_type = decltype({name});\n"
             ));
@@ -511,7 +511,7 @@ pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
         if let Some(namespace) = &namespace {
             writeln!(source, "namespace {namespace} {{")?;
         }
-        writeln!(source, "struct S2RInspect_{alias} {{")?;
+        writeln!(source, "struct RSInspect_{alias} {{")?;
         let parameters = template
             .get_children()
             .into_iter()
@@ -546,7 +546,7 @@ pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
                 EntityKind::BaseSpecifier => {
                     writeln!(
                         source,
-                        "using S2RBase{i} = {};",
+                        "using RSBase{i} = {};",
                         member.get_type().ok_or("template base has no type")?.get_display_name()
                     )?;
                 }
@@ -565,8 +565,8 @@ pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
                         args.push(format!("Arg{i}_{j}"));
                     }
                     let head = match member.get_kind() {
-                        EntityKind::Constructor => format!("S2RInspect_{alias}"),
-                        EntityKind::Destructor => format!("~S2RInspect_{alias}"),
+                        EntityKind::Constructor => format!("RSInspect_{alias}"),
+                        EntityKind::Destructor => format!("~RSInspect_{alias}"),
                         _ => format!("Result{i} {}", member.get_name().ok_or("unnamed method")?),
                     };
                     let ref_qualifier = match member.get_type().and_then(|t| t.get_ref_qualifier()) {
@@ -605,14 +605,14 @@ pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
         }
         source.push_str("};\n");
         if let Some(namespace) = &namespace {
-            writeln!(source, "}}\nusing S2RInspect_{alias} = {namespace}::S2RInspect_{alias};")?;
+            writeln!(source, "}}\nusing RSInspect_{alias} = {namespace}::RSInspect_{alias};")?;
         }
     }
     Ok(source)
 }
 
 fn destructor_probe(name: &str) -> String {
-    format!("S2RNeedsDestructor_{:x}", Sha256::digest(name.as_bytes()))
+    format!("RSNeedsDestructor_{:x}", Sha256::digest(name.as_bytes()))
 }
 
 fn qualify_injected_name(value: &str, name: &str, specialization: &str) -> String {
@@ -646,7 +646,7 @@ pub fn template_bases(root: Entity<'_>, config: &Config) -> BTreeMap<String, Str
             continue;
         };
         for child in entity.get_children() {
-            if !child.get_name().is_some_and(|s| s.starts_with("S2RBase")) {
+            if !child.get_name().is_some_and(|s| s.starts_with("RSBase")) {
                 continue;
             }
             if let Some(ty) = child.get_typedef_underlying_type() {
@@ -663,7 +663,7 @@ pub fn template_bases(root: Entity<'_>, config: &Config) -> BTreeMap<String, Str
 }
 
 fn probe<'tu>(declarations: &BTreeMap<String, Entity<'tu>>, alias: &str) -> Option<Entity<'tu>> {
-    let entity = *declarations.get(&format!("S2RInspect_{alias}"))?;
+    let entity = *declarations.get(&format!("RSInspect_{alias}"))?;
     Some(
         entity
             .get_typedef_underlying_type()
@@ -1111,7 +1111,7 @@ impl Model {
                 }
                 EntityKind::FieldDecl | EntityKind::VarDecl => self.field(child, Some(ty), config),
                 EntityKind::BaseSpecifier | EntityKind::TypeAliasDecl
-                    if child.get_kind() == EntityKind::BaseSpecifier || child.get_name().is_some_and(|n| n.starts_with("S2RBase")) =>
+                    if child.get_kind() == EntityKind::BaseSpecifier || child.get_name().is_some_and(|n| n.starts_with("RSBase")) =>
                 {
                     let base = child
                         .get_typedef_underlying_type()

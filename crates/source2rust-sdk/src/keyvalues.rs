@@ -50,7 +50,7 @@
 
 use std::ffi::c_void;
 
-use source2rust_abi::S2RColor;
+use source2rust_abi::RSColor;
 use source2rust_host::{expect_api, keyvalues as host};
 
 use crate::schema::Color;
@@ -175,7 +175,7 @@ macro_rules! node_methods {
             let value = expect_api(
                 self.0.get_color(
                     key,
-                    S2RColor {
+                    RSColor {
                         r: default.r,
                         g: default.g,
                         b: default.b,
@@ -198,7 +198,7 @@ macro_rules! node_methods {
             expect_api(
                 self.0.set_color(
                     key,
-                    S2RColor {
+                    RSColor {
                         r: value.r,
                         g: value.g,
                         b: value.b,

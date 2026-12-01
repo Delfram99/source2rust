@@ -9,7 +9,7 @@ use std::marker::PhantomData;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::rc::Rc;
 
-use source2rust_abi::{LOG_ERROR, NATIVE_MAX_ARGUMENTS, S2RNativeCall, S2RNativeType, S2RNativeValue};
+use source2rust_abi::{LOG_ERROR, NATIVE_MAX_ARGUMENTS, RSNativeCall, RSNativeType, RSNativeValue};
 
 use crate::{ApiError, host};
 
@@ -167,7 +167,7 @@ impl<A: NativeArguments, R: NativeValue> NativeFunction<A, R> {
     unsafe fn call(&self, arguments: A, bypass: bool) -> Result<R, ApiError> {
         let invoke = host::native_function_api()?.invoke.ok_or(ApiError::FunctionNotAvailable)?;
         let values = arguments.encode();
-        let mut result = S2RNativeValue::default();
+        let mut result = RSNativeValue::default();
         if unsafe { invoke(self.handle.0, values.as_ptr(), &mut result, bypass) } {
             Ok(R::decode(result))
         } else {
@@ -205,7 +205,7 @@ impl Drop for NativeHook {
 
 /// A borrowed invocation; it cannot escape the callback or be sent to another thread.
 pub struct HookContext<'a, A, R> {
-    frame: &'a mut S2RNativeCall,
+    frame: &'a mut RSNativeCall,
     _types: PhantomData<(A, R, Rc<()>)>,
 }
 
@@ -265,21 +265,21 @@ pub fn find_vtable(module: &str, name: &str) -> Result<*mut c_void, ApiError> {
 /// Supported scalar C ABI value; sealed to prevent incorrect layouts.
 pub trait NativeValue: sealed::Value + Copy + 'static {
     /// Native ABI type.
-    const TYPE: S2RNativeType;
+    const TYPE: RSNativeType;
     #[doc(hidden)]
-    fn encode(self) -> S2RNativeValue;
+    fn encode(self) -> RSNativeValue;
     #[doc(hidden)]
-    fn decode(value: S2RNativeValue) -> Self;
+    fn decode(value: RSNativeValue) -> Self;
 }
 
 /// A tuple of zero to sixteen scalar parameters. Include `this` first for methods.
 pub trait NativeArguments: sealed::Arguments + Copy + 'static {
     /// Parameter types in declaration order.
-    const TYPES: &'static [S2RNativeType];
+    const TYPES: &'static [RSNativeType];
     #[doc(hidden)]
-    fn encode(self) -> [S2RNativeValue; NATIVE_MAX_ARGUMENTS];
+    fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS];
     #[doc(hidden)]
-    fn decode(values: &[S2RNativeValue]) -> Self;
+    fn decode(values: &[RSNativeValue]) -> Self;
 }
 
 mod sealed {
@@ -302,9 +302,9 @@ macro_rules! integer {
     ($($ty:ty => $kind:ident),* $(,)?) => {$(
         impl sealed::Value for $ty {}
         impl NativeValue for $ty {
-            const TYPE: S2RNativeType = S2RNativeType::$kind;
-            fn encode(self) -> S2RNativeValue { S2RNativeValue { bits: self as u64 } }
-            fn decode(value: S2RNativeValue) -> Self { value.bits as Self }
+            const TYPE: RSNativeType = RSNativeType::$kind;
+            fn encode(self) -> RSNativeValue { RSNativeValue { bits: self as u64 } }
+            fn decode(value: RSNativeValue) -> Self { value.bits as Self }
         }
     )*};
 }
@@ -314,37 +314,37 @@ integer!(i8 => Int8, u8 => UInt8, i16 => Int16, u16 => UInt16, i32 => Int32, u32
 
 impl sealed::Value for bool {}
 impl NativeValue for bool {
-    const TYPE: S2RNativeType = S2RNativeType::Bool;
-    fn encode(self) -> S2RNativeValue {
-        S2RNativeValue { bits: u64::from(self) }
+    const TYPE: RSNativeType = RSNativeType::Bool;
+    fn encode(self) -> RSNativeValue {
+        RSNativeValue { bits: u64::from(self) }
     }
 
-    fn decode(value: S2RNativeValue) -> Self {
+    fn decode(value: RSNativeValue) -> Self {
         value.bits as u8 != 0
     }
 }
 
 impl sealed::Value for () {}
 impl NativeValue for () {
-    const TYPE: S2RNativeType = S2RNativeType::Void;
-    fn encode(self) -> S2RNativeValue {
-        S2RNativeValue::default()
+    const TYPE: RSNativeType = RSNativeType::Void;
+    fn encode(self) -> RSNativeValue {
+        RSNativeValue::default()
     }
 
-    fn decode(_: S2RNativeValue) -> Self {}
+    fn decode(_: RSNativeValue) -> Self {}
 }
 
 macro_rules! float {
     ($ty:ty, $bits:ty, $kind:ident) => {
         impl sealed::Value for $ty {}
         impl NativeValue for $ty {
-            const TYPE: S2RNativeType = S2RNativeType::$kind;
-            fn encode(self) -> S2RNativeValue {
-                S2RNativeValue {
+            const TYPE: RSNativeType = RSNativeType::$kind;
+            fn encode(self) -> RSNativeValue {
+                RSNativeValue {
                     bits: self.to_bits() as u64,
                 }
             }
-            fn decode(value: S2RNativeValue) -> Self {
+            fn decode(value: RSNativeValue) -> Self {
                 Self::from_bits(value.bits as $bits)
             }
         }
@@ -357,9 +357,9 @@ macro_rules! pointer {
     ($qualifier:ident) => {
         impl<T: 'static> sealed::Value for *$qualifier T {}
         impl<T: 'static> NativeValue for *$qualifier T {
-            const TYPE: S2RNativeType = S2RNativeType::Pointer;
-            fn encode(self) -> S2RNativeValue { S2RNativeValue { bits: self as u64 } }
-            fn decode(value: S2RNativeValue) -> Self { value.bits as Self }
+            const TYPE: RSNativeType = RSNativeType::Pointer;
+            fn encode(self) -> RSNativeValue { RSNativeValue { bits: self as u64 } }
+            fn decode(value: RSNativeValue) -> Self { value.bits as Self }
         }
     };
 }
@@ -369,25 +369,25 @@ pointer!(mut);
 
 impl sealed::Arguments for () {}
 impl NativeArguments for () {
-    const TYPES: &'static [S2RNativeType] = &[];
-    fn encode(self) -> [S2RNativeValue; NATIVE_MAX_ARGUMENTS] {
-        [S2RNativeValue::default(); NATIVE_MAX_ARGUMENTS]
+    const TYPES: &'static [RSNativeType] = &[];
+    fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS] {
+        [RSNativeValue::default(); NATIVE_MAX_ARGUMENTS]
     }
 
-    fn decode(_: &[S2RNativeValue]) -> Self {}
+    fn decode(_: &[RSNativeValue]) -> Self {}
 }
 
 macro_rules! arguments {
     ($($ty:ident:$index:tt),+) => {
         impl<$($ty: NativeValue),+> sealed::Arguments for ($($ty,)+) {}
         impl<$($ty: NativeValue),+> NativeArguments for ($($ty,)+) {
-            const TYPES: &'static [S2RNativeType] = &[$($ty::TYPE,)+];
-            fn encode(self) -> [S2RNativeValue; NATIVE_MAX_ARGUMENTS] {
-                let mut values = [S2RNativeValue::default(); NATIVE_MAX_ARGUMENTS];
+            const TYPES: &'static [RSNativeType] = &[$($ty::TYPE,)+];
+            fn encode(self) -> [RSNativeValue; NATIVE_MAX_ARGUMENTS] {
+                let mut values = [RSNativeValue::default(); NATIVE_MAX_ARGUMENTS];
                 $(values[$index] = self.$index.encode();)+
                 values
             }
-            fn decode(values: &[S2RNativeValue]) -> Self { ($($ty::decode(values[$index]),)+) }
+            fn decode(values: &[RSNativeValue]) -> Self { ($($ty::decode(values[$index]),)+) }
         }
     };
 }
@@ -409,7 +409,7 @@ arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13);
 arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13,O:14);
 arguments!(A:0,B:1,C:2,D:3,E:4,F:5,G:6,H:7,I:8,J:9,K:10,L:11,M:12,N:13,O:14,P:15);
 
-unsafe extern "C" fn dispatch<A, R, F>(data: *mut c_void, frame: *mut S2RNativeCall) -> i32
+unsafe extern "C" fn dispatch<A, R, F>(data: *mut c_void, frame: *mut RSNativeCall) -> i32
 where
     A: NativeArguments,
     R: NativeValue,

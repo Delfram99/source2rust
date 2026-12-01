@@ -1,4 +1,4 @@
-use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RDamageParams, S2RSchemaObject};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, RSDamageParams, RSSchemaObject};
 use std::{ffi::c_void, ptr::NonNull};
 
 use crate::{ApiError, host, schema::SchemaObject};
@@ -161,7 +161,7 @@ pub fn take_damage(
     inflictor: Option<&SchemaObject>,
     attacker: Option<&SchemaObject>,
     ability: Option<&SchemaObject>,
-    params: &S2RDamageParams,
+    params: &RSDamageParams,
 ) -> Result<(), ApiError> {
     let function = host::entity_api()?.take_damage.ok_or(ApiError::FunctionNotAvailable)?;
     object.with_object(|object| {
@@ -367,7 +367,7 @@ fn optional_handle(handle: i32) -> Option<i32> {
 
 fn with_optional_object<T>(
     object: Option<&SchemaObject>,
-    callback: impl FnOnce(*const S2RSchemaObject) -> Result<T, ApiError>,
+    callback: impl FnOnce(*const RSSchemaObject) -> Result<T, ApiError>,
 ) -> Result<T, ApiError> {
     match object {
         Some(object) => object.with_object(|object| callback(object)),

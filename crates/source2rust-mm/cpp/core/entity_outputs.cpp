@@ -8,10 +8,10 @@ namespace source2rust
 {
 EntityOutputManager g_EntityOutputs;
 
-bool EntityOutputManager::Hook(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback)
+bool EntityOutputManager::Hook(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!classname || !*classname || !output || !*output || !s2r_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
+    const auto owner = rs_plugin_get_active();
+    if (!classname || !*classname || !output || !*output || !rs_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
         return false;
 
     auto& group = m_Hooks[classname][output];
@@ -27,7 +27,7 @@ bool EntityOutputManager::Hook(const char* classname, const char* output, int32_
     return true;
 }
 
-bool EntityOutputManager::Unhook(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback)
+bool EntityOutputManager::Unhook(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback)
 {
     if (!classname || !output)
         return false;
@@ -39,7 +39,7 @@ bool EntityOutputManager::Unhook(const char* classname, const char* output, int3
         return false;
 
     auto subscriptions = std::make_shared<Subscriptions>(*outputIt->second->subscriptions);
-    if (!std::erase(*subscriptions, Subscription{s2r_plugin_get_active(), mode, callback}))
+    if (!std::erase(*subscriptions, Subscription{rs_plugin_get_active(), mode, callback}))
         return false;
     outputIt->second->subscriptions = std::move(subscriptions);
     if (outputIt->second->subscriptions->empty())
@@ -81,7 +81,7 @@ void EntityOutputManager::Clear()
 
 // Adapted from CounterStrikeSharp's DetourFireOutputInternal.
 // GPL-3.0-or-later; see THIRD_PARTY_NOTICES.md.
-int32_t EntityOutputManager::Dispatch(const S2REntityOutput& output, int32_t mode)
+int32_t EntityOutputManager::Dispatch(const RSEntityOutput& output, int32_t mode)
 {
     struct Match
     {

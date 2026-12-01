@@ -8,19 +8,19 @@
 
 namespace source2rust
 {
-bool HookEntityOutput(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback)
+bool HookEntityOutput(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback)
 {
     return g_EntityOutputs.Hook(classname, output, mode, callback);
 }
 
-bool UnhookEntityOutput(const char* classname, const char* output, int32_t mode, S2REntityOutputCallback callback)
+bool UnhookEntityOutput(const char* classname, const char* output, int32_t mode, RSEntityOutputCallback callback)
 {
     return g_EntityOutputs.Unhook(classname, output, mode, callback);
 }
 
 void ClearPluginEntityOutputs(uintptr_t owner)
 {
-    const auto active = s2r_plugin_get_active();
+    const auto active = rs_plugin_get_active();
     if (!active || active == owner)
         g_EntityOutputs.ClearPlugin(owner);
 }
@@ -54,20 +54,20 @@ bool Write(CVariant& value, fieldtype_t type, const uint8_t* input, uint32_t siz
 }
 }  // namespace
 
-bool VariantRead(const void* pointer, S2RSchemaValueType kind, uint8_t* output, uint32_t size)
+bool VariantRead(const void* pointer, RSSchemaValueType kind, uint8_t* output, uint32_t size)
 {
     if (!pointer || !output)
         return false;
     const auto& value = *static_cast<const CVariant*>(pointer);
     switch (kind)
     {
-        case S2RSchemaValueType::Int32:
+        case RSSchemaValueType::Int32:
             return Read<int32_t>(value, FIELD_INT32, output, size);
-        case S2RSchemaValueType::UInt32:
+        case RSSchemaValueType::UInt32:
             return Read<uint32_t>(value, FIELD_UINT32, output, size);
-        case S2RSchemaValueType::Float32:
+        case RSSchemaValueType::Float32:
             return Read<float>(value, FIELD_FLOAT32, output, size);
-        case S2RSchemaValueType::Bool:
+        case RSSchemaValueType::Bool:
             if (value.GetType() != FIELD_BOOLEAN || size != 1)
                 return false;
             *output = static_cast<bool>(value) ? 1 : 0;
@@ -77,20 +77,20 @@ bool VariantRead(const void* pointer, S2RSchemaValueType kind, uint8_t* output, 
     }
 }
 
-bool VariantWrite(void* pointer, S2RSchemaValueType kind, const uint8_t* input, uint32_t size)
+bool VariantWrite(void* pointer, RSSchemaValueType kind, const uint8_t* input, uint32_t size)
 {
     if (!pointer || !input)
         return false;
     auto& value = *static_cast<CVariant*>(pointer);
     switch (kind)
     {
-        case S2RSchemaValueType::Int32:
+        case RSSchemaValueType::Int32:
             return Write<int32_t>(value, FIELD_INT32, input, size);
-        case S2RSchemaValueType::UInt32:
+        case RSSchemaValueType::UInt32:
             return Write<uint32_t>(value, FIELD_UINT32, input, size);
-        case S2RSchemaValueType::Float32:
+        case RSSchemaValueType::Float32:
             return Write<float>(value, FIELD_FLOAT32, input, size);
-        case S2RSchemaValueType::Bool:
+        case RSSchemaValueType::Bool:
             if (value.GetType() != FIELD_BOOLEAN || size != 1)
                 return false;
             value = *input != 0;

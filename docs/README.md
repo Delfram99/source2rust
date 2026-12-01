@@ -33,7 +33,7 @@ JavaScript is disabled. There is no separate landing page.
 - Use `Accordions`/`Accordion` for optional reference details and troubleshooting.
   Keep essential instructions visible outside collapsed sections.
 - Use `Tabs`/`Tab` for platform differences. All OS tabs use
-  `items={['Windows', 'Linux']}`, `groupId="s2r-server-platform"`, `persist`,
+  `items={['Windows', 'Linux']}`, `groupId="rs-server-platform"`, `persist`,
   and explicit `value="Windows"` / `value="Linux"` panels so the selection is shared.
   Keep common instructions outside the tabs.
 - Use `Files`/`Folder`/`File` for directory layouts, opening the relevant folders
@@ -70,7 +70,7 @@ then copies the generated reference to `public/rustdoc/`. It uses
 `../target/docs-api/` for Cargo artifacts and requires no C++ SDK submodules.
 Both generated directories are ignored by Git.
 
-Rustdoc uses the site's `public/s2r-favicon.png` through its HTML header option,
+Rustdoc uses the site's `public/rs-favicon.png` through its HTML header option,
 including nested API pages. The favicon URL respects `NEXT_PUBLIC_BASE_PATH`;
 changing the deployment prefix requires rebuilding both guides and API docs.
 

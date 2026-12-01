@@ -136,8 +136,9 @@ JSONC supports comments; use double-quoted property names and no trailing commas
 <Accordion title="Chat command prefixes">
 
 `public_chat_trigger` defines visible command prefixes; `silent_chat_trigger`
-defines prefixes hidden from chat. With the defaults, a registered `my_ping`
-command can be called as `!my_ping` or `/my_ping`.
+defines prefixes hidden from chat. With the defaults, `!ping` and `/ping` look
+for the registered command `rs_ping` first, then `ping`. A command such as
+`my_ping` can also be called by its full name with `!my_ping` or `/my_ping`.
 
 Set an array to `[]` to disable that trigger. Prefixes only invoke commands
 registered by plugins.
@@ -183,7 +184,7 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 Copy a compatible plugin into
 `game/csgo/addons/source2rust/plugins/`:
 
-<Tabs items={['Windows', 'Linux']} groupId="s2r-server-platform" persist>
+<Tabs items={['Windows', 'Linux']} groupId="rs-server-platform" persist>
 <Tab value="Windows">
 
 Use the plugin's **Windows x64 `.dll`** library, for example `my_plugin.dll`.
@@ -198,7 +199,7 @@ Use the plugin's **Linux x64 `.so`** library, for example `libmy_plugin.so`.
 
 Install its accompanying configs, translations and gamedata in the locations
 above. Plugins load automatically on server startup. On a running server, finish
-copying the file and load it with `s2r plugins load <name-or-file>`.
+copying the file and load it with `rs plugins load <name-or-file>`.
 
 The startup log reports how many plugins were found and loaded.
 `Loaded 0/0 plugin(s).` is normal for an empty plugin directory. For a failed
@@ -209,10 +210,10 @@ plugin, read the error above that count.
 Use these commands in the **server console or RCON**:
 
 ```text
-s2r plugins list
-s2r plugins load my_plugin
-s2r plugins unload 2
-s2r plugins reload "My Plugin"
+rs plugins list
+rs plugins load my_plugin
+rs plugins unload 2
+rs plugins reload "My Plugin"
 ```
 
 `list` shows ID, name, version, author and state, with descriptions below each row

@@ -15762,7 +15762,7 @@ pub mod client_vector {
         }
     }
 
-    /// `CUtlVector<CServerSideClientBase *>::S2RInspect_ClientVector void (Arg7_0)`
+    /// `CUtlVector<CServerSideClientBase *>::RSInspect_ClientVector void (Arg7_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17174,7 +17174,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (Arg11_0, Arg11_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (Arg11_0, Arg11_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17197,7 +17197,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (Arg12_0, Arg12_1, Arg12_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (Arg12_0, Arg12_1, Arg12_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17221,7 +17221,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::~S2RInspect_ClientVectorBase void ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::~RSInspect_ClientVectorBase void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99315,7 +99315,7 @@ pub mod int_vector {
         }
     }
 
-    /// `CUtlVector<int>::S2RInspect_IntVector void (Arg7_0)`
+    /// `CUtlVector<int>::RSInspect_IntVector void (Arg7_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100663,7 +100663,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (Arg12_0, Arg12_1, Arg12_2)`
+    /// `CUtlVectorBase<int>::RSInspect_IntVectorBase void (Arg12_0, Arg12_1, Arg12_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100687,7 +100687,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (Arg11_0, Arg11_1)`
+    /// `CUtlVectorBase<int>::RSInspect_IntVectorBase void (Arg11_0, Arg11_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100710,7 +100710,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::~S2RInspect_IntVectorBase void ()`
+    /// `CUtlVectorBase<int>::~RSInspect_IntVectorBase void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168370,7 +168370,7 @@ pub mod schema_atomic_collection_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168392,7 +168392,7 @@ pub mod schema_atomic_collection_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168508,7 +168508,7 @@ pub mod schema_atomic_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168530,7 +168530,7 @@ pub mod schema_atomic_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168641,7 +168641,7 @@ pub mod schema_atomic_i_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168663,7 +168663,7 @@ pub mod schema_atomic_i_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168774,7 +168774,7 @@ pub mod schema_atomic_t_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168796,7 +168796,7 @@ pub mod schema_atomic_t_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168907,7 +168907,7 @@ pub mod schema_atomic_tt_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168929,7 +168929,7 @@ pub mod schema_atomic_tt_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169350,7 +169350,7 @@ pub mod schema_bitfield_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169372,7 +169372,7 @@ pub mod schema_bitfield_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169483,7 +169483,7 @@ pub mod schema_builtin_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169505,7 +169505,7 @@ pub mod schema_builtin_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169834,7 +169834,7 @@ pub mod schema_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169856,7 +169856,7 @@ pub mod schema_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170874,7 +170874,7 @@ pub mod schema_declared_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170896,7 +170896,7 @@ pub mod schema_declared_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171010,7 +171010,7 @@ pub mod schema_declared_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171032,7 +171032,7 @@ pub mod schema_declared_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171143,7 +171143,7 @@ pub mod schema_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171165,7 +171165,7 @@ pub mod schema_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172037,7 +172037,7 @@ pub mod schema_fixed_array_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172055,7 +172055,7 @@ pub mod schema_fixed_array_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172259,7 +172259,7 @@ pub mod schema_pointer_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void (Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void (Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172281,7 +172281,7 @@ pub mod schema_pointer_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original

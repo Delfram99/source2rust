@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <mutex>
 
-struct S2RTypedHookApi;
+struct RSTypedHookApi;
 
 namespace source2rust
 {
@@ -26,7 +26,7 @@ public:
 
 namespace source2rust::typed_hooks
 {
-void Initialize(S2RTypedHookApi& api);
+void Initialize(RSTypedHookApi& api);
 void Collect();
 bool Dispatching();
 void Shutdown();

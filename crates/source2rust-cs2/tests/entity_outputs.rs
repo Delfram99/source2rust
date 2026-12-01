@@ -6,17 +6,17 @@ use source2rust_abi::*;
 use source2rust_cs2::prelude::*;
 
 thread_local! {
-    static HOOKS: RefCell<Vec<(String, String, i32, S2REntityOutputCallback)>> = const { RefCell::new(Vec::new()) };
+    static HOOKS: RefCell<Vec<(String, String, i32, RSEntityOutputCallback)>> = const { RefCell::new(Vec::new()) };
 }
 
-unsafe extern "C" fn hook(class: *const c_char, name: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool {
+unsafe extern "C" fn hook(class: *const c_char, name: *const c_char, mode: i32, callback: RSEntityOutputCallback) -> bool {
     let class = unsafe { CStr::from_ptr(class) }.to_str().unwrap().to_owned();
     let name = unsafe { CStr::from_ptr(name) }.to_str().unwrap().to_owned();
     HOOKS.with_borrow_mut(|hooks| hooks.push((class, name, mode, callback)));
     true
 }
 
-unsafe extern "C" fn unhook(class: *const c_char, name: *const c_char, mode: i32, callback: S2REntityOutputCallback) -> bool {
+unsafe extern "C" fn unhook(class: *const c_char, name: *const c_char, mode: i32, callback: RSEntityOutputCallback) -> bool {
     let class = unsafe { CStr::from_ptr(class) }.to_str().unwrap();
     let name = unsafe { CStr::from_ptr(name) }.to_str().unwrap();
     HOOKS.with_borrow_mut(|hooks| {
@@ -26,16 +26,16 @@ unsafe extern "C" fn unhook(class: *const c_char, name: *const c_char, mode: i32
     })
 }
 
-unsafe extern "C" fn read(value: *const c_void, kind: S2RSchemaValueType, bytes: *mut u8, size: u32) -> bool {
-    if kind != S2RSchemaValueType::Int32 || size != 4 {
+unsafe extern "C" fn read(value: *const c_void, kind: RSSchemaValueType, bytes: *mut u8, size: u32) -> bool {
+    if kind != RSSchemaValueType::Int32 || size != 4 {
         return false;
     }
     unsafe { bytes.copy_from_nonoverlapping(value.cast(), 4) };
     true
 }
 
-unsafe extern "C" fn write(value: *mut c_void, kind: S2RSchemaValueType, bytes: *const u8, size: u32) -> bool {
-    if kind != S2RSchemaValueType::Int32 || size != 4 {
+unsafe extern "C" fn write(value: *mut c_void, kind: RSSchemaValueType, bytes: *const u8, size: u32) -> bool {
+    if kind != RSSchemaValueType::Int32 || size != 4 {
         return false;
     }
     unsafe { value.cast::<u8>().copy_from_nonoverlapping(bytes, 4) };
@@ -60,22 +60,22 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         }};
     }
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => empty!(S2RPlayerApi),
-        b"S2RListenerApi" => {
-            static API: S2RListenerApi = S2RListenerApi {
+        b"RSPlayerApi" => empty!(RSPlayerApi),
+        b"RSListenerApi" => {
+            static API: RSListenerApi = RSListenerApi {
                 unregister_listener: None,
                 register_listener_with_priority: None,
             };
             (&raw const API).cast()
         }
-        b"S2RSchemaApi" => empty!(S2RSchemaApi),
-        b"S2REventApi" => empty!(S2REventApi),
-        b"S2RCommandApi" => empty!(S2RCommandApi),
-        b"S2RConsoleApi" => empty!(S2RConsoleApi),
-        b"S2RTimerApi" => empty!(S2RTimerApi),
-        b"S2RConVarApi" => empty!(S2RConVarApi),
-        b"S2REntityApi" => {
-            static API: LazyLock<S2REntityApi> = LazyLock::new(|| S2REntityApi {
+        b"RSSchemaApi" => empty!(RSSchemaApi),
+        b"RSEventApi" => empty!(RSEventApi),
+        b"RSCommandApi" => empty!(RSCommandApi),
+        b"RSConsoleApi" => empty!(RSConsoleApi),
+        b"RSTimerApi" => empty!(RSTimerApi),
+        b"RSConVarApi" => empty!(RSConVarApi),
+        b"RSEntityApi" => {
+            static API: LazyLock<RSEntityApi> = LazyLock::new(|| RSEntityApi {
                 hook_entity_output: Some(hook),
                 unhook_entity_output: Some(unhook),
                 variant_read: Some(read),
@@ -85,26 +85,26 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             });
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTransmitApi" => empty!(S2RTransmitApi),
-        b"S2RUserMessageApi" => empty!(S2RUserMessageApi),
-        b"S2REngineApi" => empty!(S2REngineApi),
-        b"S2RKeyValuesApi" => empty!(S2RKeyValuesApi),
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTransmitApi" => empty!(RSTransmitApi),
+        b"RSUserMessageApi" => empty!(RSUserMessageApi),
+        b"RSEngineApi" => empty!(RSEngineApi),
+        b"RSKeyValuesApi" => empty!(RSKeyValuesApi),
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => empty!(S2RCustomHudApi),
+        b"RSCustomHudApi" => empty!(RSCustomHudApi),
         _ => std::ptr::null(),
     }
 }
@@ -112,7 +112,7 @@ unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[test]
 fn variant_strings_preserve_unicode_and_replace_invalid_utf8() {
-    let api = S2RHostApi {
+    let api = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
@@ -124,7 +124,7 @@ fn variant_strings_preserve_unicode_and_replace_invalid_utf8() {
             if invalid {
                 bytes.extend_from_slice(&[0xf0, 0x90, 0x80]);
             }
-            let output = S2REntityOutput {
+            let output = RSEntityOutput {
                 output: std::ptr::null_mut(),
                 class_name: c"info_target".as_ptr(),
                 name: c"OnUser1".as_ptr(),
@@ -177,7 +177,7 @@ fn post(
 
 #[test]
 fn macros_register_correct_filters_and_pass_borrowed_variant() {
-    let api = S2RHostApi {
+    let api = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
@@ -191,7 +191,7 @@ fn macros_register_correct_filters_and_pass_borrowed_variant() {
     assert_eq!((&*pre.0, &*pre.1), ("*", "OnPressed"));
     assert_eq!((&*post_hook.0, &*post_hook.1), ("func_button", "*"));
     let mut value = 0_i32;
-    let output = S2REntityOutput {
+    let output = RSEntityOutput {
         output: std::ptr::null_mut(),
         class_name: c"func_button".as_ptr(),
         name: c"OnPressed".as_ptr(),

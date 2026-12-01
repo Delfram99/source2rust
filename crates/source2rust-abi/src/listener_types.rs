@@ -5,7 +5,7 @@ use core::ffi::{c_char, c_void};
 ///
 /// Entity references are full handles, not client slots. Vector components use engine XYZ order.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct S2RDamageInfo {
+pub struct RSDamageInfo {
     /// Full handle of the immediate source, such as a projectile.
     pub inflictor: i32,
     /// Full handle of the entity credited with the damage; for players this is the pawn.
@@ -39,7 +39,7 @@ pub struct S2RDamageInfo {
 #[repr(C)]
 /// Read-only result copied from the engine after damage processing.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct S2RDamageResult {
+pub struct RSDamageResult {
     /// Health lost in this damage result.
     pub health_lost: i32,
     /// Health before the reported damage.
@@ -62,7 +62,7 @@ pub struct S2RDamageResult {
 /// This is not a copy of the full subtick/input-history protobuf. History indices
 /// refer to engine-owned data that is not exposed by this structure.
 #[derive(Clone, Copy, Debug, Default)]
-pub struct S2RUserCmd {
+pub struct RSUserCmd {
     /// Command sequence number.
     pub command_number: i32,
     /// Client tick associated with this command.
@@ -104,12 +104,12 @@ pub struct S2RUserCmd {
 }
 
 #[repr(C)]
-pub struct S2RTransmitInfo {
+pub struct RSTransmitInfo {
     pub info_handle: u64,
 }
 
 #[repr(C)]
-pub struct S2RResourceManifest {
+pub struct RSResourceManifest {
     pub context: *mut c_void,
     pub add_resource: unsafe extern "C" fn(context: *mut c_void, resource: *const c_char),
 }

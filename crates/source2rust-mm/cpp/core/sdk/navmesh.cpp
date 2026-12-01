@@ -100,7 +100,7 @@ void Invalidate()
     ++g_Generation;
 }
 
-const void* Resolve(const S2RNavArea* handle)
+const void* Resolve(const RSNavArea* handle)
 {
     if (!handle || handle->generation != g_Generation)
         return nullptr;
@@ -111,7 +111,7 @@ const void* Resolve(const S2RNavArea* handle)
     return area && area->id == handle->id ? area : nullptr;
 }
 
-bool GetAll(S2RNavArea* areas, uint32_t capacity, uint32_t* count) noexcept
+bool GetAll(RSNavArea* areas, uint32_t capacity, uint32_t* count) noexcept
 {
     if (!count)
         return false;
@@ -129,7 +129,7 @@ bool GetAll(S2RNavArea* areas, uint32_t capacity, uint32_t* count) noexcept
     return true;
 }
 
-bool GetClosest(const float* position, float maximumDistance, S2RNavArea* result, float* distance) noexcept
+bool GetClosest(const float* position, float maximumDistance, RSNavArea* result, float* distance) noexcept
 {
     if (!position || !result || !distance || !std::isfinite(position[0]) || !std::isfinite(position[1]) || !std::isfinite(position[2]))
         return false;
@@ -160,7 +160,7 @@ bool GetClosest(const float* position, float maximumDistance, S2RNavArea* result
     return true;
 }
 
-bool GetData(const S2RNavArea* handle, S2RNavAreaData* result) noexcept
+bool GetData(const RSNavArea* handle, RSNavAreaData* result) noexcept
 {
     auto* area = static_cast<const Area*>(Resolve(handle));
     if (!area || !result)

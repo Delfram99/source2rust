@@ -60,7 +60,7 @@
 //! All cache operations require the game thread; host failures panic in SDK wrappers.
 
 use crate::players::{Client, Player};
-pub use source2rust_abi::S2RAdminCachePart as AdminCachePart;
+pub use source2rust_abi::RSAdminCachePart as AdminCachePart;
 use source2rust_host::{admin as host, expect_api};
 
 bitflags::bitflags! {

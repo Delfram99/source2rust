@@ -189,8 +189,8 @@ fn package_external_bindings() {
     assert_eq!(
         manifest["interfaces"],
         serde_json::json!([
-            "S2R.Bindings.cs2.test-server-config.Api001",
-            "S2R.Bindings.cs2.test-server-config.Diagnostics001"
+            "RS.Bindings.cs2.test-server-config.Api001",
+            "RS.Bindings.cs2.test-server-config.Diagnostics001"
         ])
     );
     fs::create_dir(project.join("tests")).unwrap();

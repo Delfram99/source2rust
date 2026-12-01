@@ -27,8 +27,8 @@ public:
     uint64_t CreateById(int32_t messageId);
     bool Destroy(uint64_t handle);
     bool Send(uint64_t handle);
-    bool Hook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback);
-    bool Unhook(int32_t messageId, int32_t mode, bool incoming, S2RUserMessageCallback callback);
+    bool Hook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback);
+    bool Unhook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback);
     void ClearPlugin(uintptr_t owner);
     void ConnectClient(int slot);
     void DisconnectClient(int slot);
@@ -71,7 +71,7 @@ private:
     {
         uintptr_t owner;
         int32_t mode;
-        S2RUserMessageCallback callback;
+        RSUserMessageCallback callback;
         bool operator==(const Subscription&) const = default;
     };
 

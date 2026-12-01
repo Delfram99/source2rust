@@ -4,7 +4,7 @@
 
 namespace source2rust
 {
-const S2RNativeConVarApi* NativeConVarApi() noexcept;
+const RSNativeConVarApi* NativeConVarApi() noexcept;
 uint64_t CreateConVarBool(const char* name, const char* description, bool value, uint64_t flags);
 uint64_t CreateConVarI32(const char* name, const char* description, int32_t value, uint64_t flags, const int32_t* min, const int32_t* max);
 uint64_t CreateConVarF32(const char* name, const char* description, float value, uint64_t flags, const float* min, const float* max);
@@ -26,8 +26,8 @@ bool SetConVarString(uint64_t handle, const char* value);
 bool GetConVarFlags(uint64_t handle, uint64_t* flags);
 bool SetConVarFlags(uint64_t handle, uint64_t flags);
 const char* GetClientConVarValue(int32_t slot, const char* name);
-bool QueryClientConVarValue(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release);
-uintptr_t HookConVarChange(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release);
+bool QueryClientConVarValue(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release);
+uintptr_t HookConVarChange(uint64_t handle, RSConVarChangeCallback callback, void* data, RSConVarDrop release);
 bool UnhookConVarChange(uintptr_t id);
 bool ReplicateConVarToClient(int32_t slot, const char* name, const char* value);
 void* ConVarGetValuePtr(uint64_t handle);

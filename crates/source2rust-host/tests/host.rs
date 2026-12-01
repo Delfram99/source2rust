@@ -2,19 +2,19 @@ use std::cell::Cell;
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::{LazyLock, Mutex};
 
-use source2rust_abi::{API_VERSION, S2RHostApi};
+use source2rust_abi::{API_VERSION, RSHostApi};
 
-use source2rust_abi::S2RPlayerApi;
+use source2rust_abi::RSPlayerApi;
 
-use source2rust_abi::S2RListenerApi;
+use source2rust_abi::RSListenerApi;
 
-use source2rust_abi::{S2RSchemaApi, S2RSchemaObject};
+use source2rust_abi::{RSSchemaApi, RSSchemaObject};
 
-use source2rust_abi::S2REventApi;
+use source2rust_abi::RSEventApi;
 
-use source2rust_abi::S2RCommandApi;
+use source2rust_abi::RSCommandApi;
 
-use source2rust_abi::S2RConsoleApi;
+use source2rust_abi::RSConsoleApi;
 use source2rust_host::players::get_controller_handle;
 use source2rust_host::{ApiError, clear_host, init_host, schema::*};
 
@@ -28,18 +28,18 @@ thread_local! {
     static CHANGE: Cell<bool> = const { Cell::new(false) };
     static CALLS: Cell<usize> = const { Cell::new(0) };
     static FAIL: Cell<bool> = const { Cell::new(false) };
-    static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"S2RPlayerApi") };
+    static MISSING_INTERFACE: Cell<&'static CStr> = const { Cell::new(c"RSPlayerApi") };
     static ENGINE_TASK_MODE: Cell<u8> = const { Cell::new(0) };
     static PAWN_HANDLE: Cell<Option<i32>> = const { Cell::new(None) };
     static TELEPORT: Cell<[Option<[f32; 3]>; 3]> = const { Cell::new([None; 3]) };
 }
 
-unsafe extern "C" fn set_pawn(object: *const S2RSchemaObject, pawn: *const S2RSchemaObject) -> bool {
+unsafe extern "C" fn set_pawn(object: *const RSSchemaObject, pawn: *const RSSchemaObject) -> bool {
     PAWN_HANDLE.set(unsafe { pawn.as_ref() }.map(|pawn| pawn.entity_handle));
     unsafe { (*object).entity_handle == i32::MIN + 17 && !FAIL.get() }
 }
 
-unsafe extern "C" fn teleport(object: *const S2RSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool {
+unsafe extern "C" fn teleport(object: *const RSSchemaObject, position: *const f32, angles: *const f32, velocity: *const f32) -> bool {
     TELEPORT.set([position, angles, velocity].map(|value| unsafe { value.cast::<[f32; 3]>().as_ref() }.copied()));
     unsafe { (*object).entity_handle == i32::MIN + 17 && !FAIL.get() }
 }
@@ -48,14 +48,14 @@ unsafe extern "C" fn total_data(slot: i32, flow: i32) -> u64 {
     (1 << 40) + (slot * 2 + flow) as u64
 }
 
-unsafe extern "C" fn switch_weapon(_: *const S2RSchemaObject, _: *const S2RSchemaObject) -> bool {
+unsafe extern "C" fn switch_weapon(_: *const RSSchemaObject, _: *const RSSchemaObject) -> bool {
     false
 }
 
 unsafe extern "C" fn engine_task(
-    call: source2rust_abi::S2REngineTaskFn,
+    call: source2rust_abi::RSEngineTaskFn,
     data: *mut c_void,
-    release: source2rust_abi::S2REngineTaskFn,
+    release: source2rust_abi::RSEngineTaskFn,
 ) -> bool {
     match ENGINE_TASK_MODE.get() {
         0 => false,
@@ -73,7 +73,7 @@ unsafe extern "C" fn engine_task(
     }
 }
 
-unsafe fn check_arguments(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char) {
+unsafe fn check_arguments(object: *const RSSchemaObject, class: *const c_char, field: *const c_char) {
     let object = unsafe { &*object };
     assert_eq!(object.entity_handle, i32::MIN + 17);
     assert_eq!(object.path_length, 0);
@@ -84,7 +84,7 @@ unsafe fn check_arguments(object: *const S2RSchemaObject, class: *const c_char, 
 
 macro_rules! callbacks {
     ($get:ident, $set:ident, $ty:ty, $state:ident) => {
-        unsafe extern "C" fn $get(object: *const S2RSchemaObject, class: *const c_char, field: *const c_char, out: *mut $ty) -> bool {
+        unsafe extern "C" fn $get(object: *const RSSchemaObject, class: *const c_char, field: *const c_char, out: *mut $ty) -> bool {
             unsafe { check_arguments(object, class, field) };
             if FAIL.get() {
                 return false;
@@ -93,7 +93,7 @@ macro_rules! callbacks {
             true
         }
         unsafe extern "C" fn $set(
-            object: *const S2RSchemaObject,
+            object: *const RSSchemaObject,
             class: *const c_char,
             field: *const c_char,
             value: $ty,
@@ -173,7 +173,7 @@ unsafe extern "C" fn is_networked(class: *const c_char, field: *const c_char, ou
     true
 }
 
-static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+static PLAYER: std::sync::LazyLock<RSPlayerApi> = std::sync::LazyLock::new(|| RSPlayerApi {
     get_controller_handle: None,
     change_team: None,
     set_pawn: Some(set_pawn),
@@ -183,12 +183,12 @@ static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S
     ..Default::default()
 });
 
-static LISTENER: S2RListenerApi = S2RListenerApi {
+static LISTENER: RSListenerApi = RSListenerApi {
     unregister_listener: None,
     register_listener_with_priority: None,
 };
 
-static SCHEMA: S2RSchemaApi = S2RSchemaApi {
+static SCHEMA: RSSchemaApi = RSSchemaApi {
     schema_get_int: Some(get_int),
     schema_get_float: Some(get_float),
     schema_get_bool: Some(get_bool),
@@ -213,9 +213,9 @@ static SCHEMA: S2RSchemaApi = S2RSchemaApi {
     schema_is_networked: Some(is_networked),
 };
 
-static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+static EVENT: LazyLock<RSEventApi> = LazyLock::new(RSEventApi::default);
 
-static COMMAND: S2RCommandApi = S2RCommandApi {
+static COMMAND: RSCommandApi = RSCommandApi {
     register_command: None,
     add_command_listener: None,
     remove_command_listener: None,
@@ -225,7 +225,7 @@ static COMMAND: S2RCommandApi = S2RCommandApi {
     remove_command: None,
 };
 
-static CONSOLE: S2RConsoleApi = S2RConsoleApi {
+static CONSOLE: RSConsoleApi = RSConsoleApi {
     print_to_server: None,
     print_to_client: None,
     print_to_all_clients: None,
@@ -235,47 +235,47 @@ static CONSOLE: S2RConsoleApi = S2RConsoleApi {
 };
 
 unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
-    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
-    static TIMER: LazyLock<source2rust_abi::S2RTimerApi> = LazyLock::new(source2rust_abi::S2RTimerApi::default);
+    static CONVAR: LazyLock<source2rust_abi::RSConVarApi> = LazyLock::new(source2rust_abi::RSConVarApi::default);
+    static TIMER: LazyLock<source2rust_abi::RSTimerApi> = LazyLock::new(source2rust_abi::RSTimerApi::default);
     assert_eq!(version, API_VERSION as i32);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
-        b"S2RListenerApi" => (&raw const LISTENER).cast(),
-        b"S2RSchemaApi" => (&raw const SCHEMA).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
-        b"S2RCommandApi" => (&raw const COMMAND).cast(),
-        b"S2RConsoleApi" => (&raw const CONSOLE).cast(),
-        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
-        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
-        b"S2REntityApi" => {
-            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+        b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
+        b"RSListenerApi" => (&raw const LISTENER).cast(),
+        b"RSSchemaApi" => (&raw const SCHEMA).cast(),
+        b"RSEventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"RSCommandApi" => (&raw const COMMAND).cast(),
+        b"RSConsoleApi" => (&raw const CONSOLE).cast(),
+        b"RSTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"RSConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"RSEntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::RSEntityApi> = LazyLock::new(source2rust_abi::RSEntityApi::default);
             std::ptr::from_ref(&*ENTITY).cast()
         }
-        b"S2RTransmitApi" => {
-            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+        b"RSTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::RSTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
-        b"S2RKeyValuesApi" => {
-            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
-            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        b"RSKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::RSKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::RSKeyValuesApi).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> = std::sync::LazyLock::new(|| source2rust_abi::S2RNavMeshApi {
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> = std::sync::LazyLock::new(|| source2rust_abi::RSNavMeshApi {
                 get_all_nav_areas: Some(nav_tests::all),
                 get_closest_nav_area: Some(nav_tests::closest),
                 get_nav_area_data: Some(nav_tests::data),
             });
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> = std::sync::LazyLock::new(|| source2rust_abi::S2RTraceApi {
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> = std::sync::LazyLock::new(|| source2rust_abi::RSTraceApi {
                 trace_shape: Some(trace_tests::line),
                 trace_end_shape: Some(trace_tests::line),
                 trace_hull_shape: Some(trace_tests::hull),
@@ -283,25 +283,25 @@ unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const 
                 check_area_overlapping_entity: Some(trace_tests::overlaps),
                 get_entity_world_space_aabb: Some(trace_tests::bounds),
             });
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSCustomHudApi::default);
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
-        b"S2REngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
-                std::sync::LazyLock::new(|| source2rust_abi::S2REngineApi {
+        b"RSEngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
+                std::sync::LazyLock::new(|| source2rust_abi::RSEngineApi {
                     next_frame: Some(engine_task),
                     next_world_update: Some(engine_task),
                     ..Default::default()
                 });
             std::ptr::from_ref(&*ENGINE).cast()
         }
-        b"S2RUserMessageApi" => {
-            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+        b"RSUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::RSUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
         _ => core::ptr::null(),
@@ -318,8 +318,8 @@ unsafe extern "C" fn missing_interface(name: *const c_char, version: i32) -> *co
 
 unsafe extern "C" fn no_log(_: u32, _: *const c_char) {}
 
-fn host() -> S2RHostApi {
-    S2RHostApi {
+fn host() -> RSHostApi {
+    RSHostApi {
         version: API_VERSION as i32,
         get_interface,
         log: no_log,
@@ -345,7 +345,7 @@ fn optional_host_interfaces_obey_thread_and_host_lifetimes() {
 
 mod native_access_tests {
     use super::*;
-    use source2rust_abi::{S2RCreateInterfaceFn, S2REngineApi, S2RNativeFunctionApi, S2RNativeType};
+    use source2rust_abi::{RSCreateInterfaceFn, RSEngineApi, RSNativeFunctionApi, RSNativeType};
     use source2rust_host::{
         engine::{Factory, InterfaceMatch},
         native_functions::{NativeFunction, VirtualScope},
@@ -365,13 +365,13 @@ mod native_access_tests {
         std::ptr::NonNull::<u8>::dangling().as_ptr().cast()
     }
 
-    unsafe extern "C" fn factory(module: *const c_char, synthetic: bool) -> Option<S2RCreateInterfaceFn> {
+    unsafe extern "C" fn factory(module: *const c_char, synthetic: bool) -> Option<RSCreateInterfaceFn> {
         assert_eq!(unsafe { CStr::from_ptr(module) }, c"engine");
         assert!(synthetic);
         Some(create_interface)
     }
 
-    unsafe extern "C" fn matching(factory: S2RCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void {
+    unsafe extern "C" fn matching(factory: RSCreateInterfaceFn, name: *const c_char, minimum: i32) -> *mut c_void {
         MINIMUM.set(minimum);
         unsafe { factory(name, std::ptr::null_mut()) }
     }
@@ -380,15 +380,15 @@ mod native_access_tests {
         vtable: *mut *mut c_void,
         index: usize,
         instance: *mut c_void,
-        arguments: *const S2RNativeType,
+        arguments: *const RSNativeType,
         count: usize,
-        result: S2RNativeType,
+        result: RSNativeType,
     ) -> u64 {
         assert_eq!(
             unsafe { std::slice::from_raw_parts(arguments, count) },
-            &[S2RNativeType::Pointer, S2RNativeType::Float32]
+            &[RSNativeType::Pointer, RSNativeType::Float32]
         );
-        assert_eq!(result, S2RNativeType::Int32);
+        assert_eq!(result, RSNativeType::Int32);
         TARGET.set((vtable as usize, index, instance as usize));
         42
     }
@@ -400,16 +400,16 @@ mod native_access_tests {
 
     unsafe extern "C" fn interfaces(name: *const c_char, version: i32) -> *const c_void {
         match unsafe { CStr::from_ptr(name) }.to_bytes() {
-            b"S2REngineApi" => {
-                static API: LazyLock<S2REngineApi> = LazyLock::new(|| S2REngineApi {
+            b"RSEngineApi" => {
+                static API: LazyLock<RSEngineApi> = LazyLock::new(|| RSEngineApi {
                     get_factory: Some(factory),
                     match_interface: Some(matching),
                     ..Default::default()
                 });
                 std::ptr::from_ref(&*API).cast()
             }
-            b"S2RNativeFunctionApi" => {
-                static API: LazyLock<S2RNativeFunctionApi> = LazyLock::new(|| S2RNativeFunctionApi {
+            b"RSNativeFunctionApi" => {
+                static API: LazyLock<RSNativeFunctionApi> = LazyLock::new(|| RSNativeFunctionApi {
                     create_virtual: Some(virtual_function),
                     close: Some(close),
                     ..Default::default()
@@ -425,7 +425,7 @@ mod native_access_tests {
         let _host = HOST_TEST.lock().unwrap();
         clear_host();
         assert!(unsafe {
-            init_host(&S2RHostApi {
+            init_host(&RSHostApi {
                 get_interface: interfaces,
                 ..host()
             })
@@ -459,7 +459,7 @@ mod native_access_tests {
         let _host = HOST_TEST.lock().unwrap();
         clear_host();
         assert!(unsafe {
-            init_host(&S2RHostApi {
+            init_host(&RSHostApi {
                 get_interface: interfaces,
                 ..host()
             })
@@ -574,14 +574,14 @@ fn game_extensions_are_optional_for_shared_plugins() {
     let _host = HOST_TEST.lock().unwrap();
     unsafe extern "C" fn shared_interfaces(name: *const c_char, version: i32) -> *const c_void {
         match unsafe { CStr::from_ptr(name) }.to_bytes() {
-            b"S2RCustomHudApi" | b"S2RTraceApi" | b"S2RNavMeshApi" | b"S2RMenuApi" => core::ptr::null(),
+            b"RSCustomHudApi" | b"RSTraceApi" | b"RSNavMeshApi" | b"RSMenuApi" => core::ptr::null(),
             _ => unsafe { get_interface(name, version) },
         }
     }
 
     clear_host();
     assert!(unsafe {
-        init_host(&S2RHostApi {
+        init_host(&RSHostApi {
             get_interface: shared_interfaces,
             ..host()
         })
@@ -606,26 +606,26 @@ fn lifecycle_and_thread_binding() {
     let epoch = source2rust_host::host_epoch();
     assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
     for version in [-1, 0, API_VERSION as i32 + 1] {
-        assert!(!unsafe { init_host(&S2RHostApi { version, ..host() }) });
+        assert!(!unsafe { init_host(&RSHostApi { version, ..host() }) });
     }
     for name in [
-        c"S2RPlayerApi",
-        c"S2RListenerApi",
-        c"S2RSchemaApi",
-        c"S2REventApi",
-        c"S2RCommandApi",
-        c"S2RConsoleApi",
-        c"S2RTimerApi",
-        c"S2RConVarApi",
-        c"S2REntityApi",
-        c"S2RTransmitApi",
-        c"S2RUserMessageApi",
-        c"S2REngineApi",
-        c"S2RKeyValuesApi",
+        c"RSPlayerApi",
+        c"RSListenerApi",
+        c"RSSchemaApi",
+        c"RSEventApi",
+        c"RSCommandApi",
+        c"RSConsoleApi",
+        c"RSTimerApi",
+        c"RSConVarApi",
+        c"RSEntityApi",
+        c"RSTransmitApi",
+        c"RSUserMessageApi",
+        c"RSEngineApi",
+        c"RSKeyValuesApi",
     ] {
         MISSING_INTERFACE.set(name);
         assert!(!unsafe {
-            init_host(&S2RHostApi {
+            init_host(&RSHostApi {
                 get_interface: missing_interface,
                 ..host()
             })
@@ -754,7 +754,7 @@ fn metadata_distinguishes_missing_fields_zero_offsets_and_query_failures() {
 
 mod trace_tests {
     use super::*;
-    use source2rust_abi::{S2RTraceOptions, S2RTraceResult};
+    use source2rust_abi::{RSTraceOptions, RSTraceResult};
 
     pub(super) unsafe extern "C" fn contents(position: *const f32, mask: u64, result: *mut u64) -> bool {
         if FAIL.get() {
@@ -766,8 +766,8 @@ mod trace_tests {
     }
 
     pub(super) unsafe extern "C" fn overlaps(
-        area: *const source2rust_abi::S2RNavArea,
-        entity: *const source2rust_abi::S2RSchemaObject,
+        area: *const source2rust_abi::RSNavArea,
+        entity: *const source2rust_abi::RSSchemaObject,
         extrude: bool,
         result: *mut u8,
     ) -> bool {
@@ -777,7 +777,7 @@ mod trace_tests {
         true
     }
 
-    pub(super) unsafe extern "C" fn bounds(entity: *const source2rust_abi::S2RSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool {
+    pub(super) unsafe extern "C" fn bounds(entity: *const source2rust_abi::RSSchemaObject, mins: *mut f32, maxs: *mut f32) -> bool {
         assert_eq!(unsafe { (*entity).entity_handle }, i32::MIN + 17);
         unsafe {
             mins.cast::<[f32; 3]>().write([-16.0, -16.0, 10.0]);
@@ -789,8 +789,8 @@ mod trace_tests {
     pub(super) unsafe extern "C" fn line(
         start: *const f32,
         end: *const f32,
-        options: *const S2RTraceOptions,
-        result: *mut S2RTraceResult,
+        options: *const RSTraceOptions,
+        result: *mut RSTraceResult,
     ) -> bool {
         if FAIL.get() {
             return false;
@@ -801,7 +801,7 @@ mod trace_tests {
         assert_eq!(options.interacts_exclude, 1 << 39);
         assert!(options.ignore.is_null());
         unsafe {
-            result.write(S2RTraceResult {
+            result.write(RSTraceResult {
                 start: *start.cast(),
                 end: *end.cast(),
                 fraction: 1.0,
@@ -817,8 +817,8 @@ mod trace_tests {
         end: *const f32,
         mins: *const f32,
         maxs: *const f32,
-        options: *const S2RTraceOptions,
-        result: *mut S2RTraceResult,
+        options: *const RSTraceOptions,
+        result: *mut RSTraceResult,
     ) -> bool {
         let options = unsafe { &*options };
         let ignore = unsafe { &*options.ignore };
@@ -827,7 +827,7 @@ mod trace_tests {
         assert_eq!(unsafe { *mins.cast::<[f32; 3]>() }, [-16.0, -12.0, 0.0]);
         assert_eq!(unsafe { *maxs.cast::<[f32; 3]>() }, [16.0, 12.0, 72.0]);
         unsafe {
-            result.write(S2RTraceResult {
+            result.write(RSTraceResult {
                 start: *start.cast(),
                 end: *end.cast(),
                 fraction: 0.0,
@@ -905,15 +905,15 @@ mod trace_tests {
 
 mod nav_tests {
     use super::*;
-    use source2rust_abi::{S2RNavArea, S2RNavAreaData};
+    use source2rust_abi::{RSNavArea, RSNavAreaData};
     use source2rust_host::{nav_mesh, trace};
-    const AREA: S2RNavArea = S2RNavArea {
+    const AREA: RSNavArea = RSNavArea {
         generation: 7,
         index: 1,
         id: 42,
     };
 
-    pub(super) unsafe extern "C" fn all(areas: *mut S2RNavArea, capacity: u32, count: *mut u32) -> bool {
+    pub(super) unsafe extern "C" fn all(areas: *mut RSNavArea, capacity: u32, count: *mut u32) -> bool {
         if areas.is_null() {
             unsafe { count.write(3) };
             return true;
@@ -921,26 +921,26 @@ mod nav_tests {
         assert_eq!(capacity, 3);
         unsafe {
             areas.write(AREA);
-            areas.add(1).write(S2RNavArea { index: 3, id: 56, ..AREA });
+            areas.add(1).write(RSNavArea { index: 3, id: 56, ..AREA });
             count.write(2);
         }
         true
     }
-    pub(super) unsafe extern "C" fn closest(position: *const f32, maximum: f32, area: *mut S2RNavArea, distance: *mut f32) -> bool {
+    pub(super) unsafe extern "C" fn closest(position: *const f32, maximum: f32, area: *mut RSNavArea, distance: *mut f32) -> bool {
         assert_eq!(unsafe { *position.cast::<[f32; 3]>() }, [0.0; 3]);
         let found = maximum <= 0.0 || maximum >= 3.0;
         unsafe {
-            area.write(if found { AREA } else { S2RNavArea::default() });
+            area.write(if found { AREA } else { RSNavArea::default() });
             distance.write(if found { 3.0 } else { f32::MAX });
         }
         true
     }
-    pub(super) unsafe extern "C" fn data(area: *const S2RNavArea, result: *mut S2RNavAreaData) -> bool {
+    pub(super) unsafe extern "C" fn data(area: *const RSNavArea, result: *mut RSNavAreaData) -> bool {
         if FAIL.get() || unsafe { (*area).generation } != 7 {
             return false;
         }
         unsafe {
-            result.write(S2RNavAreaData {
+            result.write(RSNavAreaData {
                 id: (*area).id,
                 center: [1.0, 2.0, 3.0],
                 ..Default::default()

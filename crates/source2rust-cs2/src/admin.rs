@@ -10,7 +10,7 @@
 //! use source2rust_cs2::prelude::*;
 //!
 //! fn may_kick(caller: Option<&CCSPlayerController>, target: &CCSPlayerController) -> bool {
-//!     admin::check_access(caller, "s2r_kick", AdminFlags::KICK)
+//!     admin::check_access(caller, "rs_kick", AdminFlags::KICK)
 //!         && admin::can_target(caller, target)
 //! }
 //! ```

@@ -5,8 +5,8 @@
 namespace source2rust
 {
 
-bool HookEvent(const char* name, int32_t mode, S2REventCallback callback);
-bool UnhookEvent(const char* name, int32_t mode, S2REventCallback callback);
+bool HookEvent(const char* name, int32_t mode, RSEventCallback callback);
+bool UnhookEvent(const char* name, int32_t mode, RSEventCallback callback);
 void* CreateEvent(const char* name, bool force);
 bool FireEvent(void* event, bool dontBroadcast);
 bool CancelEvent(void* event);

@@ -1,6 +1,6 @@
 use crate::nav_mesh::NavArea;
 use crate::{ApiError, host, schema::SchemaObject};
-use source2rust_abi::{S2RSchemaObject, S2RTraceOptions, S2RTraceResult};
+use source2rust_abi::{RSSchemaObject, RSTraceOptions, RSTraceResult};
 
 /// Collision layers used by engine traces. Defaults include all target layers and no exclusions.
 #[derive(Debug, Clone, Copy)]
@@ -26,10 +26,10 @@ impl Default for TraceOptions {
 fn with_options<T>(
     ignore: Option<&SchemaObject>,
     options: TraceOptions,
-    call: impl FnOnce(&S2RTraceOptions) -> Result<T, ApiError>,
+    call: impl FnOnce(&RSTraceOptions) -> Result<T, ApiError>,
 ) -> Result<T, ApiError> {
-    let invoke = |ignore: *const S2RSchemaObject| {
-        call(&S2RTraceOptions {
+    let invoke = |ignore: *const RSSchemaObject| {
+        call(&RSTraceOptions {
             ignore,
             interacts_as: options.interacts_as,
             interacts_with: options.interacts_with,
@@ -46,7 +46,7 @@ fn check(success: bool) -> Result<(), ApiError> {
     if success { Ok(()) } else { Err(ApiError::TraceFailed) }
 }
 
-type TraceFn = unsafe extern "C" fn(*const f32, *const f32, *const S2RTraceOptions, *mut S2RTraceResult) -> bool;
+type TraceFn = unsafe extern "C" fn(*const f32, *const f32, *const RSTraceOptions, *mut RSTraceResult) -> bool;
 
 fn trace(
     function: Option<TraceFn>,
@@ -54,10 +54,10 @@ fn trace(
     end: [f32; 3],
     ignore: Option<&SchemaObject>,
     options: TraceOptions,
-) -> Result<S2RTraceResult, ApiError> {
+) -> Result<RSTraceResult, ApiError> {
     let function = function.ok_or(ApiError::FunctionNotAvailable)?;
     with_options(ignore, options, |options| {
-        let mut result = S2RTraceResult::default();
+        let mut result = RSTraceResult::default();
         check(unsafe { function(start.as_ptr(), end.as_ptr(), options, &mut result) })?;
         Ok(result)
     })
@@ -68,7 +68,7 @@ pub fn trace_shape(
     angles: [f32; 3],
     ignore: Option<&SchemaObject>,
     options: TraceOptions,
-) -> Result<S2RTraceResult, ApiError> {
+) -> Result<RSTraceResult, ApiError> {
     trace(host::trace_api()?.trace_shape, start, angles, ignore, options)
 }
 
@@ -77,7 +77,7 @@ pub fn trace_end_shape(
     end: [f32; 3],
     ignore: Option<&SchemaObject>,
     options: TraceOptions,
-) -> Result<S2RTraceResult, ApiError> {
+) -> Result<RSTraceResult, ApiError> {
     trace(host::trace_api()?.trace_end_shape, start, end, ignore, options)
 }
 
@@ -87,10 +87,10 @@ pub fn trace_hull_shape(
     bounds: [[f32; 3]; 2],
     ignore: Option<&SchemaObject>,
     options: TraceOptions,
-) -> Result<S2RTraceResult, ApiError> {
+) -> Result<RSTraceResult, ApiError> {
     let function = host::trace_api()?.trace_hull_shape.ok_or(ApiError::FunctionNotAvailable)?;
     with_options(ignore, options, |options| {
-        let mut result = S2RTraceResult::default();
+        let mut result = RSTraceResult::default();
         check(unsafe {
             function(
                 start.as_ptr(),

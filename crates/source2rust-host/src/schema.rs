@@ -8,19 +8,19 @@ use std::{
 
 use crate::{ApiError, host};
 use smallvec::SmallVec;
-use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaField, S2RSchemaObject, SCHEMA_PATH_SKELETON_INSTANCE, SCHEMA_PATH_VDATA};
-pub use source2rust_abi::{S2RSchemaCollectionAction as CollectionAction, S2RSchemaValueType as ValueType};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, RSSchemaField, RSSchemaObject, SCHEMA_PATH_SKELETON_INSTANCE, SCHEMA_PATH_VDATA};
+pub use source2rust_abi::{RSSchemaCollectionAction as CollectionAction, RSSchemaValueType as ValueType};
 
 const INLINE_PATH_CAPACITY: usize = 4;
 
 /// ABI-ready storage. Non-null names always come from immutable static C strings.
 #[repr(transparent)]
 #[derive(Clone, Copy)]
-struct PathStep(S2RSchemaField);
+struct PathStep(RSSchemaField);
 
 impl PathStep {
     fn field(class: &'static CStr, field: &'static CStr) -> Self {
-        Self(S2RSchemaField {
+        Self(RSSchemaField {
             class_name: class.as_ptr(),
             field_name: field.as_ptr(),
             index: -1,
@@ -28,7 +28,7 @@ impl PathStep {
     }
 
     fn index(index: i32) -> Self {
-        Self(S2RSchemaField {
+        Self(RSSchemaField {
             class_name: std::ptr::null(),
             field_name: std::ptr::null(),
             index,
@@ -243,13 +243,13 @@ impl SchemaObject {
         })
     }
 
-    pub(crate) fn with_object<T>(&self, call: impl FnOnce(&S2RSchemaObject) -> Result<T, ApiError>) -> Result<T, ApiError> {
+    pub(crate) fn with_object<T>(&self, call: impl FnOnce(&RSSchemaObject) -> Result<T, ApiError>) -> Result<T, ApiError> {
         if let Some(error) = self.error {
             return Err(error);
         }
-        // PathStep is transparent over S2RSchemaField. Borrow its contiguous
+        // PathStep is transparent over RSSchemaField. Borrow its contiguous
         // storage for this synchronous call instead of rebuilding the ABI path.
-        call(&S2RSchemaObject {
+        call(&RSSchemaObject {
             entity_handle: self.entity_handle,
             path: self.path.as_ptr().cast(),
             path_length: u32::try_from(self.path.len()).map_err(|_| ApiError::SchemaAccessFailed)?,

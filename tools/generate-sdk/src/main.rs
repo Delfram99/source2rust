@@ -275,7 +275,7 @@ fn run() -> Result<()> {
     let mut callbacks = adapters::callbacks(unit.get_entity(), &mut config)?;
     callbacks.push_str(&adapters::steam_callbacks(unit.get_entity(), &mut config)?);
     callbacks.push_str(&adapters::native_hooks(unit.get_entity(), &mut config)?);
-    clang_args.push("-DS2R_BINDINGS_PARSE".into());
+    clang_args.push("-DRS_BINDINGS_PARSE".into());
     if !callbacks.is_empty() {
         source.push_str(&callbacks);
         unit = index
@@ -366,7 +366,7 @@ fn run() -> Result<()> {
     );
     let validation = index
         .parser(&input)
-        .arguments(&clang_args.iter().filter(|arg| *arg != "-DS2R_BINDINGS_PARSE").collect::<Vec<_>>())
+        .arguments(&clang_args.iter().filter(|arg| *arg != "-DRS_BINDINGS_PARSE").collect::<Vec<_>>())
         .unsaved(&[Unsaved::new(&input, &validation_source)])
         .parse()?;
     let errors = validation

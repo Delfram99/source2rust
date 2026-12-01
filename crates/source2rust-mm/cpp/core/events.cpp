@@ -113,10 +113,10 @@ void EventManager::RegisterListeners()
             logger::Write(LOG_WARN, ("Unknown game event '" + name + "'").c_str());
 }
 
-bool EventManager::Hook(const char* name, int32_t mode, S2REventCallback callback)
+bool EventManager::Hook(const char* name, int32_t mode, RSEventCallback callback)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!name || !*name || !callback || !s2r_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || !AddListener(name))
+    const auto owner = rs_plugin_get_active();
+    if (!name || !*name || !callback || !rs_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || !AddListener(name))
         return false;
 
     auto& subscriptions = m_Subscriptions[name];
@@ -127,20 +127,20 @@ bool EventManager::Hook(const char* name, int32_t mode, S2REventCallback callbac
     return true;
 }
 
-bool EventManager::Unhook(const char* name, int32_t mode, S2REventCallback callback)
+bool EventManager::Unhook(const char* name, int32_t mode, RSEventCallback callback)
 {
     if (!name)
         return false;
     const auto found = m_Subscriptions.find(name);
     if (found == m_Subscriptions.end())
         return false;
-    const bool removed = std::erase(found->second, Subscription{s2r_plugin_get_active(), mode, callback}) != 0;
+    const bool removed = std::erase(found->second, Subscription{rs_plugin_get_active(), mode, callback}) != 0;
     if (found->second.empty())
         m_Subscriptions.erase(found);
     return removed;
 }
 
-int32_t EventManager::Dispatch(IGameEvent* event, S2REventContext& context, int32_t mode)
+int32_t EventManager::Dispatch(IGameEvent* event, RSEventContext& context, int32_t mode)
 {
     const auto found = m_Subscriptions.find(event->GetName());
     if (found == m_Subscriptions.end())
@@ -177,7 +177,7 @@ KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IG
 
     OnHtmlHudGameEvent(event->GetName());
 
-    S2REventContext context{dontBroadcast};
+    RSEventContext context{dontBroadcast};
     const auto result = Dispatch(event, context, EVENT_HOOK_PRE);
     const auto found = m_Subscriptions.find(event->GetName());
     const bool hasPost = found != m_Subscriptions.end() &&
@@ -211,18 +211,18 @@ KHook::Return<bool> EventManager::Hook_FireEventPost(IGameEventManager2* manager
 
 IGameEvent* EventManager::Create(const char* name, bool force)
 {
-    if (!m_Manager || !name || !s2r_plugin_can_register(s2r_plugin_get_active()))
+    if (!m_Manager || !name || !rs_plugin_can_register(rs_plugin_get_active()))
         return nullptr;
     auto* event = m_Manager->CreateEvent(name, force);
     if (event)
-        m_OwnedEvents.emplace(event, s2r_plugin_get_active());
+        m_OwnedEvents.emplace(event, rs_plugin_get_active());
     return event;
 }
 
 bool EventManager::TakeOwned(IGameEvent* event)
 {
     const auto found = m_OwnedEvents.find(event);
-    if (found == m_OwnedEvents.end() || found->second != s2r_plugin_get_active())
+    if (found == m_OwnedEvents.end() || found->second != rs_plugin_get_active())
         return false;
     m_OwnedEvents.erase(found);
     return true;

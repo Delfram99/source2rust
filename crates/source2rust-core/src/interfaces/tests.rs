@@ -56,20 +56,20 @@ unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_void {
     let name = unsafe { CStr::from_ptr(name) }.to_bytes();
-    if name == b"S2RListenerApi" {
-        static API: S2RListenerApi = S2RListenerApi {
+    if name == b"RSListenerApi" {
+        static API: RSListenerApi = RSListenerApi {
             register_listener_with_priority: None,
             unregister_listener: None,
         };
-        return (&API as *const S2RListenerApi).cast();
+        return (&API as *const RSListenerApi).cast();
     }
-    if name == b"S2RInterfaceApi" {
-        static API: S2RInterfaceApi = S2RInterfaceApi {
-            register_interface: Some(crate::exports::interfaces::s2r_interface_register),
-            find: Some(crate::exports::interfaces::s2r_interface_find),
-            invoke: Some(crate::exports::interfaces::s2r_interface_invoke),
+    if name == b"RSInterfaceApi" {
+        static API: RSInterfaceApi = RSInterfaceApi {
+            register_interface: Some(crate::exports::interfaces::rs_interface_register),
+            find: Some(crate::exports::interfaces::rs_interface_find),
+            invoke: Some(crate::exports::interfaces::rs_interface_invoke),
         };
-        return (&API as *const S2RInterfaceApi).cast();
+        return (&API as *const RSInterfaceApi).cast();
     }
     macro_rules! tables {
         ($($api:ident),*) => { $(if name == stringify!($api).as_bytes() {
@@ -78,29 +78,29 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
         })* };
     }
     tables!(
-        S2RPlayerApi,
-        S2RSchemaApi,
-        S2REventApi,
-        S2RCommandApi,
-        S2RConsoleApi,
-        S2RTimerApi,
-        S2RConVarApi,
-        S2REntityApi,
-        S2RTransmitApi,
-        S2RUserMessageApi,
-        S2REngineApi,
-        S2RKeyValuesApi,
-        S2RCustomHudApi,
-        S2RTraceApi,
-        S2RNavMeshApi,
-        S2RTranslationApi
+        RSPlayerApi,
+        RSSchemaApi,
+        RSEventApi,
+        RSCommandApi,
+        RSConsoleApi,
+        RSTimerApi,
+        RSConVarApi,
+        RSEntityApi,
+        RSTransmitApi,
+        RSUserMessageApi,
+        RSEngineApi,
+        RSKeyValuesApi,
+        RSCustomHudApi,
+        RSTraceApi,
+        RSNavMeshApi,
+        RSTranslationApi
     );
     std::ptr::null()
 }
 
 #[test]
 fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: host_interface,
         log,

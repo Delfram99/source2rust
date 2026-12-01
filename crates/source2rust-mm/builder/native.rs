@@ -84,7 +84,7 @@ pub fn build(
     write_if_changed(
         &paths.generated.join("sdk_abi.hpp"),
         format!(
-            "#pragma once\n#define S2R_SDK_ABI \"{abi}\"\n#define S2R_KHOOK_ABI \"{}\"\n",
+            "#pragma once\n#define RS_SDK_ABI \"{abi}\"\n#define RS_KHOOK_ABI \"{}\"\n",
             super::input_hash::digest(&fs::read(paths.khook_include.join("khook.hpp"))?)
         )
         .as_bytes(),

@@ -1,4 +1,4 @@
-use source2rust_abi::{S2RInterfaceCall, S2RInterfaceDrop};
+use source2rust_abi::{RSInterfaceCall, RSInterfaceDrop};
 use source2rust_runtime::panic_guard;
 use std::ffi::{CStr, c_char, c_void};
 
@@ -7,13 +7,13 @@ use std::ffi::{CStr, c_char, c_void};
 /// return without unwinding, and remain valid until release. Data is transferred
 /// only when this returns true. Use the game thread.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn s2r_interface_register(
+pub unsafe extern "C" fn rs_interface_register(
     name: *const c_char,
     version: u32,
     contract: *const c_char,
     data: *mut c_void,
-    call: S2RInterfaceCall,
-    release: S2RInterfaceDrop,
+    call: RSInterfaceCall,
+    release: RSInterfaceDrop,
 ) -> bool {
     panic_guard::catch_or_default("interface.register", || {
         let (Ok(name), Ok(contract)) = (
@@ -29,7 +29,7 @@ pub unsafe extern "C" fn s2r_interface_register(
 /// # Safety
 /// Both pointers must be valid C strings. Use the game thread.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn s2r_interface_find(name: *const c_char, version: u32, contract: *const c_char) -> usize {
+pub unsafe extern "C" fn rs_interface_find(name: *const c_char, version: u32, contract: *const c_char) -> usize {
     panic_guard::catch_or_default("interface.find", || {
         let (Ok(name), Ok(contract)) = (
             unsafe { CStr::from_ptr(name) }.to_str(),
@@ -45,7 +45,7 @@ pub unsafe extern "C" fn s2r_interface_find(name: *const c_char, version: u32, c
 /// Arguments and output must match the contract used to obtain handle and be
 /// valid for the entire synchronous call. Use the game thread.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn s2r_interface_invoke(handle: usize, method: u32, arguments: *const c_void, output: *mut c_void) -> bool {
+pub unsafe extern "C" fn rs_interface_invoke(handle: usize, method: u32, arguments: *const c_void, output: *mut c_void) -> bool {
     panic_guard::catch_or_default("interface.invoke", || unsafe {
         crate::interfaces::invoke(handle, method, arguments, output)
     })

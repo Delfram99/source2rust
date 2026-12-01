@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant, SystemTime};
 
 use libloading::Library;
-use source2rust_abi::{API_VERSION, S2RGetPluginApi, S2RGetPluginDependency, S2RHostApi, S2RPluginApi};
+use source2rust_abi::{API_VERSION, RSGetPluginApi, RSGetPluginDependency, RSHostApi, RSPluginApi};
 use unicode_width::UnicodeWidthStr;
 
 use super::{ActivePlugin, dependencies, discovery};
@@ -20,7 +20,7 @@ struct LoadedPlugin {
     author: String,
     description: String,
     path: PathBuf,
-    api: S2RPluginApi,
+    api: RSPluginApi,
     library: Library,
     _shadow: tempfile::TempPath,
     dependencies: Vec<String>,
@@ -28,7 +28,7 @@ struct LoadedPlugin {
 }
 
 impl LoadedPlugin {
-    fn load(&self, host: &S2RHostApi, hot_reload: bool) -> bool {
+    fn load(&self, host: &RSHostApi, hot_reload: bool) -> bool {
         let _active = ActivePlugin::enter(self.id);
         unsafe { self.api.on_load.expect("validated on_load")(host, hot_reload) }
     }
@@ -71,7 +71,7 @@ pub(super) struct PluginManager {
     plugins: Vec<LoadedPlugin>,
     slots: Vec<Slot>,
     directory: PathBuf,
-    host: S2RHostApi,
+    host: RSHostApi,
     next_owner: usize,
     next_poll: Instant,
 }
@@ -155,7 +155,7 @@ impl Slot {
 }
 
 impl PluginManager {
-    pub(super) fn load(host: &S2RHostApi, directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
+    pub(super) fn load(host: &RSHostApi, directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
         let paths = discovery::discover(directory)?;
         let total = paths.len();
         log::info!("Found {total} plugin(s).");
@@ -247,10 +247,10 @@ impl PluginManager {
         let id = self.next_owner;
         self.next_owner = id.checked_add(1).ok_or("plugin owner IDs exhausted")?;
         let library = unsafe { open_library(&shadow) }.map_err(|error| error.to_string())?;
-        let entry = match unsafe { library.get::<S2RGetPluginApi>(b"s2r_get_plugin_api\0") } {
+        let entry = match unsafe { library.get::<RSGetPluginApi>(b"rs_get_plugin_api\0") } {
             Ok(entry) => entry,
             Err(_) => {
-                log::warn!("Skipping '{}': no s2r_get_plugin_api entry point", path.display());
+                log::warn!("Skipping '{}': no rs_get_plugin_api entry point", path.display());
                 return Ok(None);
             }
         };
@@ -263,7 +263,7 @@ impl PluginManager {
         // Read the fixed header before accessing the rest of the table.
         let version = unsafe { (&raw const (*pointer).version).read() };
         let size = unsafe { (&raw const (*pointer).struct_size).read() };
-        if version != API_VERSION || size as usize != size_of::<S2RPluginApi>() {
+        if version != API_VERSION || size as usize != size_of::<RSPluginApi>() {
             return Err(format!("incompatible plugin API (version {version}, size {size})"));
         }
 
@@ -295,7 +295,7 @@ impl PluginManager {
         let author = unsafe { metadata_text(api.info.author, 128, "-") };
         let description = unsafe { metadata_text(api.info.description, 512, "") };
         let mut dependencies = Vec::new();
-        if let Ok(get_dependency) = unsafe { library.get::<S2RGetPluginDependency>(b"s2r_get_plugin_dependency\0") } {
+        if let Ok(get_dependency) = unsafe { library.get::<RSGetPluginDependency>(b"rs_get_plugin_dependency\0") } {
             for index in 0.. {
                 let dependency = unsafe { get_dependency(index) };
                 if dependency.is_null() {
@@ -457,7 +457,7 @@ impl PluginManager {
         match matches.as_slice() {
             [id] => Ok(*id),
             [] => Err(format!(
-                "Unknown plugin '{selector}'; use 's2r plugins list' to see available plugins"
+                "Unknown plugin '{selector}'; use 'rs plugins list' to see available plugins"
             )),
             _ => Err(format!(
                 "Ambiguous plugin '{selector}' (IDs {matches:?}); use #ID or a relative file path"
@@ -716,7 +716,7 @@ mod tests {
             plugins: Vec::new(),
             slots: Vec::new(),
             directory: directory.clone(),
-            host: S2RHostApi {
+            host: RSHostApi {
                 version: API_VERSION as i32,
                 get_interface: interface,
                 log,
@@ -781,7 +781,7 @@ mod tests {
             plugins: Vec::new(),
             slots: Vec::new(),
             directory: directory.path().to_owned(),
-            host: S2RHostApi {
+            host: RSHostApi {
                 version: API_VERSION as i32,
                 get_interface: interface,
                 log,
@@ -837,7 +837,7 @@ mod tests {
             directory: directory.clone(),
             next_owner: 1,
             next_poll: Instant::now(),
-            host: S2RHostApi {
+            host: RSHostApi {
                 version: API_VERSION as i32,
                 get_interface: interface,
                 log,

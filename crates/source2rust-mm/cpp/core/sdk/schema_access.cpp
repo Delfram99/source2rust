@@ -112,7 +112,7 @@ bool FindField(Object object, const char* className, const char* fieldName, Fiel
     return true;
 }
 
-bool ResolveObject(const S2RSchemaObject* path, Object& object)
+bool ResolveObject(const RSSchemaObject* path, Object& object)
 {
     Value value;
     return ResolveValue(path, value) && ValueAsObject(value, object);
@@ -406,7 +406,7 @@ bool ResolveVData(Value& value)
     return true;
 }
 
-bool ResolveValue(const S2RSchemaObject* path, Value& value)
+bool ResolveValue(const RSSchemaObject* path, Value& value)
 {
     if (!path || (path->path_length && !path->path) || !ResolveEntity(path->entity_handle, value.owner))
         return false;
@@ -476,26 +476,26 @@ bool CanNotify(const Value& value, bool changeState)
 
 using namespace detail;
 
-static S2RSchemaValueType ScalarKind(SchemaBuiltinType_t type)
+static RSSchemaValueType ScalarKind(SchemaBuiltinType_t type)
 {
     switch (type)
     {
         case SCHEMA_BUILTIN_TYPE_INT32:
-            return S2RSchemaValueType::Int32;
+            return RSSchemaValueType::Int32;
         case SCHEMA_BUILTIN_TYPE_FLOAT32:
-            return S2RSchemaValueType::Float32;
+            return RSSchemaValueType::Float32;
         default:
-            return S2RSchemaValueType::Bool;
+            return RSSchemaValueType::Bool;
     }
 }
 
-bool Read(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue)
+bool Read(const RSSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, void* outValue)
 {
     Value value;
     return ResolveValue(object, value) && ResolveMember(value, className, fieldName) && ReadResolved(value, ScalarKind(type), static_cast<uint8_t*>(outValue), size);
 }
 
-bool Write(const S2RSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* input, bool changeState)
+bool Write(const RSSchemaObject* object, const char* className, const char* fieldName, SchemaBuiltinType_t type, int size, const void* input, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;
@@ -503,29 +503,29 @@ bool Write(const S2RSchemaObject* object, const char* className, const char* fie
            WriteResolved(value, ScalarKind(type), static_cast<const uint8_t*>(input), size, changeState);
 }
 
-bool ReadHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t* output)
+bool ReadHandle(const RSSchemaObject* object, const char* className, const char* fieldName, int32_t* output)
 {
     Value value;
     return ResolveValue(object, value) && ResolveMember(value, className, fieldName) &&
-           ReadResolved(value, S2RSchemaValueType::EntityHandle, reinterpret_cast<uint8_t*>(output), sizeof(*output));
+           ReadResolved(value, RSSchemaValueType::EntityHandle, reinterpret_cast<uint8_t*>(output), sizeof(*output));
 }
 
-bool WriteHandle(const S2RSchemaObject* object, const char* className, const char* fieldName, int32_t input, bool changeState)
+bool WriteHandle(const RSSchemaObject* object, const char* className, const char* fieldName, int32_t input, bool changeState)
 {
     Value value;
     value.trackNotifications = changeState;
     return ResolveValue(object, value) && ResolveMember(value, className, fieldName) &&
-           WriteResolved(value, S2RSchemaValueType::EntityHandle, reinterpret_cast<const uint8_t*>(&input), sizeof(input), changeState);
+           WriteResolved(value, RSSchemaValueType::EntityHandle, reinterpret_cast<const uint8_t*>(&input), sizeof(input), changeState);
 }
 
-bool IsValid(const S2RSchemaObject* object, const char* className)
+bool IsValid(const RSSchemaObject* object, const char* className)
 {
     Object resolved;
     size_t offset = 0;
     return ResolveObject(object, resolved) && FindObjectClass(resolved, className, offset);
 }
 
-void* ResolveObjectPointer(const S2RSchemaObject* object, const char* className)
+void* ResolveObjectPointer(const RSSchemaObject* object, const char* className)
 {
     Object resolved;
     size_t offset = 0;
@@ -535,7 +535,7 @@ void* ResolveObjectPointer(const S2RSchemaObject* object, const char* className)
     return resolved.pointer + offset;
 }
 
-bool StateChanged(const S2RSchemaObject* path)
+bool StateChanged(const RSSchemaObject* path)
 {
     Value value;
     value.trackNotifications = true;

@@ -57,7 +57,7 @@ impl Drop for TypedHook {
 
 /// Borrowed, validated native callback data. Prefer the game facade's distinct context types.
 pub struct HookCall<'a> {
-    raw: &'a mut S2RTypedHookCall,
+    raw: &'a mut RSTypedHookCall,
     _local: PhantomData<Rc<()>>,
 }
 
@@ -144,7 +144,7 @@ where
     })
 }
 
-unsafe extern "C" fn dispatch<F>(data: *mut c_void, raw: *mut S2RTypedHookCall) -> i32
+unsafe extern "C" fn dispatch<F>(data: *mut c_void, raw: *mut RSTypedHookCall) -> i32
 where
     F: Fn(HookCall<'_>) -> HookResult,
 {

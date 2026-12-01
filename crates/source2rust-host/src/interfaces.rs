@@ -8,7 +8,7 @@ use std::marker::PhantomData;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::rc::Rc;
 
-use source2rust_abi::{LOG_ERROR, S2RInterfaceBuffer, S2RInterfaceCall, S2RInterfaceDrop};
+use source2rust_abi::{LOG_ERROR, RSInterfaceBuffer, RSInterfaceCall, RSInterfaceDrop};
 
 use crate::{ApiError, expect_api, host};
 
@@ -61,8 +61,8 @@ pub unsafe fn register_raw(
     version: u32,
     contract: &str,
     data: *mut c_void,
-    call: S2RInterfaceCall,
-    release: S2RInterfaceDrop,
+    call: RSInterfaceCall,
+    release: RSInterfaceDrop,
 ) -> Result<(), ApiError> {
     let register = host::interface_api()?.register_interface.ok_or(ApiError::FunctionNotAvailable)?;
     host::with_c_str(name, |name| {
@@ -122,12 +122,12 @@ unsafe extern "C" fn release<T>(data: *mut c_void) {
 }
 
 #[doc(hidden)]
-pub fn output_buffer(value: &mut Vec<u8>) -> S2RInterfaceBuffer {
+pub fn output_buffer(value: &mut Vec<u8>) -> RSInterfaceBuffer {
     unsafe extern "C" fn write(context: *mut c_void, data: *const u8, length: usize) {
         let output = unsafe { &mut *context.cast::<Vec<u8>>() };
         output.extend_from_slice(unsafe { std::slice::from_raw_parts(data, length) });
     }
-    S2RInterfaceBuffer {
+    RSInterfaceBuffer {
         context: (value as *mut Vec<u8>).cast(),
         write,
     }

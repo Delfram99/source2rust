@@ -38,7 +38,7 @@ bool IsTraceAvailable()
 
 // Adapted from CounterStrikeSharp, src/scripting/natives/natives_raytrace.cpp.
 // GPL-3.0-or-later; see LICENSE.
-bool BuildFilter(CEntityInstance* ignore, const S2RTraceOptions& options, CTraceFilter& filter)
+bool BuildFilter(CEntityInstance* ignore, const RSTraceOptions& options, CTraceFilter& filter)
 {
     CEntityInstance* owner = nullptr;
     uint16 hierarchy = 0xFFFF;
@@ -72,7 +72,7 @@ bool BuildFilter(CEntityInstance* ignore, const S2RTraceOptions& options, CTrace
     return true;
 }
 
-bool Trace(const Ray_t& ray, const Vector& start, const Vector& end, const S2RTraceOptions* options, S2RTraceResult* result)
+bool Trace(const Ray_t& ray, const Vector& start, const Vector& end, const RSTraceOptions* options, RSTraceResult* result)
 {
     if (!options || !result || !IsTraceAvailable())
         return false;
@@ -116,7 +116,7 @@ bool Trace(const Ray_t& ray, const Vector& start, const Vector& end, const S2RTr
 
 // Adapted from CounterStrikeSharp, src/scripting/natives/natives_raytrace.cpp.
 // GPL-3.0-or-later; see LICENSE.
-bool TraceShape(const float* start, const float* angles, const S2RTraceOptions* options, S2RTraceResult* result) noexcept
+bool TraceShape(const float* start, const float* angles, const RSTraceOptions* options, RSTraceResult* result) noexcept
 {
     Vector from, rotation, forward;
     if (!ReadVector(start, from) || !ReadVector(angles, rotation))
@@ -125,7 +125,7 @@ bool TraceShape(const float* start, const float* angles, const S2RTraceOptions* 
     return Trace(Ray_t(), from, from + forward * 8192.0f, options, result);
 }
 
-bool TraceEndShape(const float* start, const float* end, const S2RTraceOptions* options, S2RTraceResult* result) noexcept
+bool TraceEndShape(const float* start, const float* end, const RSTraceOptions* options, RSTraceResult* result) noexcept
 {
     Vector from, to;
     if (!ReadVector(start, from) || !ReadVector(end, to))
@@ -133,7 +133,7 @@ bool TraceEndShape(const float* start, const float* end, const S2RTraceOptions* 
     return Trace(Ray_t(), from, to, options, result);
 }
 
-bool TraceHullShape(const float* start, const float* end, const float* mins, const float* maxs, const S2RTraceOptions* options, S2RTraceResult* result) noexcept
+bool TraceHullShape(const float* start, const float* end, const float* mins, const float* maxs, const RSTraceOptions* options, RSTraceResult* result) noexcept
 {
     Vector from, to, minimum, maximum;
     if (!ReadVector(start, from) || !ReadVector(end, to) || !ReadVector(mins, minimum) || !ReadVector(maxs, maximum))
@@ -152,7 +152,7 @@ bool TracePointContents(const float* position, uint64_t mask, uint64_t* result) 
     return true;
 }
 
-bool TraceCheckAreaOverlappingEntity(const S2RNavArea* area, const S2RSchemaObject* object, bool extrudeHullHeight, uint8_t* result) noexcept
+bool TraceCheckAreaOverlappingEntity(const RSNavArea* area, const RSSchemaObject* object, bool extrudeHullHeight, uint8_t* result) noexcept
 {
     if (!result || !INavPhysicsInterface::vTable)
         return false;
@@ -166,7 +166,7 @@ bool TraceCheckAreaOverlappingEntity(const S2RNavArea* area, const S2RSchemaObje
     return true;
 }
 
-bool TraceGetEntityWorldSpaceAABB(const S2RSchemaObject* object, float* mins, float* maxs) noexcept
+bool TraceGetEntityWorldSpaceAABB(const RSSchemaObject* object, float* mins, float* maxs) noexcept
 {
     if (!mins || !maxs || !IsTraceAvailable())
         return false;

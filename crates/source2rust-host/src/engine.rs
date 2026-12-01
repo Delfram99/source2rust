@@ -18,7 +18,7 @@ pub enum InterfaceMatch {
 
 /// Borrowed `CreateInterface` function. Neither its module nor its results are owned.
 pub struct Factory {
-    function: source2rust_abi::S2RCreateInterfaceFn,
+    function: source2rust_abi::RSCreateInterfaceFn,
     _thread: std::marker::PhantomData<std::rc::Rc<()>>,
 }
 
@@ -46,14 +46,14 @@ impl Factory {
 
     /// # Safety
     /// The function must implement Valve's `CreateInterface` C ABI and remain loaded when used.
-    pub unsafe fn from_raw(function: source2rust_abi::S2RCreateInterfaceFn) -> Self {
+    pub unsafe fn from_raw(function: source2rust_abi::RSCreateInterfaceFn) -> Self {
         Self {
             function,
             _thread: std::marker::PhantomData,
         }
     }
 
-    pub fn as_raw(&self) -> source2rust_abi::S2RCreateInterfaceFn {
+    pub fn as_raw(&self) -> source2rust_abi::RSCreateInterfaceFn {
         self.function
     }
 
@@ -329,7 +329,7 @@ fn queue_task(world_update: bool, callback: impl FnOnce() + 'static) -> Result<(
 }
 
 fn queue_closure<F: FnOnce() + 'static>(
-    function: impl FnOnce(source2rust_abi::S2REngineTaskFn, *mut c_void, source2rust_abi::S2REngineTaskFn) -> bool,
+    function: impl FnOnce(source2rust_abi::RSEngineTaskFn, *mut c_void, source2rust_abi::RSEngineTaskFn) -> bool,
     callback: F,
 ) -> Result<(), ApiError> {
     let data = Box::into_raw(Box::new(Some(callback))).cast();

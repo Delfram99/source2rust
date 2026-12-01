@@ -1,4 +1,4 @@
-use source2rust_abi::{INVALID_ENTITY_HANDLE, S2RSchemaObject};
+use source2rust_abi::{INVALID_ENTITY_HANDLE, RSSchemaObject};
 
 use crate::{ApiError, host, schema::SchemaObject};
 
@@ -15,7 +15,7 @@ pub fn create(layout: &str, target_name: Option<&str>) -> Result<Option<i32>, Ap
 fn with_target<T>(
     object: &SchemaObject,
     player: Option<&SchemaObject>,
-    call: impl FnOnce(*const S2RSchemaObject, *const S2RSchemaObject) -> Result<T, ApiError>,
+    call: impl FnOnce(*const RSSchemaObject, *const RSSchemaObject) -> Result<T, ApiError>,
 ) -> Result<T, ApiError> {
     object.with_object(|object| match player {
         Some(player) => player.with_object(|player| call(object, player)),

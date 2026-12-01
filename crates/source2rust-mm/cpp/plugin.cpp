@@ -147,7 +147,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     logger::EnableConsoleColors();
 
     const std::uint64_t abi_fingerprint = (static_cast<std::uint64_t>(ABI_MAGIC) << 32u) | API_VERSION;
-    if (s2r_abi_fingerprint() != abi_fingerprint)
+    if (rs_abi_fingerprint() != abi_fingerprint)
     {
         utils::SetError(error, maxlen, "Source2Rust ABI mismatch");
         return false;
@@ -264,9 +264,9 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     g_Translations.Load(std::filesystem::path(g_SMAPI->GetBaseDir()) / "addons/source2rust/translations");
 
-    if (!s2r_core_start(&m_hostApi, g_SMAPI->GetBaseDir(), late))
+    if (!rs_core_start(&m_hostApi, g_SMAPI->GetBaseDir(), late))
     {
-        s2r_core_stop();
+        rs_core_stop();
         typed_hooks::Shutdown();
         g_Translations.Clear();
         RemoveHooks();
@@ -290,7 +290,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
 void Source2RustPlugin::AllPluginsLoaded()
 {
-    S2RDispatchListeners<void (*)()>(LISTENER_ON_ALL_PLUGINS_LOADED);
+    RSDispatchListeners<void (*)()>(LISTENER_ON_ALL_PLUGINS_LOADED);
 }
 
 bool Source2RustPlugin::Unload(char* error, size_t max_length)
@@ -300,7 +300,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
         utils::SetError(error, max_length, "Source2Rust cannot unload while a native hook is running");
         return false;
     }
-    if (!s2r_core_stop())
+    if (!rs_core_stop())
     {
         utils::SetError(error, max_length, "Source2Rust cannot unload while a plugin callback is running");
         return false;
@@ -326,36 +326,36 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
-    s2r_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy(), g_CoreConfig.PluginHotReload());
+    rs_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
     g_ConVars.Update();
     UpdateClientListeners(simulating);
     auto* globals = g_pEngineServer->GetServerGlobals();
     if (globals)
-        s2r_timer_on_game_frame(simulating, globals->curtime);
+        rs_timer_on_game_frame(simulating, globals->curtime);
 
     if (globals)
-        s2r_engine_run_tick_tasks(globals->tickcount);
-    s2r_engine_run_tasks(false);
+        rs_engine_run_tick_tasks(globals->tickcount);
+    rs_engine_run_tasks(false);
 
     if (simulating)
         UpdateHtmlHudFix();
 
-    S2RDispatchListeners<void (*)(bool, bool, bool)>(LISTENER_ON_GAME_FRAME, simulating, bFirstTick, bLastTick);
+    RSDispatchListeners<void (*)(bool, bool, bool)>(LISTENER_ON_GAME_FRAME, simulating, bFirstTick, bLastTick);
 
     return {KHook::Action::Ignore};
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*, const char* pszMapName)
 {
-    s2r_timer_on_map_start();
+    rs_timer_on_map_start();
     typed_hooks::MapStart();
-    s2r_admin_rebuild_cache();
+    rs_admin_rebuild_cache();
     ResetHtmlHudFix();
     AddEntityListener();
-    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
-    S2RDispatchListeners<void (*)(const char*)>(LISTENER_ON_MAP_START, pszMapName);
+    RSDispatchListeners<void (*)(const char*)>(LISTENER_ON_SERVER_STARTUP, pszMapName);
+    RSDispatchListeners<void (*)(const char*)>(LISTENER_ON_MAP_START, pszMapName);
 
     return {KHook::Action::Ignore};
 }
@@ -373,7 +373,7 @@ void Source2RustPlugin::OnLevelShutdown()
 
     m_LevelInitialized = false;
     typed_hooks::MapEnd();
-    S2RDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
+    RSDispatchListeners<void (*)()>(LISTENER_ON_MAP_END);
     navmesh::Invalidate();
     for (auto& client : m_Clients)
     {
@@ -382,8 +382,8 @@ void Source2RustPlugin::OnLevelShutdown()
         client.buttons = 0;
     }
     m_ButtonsPolling = false;
-    s2r_timer_on_map_end();
-    s2r_engine_clear_tick_tasks();
+    rs_timer_on_map_end();
+    rs_engine_clear_tick_tasks();
     engine::OnMapEnd();
     g_ConVars.ClearQueries();
 }

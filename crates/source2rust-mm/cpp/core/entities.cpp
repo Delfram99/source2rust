@@ -155,7 +155,7 @@ void* GetTakeDamageAddress()
     return reinterpret_cast<void*>(g_TakeDamage);
 }
 
-void TakeDamage(CEntityInstance* entity, CEntityInstance* inflictor, CEntityInstance* attacker, CEntityInstance* ability, const S2RDamageParams& params)
+void TakeDamage(CEntityInstance* entity, CEntityInstance* inflictor, CEntityInstance* attacker, CEntityInstance* ability, const RSDamageParams& params)
 {
     // CS2Fixes constructs CTakeDamageInfo through its schema manipulator, then calls TakeDamageOld.
     // Keep the engine-owned object on the stack and use its destructor for any internal allocations.

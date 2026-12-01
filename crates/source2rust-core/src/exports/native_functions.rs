@@ -5,7 +5,7 @@ use std::ffi::c_void;
 use std::ptr;
 
 use libffi_sys as ffi;
-use source2rust_abi::{NATIVE_MAX_ARGUMENTS, S2RNativeType};
+use source2rust_abi::{NATIVE_MAX_ARGUMENTS, RSNativeType};
 
 type NativeSignatureCallback = unsafe extern "C" fn(*mut c_void, u32, *mut c_void, *mut *mut c_void);
 
@@ -31,20 +31,20 @@ struct Signature {
     closures: Vec<Box<Closure>>,
 }
 
-fn native_type(kind: S2RNativeType) -> *mut ffi::ffi_type {
+fn native_type(kind: RSNativeType) -> *mut ffi::ffi_type {
     match kind {
-        S2RNativeType::Void => &raw mut ffi::ffi_type_void,
-        S2RNativeType::Bool | S2RNativeType::UInt8 => &raw mut ffi::ffi_type_uint8,
-        S2RNativeType::Int8 => &raw mut ffi::ffi_type_sint8,
-        S2RNativeType::Int16 => &raw mut ffi::ffi_type_sint16,
-        S2RNativeType::UInt16 => &raw mut ffi::ffi_type_uint16,
-        S2RNativeType::Int32 => &raw mut ffi::ffi_type_sint32,
-        S2RNativeType::UInt32 => &raw mut ffi::ffi_type_uint32,
-        S2RNativeType::Int64 => &raw mut ffi::ffi_type_sint64,
-        S2RNativeType::UInt64 => &raw mut ffi::ffi_type_uint64,
-        S2RNativeType::Float32 => &raw mut ffi::ffi_type_float,
-        S2RNativeType::Float64 => &raw mut ffi::ffi_type_double,
-        S2RNativeType::Pointer => &raw mut ffi::ffi_type_pointer,
+        RSNativeType::Void => &raw mut ffi::ffi_type_void,
+        RSNativeType::Bool | RSNativeType::UInt8 => &raw mut ffi::ffi_type_uint8,
+        RSNativeType::Int8 => &raw mut ffi::ffi_type_sint8,
+        RSNativeType::Int16 => &raw mut ffi::ffi_type_sint16,
+        RSNativeType::UInt16 => &raw mut ffi::ffi_type_uint16,
+        RSNativeType::Int32 => &raw mut ffi::ffi_type_sint32,
+        RSNativeType::UInt32 => &raw mut ffi::ffi_type_uint32,
+        RSNativeType::Int64 => &raw mut ffi::ffi_type_sint64,
+        RSNativeType::UInt64 => &raw mut ffi::ffi_type_uint64,
+        RSNativeType::Float32 => &raw mut ffi::ffi_type_float,
+        RSNativeType::Float64 => &raw mut ffi::ffi_type_double,
+        RSNativeType::Pointer => &raw mut ffi::ffi_type_pointer,
     }
 }
 
@@ -52,7 +52,7 @@ fn native_type(kind: S2RNativeType) -> *mut ffi::ffi_type {
 /// # Safety
 /// `arguments` contains `count` valid scalar types. The returned signature must
 /// be destroyed after all its calls and closures have finished.
-pub unsafe extern "C" fn s2r_native_signature_create(arguments: *const S2RNativeType, count: usize, result: S2RNativeType) -> *mut c_void {
+pub unsafe extern "C" fn rs_native_signature_create(arguments: *const RSNativeType, count: usize, result: RSNativeType) -> *mut c_void {
     if count > NATIVE_MAX_ARGUMENTS || (count != 0 && arguments.is_null()) {
         return ptr::null_mut();
     }
@@ -61,7 +61,7 @@ pub unsafe extern "C" fn s2r_native_signature_create(arguments: *const S2RNative
     } else {
         unsafe { std::slice::from_raw_parts(arguments, count) }
     };
-    if arguments.contains(&S2RNativeType::Void) {
+    if arguments.contains(&RSNativeType::Void) {
         return ptr::null_mut();
     }
     let mut arguments: Box<[_]> = arguments.iter().copied().map(native_type).collect();
@@ -90,7 +90,7 @@ pub unsafe extern "C" fn s2r_native_signature_create(arguments: *const S2RNative
 /// # Safety
 /// `signature` is a live signature; address and arguments match its ABI exactly.
 /// `result` has at least eight writable bytes, including for small integer returns.
-pub unsafe extern "C" fn s2r_native_signature_call(
+pub unsafe extern "C" fn rs_native_signature_call(
     signature: *mut c_void,
     address: *mut c_void,
     result: *mut c_void,
@@ -110,7 +110,7 @@ unsafe extern "C" fn dispatch(_: *mut ffi::ffi_cif, result: *mut c_void, argumen
 /// # Safety
 /// Signature and callback context remain live until the hook is synchronously
 /// removed. Callback must initialize the result and may not throw or unwind.
-pub unsafe extern "C" fn s2r_native_signature_closure(
+pub unsafe extern "C" fn rs_native_signature_closure(
     signature: *mut c_void,
     context: *mut c_void,
     phase: u32,
@@ -140,7 +140,7 @@ pub unsafe extern "C" fn s2r_native_signature_closure(
 #[unsafe(no_mangle)]
 /// # Safety
 /// No call or hook may still use this signature or any of its closures.
-pub unsafe extern "C" fn s2r_native_signature_destroy(signature: *mut c_void) {
+pub unsafe extern "C" fn rs_native_signature_destroy(signature: *mut c_void) {
     if !signature.is_null() {
         unsafe { drop(Box::from_raw(signature.cast::<Signature>())) };
     }

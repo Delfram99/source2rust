@@ -3,7 +3,7 @@
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
-//! #[console_command("s2r_echo", "Print arguments")]
+//! #[console_command("rs_echo", "Print arguments")]
 //! #[command_helper(min_args = 1, usage = "<message>")]
 //! fn echo(_player: Option<CCSPlayerController>, command: &CommandInfo) {
 //!     command.reply(command.args());

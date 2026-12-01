@@ -63,7 +63,7 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
         .into_iter()
         .filter_map(|entity| {
             let name = entity.get_name()?;
-            if !name.starts_with("S2ROwnership_") {
+            if !name.starts_with("RSOwnership_") {
                 return None;
             }
             let value = match entity.evaluate()? {
@@ -98,7 +98,7 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
 }
 
 fn probe_id(name: &str) -> String {
-    format!("S2ROwnership_{:x}", Sha256::digest(name.as_bytes()))
+    format!("RSOwnership_{:x}", Sha256::digest(name.as_bytes()))
 }
 
 #[derive(Debug)]

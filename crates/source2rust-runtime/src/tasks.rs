@@ -61,7 +61,7 @@ fn runtime(state: &mut State) -> &Runtime {
         );
         let runtime = Builder::new_multi_thread()
             .worker_threads(1)
-            .thread_name("s2r-async")
+            .thread_name("rs-async")
             .enable_all()
             .build()
             .expect("Cannot start the task runtime");

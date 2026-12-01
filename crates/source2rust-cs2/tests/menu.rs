@@ -34,10 +34,10 @@ unsafe extern "C" fn fake(_: i32) -> bool {
 unsafe extern "C" fn language(_: i32) -> *const c_char {
     c"en".as_ptr()
 }
-unsafe extern "C" fn valid(object: *const S2RSchemaObject, _: *const c_char) -> bool {
+unsafe extern "C" fn valid(object: *const RSSchemaObject, _: *const c_char) -> bool {
     MOVEMENT.with_borrow(|moves| moves.contains_key(&unsafe { &*object }.entity_handle))
 }
-unsafe extern "C" fn read(object: *const S2RSchemaObject, _: S2RSchemaValueType, output: *mut u8, size: u32) -> bool {
+unsafe extern "C" fn read(object: *const RSSchemaObject, _: RSSchemaValueType, output: *mut u8, size: u32) -> bool {
     let object = unsafe { &*object };
     let field = unsafe { &*object.path };
     let name = unsafe { CStr::from_ptr(field.field_name) }.to_bytes();
@@ -53,7 +53,7 @@ unsafe extern "C" fn read(object: *const S2RSchemaObject, _: S2RSchemaValueType,
     }
     true
 }
-unsafe extern "C" fn move_type(object: *const S2RSchemaObject, value: i32) -> bool {
+unsafe extern "C" fn move_type(object: *const RSSchemaObject, value: i32) -> bool {
     MOVEMENT.with_borrow_mut(|moves| moves.insert(unsafe { &*object }.entity_handle, value as u8));
     true
 }
@@ -92,9 +92,9 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         }};
     }
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => api!(
-            S2RPlayerApi,
-            S2RPlayerApi {
+        b"RSPlayerApi" => api!(
+            RSPlayerApi,
+            RSPlayerApi {
                 get_controller_handle: Some(controller),
                 get_current_pawn_handle: Some(pawn),
                 is_in_game: Some(in_game),
@@ -103,31 +103,31 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 ..Default::default()
             }
         ),
-        b"S2RListenerApi" => api!(
-            S2RListenerApi,
-            S2RListenerApi {
+        b"RSListenerApi" => api!(
+            RSListenerApi,
+            RSListenerApi {
                 register_listener_with_priority: Some(register),
                 unregister_listener: Some(unregister)
             }
         ),
-        b"S2RSchemaApi" => api!(
-            S2RSchemaApi,
-            S2RSchemaApi {
+        b"RSSchemaApi" => api!(
+            RSSchemaApi,
+            RSSchemaApi {
                 schema_read: Some(read),
                 schema_is_valid: Some(valid),
                 ..Default::default()
             }
         ),
-        b"S2REntityApi" => api!(
-            S2REntityApi,
-            S2REntityApi {
+        b"RSEntityApi" => api!(
+            RSEntityApi,
+            RSEntityApi {
                 set_entity_move_type: Some(move_type),
                 ..Default::default()
             }
         ),
-        b"S2RConsoleApi" => api!(
-            S2RConsoleApi,
-            S2RConsoleApi {
+        b"RSConsoleApi" => api!(
+            RSConsoleApi,
+            RSConsoleApi {
                 print_center_html: Some(html),
                 enable_html_hud_fix: Some(enable),
                 print_to_server: None,
@@ -136,31 +136,31 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 print_center_html_all: None
             }
         ),
-        b"S2RTranslationApi" => api!(
-            S2RTranslationApi,
-            S2RTranslationApi {
+        b"RSTranslationApi" => api!(
+            RSTranslationApi,
+            RSTranslationApi {
                 find: Some(translate),
                 find_for_player: None
             }
         ),
-        b"S2RMenuApi" => api!(
-            S2RMenuApi,
-            S2RMenuApi {
+        b"RSMenuApi" => api!(
+            RSMenuApi,
+            RSMenuApi {
                 acquire: Some(acquire),
                 release: Some(release)
             }
         ),
-        b"S2REventApi" => api!(S2REventApi, Default::default()),
-        b"S2RCommandApi" => api!(S2RCommandApi, Default::default()),
-        b"S2RTimerApi" => api!(S2RTimerApi, Default::default()),
-        b"S2RConVarApi" => api!(S2RConVarApi, Default::default()),
-        b"S2RTransmitApi" => api!(S2RTransmitApi, Default::default()),
-        b"S2RUserMessageApi" => api!(S2RUserMessageApi, Default::default()),
-        b"S2REngineApi" => api!(S2REngineApi, Default::default()),
-        b"S2RKeyValuesApi" => api!(S2RKeyValuesApi, Default::default()),
-        b"S2RCustomHudApi" => api!(S2RCustomHudApi, Default::default()),
-        b"S2RTraceApi" => api!(S2RTraceApi, Default::default()),
-        b"S2RNavMeshApi" => api!(S2RNavMeshApi, Default::default()),
+        b"RSEventApi" => api!(RSEventApi, Default::default()),
+        b"RSCommandApi" => api!(RSCommandApi, Default::default()),
+        b"RSTimerApi" => api!(RSTimerApi, Default::default()),
+        b"RSConVarApi" => api!(RSConVarApi, Default::default()),
+        b"RSTransmitApi" => api!(RSTransmitApi, Default::default()),
+        b"RSUserMessageApi" => api!(RSUserMessageApi, Default::default()),
+        b"RSEngineApi" => api!(RSEngineApi, Default::default()),
+        b"RSKeyValuesApi" => api!(RSKeyValuesApi, Default::default()),
+        b"RSCustomHudApi" => api!(RSCustomHudApi, Default::default()),
+        b"RSTraceApi" => api!(RSTraceApi, Default::default()),
+        b"RSNavMeshApi" => api!(RSNavMeshApi, Default::default()),
         _ => std::ptr::null(),
     }
 }
@@ -184,7 +184,7 @@ fn menu() -> Menu {
 #[test]
 fn cached_display_callbacks_and_cleanup_preserve_player_and_pawn_identity() {
     assert!(unsafe {
-        source2rust_host::init_host(&S2RHostApi {
+        source2rust_host::init_host(&RSHostApi {
             version: 1,
             get_interface: interface,
             log,

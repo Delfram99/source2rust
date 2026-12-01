@@ -16,15 +16,15 @@ static LOAD_SUCCEEDS: AtomicBool = AtomicBool::new(true);
 static LOAD_HOT: AtomicBool = AtomicBool::new(false);
 static UNLOAD_HOT: AtomicBool = AtomicBool::new(false);
 
-type Queued = (S2REngineTaskFn, *mut c_void, S2REngineTaskFn);
+type Queued = (RSEngineTaskFn, *mut c_void, RSEngineTaskFn);
 thread_local! {
     static PHASE_TASKS: RefCell<[Vec<Queued>; 2]> = const { RefCell::new([Vec::new(), Vec::new()]) };
 }
-unsafe extern "C" fn frame_task(call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+unsafe extern "C" fn frame_task(call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     PHASE_TASKS.with_borrow_mut(|queues| queues[0].push((call, data, release)));
     true
 }
-unsafe extern "C" fn world_task(call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+unsafe extern "C" fn world_task(call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     PHASE_TASKS.with_borrow_mut(|queues| queues[1].push((call, data, release)));
     true
 }
@@ -82,7 +82,7 @@ plugin! {
 }
 
 unsafe extern "C" {
-    fn s2r_get_plugin_api(version: u32) -> *const S2RPluginApi;
+    fn rs_get_plugin_api(version: u32) -> *const RSPluginApi;
 }
 
 unsafe extern "C" fn register(_: i32, _: *const c_void, _: i32) -> bool {
@@ -93,15 +93,15 @@ unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
     let name = unsafe { CStr::from_ptr(name) }.to_bytes();
-    if name == b"S2RListenerApi" {
-        static API: LazyLock<S2RListenerApi> = LazyLock::new(|| S2RListenerApi {
+    if name == b"RSListenerApi" {
+        static API: LazyLock<RSListenerApi> = LazyLock::new(|| RSListenerApi {
             register_listener_with_priority: Some(register),
             unregister_listener: None,
         });
         return std::ptr::from_ref(&*API).cast();
     }
-    if name == b"S2REngineApi" {
-        static API: LazyLock<S2REngineApi> = LazyLock::new(|| S2REngineApi {
+    if name == b"RSEngineApi" {
+        static API: LazyLock<RSEngineApi> = LazyLock::new(|| RSEngineApi {
             next_frame: Some(frame_task),
             next_world_update: Some(world_task),
             ..Default::default()
@@ -117,33 +117,33 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         )*};
     }
     interfaces!(
-        S2RPlayerApi,
-        S2RSchemaApi,
-        S2REventApi,
-        S2RCommandApi,
-        S2RConsoleApi,
-        S2RTimerApi,
-        S2RConVarApi,
-        S2REntityApi,
-        S2RTransmitApi,
-        S2RUserMessageApi,
-        S2RKeyValuesApi,
-        S2RCustomHudApi,
-        S2RTraceApi,
-        S2RNavMeshApi,
-        S2RTranslationApi,
+        RSPlayerApi,
+        RSSchemaApi,
+        RSEventApi,
+        RSCommandApi,
+        RSConsoleApi,
+        RSTimerApi,
+        RSConVarApi,
+        RSEntityApi,
+        RSTransmitApi,
+        RSUserMessageApi,
+        RSKeyValuesApi,
+        RSCustomHudApi,
+        RSTraceApi,
+        RSNavMeshApi,
+        RSTranslationApi,
     );
     std::ptr::null()
 }
 
 #[test]
 fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log,
     };
-    let api = unsafe { &*s2r_get_plugin_api(API_VERSION) };
+    let api = unsafe { &*rs_get_plugin_api(API_VERSION) };
     // Reuse the same library state, as Linux can do after dlclose.
     for (success, hot_reload) in [(true, false), (false, false), (true, true), (false, true)] {
         STOP_RECEIVED.store(false, Ordering::SeqCst);

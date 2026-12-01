@@ -24,14 +24,14 @@ uint64_t g_NextGameDataHandle = 0;
 CGameData* Get(uint64_t handle)
 {
     const auto entry = g_PluginGameData.find(handle);
-    return entry != g_PluginGameData.end() && entry->second.owner == s2r_plugin_get_active() ? entry->second.data.get() : nullptr;
+    return entry != g_PluginGameData.end() && entry->second.owner == rs_plugin_get_active() ? entry->second.data.get() : nullptr;
 }
 }  // namespace
 
 uint64_t GameDataLoad(const char* file, char* error, size_t maxlen)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!s2r_plugin_can_register(owner))
+    const auto owner = rs_plugin_get_active();
+    if (!rs_plugin_can_register(owner))
     {
         utils::SetError(error, maxlen, "gamedata requires an active plugin");
         return 0;

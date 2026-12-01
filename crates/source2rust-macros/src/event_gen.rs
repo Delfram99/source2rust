@@ -40,9 +40,9 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
 
     Ok(quote_spanned! {Span::mixed_site()=> {
         #[allow(unsafe_code)]
-        unsafe extern "C" fn __s2r_event_callback(
+        unsafe extern "C" fn __rs_event_callback(
             pointer: *mut ::core::ffi::c_void,
-            context: *mut #sdk::__abi::S2REventContext,
+            context: *mut #sdk::__abi::RSEventContext,
         ) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("game_event", || {
                 unsafe { #sdk::__host::events::game_events::with_event(pointer, context, |event| {
@@ -59,7 +59,7 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
             #sdk::__host::events::game_events::register(
                 <#event as #sdk::events::EventSpec>::NAME,
                 #sdk::events::HookMode::#mode as i32,
-                __s2r_event_callback,
+                __rs_event_callback,
             )
         }
     }})
@@ -101,7 +101,7 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
     let registration = expand(EventInput {
         event: event.clone(),
         mode,
-        handler: syn::parse_quote!(__s2r_handler),
+        handler: syn::parse_quote!(__rs_handler),
     })?;
     let configuration = function
         .attrs
@@ -113,7 +113,7 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
 
         #(#[#configuration])*
         const _: () = {
-            fn __s2r_handler(
+            fn __rs_handler(
                 #event_arg: #event,
                 #info_arg: #sdk::events::TypedGameEventInfo<'_, <#event as #sdk::events::EventSpec>::Player>,
             ) -> #sdk::events::Action {
@@ -121,12 +121,12 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
                 #sdk::events::IntoAction::into_action(#call)
             }
 
-            fn __s2r_register_event() -> ::core::result::Result<#sdk::events::EventHook, #sdk::ApiError> {
+            fn __rs_register_event() -> ::core::result::Result<#sdk::events::EventHook, #sdk::ApiError> {
                 #registration
             }
 
             #sdk::__host::__inventory::submit! {
-                #sdk::__host::events::game_events::EventRegistration { register: __s2r_register_event }
+                #sdk::__host::events::game_events::EventRegistration { register: __rs_register_event }
             }
         };
     })

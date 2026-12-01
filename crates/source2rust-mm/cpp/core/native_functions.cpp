@@ -40,27 +40,27 @@ struct DispatchScope
     }
 };
 
-size_t TypeSize(S2RNativeType type)
+size_t TypeSize(RSNativeType type)
 {
     switch (type)
     {
-        case S2RNativeType::Void:
+        case RSNativeType::Void:
             return 0;
-        case S2RNativeType::Bool:
-        case S2RNativeType::Int8:
-        case S2RNativeType::UInt8:
+        case RSNativeType::Bool:
+        case RSNativeType::Int8:
+        case RSNativeType::UInt8:
             return 1;
-        case S2RNativeType::Int16:
-        case S2RNativeType::UInt16:
+        case RSNativeType::Int16:
+        case RSNativeType::UInt16:
             return 2;
-        case S2RNativeType::Int32:
-        case S2RNativeType::UInt32:
-        case S2RNativeType::Float32:
+        case RSNativeType::Int32:
+        case RSNativeType::UInt32:
+        case RSNativeType::Float32:
             return 4;
-        case S2RNativeType::Int64:
-        case S2RNativeType::UInt64:
-        case S2RNativeType::Float64:
-        case S2RNativeType::Pointer:
+        case RSNativeType::Int64:
+        case RSNativeType::UInt64:
+        case RSNativeType::Float64:
+        case RSNativeType::Pointer:
             return 8;
     }
     return 0;
@@ -76,7 +76,7 @@ void DestroyValue(void*)
 {
 }
 
-void* SaveReturnValue(S2RNativeType type, S2RNativeValue value, KHook::Action action, bool original = false, bool recall = false)
+void* SaveReturnValue(RSNativeType type, RSNativeValue value, KHook::Action action, bool original = false, bool recall = false)
 {
     const size_t size = TypeSize(type);
     void* copy = nullptr;
@@ -110,8 +110,8 @@ struct Subscription
     void* instance;
     bool enabled = true;
     void* data;
-    S2RNativeHookCallback callback;
-    S2RNativeHookDrop release = nullptr;
+    RSNativeHookCallback callback;
+    RSNativeHookDrop release = nullptr;
 
     ~Subscription()
     {
@@ -144,36 +144,36 @@ struct State
         std::atomic<bool> enabled{true};
         std::atomic<bool> removed{false};
 
-        explicit Installation(State* state) : state(state), signature(s2r_native_signature_create(state->types.data(), state->types.size(), state->result))
+        explicit Installation(State* state) : state(state), signature(rs_native_signature_create(state->types.data(), state->types.size(), state->result))
         {
         }
 
         ~Installation()
         {
-            s2r_native_signature_destroy(signature);
+            rs_native_signature_destroy(signature);
         }
     };
 
     void* address;
     void** vtable = nullptr;
     size_t index = 0;
-    std::vector<S2RNativeType> types;
-    S2RNativeType result;
+    std::vector<RSNativeType> types;
+    RSNativeType result;
     void* signature;
     std::shared_ptr<Installation> hook;
     size_t references = 0;
     std::shared_ptr<const Subscribers> subscribers = std::make_shared<Subscribers>();
 
-    State(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result) : address(address), result(result), signature(nullptr)
+    State(void* address, const RSNativeType* arguments, size_t count, RSNativeType result) : address(address), result(result), signature(nullptr)
     {
         if (count)
             types.assign(arguments, arguments + count);
-        signature = s2r_native_signature_create(arguments, count, result);
+        signature = rs_native_signature_create(arguments, count, result);
     }
 
     ~State()
     {
-        s2r_native_signature_destroy(signature);
+        rs_native_signature_destroy(signature);
     }
 
     auto Key() const
@@ -181,17 +181,17 @@ struct State
         return std::pair(reinterpret_cast<uintptr_t>(vtable ? static_cast<void*>(vtable + index) : address), vtable != nullptr);
     }
 
-    S2RNativeValue Call(void* target, const S2RNativeValue* values)
+    RSNativeValue Call(void* target, const RSNativeValue* values)
     {
         std::array<void*, NATIVE_MAX_ARGUMENTS> arguments{};
         for (size_t i = 0; i < types.size(); ++i)
-            arguments[i] = const_cast<S2RNativeValue*>(&values[i]);
-        S2RNativeValue value{};
-        s2r_native_signature_call(signature, target, &value, arguments.data());
+            arguments[i] = const_cast<RSNativeValue*>(&values[i]);
+        RSNativeValue value{};
+        rs_native_signature_call(signature, target, &value, arguments.data());
         return value;
     }
 
-    int32_t Dispatch(S2RNativeCall& frame)
+    int32_t Dispatch(RSNativeCall& frame)
     {
         // Native calls on engine workers still reach the original, but never enter a Rust plugin.
         if (std::this_thread::get_id() != g_GameThread || (frame.post && KHook::WasOriginalFunctionSkipped()))
@@ -221,9 +221,9 @@ struct State
     {
         auto& installation = *static_cast<Installation*>(context);
         auto& state = *installation.state;
-        S2RNativeValue value{};
+        RSNativeValue value{};
         const size_t returnSize = TypeSize(state.result);
-        const size_t resultSlotSize = state.result == S2RNativeType::Float32 ? 4 : 8;
+        const size_t resultSlotSize = state.result == RSNativeType::Float32 ? 4 : 8;
         if (phase == Return)
         {
             if (auto* current = KHook::GetCurrentValuePtr(true); current && returnSize)
@@ -233,15 +233,15 @@ struct State
         }
         else if (phase == Original)
         {
-            s2r_native_signature_call(state.signature, KHook::GetOriginalFunction(), &value, arguments);
+            rs_native_signature_call(state.signature, KHook::GetOriginalFunction(), &value, arguments);
             SaveReturnValue(state.result, value, KHook::Action::Ignore, true);
         }
         else
         {
-            std::array<S2RNativeValue, NATIVE_MAX_ARGUMENTS> values{};
+            std::array<RSNativeValue, NATIVE_MAX_ARGUMENTS> values{};
             for (size_t i = 0; i < state.types.size(); ++i)
                 std::memcpy(&values[i], arguments[i], TypeSize(state.types[i]));
-            S2RNativeCall frame{values.data(), {}, phase == Post, false, false};
+            RSNativeCall frame{values.data(), {}, phase == Post, false, false};
             if (frame.post && returnSize)
                 if (auto* current = KHook::GetCurrentValuePtr())
                     std::memcpy(&frame.result, current, returnSize);
@@ -273,7 +273,7 @@ struct State
         std::array<void*, PhaseCount> callbacks{};
         for (uint32_t i = 0; i < callbacks.size(); ++i)
         {
-            callbacks[i] = s2r_native_signature_closure(installation->signature, installation.get(), i, &InvokeHook);
+            callbacks[i] = rs_native_signature_closure(installation->signature, installation.get(), i, &InvokeHook);
             if (!callbacks[i])
                 return false;
         }
@@ -325,7 +325,7 @@ void Retire(const std::shared_ptr<State>& state)
 Function* Find(uint64_t handle)
 {
     const auto it = g_Functions.find(handle);
-    return it != g_Functions.end() && it->second.owner == s2r_plugin_get_active() ? &it->second : nullptr;
+    return it != g_Functions.end() && it->second.owner == rs_plugin_get_active() ? &it->second : nullptr;
 }
 
 template <typename Predicate>
@@ -353,14 +353,14 @@ bool Dispatching()
     return g_DispatchDepth != 0;
 }
 
-static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result, void** vtable, size_t index, void* instance)
+static uint64_t CreateFunction(void* address, const RSNativeType* arguments, size_t count, RSNativeType result, void** vtable, size_t index, void* instance)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!s2r_plugin_can_register(owner) || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
-        static_cast<uint32_t>(result) > static_cast<uint32_t>(S2RNativeType::Pointer))
+    const auto owner = rs_plugin_get_active();
+    if (!rs_plugin_can_register(owner) || owner == g_UnloadingPlugin || !address || count > NATIVE_MAX_ARGUMENTS || (count && !arguments) ||
+        static_cast<uint32_t>(result) > static_cast<uint32_t>(RSNativeType::Pointer))
         return 0;
     for (size_t i = 0; i < count; ++i)
-        if (arguments[i] == S2RNativeType::Void || !TypeSize(arguments[i]))
+        if (arguments[i] == RSNativeType::Void || !TypeSize(arguments[i]))
             return 0;
     try
     {
@@ -394,14 +394,14 @@ static uint64_t CreateFunction(void* address, const S2RNativeType* arguments, si
     }
 }
 
-uint64_t Create(void* address, const S2RNativeType* arguments, size_t count, S2RNativeType result)
+uint64_t Create(void* address, const RSNativeType* arguments, size_t count, RSNativeType result)
 {
     return CreateFunction(address, arguments, count, result, nullptr, 0, nullptr);
 }
 
-uint64_t CreateVirtual(void** vtable, size_t index, void* instance, const S2RNativeType* arguments, size_t count, S2RNativeType result)
+uint64_t CreateVirtual(void** vtable, size_t index, void* instance, const RSNativeType* arguments, size_t count, RSNativeType result)
 {
-    if (!vtable || index > static_cast<size_t>((std::numeric_limits<int>::max)()) || count == 0 || !arguments || arguments[0] != S2RNativeType::Pointer)
+    if (!vtable || index > static_cast<size_t>((std::numeric_limits<int>::max)()) || count == 0 || !arguments || arguments[0] != RSNativeType::Pointer)
         return 0;
     return CreateFunction(vtable[index], arguments, count, result, vtable, index, instance);
 }
@@ -423,7 +423,7 @@ void Close(uint64_t handle)
     RemoveSubscribers(state, [handle](const auto& subscription) { return subscription->function == handle; });
 }
 
-bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* result, bool bypass)
+bool Invoke(uint64_t handle, const RSNativeValue* arguments, RSNativeValue* result, bool bypass)
 {
     auto* function = Find(handle);
     if (!function || !result || (!arguments && !function->state->types.empty()))
@@ -437,10 +437,10 @@ bool Invoke(uint64_t handle, const S2RNativeValue* arguments, S2RNativeValue* re
     return true;
 }
 
-uint64_t Hook(uint64_t handle, bool post, void* data, S2RNativeHookCallback callback, S2RNativeHookDrop release)
+uint64_t Hook(uint64_t handle, bool post, void* data, RSNativeHookCallback callback, RSNativeHookDrop release)
 {
     auto* function = Find(handle);
-    if (!function || !s2r_plugin_can_register(function->owner) || function->owner == g_UnloadingPlugin || !callback || !release)
+    if (!function || !rs_plugin_can_register(function->owner) || function->owner == g_UnloadingPlugin || !callback || !release)
         return 0;
     try
     {
@@ -465,7 +465,7 @@ uint64_t Hook(uint64_t handle, bool post, void* data, S2RNativeHookCallback call
 
 bool Unhook(uint64_t id)
 {
-    const auto owner = s2r_plugin_get_active();
+    const auto owner = rs_plugin_get_active();
     for (auto& [address, state] : g_States)
     {
         const auto matches = [id, owner](const auto& subscription)

@@ -98,12 +98,12 @@ bool Store(T value, uint8_t* output, uint32_t size)
     return true;
 }
 
-bool Components(const Message& message, S2RUserMessageValueType kind, const FieldDescriptor** fields, int& count)
+bool Components(const Message& message, RSUserMessageValueType kind, const FieldDescriptor** fields, int& count)
 {
     if (!PrepareFields(message))
         return false;
-    const bool color = kind == S2RUserMessageValueType::Color;
-    count = color ? 4 : kind == S2RUserMessageValueType::Vector2D ? 2 : 3;
+    const bool color = kind == RSUserMessageValueType::Color;
+    count = color ? 4 : kind == RSUserMessageValueType::Vector2D ? 2 : 3;
     const char* names[] = {color ? "r" : "x", color ? "g" : "y", color ? "b" : "z", "a"};
     for (int i = 0; i < count; ++i)
     {
@@ -114,14 +114,14 @@ bool Components(const Message& message, S2RUserMessageValueType kind, const Fiel
     return true;
 }
 
-bool ReadComponents(const Message& message, S2RUserMessageValueType kind, uint8_t* output, uint32_t size)
+bool ReadComponents(const Message& message, RSUserMessageValueType kind, uint8_t* output, uint32_t size)
 {
     const FieldDescriptor* fields[4];
     int count;
     if (!Components(message, kind, fields, count) || !output || size != count * sizeof(uint32_t))
         return false;
     for (int i = 0; i < count; ++i)
-        if (kind == S2RUserMessageValueType::Color)
+        if (kind == RSUserMessageValueType::Color)
             Store(message.GetReflection()->GetInt32(message, fields[i]), output + i * 4, 4);
         else
             Store(message.GetReflection()->GetFloat(message, fields[i]), output + i * 4, 4);
@@ -129,7 +129,7 @@ bool ReadComponents(const Message& message, S2RUserMessageValueType kind, uint8_
 }
 }  // namespace
 
-bool Read(const Message& message, const char* path, int32_t index, S2RUserMessageValueType kind, uint8_t* output, uint32_t size)
+bool Read(const Message& message, const char* path, int32_t index, RSUserMessageValueType kind, uint8_t* output, uint32_t size)
 {
     const auto field = Find(message, path);
     if (!field || !field.Accepts(index))
@@ -139,12 +139,12 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
     const auto* reflection = object.GetReflection();
 
 #define READ_VALUE(Kind, Type, Method, CppType)                 \
-    case S2RUserMessageValueType::Kind:                         \
+    case RSUserMessageValueType::Kind:                         \
         if (descriptor->cpp_type() != FieldDescriptor::CppType) \
             return false;                                       \
         return Store<Type>(index < 0 ? reflection->Get##Method(object, descriptor) : reflection->GetRepeated##Method(object, descriptor, index), output, size);
 
-    if (kind == S2RUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
+    if (kind == RSUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
         return Store<int32_t>(index < 0 ? reflection->GetEnumValue(object, descriptor) : reflection->GetRepeatedEnumValue(object, descriptor, index), output, size);
 
     switch (kind)
@@ -156,10 +156,10 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
         READ_VALUE(Float32, float, Float, CPPTYPE_FLOAT)
         READ_VALUE(Float64, double, Double, CPPTYPE_DOUBLE)
         READ_VALUE(Bool, uint8_t, Bool, CPPTYPE_BOOL)
-        case S2RUserMessageValueType::Vector2D:
-        case S2RUserMessageValueType::Vector:
-        case S2RUserMessageValueType::QAngle:
-        case S2RUserMessageValueType::Color:
+        case RSUserMessageValueType::Vector2D:
+        case RSUserMessageValueType::Vector:
+        case RSUserMessageValueType::QAngle:
+        case RSUserMessageValueType::Color:
             if (descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE)
                 return false;
             return ReadComponents(index < 0 ? reflection->GetMessage(object, descriptor) : reflection->GetRepeatedMessage(object, descriptor, index), kind, output, size);
@@ -168,7 +168,7 @@ bool Read(const Message& message, const char* path, int32_t index, S2RUserMessag
 #undef READ_VALUE
 }
 
-bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueType kind, const uint8_t* input, uint32_t size)
+bool Write(Message& root, const char* path, int32_t index, RSUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
     bool materialized;
     const auto field = Find(std::as_const(root), path, &materialized);
@@ -182,7 +182,7 @@ bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueTy
     auto& message = mutation.Get();
 
 #define WRITE_VALUE(Kind, Type, Method, CppType)                                        \
-    case S2RUserMessageValueType::Kind:                                                 \
+    case RSUserMessageValueType::Kind:                                                 \
     {                                                                                   \
         if (descriptor->cpp_type() != FieldDescriptor::CppType || size != sizeof(Type)) \
             return false;                                                               \
@@ -199,7 +199,7 @@ bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueTy
         return true;                                                                    \
     }
 
-    if (kind == S2RUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
+    if (kind == RSUserMessageValueType::Int32 && descriptor->cpp_type() == FieldDescriptor::CPPTYPE_ENUM)
     {
         if (size != sizeof(int32_t))
             return false;
@@ -227,10 +227,10 @@ bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueTy
         WRITE_VALUE(Float32, float, Float, CPPTYPE_FLOAT)
         WRITE_VALUE(Float64, double, Double, CPPTYPE_DOUBLE)
         WRITE_VALUE(Bool, uint8_t, Bool, CPPTYPE_BOOL)
-        case S2RUserMessageValueType::Vector2D:
-        case S2RUserMessageValueType::Vector:
-        case S2RUserMessageValueType::QAngle:
-        case S2RUserMessageValueType::Color:
+        case RSUserMessageValueType::Vector2D:
+        case RSUserMessageValueType::Vector:
+        case RSUserMessageValueType::QAngle:
+        case RSUserMessageValueType::Color:
         {
             if (descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE)
                 return false;
@@ -245,7 +245,7 @@ bool Write(Message& root, const char* path, int32_t index, S2RUserMessageValueTy
                                             : reflection->MutableRepeatedMessage(object, descriptor, index);
             for (int i = 0; i < count; ++i)
             {
-                if (kind == S2RUserMessageValueType::Color)
+                if (kind == RSUserMessageValueType::Color)
                 {
                     int32_t value;
                     std::memcpy(&value, input + i * 4, 4);

@@ -2,7 +2,7 @@ use std::borrow::Cow;
 use std::sync::{Condvar, Mutex, OnceLock};
 
 use log::{Level, LevelFilter, Log, Metadata, Record};
-use source2rust_abi::{LOG_ERROR, LOG_INFO, LOG_WARN, S2RHostApi};
+use source2rust_abi::{LOG_ERROR, LOG_INFO, LOG_WARN, RSHostApi};
 
 static LOGGER: CoreLogger = CoreLogger;
 static LOGGER_READY: OnceLock<bool> = OnceLock::new();
@@ -13,12 +13,12 @@ static HOST: Mutex<HostState> = Mutex::new(HostState {
 static HOST_IDLE: Condvar = Condvar::new();
 
 struct HostState {
-    api: Option<S2RHostApi>,
+    api: Option<RSHostApi>,
     active_calls: usize,
 }
 
 struct HostCall {
-    api: S2RHostApi,
+    api: RSHostApi,
 }
 
 impl HostCall {
@@ -75,7 +75,7 @@ impl Log for CoreLogger {
     fn flush(&self) {}
 }
 
-pub(crate) fn initialize(host: S2RHostApi) -> bool {
+pub(crate) fn initialize(host: RSHostApi) -> bool {
     if !*LOGGER_READY.get_or_init(|| log::set_logger(&LOGGER).is_ok()) {
         return false;
     }

@@ -2,7 +2,7 @@ use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::ffi::c_void;
 
-use source2rust_abi::{S2RInterfaceCall, S2RInterfaceDrop};
+use source2rust_abi::{RSInterfaceCall, RSInterfaceDrop};
 
 use crate::plugins::{ActivePlugin, active_plugin};
 
@@ -13,8 +13,8 @@ struct Interface {
     version: u32,
     contract: String,
     data: *mut c_void,
-    call: S2RInterfaceCall,
-    release: S2RInterfaceDrop,
+    call: RSInterfaceCall,
+    release: RSInterfaceDrop,
 }
 
 #[derive(Default)]
@@ -34,8 +34,8 @@ pub(crate) fn register(
     version: u32,
     contract: &str,
     data: *mut c_void,
-    call: S2RInterfaceCall,
-    release: S2RInterfaceDrop,
+    call: RSInterfaceCall,
+    release: RSInterfaceDrop,
 ) -> bool {
     let owner = active_plugin();
     if owner == 0 || name.is_empty() || contract.is_empty() {

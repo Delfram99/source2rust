@@ -19,7 +19,7 @@ void ClearPluginResources(uintptr_t owner);
 bool IsResourcePrecached(const char* resource);
 void AddManifestResource(IEntityResourceManifest* manifest, const char* resource);
 int32_t GameRulesProxy();
-S2RSchemaObject GameRulesObject();
+RSSchemaObject GameRulesObject();
 int32_t TeamManager(int32_t team);
 bool TerminateRound(float delay, int32_t reason);
 void DispatchParticle(CEntityInstance* entity, const char* name, int attachment, int8_t attachmentPoint, const char* attachmentName, uint64_t recipients);

@@ -45,9 +45,9 @@ bool g_ForcedGameRestart = false;
 int32_t g_GameRulesProxy = -1;
 float g_NextHtmlHudFixUpdate = 0;
 
-S2RSchemaObject GameRules()
+RSSchemaObject GameRules()
 {
-    static const S2RSchemaField path[] = {
+    static const RSSchemaField path[] = {
         {"CCSGameRulesProxy", "m_pGameRules", -1}
     };
     return {g_GameRulesProxy, path, 1};

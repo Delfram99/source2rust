@@ -20,8 +20,8 @@ The `plugin!` macro supplies these ABI callbacks.
 
 ## Native extensions
 
-Native extensions export `s2r_extension_entry(EXTENSION_ABI_VERSION)` and return
-an `S2RExtensionApi` with matching size and version. Install `name.json` under
+Native extensions export `rs_extension_entry(EXTENSION_ABI_VERSION)` and return
+an `RSExtensionApi` with matching size and version. Install `name.json` under
 `addons/source2rust/extensions/` and its library as `win64/name.dll` or
 `linuxsteamrt64/name.so` beneath that directory:
 
@@ -44,8 +44,8 @@ only from calls made by that plugin. At shutdown, extensions stop callbacks and
 join their threads in `on_unload`, in reverse dependency order after all plugins.
 No callback may unwind across the C ABI.
 
-Extensions may request the host's `S2RNativeEngineApi001` for borrowed engine
-globals and the SDK ABI fingerprint, or `S2RNativeConVarApi001` for plugin-owned
+Extensions may request the host's `RSNativeEngineApi001` for borrowed engine
+globals and the SDK ABI fingerprint, or `RSNativeConVarApi001` for plugin-owned
 raw ConVar subscriptions. These services are independent of any extension.
 An extension that does not use native engine types needs neither service.
 

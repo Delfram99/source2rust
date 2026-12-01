@@ -102,9 +102,9 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
     let visibility = &item.vis;
     let client = format_ident!("{trait_name}Client");
     let registrar = format_ident!("{trait_name}Registrar");
-    let module = format_ident!("__s2r_interface_{trait_name}");
+    let module = format_ident!("__rs_interface_{trait_name}");
 
-    let mut contract = String::from("s2r-interface/1;");
+    let mut contract = String::from("rs-interface/1;");
     let mut structures = Vec::new();
     let mut arms = Vec::new();
     let mut methods = Vec::new();
@@ -171,8 +171,8 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
                     invoke_args.push(quote!(arguments.#field));
                 }
                 WireType::Str | WireType::Bytes => {
-                    fields.push(quote!(#field: #sdk::__abi::S2RInterfaceBytes));
-                    values.push(quote!(#field: #sdk::__abi::S2RInterfaceBytes { data: #ident.as_ptr(), length: #ident.len() }));
+                    fields.push(quote!(#field: #sdk::__abi::RSInterfaceBytes));
+                    values.push(quote!(#field: #sdk::__abi::RSInterfaceBytes { data: #ident.as_ptr(), length: #ident.len() }));
                     let bytes = quote!(unsafe { ::core::slice::from_raw_parts(arguments.#field.data, arguments.#field.length) });
                     invoke_args.push(if matches!(kind, WireType::Str) {
                         // The matching contract passes a borrowed Rust str, so
@@ -204,13 +204,13 @@ pub(crate) fn expand(arguments: TokenStream, item: ItemTrait) -> syn::Result<Tok
                 (
                     quote! {
                         let value = #call;
-                        let output = unsafe { &*output.cast::<#sdk::__abi::S2RInterfaceBuffer>() };
+                        let output = unsafe { &*output.cast::<#sdk::__abi::RSInterfaceBuffer>() };
                         unsafe { (output.write)(output.context, value.as_ptr(), value.len()) };
                     },
                     quote! {
                         let mut bytes = ::std::vec::Vec::new();
                         let mut output = #sdk::__host::interfaces::output_buffer(&mut bytes);
-                        #sdk::__host::expect_api(unsafe { self.handle.invoke(#method_id, (&arguments as *const #args_type).cast(), (&mut output as *mut #sdk::__abi::S2RInterfaceBuffer).cast()) }, stringify!(#method_name));
+                        #sdk::__host::expect_api(unsafe { self.handle.invoke(#method_id, (&arguments as *const #args_type).cast(), (&mut output as *mut #sdk::__abi::RSInterfaceBuffer).cast()) }, stringify!(#method_name));
                         #result
                     },
                 )

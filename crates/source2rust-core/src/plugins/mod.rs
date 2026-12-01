@@ -1,7 +1,7 @@
 use std::cell::{Cell, RefCell};
 use std::path::Path;
 
-use source2rust_abi::S2RHostApi;
+use source2rust_abi::RSHostApi;
 
 mod dependencies;
 mod discovery;
@@ -28,7 +28,7 @@ pub(crate) fn can_register(owner: usize) -> bool {
 
 pub(crate) fn command(action: &str, selector: &str) {
     let error = if !matches!(action, "list" | "load" | "unload" | "reload") || ((action == "list") != selector.is_empty()) {
-        Some("Usage: s2r plugins list | load/unload/reload <ID|name|file>")
+        Some("Usage: rs plugins list | load/unload/reload <ID|name|file>")
     } else if MANAGING.get() {
         Some("Plugin management is already in progress")
     } else if !MANAGER.with_borrow(|manager| manager.is_some()) {
@@ -106,7 +106,7 @@ impl Drop for ActivePlugin {
     }
 }
 
-pub(crate) fn load(host: &S2RHostApi, base_dir: &Path, late: bool) -> std::io::Result<()> {
+pub(crate) fn load(host: &RSHostApi, base_dir: &Path, late: bool) -> std::io::Result<()> {
     if MANAGER.with(|state| state.borrow().is_some()) {
         return Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "plugins are already loaded"));
     }
@@ -149,7 +149,7 @@ mod tests {
         assert!(!crate::tasks::add_on_tick(10, callback, std::ptr::null_mut(), callback));
         assert_eq!(crate::timers::create(1.0, timer, std::ptr::null_mut(), 0, callback), 0);
         assert!(!crate::menus::acquire(0, 1, menu));
-        assert!(!crate::exports::listeners::s2r_listener_register_with_priority(
+        assert!(!crate::exports::listeners::rs_listener_register_with_priority(
             0,
             callback as *const c_void,
             0

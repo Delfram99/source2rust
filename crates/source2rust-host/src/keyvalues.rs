@@ -2,7 +2,7 @@ use std::ffi::{CStr, c_void};
 use std::marker::PhantomData;
 use std::rc::Rc;
 
-use source2rust_abi::S2RColor;
+use source2rust_abi::RSColor;
 
 use crate::ApiError;
 use crate::host::{keyvalues_api, with_c_str};
@@ -155,7 +155,7 @@ macro_rules! node_methods {
         value_methods!(get_int, set_int, kv_get_int, kv_set_int, i32);
         value_methods!(get_float, set_float, kv_get_float, kv_set_float, f32);
         value_methods!(get_bool, set_bool, kv_get_bool, kv_set_bool, bool);
-        value_methods!(get_color, set_color, kv_get_color, kv_set_color, S2RColor);
+        value_methods!(get_color, set_color, kv_get_color, kv_set_color, RSColor);
         value_methods!(
             #[expect(
                 clippy::not_unsafe_ptr_arg_deref,

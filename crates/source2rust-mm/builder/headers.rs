@@ -34,8 +34,8 @@ pub fn generate_abi_layout(output: &Path) -> BuildResult<()> {
         " *\n",
         " * Generated automatically from source2rust-abi.\n",
         " */\n\n",
-        "#ifndef S2R_RUST_ABI_LAYOUT_INL\n",
-        "#define S2R_RUST_ABI_LAYOUT_INL\n\n",
+        "#ifndef RS_RUST_ABI_LAYOUT_INL\n",
+        "#define RS_RUST_ABI_LAYOUT_INL\n\n",
         "#include \"rust_abi.hpp\"\n",
         "#include <cstddef>\n\n",
     ));
@@ -61,7 +61,7 @@ pub fn generate_abi_layout(output: &Path) -> BuildResult<()> {
         contents.push('\n');
     }
 
-    contents.push_str("#endif  // S2R_RUST_ABI_LAYOUT_INL\n");
+    contents.push_str("#endif  // RS_RUST_ABI_LAYOUT_INL\n");
     write_if_changed(output, contents.as_bytes())
 }
 

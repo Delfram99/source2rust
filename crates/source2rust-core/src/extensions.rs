@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 
 use libloading::Library;
 use serde::Deserialize;
-use source2rust_abi::{EXTENSION_ABI_VERSION, S2RExtensionApi, S2RGetExtensionApi, S2RHostApi};
+use source2rust_abi::{EXTENSION_ABI_VERSION, RSExtensionApi, RSGetExtensionApi, RSHostApi};
 
 #[derive(Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -18,13 +18,13 @@ struct Manifest {
 
 struct Loaded {
     name: String,
-    api: S2RExtensionApi,
+    api: RSExtensionApi,
     library: Library,
 }
 
 struct State {
     directory: PathBuf,
-    host: S2RHostApi,
+    host: RSHostApi,
     manifests: BTreeMap<String, Manifest>,
     providers: BTreeMap<String, String>,
     loaded: Vec<Loaded>,
@@ -69,7 +69,7 @@ impl Drop for Loading {
     }
 }
 
-pub(crate) fn initialize(host: &S2RHostApi, base: &Path) {
+pub(crate) fn initialize(host: &RSHostApi, base: &Path) {
     let directory = base.join("addons/source2rust/extensions");
     let catalog = discover(&directory).unwrap_or_else(|error| {
         log::error!("Cannot discover extensions: {error}");
@@ -107,7 +107,7 @@ pub(crate) fn find(name: &str) -> *const c_void {
             if result.is_null() {
                 log::error!("Extension '{provider}' does not provide its declared interface {name:?}");
             } else if name.ends_with(".Api001")
-                && (name.starts_with("S2R.Sdk.") || name.starts_with("S2R.Bindings."))
+                && (name.starts_with("RS.Sdk.") || name.starts_with("RS.Bindings."))
                 && crate::plugins::can_register(owner)
             {
                 STATE.with_borrow_mut(|state| state.as_mut().unwrap().sys_users.insert(owner));
@@ -232,7 +232,7 @@ fn discover(directory: &Path) -> Result<Catalog, String> {
     Ok(catalog)
 }
 
-fn load(name: &str) -> Result<S2RExtensionApi, String> {
+fn load(name: &str) -> Result<RSExtensionApi, String> {
     if let Some(api) = STATE.with_borrow(|state| state.as_ref()?.loaded.iter().find(|e| e.name == name).map(|e| e.api)) {
         return Ok(api);
     }
@@ -268,9 +268,9 @@ fn load(name: &str) -> Result<S2RExtensionApi, String> {
         return Err(format!("extension '{name}' resolves outside extensions directory"));
     }
     let library = open_library(&path).map_err(|e| e.to_string())?;
-    let entry = unsafe { library.get::<S2RGetExtensionApi>(b"s2r_extension_entry\0") }.map_err(|e| e.to_string())?;
+    let entry = unsafe { library.get::<RSGetExtensionApi>(b"rs_extension_entry\0") }.map_err(|e| e.to_string())?;
     let pointer = unsafe { entry(EXTENSION_ABI_VERSION) };
-    if pointer.is_null() || unsafe { (*pointer).size } != std::mem::size_of::<S2RExtensionApi>() as u32 {
+    if pointer.is_null() || unsafe { (*pointer).size } != std::mem::size_of::<RSExtensionApi>() as u32 {
         return Err(format!("extension '{name}' has an incompatible ABI"));
     }
     let api = unsafe { *pointer };
@@ -297,7 +297,7 @@ fn load(name: &str) -> Result<S2RExtensionApi, String> {
     Ok(api)
 }
 
-fn apis() -> Vec<S2RExtensionApi> {
+fn apis() -> Vec<RSExtensionApi> {
     STATE.with_borrow(|state| state.as_ref().map(|s| s.loaded.iter().map(|e| e.api).collect()).unwrap_or_default())
 }
 
@@ -331,8 +331,8 @@ mod tests {
         EVENTS.with_borrow_mut(|events| events.push((unsafe { CStr::from_ptr(text) }.to_string_lossy().into_owned(), busy())));
     }
 
-    fn host() -> S2RHostApi {
-        S2RHostApi {
+    fn host() -> RSHostApi {
+        RSHostApi {
             version: 1,
             get_interface: query,
             log,
@@ -361,16 +361,16 @@ mod tests {
         let output = directory.join(platform);
         std::fs::create_dir_all(&output).unwrap();
         let source = output.join(format!("{name}.cpp"));
-        let header = env!("S2R_ABI_HEADER").replace('\\', "/");
+        let header = env!("RS_ABI_HEADER").replace('\\', "/");
         std::fs::write(
             &source,
             format!(
                 r#"
 #include "{header}"
 #include <cstring>
-static S2RHostApi host;
+static RSHostApi host;
 static int value;
-static bool load(const S2RHostApi* api) {{
+static bool load(const RSHostApi* api) {{
     host = *api; host.log(1, "load {name}");
     return {success} && (!*"{dependency}" || host.get_interface("{dependency}", 1));
 }}
@@ -383,8 +383,8 @@ static const void* query(const char* name) {{ return std::strcmp(name, "{interfa
 #else
 #define EXPORT __attribute__((visibility("default")))
 #endif
-extern "C" EXPORT const S2RExtensionApi* s2r_extension_entry(uint32_t version) {{
-    static const S2RExtensionApi api{{{size}, EXTENSION_ABI_VERSION, load, unload, query, busy, clear}};
+extern "C" EXPORT const RSExtensionApi* rs_extension_entry(uint32_t version) {{
+    static const RSExtensionApi api{{{size}, EXTENSION_ABI_VERSION, load, unload, query, busy, clear}};
     return version == EXTENSION_ABI_VERSION ? &api : nullptr;
 }}
 "#
@@ -430,10 +430,10 @@ extern "C" EXPORT const S2RExtensionApi* s2r_extension_entry(uint32_t version) {
         for (name, dependencies) in [("base", vec![]), ("leaf", vec!["base"]), ("bad", vec![]), ("failed", vec![])] {
             manifest(&directory, name, &dependencies);
         }
-        fixture(&directory, "base", "test.base", "", "sizeof(S2RExtensionApi)", true);
-        fixture(&directory, "leaf", "test.leaf", "test.base", "sizeof(S2RExtensionApi)", true);
+        fixture(&directory, "base", "test.base", "", "sizeof(RSExtensionApi)", true);
+        fixture(&directory, "leaf", "test.leaf", "test.base", "sizeof(RSExtensionApi)", true);
         fixture(&directory, "bad", "test.bad", "", "8", true);
-        fixture(&directory, "failed", "test.failed", "", "sizeof(S2RExtensionApi)", false);
+        fixture(&directory, "failed", "test.failed", "", "sizeof(RSExtensionApi)", false);
         EVENTS.with_borrow_mut(Vec::clear);
         initialize(&host(), base.path());
         assert!(EVENTS.with_borrow(Vec::is_empty));
@@ -450,7 +450,7 @@ extern "C" EXPORT const S2RExtensionApi* s2r_extension_entry(uint32_t version) {
         assert_eq!(crate::plugins::active_plugin(), 42);
         assert_eq!(find("test.leaf"), first);
         assert!(!busy());
-        STATE.with_borrow_mut(|_| assert!(crate::exports::s2r_extensions_busy()));
+        STATE.with_borrow_mut(|_| assert!(crate::exports::rs_extensions_busy()));
         clear_plugin(42);
         assert_eq!(find("test.leaf"), first);
         shutdown();
@@ -469,35 +469,35 @@ extern "C" EXPORT const S2RExtensionApi* s2r_extension_entry(uint32_t version) {
         let directory = base.path().join("addons/source2rust/extensions");
         std::fs::create_dir_all(&directory).unwrap();
         for (provider, interface) in [
-            ("stock", "S2R.Sdk.cs2.Api001"),
-            ("custom", "S2R.Bindings.cs2.test.Api001"),
+            ("stock", "RS.Sdk.cs2.Api001"),
+            ("custom", "RS.Bindings.cs2.test.Api001"),
             ("other", "Other.Api001"),
         ] {
             std::fs::write(
                 directory.join(format!("{provider}.json")),
                 serde_json::json!({
-                    "name": provider, "interfaces": [interface, format!("S2R.Bindings.cs2.{provider}.Api001")],
+                    "name": provider, "interfaces": [interface, format!("RS.Bindings.cs2.{provider}.Api001")],
                 })
                 .to_string(),
             )
             .unwrap();
-            fixture(&directory, provider, interface, "", "sizeof(S2RExtensionApi)", true);
+            fixture(&directory, provider, interface, "", "sizeof(RSExtensionApi)", true);
         }
         initialize(&host(), base.path());
         let _owner = crate::plugins::ActivePlugin::enter(1);
         assert!(!find("Other.Api001").is_null());
-        assert!(find("S2R.Bindings.cs2.stock.Api001").is_null());
+        assert!(find("RS.Bindings.cs2.stock.Api001").is_null());
         assert!(!uses_sys(1));
-        assert!(!find("S2R.Sdk.cs2.Api001").is_null());
+        assert!(!find("RS.Sdk.cs2.Api001").is_null());
         assert!(uses_sys(1));
         {
             let _core = crate::plugins::ActivePlugin::enter(0);
-            assert!(!find("S2R.Sdk.cs2.Api001").is_null());
+            assert!(!find("RS.Sdk.cs2.Api001").is_null());
             assert!(!uses_sys(0));
         }
         let _next = crate::plugins::ActivePlugin::enter(2);
         assert!(!uses_sys(2));
-        assert!(!find("S2R.Bindings.cs2.test.Api001").is_null());
+        assert!(!find("RS.Bindings.cs2.test.Api001").is_null());
         clear_plugin(1);
         assert!(!uses_sys(1));
         assert!(uses_sys(2));

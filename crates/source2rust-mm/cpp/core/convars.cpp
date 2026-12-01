@@ -119,7 +119,7 @@ uint64_t ConVarManager::Find(const char* name)
 
 uint64_t ConVarManager::Create(const char* name, const char* description, EConVarType type, const CVValue_t& value, uint64_t flags, const CVValue_t* min, const CVValue_t* max)
 {
-    if (!m_Initialized || !s2r_plugin_can_register(s2r_plugin_get_active()) || !name || !*name)
+    if (!m_Initialized || !rs_plugin_can_register(rs_plugin_get_active()) || !name || !*name)
         return 0;
 
     if (const auto existing = Find(name))
@@ -171,8 +171,8 @@ bool ConVarManager::Set(uint64_t handle, const char* value)
 
 bool ConVarManager::QueueSet(uint64_t handle, Value value)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!m_Initialized || !s2r_plugin_can_register(owner))
+    const auto owner = rs_plugin_get_active();
+    if (!m_Initialized || !rs_plugin_can_register(owner))
         return false;
     m_PendingValues.push_back({owner, handle, std::move(value)});
     return true;
@@ -206,10 +206,10 @@ void ConVarManager::Update()
     }
 }
 
-uintptr_t ConVarManager::Hook(uint64_t handle, S2RConVarChangeCallback callback, void* data, S2RConVarDrop release)
+uintptr_t ConVarManager::Hook(uint64_t handle, RSConVarChangeCallback callback, void* data, RSConVarDrop release)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!m_Initialized || !s2r_plugin_can_register(owner) || !Get(handle) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
+    const auto owner = rs_plugin_get_active();
+    if (!m_Initialized || !rs_plugin_can_register(owner) || !Get(handle) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
         return 0;
 
     auto entry = std::make_shared<Change>();
@@ -226,7 +226,7 @@ uintptr_t ConVarManager::Hook(uint64_t handle, S2RConVarChangeCallback callback,
 bool ConVarManager::Unhook(uintptr_t id)
 {
     const auto found = m_Changes.find(id);
-    if (found == m_Changes.end() || found->second->owner != s2r_plugin_get_active())
+    if (found == m_Changes.end() || found->second->owner != rs_plugin_get_active())
         return false;
 
     auto entry = std::move(found->second);
@@ -235,10 +235,10 @@ bool ConVarManager::Unhook(uintptr_t id)
     return true;
 }
 
-uintptr_t ConVarManager::HookGlobal(S2RNativeConVarCallback callback, void* data, S2RConVarDrop release)
+uintptr_t ConVarManager::HookGlobal(RSNativeConVarCallback callback, void* data, RSConVarDrop release)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!m_Initialized || !s2r_plugin_can_register(owner) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
+    const auto owner = rs_plugin_get_active();
+    if (!m_Initialized || !rs_plugin_can_register(owner) || !callback || !release || m_NextHook == (std::numeric_limits<uintptr_t>::max)())
         return 0;
 
     auto entry = std::make_shared<Change>();
@@ -275,20 +275,20 @@ void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, con
     }
 }
 
-bool ConVarManager::Query(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release)
+bool ConVarManager::Query(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release)
 {
-    const auto owner = s2r_plugin_get_active();
-    return s2r_plugin_can_register(owner) && StartQuery(slot, name, callback, data, release, owner);
+    const auto owner = rs_plugin_get_active();
+    return rs_plugin_can_register(owner) && StartQuery(slot, name, callback, data, release, owner);
 }
 
-bool ConVarManager::QueryClientLanguage(int32_t slot, S2RConVarQueryCallback callback)
+bool ConVarManager::QueryClientLanguage(int32_t slot, RSConVarQueryCallback callback)
 {
     return StartQuery(slot, "cl_language", callback, nullptr, [](void*) {}, 0);
 }
 
 // Adapted from ClientCvarValue, written by Phoenix (komashchenko), 2026.
 // GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
-bool ConVarManager::StartQuery(int32_t slot, const char* name, S2RConVarQueryCallback callback, void* data, S2RConVarDrop release, uintptr_t owner)
+bool ConVarManager::StartQuery(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release, uintptr_t owner)
 {
     if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT ||
         !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))

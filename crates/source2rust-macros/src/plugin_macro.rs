@@ -140,14 +140,14 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
     let tick = on_tick.as_ref().map(|_| {
         quote! {
-            fn __s2r_tick(simulating: bool, _: bool, _: bool) {
+            fn __rs_tick(simulating: bool, _: bool, _: bool) {
                 let callback: fn() = on_tick;
                 if simulating {
                     callback();
                 }
             }
 
-            #sdk::register_listener!(OnGameFrame, __s2r_tick);
+            #sdk::register_listener!(OnGameFrame, __rs_tick);
         }
     });
 
@@ -158,31 +158,31 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             #on_map_start
             #on_tick
 
-            extern "C" fn __s2r_async_frame(_: bool, _: bool, _: bool) {
+            extern "C" fn __rs_async_frame(_: bool, _: bool, _: bool) {
                 #sdk::__runtime::panic_guard::catch_or_ignore("async frame", || {
                     #sdk::__runtime::tasks::dispatch(false);
                 });
             }
 
-            extern "C" fn __s2r_async_world(_: bool) {
+            extern "C" fn __rs_async_world(_: bool) {
                 #sdk::__runtime::panic_guard::catch_or_ignore("async world update", || {
                     #sdk::__runtime::tasks::dispatch(true);
                 });
             }
 
             #[allow(unsafe_code)]
-            fn __s2r_register_async() -> Result<(), #sdk::ApiError> {
+            fn __rs_register_async() -> Result<(), #sdk::ApiError> {
                 let frame = unsafe {
                     #sdk::__host::events::listeners::register(
                         #sdk::__abi::LISTENER_ON_GAME_FRAME,
-                        (__s2r_async_frame as *const ()).cast(),
+                        (__rs_async_frame as *const ()).cast(),
                         0,
                     )?
                 };
                 let world = unsafe {
                     #sdk::__host::events::listeners::register(
                         #sdk::__abi::LISTENER_ON_PRE_WORLD_UPDATE,
-                        (__s2r_async_world as *const ()).cast(),
+                        (__rs_async_world as *const ()).cast(),
                         0,
                     )
                 };
@@ -194,7 +194,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             }
 
             #[allow(unsafe_code)]
-            unsafe extern "C" fn __s2r_on_load(host: *const #sdk::__abi::S2RHostApi, _hot_reload: bool) -> bool {
+            unsafe extern "C" fn __rs_on_load(host: *const #sdk::__abi::RSHostApi, _hot_reload: bool) -> bool {
                 #sdk::__runtime::panic_guard::catch_or_default("on_load", || {
                     let Some(host) = (unsafe { host.as_ref() }) else {
                         return false;
@@ -203,7 +203,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         return false;
                     }
 
-                    #sdk::__runtime::tasks::initialize(__s2r_register_async);
+                    #sdk::__runtime::tasks::initialize(__rs_register_async);
 
                     if let Err(error) = #sdk::__host::events::listeners::register_all() {
                         #sdk::error!("Cannot register listeners: {error}");
@@ -238,7 +238,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             }
 
             #[allow(unsafe_code)]
-            unsafe extern "C" fn __s2r_on_unload(_hot_reload: bool) {
+            unsafe extern "C" fn __rs_on_unload(_hot_reload: bool) {
                 if !#sdk::__host::is_initialized() {
                     return;
                 }
@@ -253,34 +253,34 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             }
 
             #[allow(unsafe_code)]
-            unsafe extern "C" fn __s2r_on_finalize() {
+            unsafe extern "C" fn __rs_on_finalize() {
                 #sdk::__host::clear_host();
             }
 
-            const fn __s2r_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {
+            const fn __rs_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {
                 match ::core::ffi::CStr::from_bytes_with_nul(value) {
                     Ok(value) => value.as_ptr(),
                     Err(_) => panic!("plugin metadata contains a null byte"),
                 }
             }
 
-            const API: #sdk::__abi::S2RPluginApi = #sdk::__abi::S2RPluginApi {
+            const API: #sdk::__abi::RSPluginApi = #sdk::__abi::RSPluginApi {
                 version: #sdk::__abi::API_VERSION,
-                struct_size: ::core::mem::size_of::<#sdk::__abi::S2RPluginApi>() as u32,
-                info: #sdk::__abi::S2RPluginInfo {
-                    name: __s2r_metadata(concat!(#name, "\0").as_bytes()),
-                    version: __s2r_metadata(concat!(#version, "\0").as_bytes()),
-                    author: __s2r_metadata(concat!(#author, "\0").as_bytes()),
-                    description: __s2r_metadata(concat!(#description, "\0").as_bytes()),
+                struct_size: ::core::mem::size_of::<#sdk::__abi::RSPluginApi>() as u32,
+                info: #sdk::__abi::RSPluginInfo {
+                    name: __rs_metadata(concat!(#name, "\0").as_bytes()),
+                    version: __rs_metadata(concat!(#version, "\0").as_bytes()),
+                    author: __rs_metadata(concat!(#author, "\0").as_bytes()),
+                    description: __rs_metadata(concat!(#description, "\0").as_bytes()),
                 },
-                on_load: Some(__s2r_on_load),
-                on_unload: Some(__s2r_on_unload),
-                on_finalize: Some(__s2r_on_finalize),
+                on_load: Some(__rs_on_load),
+                on_unload: Some(__rs_on_unload),
+                on_finalize: Some(__rs_on_finalize),
             };
 
             #[allow(unsafe_code)]
             #[unsafe(no_mangle)]
-            extern "C" fn s2r_get_plugin_api(version: u32) -> *const #sdk::__abi::S2RPluginApi {
+            extern "C" fn rs_get_plugin_api(version: u32) -> *const #sdk::__abi::RSPluginApi {
                 if version == #sdk::__abi::API_VERSION {
                     &API
                 } else {
@@ -290,9 +290,9 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
             #[allow(unsafe_code)]
             #[unsafe(no_mangle)]
-            extern "C" fn s2r_get_plugin_dependency(index: usize) -> *const ::core::ffi::c_char {
+            extern "C" fn rs_get_plugin_dependency(index: usize) -> *const ::core::ffi::c_char {
                 const NAMES: &[*const ::core::ffi::c_char] = &[
-                    #(__s2r_metadata(concat!(#dependencies, "\0").as_bytes())),*
+                    #(__rs_metadata(concat!(#dependencies, "\0").as_bytes())),*
                 ];
                 NAMES.get(index).copied().unwrap_or(::core::ptr::null())
             }

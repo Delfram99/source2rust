@@ -14,7 +14,7 @@
 //! ```
 
 use crate::{expect_api, schema::Vector};
-use source2rust_abi::S2RNavAreaData;
+use source2rust_abi::RSNavAreaData;
 use source2rust_host::nav_mesh as host;
 
 /// A map-scoped navigation area handle; invalid after the map changes.
@@ -25,14 +25,14 @@ fn vector(v: [f32; 3]) -> Vector {
     Vector { x: v[0], y: v[1], z: v[2] }
 }
 
-fn height_at(data: &S2RNavAreaData, x: f32, y: f32) -> f32 {
+fn height_at(data: &RSNavAreaData, x: f32, y: f32) -> f32 {
     if data.normal[2].abs() <= 0.0001 {
         return data.center[2];
     }
     data.center[2] - (data.normal[0] * (x - data.center[0]) + data.normal[1] * (y - data.center[1])) / data.normal[2]
 }
 
-fn closest_point(data: &S2RNavAreaData, position: &Vector) -> Vector {
+fn closest_point(data: &RSNavAreaData, position: &Vector) -> Vector {
     let x = position.x.clamp(data.min[0], data.max[0]);
     let y = position.y.clamp(data.min[1], data.max[1]);
     Vector {
@@ -48,7 +48,7 @@ impl CCSNavArea {
     }
 
     #[track_caller]
-    fn data(&self) -> S2RNavAreaData {
+    fn data(&self) -> RSNavAreaData {
         expect_api(self.0.data(), "nav_area")
     }
 
@@ -190,7 +190,7 @@ mod tests {
     use super::*;
     #[test]
     fn slope_projection_clamps_xy_and_handles_vertical_normals() {
-        let mut data = S2RNavAreaData {
+        let mut data = RSNavAreaData {
             center: [0.0, 0.0, 10.0],
             normal: [-1.0, 0.0, 1.0],
             min: [-5.0, -5.0, 5.0],

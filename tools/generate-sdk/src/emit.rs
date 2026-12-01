@@ -85,7 +85,7 @@ fn format_rust(source: &str, config: &Path) -> Result<String> {
 }
 
 pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(RustBindings, String)> {
-    generate_named(model, includes, target, "S2R.Sdk.cs2.Api001", "S2R.Sdk.cs2.Diagnostics001")
+    generate_named(model, includes, target, "RS.Sdk.cs2.Api001", "RS.Sdk.cs2.Diagnostics001")
 }
 
 pub fn generate_named(model: &Model, includes: &str, target: &str, interface: &str, diagnostics: &str) -> Result<(RustBindings, String)> {
@@ -476,7 +476,7 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
         };
 
         let descriptor = serde_json::to_vec(&(
-            "s2r-sdk-operation-v1",
+            "rs-sdk-operation-v1",
             target,
             &function.declaration,
             function.parameters.iter().map(|(_, ty)| wire(ty)).collect::<Vec<_>>(),

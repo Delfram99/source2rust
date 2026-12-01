@@ -150,8 +150,8 @@ fn components(value: &Vector) -> [f32; 3] {
     [value.x, value.y, value.z]
 }
 
-impl From<source2rust_abi::S2RTraceResult> for TraceResult {
-    fn from(value: source2rust_abi::S2RTraceResult) -> Self {
+impl From<source2rust_abi::RSTraceResult> for TraceResult {
+    fn from(value: source2rust_abi::RSTraceResult) -> Self {
         Self {
             start_pos: vector(value.start),
             end_pos: vector(value.end),

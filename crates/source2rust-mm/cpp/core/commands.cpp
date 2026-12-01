@@ -47,6 +47,8 @@ namespace source2rust
 {
 namespace
 {
+constexpr char ChatCommandPrefix[] = "rs_";
+
 std::string CommandName(const char* name)
 {
     std::string result = name ? name : "";
@@ -56,7 +58,7 @@ std::string CommandName(const char* name)
     return result;
 }
 
-S2RCommandArgs CommandArguments(const CCommand& args)
+RSCommandArgs CommandArguments(const CCommand& args)
 {
     return {args.ArgC(), args.ArgV(), args.GetCommandString(), args.ArgS()};
 }
@@ -73,13 +75,13 @@ void PluginCommand(const CCommandContext& context, const CCommand& args)
     const bool listing = args.ArgC() == 2 || (args.ArgC() == 3 && std::string_view(args[2]) == "list");
     if (args.ArgC() < 2 || std::string_view(args[1]) != "plugins" || (!listing && args.ArgC() != 4))
     {
-        logger::Write(LOG_ERROR, "Usage: s2r plugins list | load/unload/reload <ID|name|file>");
+        logger::Write(LOG_ERROR, "Usage: rs plugins list | load/unload/reload <ID|name|file>");
         return;
     }
-    s2r_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);
+    rs_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);
 }
 
-ConCommand s2r("s2r", PluginCommand, "Source2Rust plugin management (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
+ConCommand rs("rs", PluginCommand, "Source2Rust plugin management (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
 }  // namespace
 
 CommandManager g_Commands;
@@ -109,10 +111,10 @@ void CommandManager::Shutdown()
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-bool CommandManager::Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group)
+bool CommandManager::Register(const char* name, const char* description, RSCommandCallback callback, uint32_t flags, const char* group)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!name || !*name || !callback || !s2r_plugin_can_register(owner) || (flags & ~ADMIN_FLAGS_ALL))
+    const auto owner = rs_plugin_get_active();
+    if (!name || !*name || !callback || !rs_plugin_can_register(owner) || (flags & ~ADMIN_FLAGS_ALL))
         return false;
 
     const auto key = CommandName(name);
@@ -138,7 +140,7 @@ bool CommandManager::Register(const char* name, const char* description, S2RComm
 
 bool CommandManager::Remove(const char* name)
 {
-    const auto owner = s2r_plugin_get_active();
+    const auto owner = rs_plugin_get_active();
     if (!owner || !name || !*name)
         return false;
 
@@ -159,15 +161,15 @@ bool CommandManager::CheckAccess(int32_t slot, const char* name, uint32_t flags,
         const auto key = CommandName(name);
         const auto found = m_Commands.find(key);
         if (found != m_Commands.end())
-            return s2r_admin_check_access(slot, key.c_str(), found->second.group.c_str(), found->second.flags);
+            return rs_admin_check_access(slot, key.c_str(), found->second.group.c_str(), found->second.flags);
     }
-    return s2r_admin_check_access(slot, name ? name : "", nullptr, flags);
+    return rs_admin_check_access(slot, name ? name : "", nullptr, flags);
 }
 
-bool CommandManager::AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
+bool CommandManager::AddListener(const char* name, int32_t mode, RSCommandListenerCallback callback)
 {
-    const auto owner = s2r_plugin_get_active();
-    if (!callback || !s2r_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
+    const auto owner = rs_plugin_get_active();
+    if (!callback || !rs_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST))
         return false;
 
     auto& listeners = m_Listeners[CommandName(name)];
@@ -178,13 +180,13 @@ bool CommandManager::AddListener(const char* name, int32_t mode, S2RCommandListe
     return true;
 }
 
-bool CommandManager::RemoveListener(const char* name, int32_t mode, S2RCommandListenerCallback callback)
+bool CommandManager::RemoveListener(const char* name, int32_t mode, RSCommandListenerCallback callback)
 {
     const auto found = m_Listeners.find(CommandName(name));
     if (found == m_Listeners.end())
         return false;
 
-    const bool removed = std::erase(found->second, Subscription{s2r_plugin_get_active(), mode, callback}) != 0;
+    const bool removed = std::erase(found->second, Subscription{rs_plugin_get_active(), mode, callback}) != 0;
     if (found->second.empty())
         m_Listeners.erase(found);
     return removed;
@@ -210,7 +212,7 @@ void CommandManager::Execute(const CCommandContext& context, const CCommand& arg
         return;
 
     const int slot = context.GetPlayerSlot().Get();
-    if (!s2r_admin_check_access(slot, found->first.c_str(), found->second.group.c_str(), found->second.flags))
+    if (!rs_admin_check_access(slot, found->first.c_str(), found->second.group.c_str(), found->second.flags))
     {
         const char* text = FindPlayerTranslation("core", slot, "command.no_access");
         PrintToClient(slot, callingContext == COMMAND_CONTEXT_CHAT ? 3 : 2, text ? text : "You do not have access to this command.");
@@ -272,9 +274,9 @@ std::unique_ptr<CCommand> CommandManager::ParseChatCommand(const CCommand& args,
     if (!command->Tokenize(text.c_str()) || !command->ArgC())
         return nullptr;
 
-    const auto prefixed = "s2r_" + CommandName(command->Arg(0));
+    const auto prefixed = ChatCommandPrefix + CommandName(command->Arg(0));
     if (m_Commands.contains(prefixed))
-        command->Tokenize(("s2r_" + text).c_str());
+        command->Tokenize((ChatCommandPrefix + text).c_str());
     if (!m_Commands.contains(CommandName(command->Arg(0))))
         return nullptr;
 

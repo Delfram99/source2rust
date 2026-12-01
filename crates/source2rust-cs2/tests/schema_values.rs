@@ -8,7 +8,7 @@ use source2rust_cs2::__host::{self, schema::SchemaObject};
 use source2rust_cs2::ApiError;
 use source2rust_cs2::schema::{enums::MoveType_t, wrappers, *};
 
-type Fields = HashMap<String, (S2RSchemaValueType, Vec<u8>)>;
+type Fields = HashMap<String, (RSSchemaValueType, Vec<u8>)>;
 thread_local! {
     static FIELDS: RefCell<Fields> = RefCell::new(HashMap::new());
     static TEXT: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
@@ -18,7 +18,7 @@ thread_local! {
     static NOTICES: Cell<usize> = const { Cell::new(0) };
 }
 
-unsafe fn key(path: *const S2RSchemaObject) -> Option<String> {
+unsafe fn key(path: *const RSSchemaObject) -> Option<String> {
     let path = unsafe { &*path };
     if !LIVE.get() || path.entity_handle != 1 {
         return None;
@@ -40,7 +40,7 @@ unsafe fn key(path: *const S2RSchemaObject) -> Option<String> {
     Some(key)
 }
 
-unsafe extern "C" fn read(path: *const S2RSchemaObject, kind: S2RSchemaValueType, output: *mut u8, size: u32) -> bool {
+unsafe extern "C" fn read(path: *const RSSchemaObject, kind: RSSchemaValueType, output: *mut u8, size: u32) -> bool {
     let Some(key) = (unsafe { key(path) }) else { return false };
     FIELDS.with_borrow(|fields| {
         let Some((expected, bytes)) = fields.get(&key) else { return false };
@@ -52,7 +52,7 @@ unsafe extern "C" fn read(path: *const S2RSchemaObject, kind: S2RSchemaValueType
     })
 }
 
-unsafe extern "C" fn write(path: *const S2RSchemaObject, kind: S2RSchemaValueType, input: *const u8, size: u32, change: bool) -> bool {
+unsafe extern "C" fn write(path: *const RSSchemaObject, kind: RSSchemaValueType, input: *const u8, size: u32, change: bool) -> bool {
     let Some(key) = (unsafe { key(path) }) else { return false };
     let bytes = unsafe { std::slice::from_raw_parts(input, size as usize) }.to_vec();
     FIELDS.with_borrow_mut(|fields| fields.insert(key, (kind, bytes)));
@@ -62,7 +62,7 @@ unsafe extern "C" fn write(path: *const S2RSchemaObject, kind: S2RSchemaValueTyp
     true
 }
 
-unsafe extern "C" fn read_string(_: *const S2RSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
+unsafe extern "C" fn read_string(_: *const RSSchemaObject, output: *mut u8, capacity: u32, length: *mut u32) -> bool {
     STRING_READS.set(STRING_READS.get() + 1);
     if !LIVE.get() {
         return false;
@@ -79,27 +79,27 @@ unsafe extern "C" fn read_string(_: *const S2RSchemaObject, output: *mut u8, cap
     })
 }
 
-unsafe extern "C" fn write_string(_: *const S2RSchemaObject, input: *const c_char, _: bool) -> bool {
+unsafe extern "C" fn write_string(_: *const RSSchemaObject, input: *const c_char, _: bool) -> bool {
     TEXT.set(unsafe { CStr::from_ptr(input) }.to_bytes().to_vec());
     true
 }
 
-unsafe extern "C" fn count(_: *const S2RSchemaObject, output: *mut u32) -> bool {
+unsafe extern "C" fn count(_: *const RSSchemaObject, output: *mut u32) -> bool {
     unsafe { output.write(COUNT.get()) };
     LIVE.get()
 }
 
-unsafe extern "C" fn edit(_: *const S2RSchemaObject, action: S2RSchemaCollectionAction, index: u32, _: u32, _: bool) -> bool {
-    assert_eq!(action, S2RSchemaCollectionAction::Resize);
+unsafe extern "C" fn edit(_: *const RSSchemaObject, action: RSSchemaCollectionAction, index: u32, _: u32, _: bool) -> bool {
+    assert_eq!(action, RSSchemaCollectionAction::Resize);
     COUNT.set(index);
     true
 }
 
-unsafe extern "C" fn valid(_: *const S2RSchemaObject, _: *const c_char) -> bool {
+unsafe extern "C" fn valid(_: *const RSSchemaObject, _: *const c_char) -> bool {
     LIVE.get()
 }
 
-unsafe extern "C" fn state_changed(path: *const S2RSchemaObject) -> bool {
+unsafe extern "C" fn state_changed(path: *const RSSchemaObject) -> bool {
     if unsafe { key(path) }.is_none() {
         return false;
     }
@@ -107,18 +107,18 @@ unsafe extern "C" fn state_changed(path: *const S2RSchemaObject) -> bool {
     true
 }
 
-static PLAYER: std::sync::LazyLock<S2RPlayerApi> = std::sync::LazyLock::new(|| S2RPlayerApi {
+static PLAYER: std::sync::LazyLock<RSPlayerApi> = std::sync::LazyLock::new(|| RSPlayerApi {
     get_controller_handle: None,
     change_team: None,
     ..Default::default()
 });
 
-static LISTENER: S2RListenerApi = S2RListenerApi {
+static LISTENER: RSListenerApi = RSListenerApi {
     unregister_listener: None,
     register_listener_with_priority: None,
 };
 
-static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
+static SCHEMA: LazyLock<RSSchemaApi> = LazyLock::new(|| RSSchemaApi {
     schema_is_valid: Some(valid),
     schema_read: Some(read),
     schema_write: Some(write),
@@ -127,69 +127,69 @@ static SCHEMA: LazyLock<S2RSchemaApi> = LazyLock::new(|| S2RSchemaApi {
     schema_collection_count: Some(count),
     schema_collection_edit: Some(edit),
     schema_state_changed: Some(state_changed),
-    ..S2RSchemaApi::default()
+    ..RSSchemaApi::default()
 });
 
-static EVENT: LazyLock<S2REventApi> = LazyLock::new(S2REventApi::default);
+static EVENT: LazyLock<RSEventApi> = LazyLock::new(RSEventApi::default);
 
-static COMMAND: LazyLock<S2RCommandApi> = LazyLock::new(S2RCommandApi::default);
+static COMMAND: LazyLock<RSCommandApi> = LazyLock::new(RSCommandApi::default);
 
-static CONSOLE: LazyLock<S2RConsoleApi> = LazyLock::new(S2RConsoleApi::default);
+static CONSOLE: LazyLock<RSConsoleApi> = LazyLock::new(RSConsoleApi::default);
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
-    static CONVAR: LazyLock<source2rust_abi::S2RConVarApi> = LazyLock::new(source2rust_abi::S2RConVarApi::default);
-    static TIMER: LazyLock<S2RTimerApi> = LazyLock::new(S2RTimerApi::default);
+    static CONVAR: LazyLock<source2rust_abi::RSConVarApi> = LazyLock::new(source2rust_abi::RSConVarApi::default);
+    static TIMER: LazyLock<RSTimerApi> = LazyLock::new(RSTimerApi::default);
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
-        b"S2RPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
-        b"S2RListenerApi" => (&raw const LISTENER).cast(),
-        b"S2RSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
-        b"S2REventApi" => std::ptr::from_ref(&*EVENT).cast(),
-        b"S2RCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
-        b"S2RConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
-        b"S2RTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
-        b"S2RConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
-        b"S2REntityApi" => {
-            static ENTITY: LazyLock<source2rust_abi::S2REntityApi> = LazyLock::new(source2rust_abi::S2REntityApi::default);
+        b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
+        b"RSListenerApi" => (&raw const LISTENER).cast(),
+        b"RSSchemaApi" => std::ptr::from_ref(&*SCHEMA).cast(),
+        b"RSEventApi" => std::ptr::from_ref(&*EVENT).cast(),
+        b"RSCommandApi" => std::ptr::from_ref(&*COMMAND).cast(),
+        b"RSConsoleApi" => std::ptr::from_ref(&*CONSOLE).cast(),
+        b"RSTimerApi" => std::ptr::from_ref(&*TIMER).cast(),
+        b"RSConVarApi" => std::ptr::from_ref(&*CONVAR).cast(),
+        b"RSEntityApi" => {
+            static ENTITY: LazyLock<source2rust_abi::RSEntityApi> = LazyLock::new(source2rust_abi::RSEntityApi::default);
             std::ptr::from_ref(&*ENTITY).cast()
         }
-        b"S2RTransmitApi" => {
-            static TRANSMIT: std::sync::LazyLock<source2rust_abi::S2RTransmitApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTransmitApi::default);
+        b"RSTransmitApi" => {
+            static TRANSMIT: std::sync::LazyLock<source2rust_abi::RSTransmitApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTransmitApi::default);
             std::ptr::from_ref(&*TRANSMIT).cast()
         }
-        b"S2RKeyValuesApi" => {
-            static KEYVALUES: std::sync::LazyLock<source2rust_abi::S2RKeyValuesApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RKeyValuesApi::default);
-            (&*KEYVALUES as *const source2rust_abi::S2RKeyValuesApi).cast()
+        b"RSKeyValuesApi" => {
+            static KEYVALUES: std::sync::LazyLock<source2rust_abi::RSKeyValuesApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSKeyValuesApi::default);
+            (&*KEYVALUES as *const source2rust_abi::RSKeyValuesApi).cast()
         }
-        b"S2RTranslationApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RTranslationApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTranslationApi::default);
-            (&*API as *const source2rust_abi::S2RTranslationApi).cast()
+        b"RSTranslationApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSTranslationApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTranslationApi::default);
+            (&*API as *const source2rust_abi::RSTranslationApi).cast()
         }
-        b"S2RNavMeshApi" => {
-            static API: std::sync::LazyLock<source2rust_abi::S2RNavMeshApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RNavMeshApi::default);
+        b"RSNavMeshApi" => {
+            static API: std::sync::LazyLock<source2rust_abi::RSNavMeshApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSNavMeshApi::default);
             std::ptr::from_ref(&*API).cast()
         }
-        b"S2RTraceApi" => {
-            static TRACE: std::sync::LazyLock<source2rust_abi::S2RTraceApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RTraceApi::default);
-            (&*TRACE as *const source2rust_abi::S2RTraceApi).cast()
+        b"RSTraceApi" => {
+            static TRACE: std::sync::LazyLock<source2rust_abi::RSTraceApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSTraceApi::default);
+            (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
-        b"S2RCustomHudApi" => {
-            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::S2RCustomHudApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RCustomHudApi::default);
+        b"RSCustomHudApi" => {
+            static CUSTOM_HUD: std::sync::LazyLock<source2rust_abi::RSCustomHudApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSCustomHudApi::default);
             std::ptr::from_ref(&*CUSTOM_HUD).cast()
         }
-        b"S2REngineApi" => {
-            static ENGINE: std::sync::LazyLock<source2rust_abi::S2REngineApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2REngineApi::default);
+        b"RSEngineApi" => {
+            static ENGINE: std::sync::LazyLock<source2rust_abi::RSEngineApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSEngineApi::default);
             std::ptr::from_ref(&*ENGINE).cast()
         }
-        b"S2RUserMessageApi" => {
-            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::S2RUserMessageApi> =
-                std::sync::LazyLock::new(source2rust_abi::S2RUserMessageApi::default);
+        b"RSUserMessageApi" => {
+            static USER_MESSAGE: std::sync::LazyLock<source2rust_abi::RSUserMessageApi> =
+                std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
         _ => std::ptr::null(),
@@ -199,7 +199,7 @@ unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[test]
 fn string_reads_retry_only_when_the_buffer_is_too_small() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -232,7 +232,7 @@ fn string_reads_retry_only_when_the_buffer_is_too_small() {
 
 #[test]
 fn long_paths_preserve_fields_indices_and_the_parent_path() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -246,20 +246,20 @@ fn long_paths_preserve_fields_indices_and_the_parent_path() {
         .unwrap();
     let field = parent.follow(c"Node", c"scale");
     field
-        .write_value(S2RSchemaValueType::Float32, &0.5f32.to_ne_bytes(), false)
+        .write_value(RSSchemaValueType::Float32, &0.5f32.to_ne_bytes(), false)
         .unwrap();
     FIELDS.with_borrow(|fields| {
         assert_eq!(fields["Entity::bodyBody::nodeNode::children[2]Node::scale"].1, 0.5f32.to_ne_bytes());
     });
-    assert_eq!(field.read_value::<4>(S2RSchemaValueType::Float32), Ok(0.5f32.to_ne_bytes()));
-    parent.write_value(S2RSchemaValueType::UInt8, &[7], false).unwrap();
+    assert_eq!(field.read_value::<4>(RSSchemaValueType::Float32), Ok(0.5f32.to_ne_bytes()));
+    parent.write_value(RSSchemaValueType::UInt8, &[7], false).unwrap();
     FIELDS.with_borrow(|fields| assert_eq!(fields["Entity::bodyBody::nodeNode::children[2]"].1, [7]));
     __host::clear_host();
 }
 
 #[test]
 fn generated_values_preserve_widths_strings_and_collection_paths() {
-    let host = S2RHostApi {
+    let host = RSHostApi {
         version: 1,
         get_interface: interface,
         log,
@@ -268,7 +268,7 @@ fn generated_values_preserve_widths_strings_and_collection_paths() {
     let entity = wrappers::CBaseEntity::from_handle(1).unwrap();
     entity.set_move_type(MoveType_t::MOVETYPE_NOCLIP);
     assert_eq!(entity.move_type(), MoveType_t::MOVETYPE_NOCLIP);
-    FIELDS.with_borrow(|fields| assert_eq!(fields["CBaseEntity::m_MoveType"], (S2RSchemaValueType::Enum8, vec![7])));
+    FIELDS.with_borrow(|fields| assert_eq!(fields["CBaseEntity::m_MoveType"], (RSSchemaValueType::Enum8, vec![7])));
     entity.try_set_team_num(255).unwrap();
     assert_eq!(entity.team_num(), 255);
 
@@ -301,7 +301,7 @@ fn generated_values_preserve_widths_strings_and_collection_paths() {
     assert_eq!(NOTICES.get(), notices + 1);
     let vector = SchemaVector::<u64>::read_schema(SchemaObject::from_entity(1).follow(c"Example", c"vector")).unwrap();
     vector.set(2, u64::MAX);
-    FIELDS.with_borrow(|fields| assert_eq!(fields["Example::vector[2]"], (S2RSchemaValueType::UInt64, vec![0xff; 8])));
+    FIELDS.with_borrow(|fields| assert_eq!(fields["Example::vector[2]"], (RSSchemaValueType::UInt64, vec![0xff; 8])));
     vector.try_resize(4).unwrap();
     assert_eq!(vector.len(), 4);
     assert_eq!(vector.get(2), u64::MAX);

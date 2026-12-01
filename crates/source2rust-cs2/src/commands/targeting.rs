@@ -52,7 +52,7 @@
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
-//! #[console_command("s2r_target", "Show matching players")]
+//! #[console_command("rs_target", "Show matching players")]
 //! #[command_helper(min_args = 1, usage = "<name|#userid|@selector>")]
 //! #[requires_permissions(AdminFlags::GENERIC)]
 //! fn target(_player: Option<CCSPlayerController>, command: &CommandInfo) {

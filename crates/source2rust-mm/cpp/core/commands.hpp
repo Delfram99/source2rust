@@ -20,11 +20,11 @@ public:
     CommandManager();
     void Initialize();
     void Shutdown();
-    bool Register(const char* name, const char* description, S2RCommandCallback callback, uint32_t flags, const char* group);
+    bool Register(const char* name, const char* description, RSCommandCallback callback, uint32_t flags, const char* group);
     bool Remove(const char* name);
     bool CheckAccess(int32_t slot, const char* name, uint32_t flags, bool overrideOnly) const;
-    bool AddListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
-    bool RemoveListener(const char* name, int32_t mode, S2RCommandListenerCallback callback);
+    bool AddListener(const char* name, int32_t mode, RSCommandListenerCallback callback);
+    bool RemoveListener(const char* name, int32_t mode, RSCommandListenerCallback callback);
     void ClearPlugin(uintptr_t pluginId);
     void Execute(const CCommandContext& context, const CCommand& args, int32_t callingContext = COMMAND_CONTEXT_CONSOLE);
 
@@ -32,7 +32,7 @@ private:
     struct Command
     {
         uintptr_t owner;
-        S2RCommandCallback callback;
+        RSCommandCallback callback;
         std::string name;
         std::string description;
         std::string group;
@@ -44,7 +44,7 @@ private:
     {
         uintptr_t owner;
         int32_t mode;
-        S2RCommandListenerCallback callback;
+        RSCommandListenerCallback callback;
         bool operator==(const Subscription&) const = default;
     };
 

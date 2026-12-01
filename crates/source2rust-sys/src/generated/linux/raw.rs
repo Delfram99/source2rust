@@ -15702,7 +15702,7 @@ pub mod client_vector {
         }
     }
 
-    /// `CUtlVector<CServerSideClientBase *>::operator= S2RInspect_ClientVector::Result8 (S2RInspect_ClientVector::Arg8_0)`
+    /// `CUtlVector<CServerSideClientBase *>::operator= RSInspect_ClientVector::Result8 (RSInspect_ClientVector::Arg8_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15725,7 +15725,7 @@ pub mod client_vector {
         }
     }
 
-    /// `CUtlVector<CServerSideClientBase *>::operator= S2RInspect_ClientVector::Result9 (S2RInspect_ClientVector::Arg9_0)`
+    /// `CUtlVector<CServerSideClientBase *>::operator= RSInspect_ClientVector::Result9 (RSInspect_ClientVector::Arg9_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15748,7 +15748,7 @@ pub mod client_vector {
         }
     }
 
-    /// `CUtlVector<CServerSideClientBase *>::S2RInspect_ClientVector void (S2RInspect_ClientVector::Arg7_0)`
+    /// `CUtlVector<CServerSideClientBase *>::RSInspect_ClientVector void (RSInspect_ClientVector::Arg7_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15787,7 +15787,7 @@ pub mod client_vector {
 pub mod client_vector_base {
     use crate::types;
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToHead S2RInspect_ClientVectorBase::Result48 (S2RInspect_ClientVectorBase::Arg48_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToHead RSInspect_ClientVectorBase::Result48 (RSInspect_ClientVectorBase::Arg48_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15806,7 +15806,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToTail S2RInspect_ClientVectorBase::Result49 (S2RInspect_ClientVectorBase::Arg49_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToTail RSInspect_ClientVectorBase::Result49 (RSInspect_ClientVectorBase::Arg49_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15829,7 +15829,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToTail S2RInspect_ClientVectorBase::Result50 (S2RInspect_ClientVectorBase::Arg50_0, S2RInspect_ClientVectorBase::Arg50_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddMultipleToTail RSInspect_ClientVectorBase::Result50 (RSInspect_ClientVectorBase::Arg50_0, RSInspect_ClientVectorBase::Arg50_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15853,7 +15853,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToHead S2RInspect_ClientVectorBase::Result38 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToHead RSInspect_ClientVectorBase::Result38 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15872,7 +15872,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToHead S2RInspect_ClientVectorBase::Result43 (S2RInspect_ClientVectorBase::Arg43_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToHead RSInspect_ClientVectorBase::Result43 (RSInspect_ClientVectorBase::Arg43_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15895,7 +15895,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTailGetPtr S2RInspect_ClientVectorBase::Result40 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTailGetPtr RSInspect_ClientVectorBase::Result40 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15917,7 +15917,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail S2RInspect_ClientVectorBase::Result39 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail RSInspect_ClientVectorBase::Result39 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15936,7 +15936,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail S2RInspect_ClientVectorBase::Result44 (S2RInspect_ClientVectorBase::Arg44_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail RSInspect_ClientVectorBase::Result44 (RSInspect_ClientVectorBase::Arg44_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15959,7 +15959,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail S2RInspect_ClientVectorBase::Result45 (S2RInspect_ClientVectorBase::Arg45_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddToTail RSInspect_ClientVectorBase::Result45 (RSInspect_ClientVectorBase::Arg45_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -15982,7 +15982,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AddVectorToTail S2RInspect_ClientVectorBase::Result59 (S2RInspect_ClientVectorBase::Arg59_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AddVectorToTail RSInspect_ClientVectorBase::Result59 (RSInspect_ClientVectorBase::Arg59_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16005,7 +16005,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::AssumeMemory S2RInspect_ClientVectorBase::Result31 (S2RInspect_ClientVectorBase::Arg31_0, S2RInspect_ClientVectorBase::Arg31_1, S2RInspect_ClientVectorBase::Arg31_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::AssumeMemory RSInspect_ClientVectorBase::Result31 (RSInspect_ClientVectorBase::Arg31_0, RSInspect_ClientVectorBase::Arg31_1, RSInspect_ClientVectorBase::Arg31_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16029,7 +16029,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Base S2RInspect_ClientVectorBase::Result24 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Base RSInspect_ClientVectorBase::Result24 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16051,7 +16051,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Base S2RInspect_ClientVectorBase::Result23 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Base RSInspect_ClientVectorBase::Result23 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16073,7 +16073,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Compact S2RInspect_ClientVectorBase::Result76 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Compact RSInspect_ClientVectorBase::Result76 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16091,7 +16091,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::CopyArray S2RInspect_ClientVectorBase::Result56 (S2RInspect_ClientVectorBase::Arg56_0, S2RInspect_ClientVectorBase::Arg56_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::CopyArray RSInspect_ClientVectorBase::Result56 (RSInspect_ClientVectorBase::Arg56_0, RSInspect_ClientVectorBase::Arg56_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16114,7 +16114,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Count S2RInspect_ClientVectorBase::Result34 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Count RSInspect_ClientVectorBase::Result34 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16133,7 +16133,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Detach S2RInspect_ClientVectorBase::Result32 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Detach RSInspect_ClientVectorBase::Result32 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16155,7 +16155,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::DetachMemory S2RInspect_ClientVectorBase::Result33 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::DetachMemory RSInspect_ClientVectorBase::Result33 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16174,7 +16174,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Element S2RInspect_ClientVectorBase::Result17 (S2RInspect_ClientVectorBase::Arg17_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Element RSInspect_ClientVectorBase::Result17 (RSInspect_ClientVectorBase::Arg17_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16197,7 +16197,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Element S2RInspect_ClientVectorBase::Result18 (S2RInspect_ClientVectorBase::Arg18_0) const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Element RSInspect_ClientVectorBase::Result18 (RSInspect_ClientVectorBase::Arg18_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16220,7 +16220,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::EnsureCapacity S2RInspect_ClientVectorBase::Result64 (S2RInspect_ClientVectorBase::Arg64_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::EnsureCapacity RSInspect_ClientVectorBase::Result64 (RSInspect_ClientVectorBase::Arg64_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16238,7 +16238,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::EnsureCount S2RInspect_ClientVectorBase::Result65 (S2RInspect_ClientVectorBase::Arg65_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::EnsureCount RSInspect_ClientVectorBase::Result65 (RSInspect_ClientVectorBase::Arg65_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16256,7 +16256,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::FastRemove S2RInspect_ClientVectorBase::Result66 (S2RInspect_ClientVectorBase::Arg66_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::FastRemove RSInspect_ClientVectorBase::Result66 (RSInspect_ClientVectorBase::Arg66_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16274,7 +16274,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::FillWithValue S2RInspect_ClientVectorBase::Result62 (S2RInspect_ClientVectorBase::Arg62_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::FillWithValue RSInspect_ClientVectorBase::Result62 (RSInspect_ClientVectorBase::Arg62_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16296,7 +16296,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Find S2RInspect_ClientVectorBase::Result60 (S2RInspect_ClientVectorBase::Arg60_0) const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Find RSInspect_ClientVectorBase::Result60 (RSInspect_ClientVectorBase::Arg60_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16319,7 +16319,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::FindAndFastRemove S2RInspect_ClientVectorBase::Result69 (S2RInspect_ClientVectorBase::Arg69_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::FindAndFastRemove RSInspect_ClientVectorBase::Result69 (RSInspect_ClientVectorBase::Arg69_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16342,7 +16342,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::FindAndRemove S2RInspect_ClientVectorBase::Result68 (S2RInspect_ClientVectorBase::Arg68_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::FindAndRemove RSInspect_ClientVectorBase::Result68 (RSInspect_ClientVectorBase::Arg68_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16365,7 +16365,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::HasElement S2RInspect_ClientVectorBase::Result63 (S2RInspect_ClientVectorBase::Arg63_0) const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::HasElement RSInspect_ClientVectorBase::Result63 (RSInspect_ClientVectorBase::Arg63_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16388,7 +16388,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Head S2RInspect_ClientVectorBase::Result20 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Head RSInspect_ClientVectorBase::Result20 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16410,7 +16410,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Head S2RInspect_ClientVectorBase::Result19 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Head RSInspect_ClientVectorBase::Result19 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16432,7 +16432,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertAfter S2RInspect_ClientVectorBase::Result42 (S2RInspect_ClientVectorBase::Arg42_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertAfter RSInspect_ClientVectorBase::Result42 (RSInspect_ClientVectorBase::Arg42_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16455,7 +16455,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertAfter S2RInspect_ClientVectorBase::Result47 (S2RInspect_ClientVectorBase::Arg47_0, S2RInspect_ClientVectorBase::Arg47_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertAfter RSInspect_ClientVectorBase::Result47 (RSInspect_ClientVectorBase::Arg47_0, RSInspect_ClientVectorBase::Arg47_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16479,7 +16479,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertBefore S2RInspect_ClientVectorBase::Result41 (S2RInspect_ClientVectorBase::Arg41_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertBefore RSInspect_ClientVectorBase::Result41 (RSInspect_ClientVectorBase::Arg41_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16502,7 +16502,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertBefore S2RInspect_ClientVectorBase::Result46 (S2RInspect_ClientVectorBase::Arg46_0, S2RInspect_ClientVectorBase::Arg46_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertBefore RSInspect_ClientVectorBase::Result46 (RSInspect_ClientVectorBase::Arg46_0, RSInspect_ClientVectorBase::Arg46_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16526,7 +16526,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleAfter S2RInspect_ClientVectorBase::Result53 (S2RInspect_ClientVectorBase::Arg53_0, S2RInspect_ClientVectorBase::Arg53_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleAfter RSInspect_ClientVectorBase::Result53 (RSInspect_ClientVectorBase::Arg53_0, RSInspect_ClientVectorBase::Arg53_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16550,7 +16550,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleBefore S2RInspect_ClientVectorBase::Result52 (S2RInspect_ClientVectorBase::Arg52_0, S2RInspect_ClientVectorBase::Arg52_1, S2RInspect_ClientVectorBase::Arg52_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleBefore RSInspect_ClientVectorBase::Result52 (RSInspect_ClientVectorBase::Arg52_0, RSInspect_ClientVectorBase::Arg52_1, RSInspect_ClientVectorBase::Arg52_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16580,7 +16580,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleBefore S2RInspect_ClientVectorBase::Result51 (S2RInspect_ClientVectorBase::Arg51_0, S2RInspect_ClientVectorBase::Arg51_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InsertMultipleBefore RSInspect_ClientVectorBase::Result51 (RSInspect_ClientVectorBase::Arg51_0, RSInspect_ClientVectorBase::Arg51_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16604,7 +16604,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::InvalidIndex S2RInspect_ClientVectorBase::Result37 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::InvalidIndex RSInspect_ClientVectorBase::Result37 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16622,7 +16622,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::IsEmpty S2RInspect_ClientVectorBase::Result35 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::IsEmpty RSInspect_ClientVectorBase::Result35 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16641,7 +16641,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::IsValidIndex S2RInspect_ClientVectorBase::Result36 (S2RInspect_ClientVectorBase::Arg36_0) const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::IsValidIndex RSInspect_ClientVectorBase::Result36 (RSInspect_ClientVectorBase::Arg36_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16660,7 +16660,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::NumAllocated S2RInspect_ClientVectorBase::Result86 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::NumAllocated RSInspect_ClientVectorBase::Result86 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16679,7 +16679,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Purge S2RInspect_ClientVectorBase::Result74 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Purge RSInspect_ClientVectorBase::Result74 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16697,7 +16697,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::PurgeAndDeleteElements S2RInspect_ClientVectorBase::Result75 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::PurgeAndDeleteElements RSInspect_ClientVectorBase::Result75 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16715,7 +16715,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Remove S2RInspect_ClientVectorBase::Result67 (S2RInspect_ClientVectorBase::Arg67_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Remove RSInspect_ClientVectorBase::Result67 (RSInspect_ClientVectorBase::Arg67_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16733,7 +16733,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveAll S2RInspect_ClientVectorBase::Result73 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveAll RSInspect_ClientVectorBase::Result73 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16751,7 +16751,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultiple S2RInspect_ClientVectorBase::Result70 (S2RInspect_ClientVectorBase::Arg70_0, S2RInspect_ClientVectorBase::Arg70_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultiple RSInspect_ClientVectorBase::Result70 (RSInspect_ClientVectorBase::Arg70_0, RSInspect_ClientVectorBase::Arg70_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16774,7 +16774,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultipleFromHead S2RInspect_ClientVectorBase::Result71 (S2RInspect_ClientVectorBase::Arg71_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultipleFromHead RSInspect_ClientVectorBase::Result71 (RSInspect_ClientVectorBase::Arg71_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16796,7 +16796,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultipleFromTail S2RInspect_ClientVectorBase::Result72 (S2RInspect_ClientVectorBase::Arg72_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RemoveMultipleFromTail RSInspect_ClientVectorBase::Result72 (RSInspect_ClientVectorBase::Arg72_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16818,7 +16818,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Reverse S2RInspect_ClientVectorBase::Result58 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Reverse RSInspect_ClientVectorBase::Result58 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16836,7 +16836,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::SetCount S2RInspect_ClientVectorBase::Result55 (S2RInspect_ClientVectorBase::Arg55_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::SetCount RSInspect_ClientVectorBase::Result55 (RSInspect_ClientVectorBase::Arg55_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16854,7 +16854,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::SetExternalBuffer S2RInspect_ClientVectorBase::Result29 (S2RInspect_ClientVectorBase::Arg29_0, S2RInspect_ClientVectorBase::Arg29_1, S2RInspect_ClientVectorBase::Arg29_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::SetExternalBuffer RSInspect_ClientVectorBase::Result29 (RSInspect_ClientVectorBase::Arg29_0, RSInspect_ClientVectorBase::Arg29_1, RSInspect_ClientVectorBase::Arg29_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16878,7 +16878,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::SetExternalBuffer S2RInspect_ClientVectorBase::Result30 (S2RInspect_ClientVectorBase::Arg30_0, S2RInspect_ClientVectorBase::Arg30_1, S2RInspect_ClientVectorBase::Arg30_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::SetExternalBuffer RSInspect_ClientVectorBase::Result30 (RSInspect_ClientVectorBase::Arg30_0, RSInspect_ClientVectorBase::Arg30_1, RSInspect_ClientVectorBase::Arg30_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16902,7 +16902,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::SetGrowSize S2RInspect_ClientVectorBase::Result85 (S2RInspect_ClientVectorBase::Arg85_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::SetGrowSize RSInspect_ClientVectorBase::Result85 (RSInspect_ClientVectorBase::Arg85_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16920,7 +16920,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::SetSize S2RInspect_ClientVectorBase::Result54 (S2RInspect_ClientVectorBase::Arg54_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::SetSize RSInspect_ClientVectorBase::Result54 (RSInspect_ClientVectorBase::Arg54_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16938,7 +16938,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Sort S2RInspect_ClientVectorBase::Result88 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Sort RSInspect_ClientVectorBase::Result88 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16956,7 +16956,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Sort S2RInspect_ClientVectorBase::Result89 (S2RInspect_ClientVectorBase::Arg89_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Sort RSInspect_ClientVectorBase::Result89 (RSInspect_ClientVectorBase::Arg89_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -16980,7 +16980,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Swap S2RInspect_ClientVectorBase::Result57 (S2RInspect_ClientVectorBase::Arg57_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Swap RSInspect_ClientVectorBase::Result57 (RSInspect_ClientVectorBase::Arg57_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17002,7 +17002,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Tail S2RInspect_ClientVectorBase::Result22 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Tail RSInspect_ClientVectorBase::Result22 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17024,7 +17024,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::Tail S2RInspect_ClientVectorBase::Result21 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::Tail RSInspect_ClientVectorBase::Result21 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17090,7 +17090,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::operator= S2RInspect_ClientVectorBase::Result14 (S2RInspect_ClientVectorBase::Arg14_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::operator= RSInspect_ClientVectorBase::Result14 (RSInspect_ClientVectorBase::Arg14_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17116,7 +17116,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::begin S2RInspect_ClientVectorBase::Result26 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::begin RSInspect_ClientVectorBase::Result26 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17138,7 +17138,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::begin S2RInspect_ClientVectorBase::Result25 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::begin RSInspect_ClientVectorBase::Result25 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17160,7 +17160,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (S2RInspect_ClientVectorBase::Arg11_0, S2RInspect_ClientVectorBase::Arg11_1)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (RSInspect_ClientVectorBase::Arg11_0, RSInspect_ClientVectorBase::Arg11_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17183,7 +17183,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::S2RInspect_ClientVectorBase void (S2RInspect_ClientVectorBase::Arg12_0, S2RInspect_ClientVectorBase::Arg12_1, S2RInspect_ClientVectorBase::Arg12_2)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::RSInspect_ClientVectorBase void (RSInspect_ClientVectorBase::Arg12_0, RSInspect_ClientVectorBase::Arg12_1, RSInspect_ClientVectorBase::Arg12_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17207,7 +17207,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::~S2RInspect_ClientVectorBase void ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::~RSInspect_ClientVectorBase void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17225,7 +17225,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::end S2RInspect_ClientVectorBase::Result28 () const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::end RSInspect_ClientVectorBase::Result28 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17247,7 +17247,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::end S2RInspect_ClientVectorBase::Result27 ()`
+    /// `CUtlVectorBase<CServerSideClientBase *>::end RSInspect_ClientVectorBase::Result27 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17269,7 +17269,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::operator[] S2RInspect_ClientVectorBase::Result15 (S2RInspect_ClientVectorBase::Arg15_0)`
+    /// `CUtlVectorBase<CServerSideClientBase *>::operator[] RSInspect_ClientVectorBase::Result15 (RSInspect_ClientVectorBase::Arg15_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -17292,7 +17292,7 @@ pub mod client_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<CServerSideClientBase *>::operator[] S2RInspect_ClientVectorBase::Result16 (S2RInspect_ClientVectorBase::Arg16_0) const`
+    /// `CUtlVectorBase<CServerSideClientBase *>::operator[] RSInspect_ClientVectorBase::Result16 (RSInspect_ClientVectorBase::Arg16_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99273,7 +99273,7 @@ pub mod int_vector {
         }
     }
 
-    /// `CUtlVector<int>::operator= S2RInspect_IntVector::Result9 (S2RInspect_IntVector::Arg9_0)`
+    /// `CUtlVector<int>::operator= RSInspect_IntVector::Result9 (RSInspect_IntVector::Arg9_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99296,7 +99296,7 @@ pub mod int_vector {
         }
     }
 
-    /// `CUtlVector<int>::operator= S2RInspect_IntVector::Result8 (S2RInspect_IntVector::Arg8_0)`
+    /// `CUtlVector<int>::operator= RSInspect_IntVector::Result8 (RSInspect_IntVector::Arg8_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99319,7 +99319,7 @@ pub mod int_vector {
         }
     }
 
-    /// `CUtlVector<int>::S2RInspect_IntVector void (S2RInspect_IntVector::Arg7_0)`
+    /// `CUtlVector<int>::RSInspect_IntVector void (RSInspect_IntVector::Arg7_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99358,7 +99358,7 @@ pub mod int_vector {
 pub mod int_vector_base {
     use crate::types;
 
-    /// `CUtlVectorBase<int>::AddMultipleToHead S2RInspect_IntVectorBase::Result48 (S2RInspect_IntVectorBase::Arg48_0)`
+    /// `CUtlVectorBase<int>::AddMultipleToHead RSInspect_IntVectorBase::Result48 (RSInspect_IntVectorBase::Arg48_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99377,7 +99377,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddMultipleToTail S2RInspect_IntVectorBase::Result49 (S2RInspect_IntVectorBase::Arg49_0)`
+    /// `CUtlVectorBase<int>::AddMultipleToTail RSInspect_IntVectorBase::Result49 (RSInspect_IntVectorBase::Arg49_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99400,7 +99400,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddMultipleToTail S2RInspect_IntVectorBase::Result50 (S2RInspect_IntVectorBase::Arg50_0, S2RInspect_IntVectorBase::Arg50_1)`
+    /// `CUtlVectorBase<int>::AddMultipleToTail RSInspect_IntVectorBase::Result50 (RSInspect_IntVectorBase::Arg50_0, RSInspect_IntVectorBase::Arg50_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99424,7 +99424,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToHead S2RInspect_IntVectorBase::Result38 ()`
+    /// `CUtlVectorBase<int>::AddToHead RSInspect_IntVectorBase::Result38 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99443,7 +99443,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToHead S2RInspect_IntVectorBase::Result43 (S2RInspect_IntVectorBase::Arg43_0)`
+    /// `CUtlVectorBase<int>::AddToHead RSInspect_IntVectorBase::Result43 (RSInspect_IntVectorBase::Arg43_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99466,7 +99466,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToTailGetPtr S2RInspect_IntVectorBase::Result40 ()`
+    /// `CUtlVectorBase<int>::AddToTailGetPtr RSInspect_IntVectorBase::Result40 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99485,7 +99485,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToTail S2RInspect_IntVectorBase::Result39 ()`
+    /// `CUtlVectorBase<int>::AddToTail RSInspect_IntVectorBase::Result39 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99504,7 +99504,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToTail S2RInspect_IntVectorBase::Result44 (S2RInspect_IntVectorBase::Arg44_0)`
+    /// `CUtlVectorBase<int>::AddToTail RSInspect_IntVectorBase::Result44 (RSInspect_IntVectorBase::Arg44_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99527,7 +99527,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddToTail S2RInspect_IntVectorBase::Result45 (S2RInspect_IntVectorBase::Arg45_0)`
+    /// `CUtlVectorBase<int>::AddToTail RSInspect_IntVectorBase::Result45 (RSInspect_IntVectorBase::Arg45_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99550,7 +99550,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AddVectorToTail S2RInspect_IntVectorBase::Result59 (S2RInspect_IntVectorBase::Arg59_0)`
+    /// `CUtlVectorBase<int>::AddVectorToTail RSInspect_IntVectorBase::Result59 (RSInspect_IntVectorBase::Arg59_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99573,7 +99573,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::AssumeMemory S2RInspect_IntVectorBase::Result31 (S2RInspect_IntVectorBase::Arg31_0, S2RInspect_IntVectorBase::Arg31_1, S2RInspect_IntVectorBase::Arg31_2)`
+    /// `CUtlVectorBase<int>::AssumeMemory RSInspect_IntVectorBase::Result31 (RSInspect_IntVectorBase::Arg31_0, RSInspect_IntVectorBase::Arg31_1, RSInspect_IntVectorBase::Arg31_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99597,7 +99597,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Base S2RInspect_IntVectorBase::Result24 () const`
+    /// `CUtlVectorBase<int>::Base RSInspect_IntVectorBase::Result24 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99616,7 +99616,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Base S2RInspect_IntVectorBase::Result23 ()`
+    /// `CUtlVectorBase<int>::Base RSInspect_IntVectorBase::Result23 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99635,7 +99635,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Compact S2RInspect_IntVectorBase::Result76 ()`
+    /// `CUtlVectorBase<int>::Compact RSInspect_IntVectorBase::Result76 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99653,7 +99653,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::CopyArray S2RInspect_IntVectorBase::Result56 (S2RInspect_IntVectorBase::Arg56_0, S2RInspect_IntVectorBase::Arg56_1)`
+    /// `CUtlVectorBase<int>::CopyArray RSInspect_IntVectorBase::Result56 (RSInspect_IntVectorBase::Arg56_0, RSInspect_IntVectorBase::Arg56_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99676,7 +99676,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Count S2RInspect_IntVectorBase::Result34 () const`
+    /// `CUtlVectorBase<int>::Count RSInspect_IntVectorBase::Result34 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99695,7 +99695,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Detach S2RInspect_IntVectorBase::Result32 ()`
+    /// `CUtlVectorBase<int>::Detach RSInspect_IntVectorBase::Result32 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99714,7 +99714,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::DetachMemory S2RInspect_IntVectorBase::Result33 ()`
+    /// `CUtlVectorBase<int>::DetachMemory RSInspect_IntVectorBase::Result33 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99733,7 +99733,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Element S2RInspect_IntVectorBase::Result17 (S2RInspect_IntVectorBase::Arg17_0)`
+    /// `CUtlVectorBase<int>::Element RSInspect_IntVectorBase::Result17 (RSInspect_IntVectorBase::Arg17_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99756,7 +99756,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Element S2RInspect_IntVectorBase::Result18 (S2RInspect_IntVectorBase::Arg18_0) const`
+    /// `CUtlVectorBase<int>::Element RSInspect_IntVectorBase::Result18 (RSInspect_IntVectorBase::Arg18_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99779,7 +99779,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::EnsureCapacity S2RInspect_IntVectorBase::Result64 (S2RInspect_IntVectorBase::Arg64_0)`
+    /// `CUtlVectorBase<int>::EnsureCapacity RSInspect_IntVectorBase::Result64 (RSInspect_IntVectorBase::Arg64_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99797,7 +99797,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::EnsureCount S2RInspect_IntVectorBase::Result65 (S2RInspect_IntVectorBase::Arg65_0)`
+    /// `CUtlVectorBase<int>::EnsureCount RSInspect_IntVectorBase::Result65 (RSInspect_IntVectorBase::Arg65_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99815,7 +99815,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::FastRemove S2RInspect_IntVectorBase::Result66 (S2RInspect_IntVectorBase::Arg66_0)`
+    /// `CUtlVectorBase<int>::FastRemove RSInspect_IntVectorBase::Result66 (RSInspect_IntVectorBase::Arg66_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99833,7 +99833,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::FillWithValue S2RInspect_IntVectorBase::Result62 (S2RInspect_IntVectorBase::Arg62_0)`
+    /// `CUtlVectorBase<int>::FillWithValue RSInspect_IntVectorBase::Result62 (RSInspect_IntVectorBase::Arg62_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99851,7 +99851,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Find S2RInspect_IntVectorBase::Result60 (S2RInspect_IntVectorBase::Arg60_0) const`
+    /// `CUtlVectorBase<int>::Find RSInspect_IntVectorBase::Result60 (RSInspect_IntVectorBase::Arg60_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99870,7 +99870,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::FindAndFastRemove S2RInspect_IntVectorBase::Result69 (S2RInspect_IntVectorBase::Arg69_0)`
+    /// `CUtlVectorBase<int>::FindAndFastRemove RSInspect_IntVectorBase::Result69 (RSInspect_IntVectorBase::Arg69_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99893,7 +99893,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::FindAndRemove S2RInspect_IntVectorBase::Result68 (S2RInspect_IntVectorBase::Arg68_0)`
+    /// `CUtlVectorBase<int>::FindAndRemove RSInspect_IntVectorBase::Result68 (RSInspect_IntVectorBase::Arg68_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99912,7 +99912,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::HasElement S2RInspect_IntVectorBase::Result63 (S2RInspect_IntVectorBase::Arg63_0) const`
+    /// `CUtlVectorBase<int>::HasElement RSInspect_IntVectorBase::Result63 (RSInspect_IntVectorBase::Arg63_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99931,7 +99931,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Head S2RInspect_IntVectorBase::Result20 () const`
+    /// `CUtlVectorBase<int>::Head RSInspect_IntVectorBase::Result20 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99950,7 +99950,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Head S2RInspect_IntVectorBase::Result19 ()`
+    /// `CUtlVectorBase<int>::Head RSInspect_IntVectorBase::Result19 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99969,7 +99969,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertAfter S2RInspect_IntVectorBase::Result42 (S2RInspect_IntVectorBase::Arg42_0)`
+    /// `CUtlVectorBase<int>::InsertAfter RSInspect_IntVectorBase::Result42 (RSInspect_IntVectorBase::Arg42_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -99992,7 +99992,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertAfter S2RInspect_IntVectorBase::Result47 (S2RInspect_IntVectorBase::Arg47_0, S2RInspect_IntVectorBase::Arg47_1)`
+    /// `CUtlVectorBase<int>::InsertAfter RSInspect_IntVectorBase::Result47 (RSInspect_IntVectorBase::Arg47_0, RSInspect_IntVectorBase::Arg47_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100016,7 +100016,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertBefore S2RInspect_IntVectorBase::Result41 (S2RInspect_IntVectorBase::Arg41_0)`
+    /// `CUtlVectorBase<int>::InsertBefore RSInspect_IntVectorBase::Result41 (RSInspect_IntVectorBase::Arg41_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100039,7 +100039,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertBefore S2RInspect_IntVectorBase::Result46 (S2RInspect_IntVectorBase::Arg46_0, S2RInspect_IntVectorBase::Arg46_1)`
+    /// `CUtlVectorBase<int>::InsertBefore RSInspect_IntVectorBase::Result46 (RSInspect_IntVectorBase::Arg46_0, RSInspect_IntVectorBase::Arg46_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100063,7 +100063,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertMultipleAfter S2RInspect_IntVectorBase::Result53 (S2RInspect_IntVectorBase::Arg53_0, S2RInspect_IntVectorBase::Arg53_1)`
+    /// `CUtlVectorBase<int>::InsertMultipleAfter RSInspect_IntVectorBase::Result53 (RSInspect_IntVectorBase::Arg53_0, RSInspect_IntVectorBase::Arg53_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100087,7 +100087,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertMultipleBefore S2RInspect_IntVectorBase::Result51 (S2RInspect_IntVectorBase::Arg51_0, S2RInspect_IntVectorBase::Arg51_1)`
+    /// `CUtlVectorBase<int>::InsertMultipleBefore RSInspect_IntVectorBase::Result51 (RSInspect_IntVectorBase::Arg51_0, RSInspect_IntVectorBase::Arg51_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100111,7 +100111,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InsertMultipleBefore S2RInspect_IntVectorBase::Result52 (S2RInspect_IntVectorBase::Arg52_0, S2RInspect_IntVectorBase::Arg52_1, S2RInspect_IntVectorBase::Arg52_2)`
+    /// `CUtlVectorBase<int>::InsertMultipleBefore RSInspect_IntVectorBase::Result52 (RSInspect_IntVectorBase::Arg52_0, RSInspect_IntVectorBase::Arg52_1, RSInspect_IntVectorBase::Arg52_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100136,7 +100136,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::InvalidIndex S2RInspect_IntVectorBase::Result37 ()`
+    /// `CUtlVectorBase<int>::InvalidIndex RSInspect_IntVectorBase::Result37 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100154,7 +100154,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::IsEmpty S2RInspect_IntVectorBase::Result35 () const`
+    /// `CUtlVectorBase<int>::IsEmpty RSInspect_IntVectorBase::Result35 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100173,7 +100173,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::IsValidIndex S2RInspect_IntVectorBase::Result36 (S2RInspect_IntVectorBase::Arg36_0) const`
+    /// `CUtlVectorBase<int>::IsValidIndex RSInspect_IntVectorBase::Result36 (RSInspect_IntVectorBase::Arg36_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100192,7 +100192,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::NumAllocated S2RInspect_IntVectorBase::Result86 () const`
+    /// `CUtlVectorBase<int>::NumAllocated RSInspect_IntVectorBase::Result86 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100211,7 +100211,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Purge S2RInspect_IntVectorBase::Result74 ()`
+    /// `CUtlVectorBase<int>::Purge RSInspect_IntVectorBase::Result74 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100229,7 +100229,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::PurgeAndDeleteElements S2RInspect_IntVectorBase::Result75 ()`
+    /// `CUtlVectorBase<int>::PurgeAndDeleteElements RSInspect_IntVectorBase::Result75 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100247,7 +100247,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Remove S2RInspect_IntVectorBase::Result67 (S2RInspect_IntVectorBase::Arg67_0)`
+    /// `CUtlVectorBase<int>::Remove RSInspect_IntVectorBase::Result67 (RSInspect_IntVectorBase::Arg67_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100265,7 +100265,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::RemoveAll S2RInspect_IntVectorBase::Result73 ()`
+    /// `CUtlVectorBase<int>::RemoveAll RSInspect_IntVectorBase::Result73 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100283,7 +100283,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::RemoveMultiple S2RInspect_IntVectorBase::Result70 (S2RInspect_IntVectorBase::Arg70_0, S2RInspect_IntVectorBase::Arg70_1)`
+    /// `CUtlVectorBase<int>::RemoveMultiple RSInspect_IntVectorBase::Result70 (RSInspect_IntVectorBase::Arg70_0, RSInspect_IntVectorBase::Arg70_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100306,7 +100306,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::RemoveMultipleFromHead S2RInspect_IntVectorBase::Result71 (S2RInspect_IntVectorBase::Arg71_0)`
+    /// `CUtlVectorBase<int>::RemoveMultipleFromHead RSInspect_IntVectorBase::Result71 (RSInspect_IntVectorBase::Arg71_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100324,7 +100324,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::RemoveMultipleFromTail S2RInspect_IntVectorBase::Result72 (S2RInspect_IntVectorBase::Arg72_0)`
+    /// `CUtlVectorBase<int>::RemoveMultipleFromTail RSInspect_IntVectorBase::Result72 (RSInspect_IntVectorBase::Arg72_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100342,7 +100342,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Reverse S2RInspect_IntVectorBase::Result58 ()`
+    /// `CUtlVectorBase<int>::Reverse RSInspect_IntVectorBase::Result58 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100360,7 +100360,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::SetCount S2RInspect_IntVectorBase::Result55 (S2RInspect_IntVectorBase::Arg55_0)`
+    /// `CUtlVectorBase<int>::SetCount RSInspect_IntVectorBase::Result55 (RSInspect_IntVectorBase::Arg55_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100378,7 +100378,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::SetExternalBuffer S2RInspect_IntVectorBase::Result30 (S2RInspect_IntVectorBase::Arg30_0, S2RInspect_IntVectorBase::Arg30_1, S2RInspect_IntVectorBase::Arg30_2)`
+    /// `CUtlVectorBase<int>::SetExternalBuffer RSInspect_IntVectorBase::Result30 (RSInspect_IntVectorBase::Arg30_0, RSInspect_IntVectorBase::Arg30_1, RSInspect_IntVectorBase::Arg30_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100402,7 +100402,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::SetExternalBuffer S2RInspect_IntVectorBase::Result29 (S2RInspect_IntVectorBase::Arg29_0, S2RInspect_IntVectorBase::Arg29_1, S2RInspect_IntVectorBase::Arg29_2)`
+    /// `CUtlVectorBase<int>::SetExternalBuffer RSInspect_IntVectorBase::Result29 (RSInspect_IntVectorBase::Arg29_0, RSInspect_IntVectorBase::Arg29_1, RSInspect_IntVectorBase::Arg29_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100426,7 +100426,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::SetGrowSize S2RInspect_IntVectorBase::Result85 (S2RInspect_IntVectorBase::Arg85_0)`
+    /// `CUtlVectorBase<int>::SetGrowSize RSInspect_IntVectorBase::Result85 (RSInspect_IntVectorBase::Arg85_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100444,7 +100444,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::SetSize S2RInspect_IntVectorBase::Result54 (S2RInspect_IntVectorBase::Arg54_0)`
+    /// `CUtlVectorBase<int>::SetSize RSInspect_IntVectorBase::Result54 (RSInspect_IntVectorBase::Arg54_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100462,7 +100462,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Sort S2RInspect_IntVectorBase::Result88 ()`
+    /// `CUtlVectorBase<int>::Sort RSInspect_IntVectorBase::Result88 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100480,7 +100480,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Sort S2RInspect_IntVectorBase::Result89 (S2RInspect_IntVectorBase::Arg89_0)`
+    /// `CUtlVectorBase<int>::Sort RSInspect_IntVectorBase::Result89 (RSInspect_IntVectorBase::Arg89_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100502,7 +100502,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Swap S2RInspect_IntVectorBase::Result57 (S2RInspect_IntVectorBase::Arg57_0)`
+    /// `CUtlVectorBase<int>::Swap RSInspect_IntVectorBase::Result57 (RSInspect_IntVectorBase::Arg57_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100524,7 +100524,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Tail S2RInspect_IntVectorBase::Result22 () const`
+    /// `CUtlVectorBase<int>::Tail RSInspect_IntVectorBase::Result22 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100543,7 +100543,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::Tail S2RInspect_IntVectorBase::Result21 ()`
+    /// `CUtlVectorBase<int>::Tail RSInspect_IntVectorBase::Result21 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100606,7 +100606,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::operator= S2RInspect_IntVectorBase::Result14 (S2RInspect_IntVectorBase::Arg14_0)`
+    /// `CUtlVectorBase<int>::operator= RSInspect_IntVectorBase::Result14 (RSInspect_IntVectorBase::Arg14_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100629,7 +100629,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::begin S2RInspect_IntVectorBase::Result26 () const`
+    /// `CUtlVectorBase<int>::begin RSInspect_IntVectorBase::Result26 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100648,7 +100648,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::begin S2RInspect_IntVectorBase::Result25 ()`
+    /// `CUtlVectorBase<int>::begin RSInspect_IntVectorBase::Result25 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100667,7 +100667,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (S2RInspect_IntVectorBase::Arg12_0, S2RInspect_IntVectorBase::Arg12_1, S2RInspect_IntVectorBase::Arg12_2)`
+    /// `CUtlVectorBase<int>::RSInspect_IntVectorBase void (RSInspect_IntVectorBase::Arg12_0, RSInspect_IntVectorBase::Arg12_1, RSInspect_IntVectorBase::Arg12_2)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100691,7 +100691,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::S2RInspect_IntVectorBase void (S2RInspect_IntVectorBase::Arg11_0, S2RInspect_IntVectorBase::Arg11_1)`
+    /// `CUtlVectorBase<int>::RSInspect_IntVectorBase void (RSInspect_IntVectorBase::Arg11_0, RSInspect_IntVectorBase::Arg11_1)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100714,7 +100714,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::~S2RInspect_IntVectorBase void ()`
+    /// `CUtlVectorBase<int>::~RSInspect_IntVectorBase void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100732,7 +100732,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::end S2RInspect_IntVectorBase::Result28 () const`
+    /// `CUtlVectorBase<int>::end RSInspect_IntVectorBase::Result28 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100751,7 +100751,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::end S2RInspect_IntVectorBase::Result27 ()`
+    /// `CUtlVectorBase<int>::end RSInspect_IntVectorBase::Result27 ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100770,7 +100770,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::operator[] S2RInspect_IntVectorBase::Result15 (S2RInspect_IntVectorBase::Arg15_0)`
+    /// `CUtlVectorBase<int>::operator[] RSInspect_IntVectorBase::Result15 (RSInspect_IntVectorBase::Arg15_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -100789,7 +100789,7 @@ pub mod int_vector_base {
         }
     }
 
-    /// `CUtlVectorBase<int>::operator[] S2RInspect_IntVectorBase::Result16 (S2RInspect_IntVectorBase::Arg16_0) const`
+    /// `CUtlVectorBase<int>::operator[] RSInspect_IntVectorBase::Result16 (RSInspect_IntVectorBase::Arg16_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168254,7 +168254,7 @@ pub mod rn_query_shape_attr_t {
 pub mod schema_atomic_collection_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::Get S2RInspect_SchemaAtomicCollectionHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::Get RSInspect_SchemaAtomicCollectionHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168278,7 +168278,7 @@ pub mod schema_atomic_collection_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void (S2RInspect_SchemaAtomicCollectionHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void (RSInspect_SchemaAtomicCollectionHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168300,7 +168300,7 @@ pub mod schema_atomic_collection_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::S2RInspect_SchemaAtomicCollectionHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::RSInspect_SchemaAtomicCollectionHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168318,7 +168318,7 @@ pub mod schema_atomic_collection_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::operator< S2RInspect_SchemaAtomicCollectionHandle::Result4 (S2RInspect_SchemaAtomicCollectionHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_CollectionOfT>::operator< RSInspect_SchemaAtomicCollectionHandle::Result4 (RSInspect_SchemaAtomicCollectionHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168394,7 +168394,7 @@ pub mod schema_atomic_collection_handle {
 pub mod schema_atomic_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::Get S2RInspect_SchemaAtomicHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::Get RSInspect_SchemaAtomicHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168416,7 +168416,7 @@ pub mod schema_atomic_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void (S2RInspect_SchemaAtomicHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void (RSInspect_SchemaAtomicHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168438,7 +168438,7 @@ pub mod schema_atomic_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::S2RInspect_SchemaAtomicHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::RSInspect_SchemaAtomicHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168456,7 +168456,7 @@ pub mod schema_atomic_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::operator< S2RInspect_SchemaAtomicHandle::Result4 (S2RInspect_SchemaAtomicHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic>::operator< RSInspect_SchemaAtomicHandle::Result4 (RSInspect_SchemaAtomicHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168527,7 +168527,7 @@ pub mod schema_atomic_handle {
 pub mod schema_atomic_i_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::Get S2RInspect_SchemaAtomicIHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::Get RSInspect_SchemaAtomicIHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168549,7 +168549,7 @@ pub mod schema_atomic_i_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void (S2RInspect_SchemaAtomicIHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void (RSInspect_SchemaAtomicIHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168571,7 +168571,7 @@ pub mod schema_atomic_i_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::S2RInspect_SchemaAtomicIHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::RSInspect_SchemaAtomicIHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168589,7 +168589,7 @@ pub mod schema_atomic_i_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::operator< S2RInspect_SchemaAtomicIHandle::Result4 (S2RInspect_SchemaAtomicIHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_I>::operator< RSInspect_SchemaAtomicIHandle::Result4 (RSInspect_SchemaAtomicIHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168660,7 +168660,7 @@ pub mod schema_atomic_i_handle {
 pub mod schema_atomic_t_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::Get S2RInspect_SchemaAtomicTHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::Get RSInspect_SchemaAtomicTHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168682,7 +168682,7 @@ pub mod schema_atomic_t_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void (S2RInspect_SchemaAtomicTHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void (RSInspect_SchemaAtomicTHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168704,7 +168704,7 @@ pub mod schema_atomic_t_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::S2RInspect_SchemaAtomicTHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::RSInspect_SchemaAtomicTHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168722,7 +168722,7 @@ pub mod schema_atomic_t_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::operator< S2RInspect_SchemaAtomicTHandle::Result4 (S2RInspect_SchemaAtomicTHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_T>::operator< RSInspect_SchemaAtomicTHandle::Result4 (RSInspect_SchemaAtomicTHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168793,7 +168793,7 @@ pub mod schema_atomic_t_handle {
 pub mod schema_atomic_tt_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::Get S2RInspect_SchemaAtomicTTHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::Get RSInspect_SchemaAtomicTTHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168815,7 +168815,7 @@ pub mod schema_atomic_tt_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void (S2RInspect_SchemaAtomicTTHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void (RSInspect_SchemaAtomicTTHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168837,7 +168837,7 @@ pub mod schema_atomic_tt_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::S2RInspect_SchemaAtomicTTHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::RSInspect_SchemaAtomicTTHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -168855,7 +168855,7 @@ pub mod schema_atomic_tt_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::operator< S2RInspect_SchemaAtomicTTHandle::Result4 (S2RInspect_SchemaAtomicTTHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Atomic_TT>::operator< RSInspect_SchemaAtomicTTHandle::Result4 (RSInspect_SchemaAtomicTTHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169236,7 +169236,7 @@ pub mod schema_base_class_info_data_t {
 pub mod schema_bitfield_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::Get S2RInspect_SchemaBitfieldHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::Get RSInspect_SchemaBitfieldHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169258,7 +169258,7 @@ pub mod schema_bitfield_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void (S2RInspect_SchemaBitfieldHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void (RSInspect_SchemaBitfieldHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169280,7 +169280,7 @@ pub mod schema_bitfield_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::S2RInspect_SchemaBitfieldHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::RSInspect_SchemaBitfieldHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169298,7 +169298,7 @@ pub mod schema_bitfield_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::operator< S2RInspect_SchemaBitfieldHandle::Result4 (S2RInspect_SchemaBitfieldHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Bitfield>::operator< RSInspect_SchemaBitfieldHandle::Result4 (RSInspect_SchemaBitfieldHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169369,7 +169369,7 @@ pub mod schema_bitfield_handle {
 pub mod schema_builtin_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::Get S2RInspect_SchemaBuiltinHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::Get RSInspect_SchemaBuiltinHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169391,7 +169391,7 @@ pub mod schema_builtin_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void (S2RInspect_SchemaBuiltinHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void (RSInspect_SchemaBuiltinHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169413,7 +169413,7 @@ pub mod schema_builtin_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::S2RInspect_SchemaBuiltinHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::RSInspect_SchemaBuiltinHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169431,7 +169431,7 @@ pub mod schema_builtin_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::operator< S2RInspect_SchemaBuiltinHandle::Result4 (S2RInspect_SchemaBuiltinHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Builtin>::operator< RSInspect_SchemaBuiltinHandle::Result4 (RSInspect_SchemaBuiltinHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169723,7 +169723,7 @@ pub mod schema_class_field_data_t {
 pub mod schema_class_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::Get S2RInspect_SchemaClassHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::Get RSInspect_SchemaClassHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169742,7 +169742,7 @@ pub mod schema_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void (S2RInspect_SchemaClassHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void (RSInspect_SchemaClassHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169764,7 +169764,7 @@ pub mod schema_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::S2RInspect_SchemaClassHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::RSInspect_SchemaClassHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -169782,7 +169782,7 @@ pub mod schema_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::operator< S2RInspect_SchemaClassHandle::Result4 (S2RInspect_SchemaClassHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaClassInfo>::operator< RSInspect_SchemaClassHandle::Result4 (RSInspect_SchemaClassHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170760,7 +170760,7 @@ pub mod schema_class_info_data_t {
 pub mod schema_declared_class_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::Get S2RInspect_SchemaDeclaredClassHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::Get RSInspect_SchemaDeclaredClassHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170782,7 +170782,7 @@ pub mod schema_declared_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void (S2RInspect_SchemaDeclaredClassHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void (RSInspect_SchemaDeclaredClassHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170804,7 +170804,7 @@ pub mod schema_declared_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::S2RInspect_SchemaDeclaredClassHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::RSInspect_SchemaDeclaredClassHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170822,7 +170822,7 @@ pub mod schema_declared_class_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::operator< S2RInspect_SchemaDeclaredClassHandle::Result4 (S2RInspect_SchemaDeclaredClassHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredClass>::operator< RSInspect_SchemaDeclaredClassHandle::Result4 (RSInspect_SchemaDeclaredClassHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170896,7 +170896,7 @@ pub mod schema_declared_class_handle {
 pub mod schema_declared_enum_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::Get S2RInspect_SchemaDeclaredEnumHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::Get RSInspect_SchemaDeclaredEnumHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170918,7 +170918,7 @@ pub mod schema_declared_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void (S2RInspect_SchemaDeclaredEnumHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void (RSInspect_SchemaDeclaredEnumHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170940,7 +170940,7 @@ pub mod schema_declared_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::S2RInspect_SchemaDeclaredEnumHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::RSInspect_SchemaDeclaredEnumHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -170958,7 +170958,7 @@ pub mod schema_declared_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::operator< S2RInspect_SchemaDeclaredEnumHandle::Result4 (S2RInspect_SchemaDeclaredEnumHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_DeclaredEnum>::operator< RSInspect_SchemaDeclaredEnumHandle::Result4 (RSInspect_SchemaDeclaredEnumHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171032,7 +171032,7 @@ pub mod schema_declared_enum_handle {
 pub mod schema_enum_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::Get S2RInspect_SchemaEnumHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::Get RSInspect_SchemaEnumHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171051,7 +171051,7 @@ pub mod schema_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void (S2RInspect_SchemaEnumHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void (RSInspect_SchemaEnumHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171073,7 +171073,7 @@ pub mod schema_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::S2RInspect_SchemaEnumHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::RSInspect_SchemaEnumHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171091,7 +171091,7 @@ pub mod schema_enum_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::operator< S2RInspect_SchemaEnumHandle::Result4 (S2RInspect_SchemaEnumHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaEnumInfo>::operator< RSInspect_SchemaEnumHandle::Result4 (RSInspect_SchemaEnumHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171923,7 +171923,7 @@ pub mod schema_enumerator_info_data_t {
 pub mod schema_fixed_array_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::Get S2RInspect_SchemaFixedArrayHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::Get RSInspect_SchemaFixedArrayHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171945,7 +171945,7 @@ pub mod schema_fixed_array_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171963,7 +171963,7 @@ pub mod schema_fixed_array_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::S2RInspect_SchemaFixedArrayHandle void (S2RInspect_SchemaFixedArrayHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::RSInspect_SchemaFixedArrayHandle void (RSInspect_SchemaFixedArrayHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -171985,7 +171985,7 @@ pub mod schema_fixed_array_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::operator< S2RInspect_SchemaFixedArrayHandle::Result4 (S2RInspect_SchemaFixedArrayHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_FixedArray>::operator< RSInspect_SchemaFixedArrayHandle::Result4 (RSInspect_SchemaFixedArrayHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172148,7 +172148,7 @@ pub mod schema_metadata_entry_data_t {
 pub mod schema_pointer_handle {
     use crate::types;
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::Get S2RInspect_SchemaPointerHandle::Result3 () const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::Get RSInspect_SchemaPointerHandle::Result3 () const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172167,7 +172167,7 @@ pub mod schema_pointer_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void (S2RInspect_SchemaPointerHandle::Arg2_0)`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void (RSInspect_SchemaPointerHandle::Arg2_0)`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172189,7 +172189,7 @@ pub mod schema_pointer_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::S2RInspect_SchemaPointerHandle void ()`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::RSInspect_SchemaPointerHandle void ()`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -172207,7 +172207,7 @@ pub mod schema_pointer_handle {
         }
     }
 
-    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::operator< S2RInspect_SchemaPointerHandle::Result4 (S2RInspect_SchemaPointerHandle::Arg4_0) const`
+    /// `SchemaMetaInfoHandle_t<CSchemaType_Ptr>::operator< RSInspect_SchemaPointerHandle::Result4 (RSInspect_SchemaPointerHandle::Arg4_0) const`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original

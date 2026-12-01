@@ -2,15 +2,15 @@ use std::cell::RefCell;
 use std::collections::{BTreeMap, VecDeque};
 use std::ffi::c_void;
 
-use source2rust_abi::S2REngineTaskFn;
+use source2rust_abi::RSEngineTaskFn;
 
 use crate::plugins::{ActivePlugin, active_plugin};
 
 struct Task {
     owner: usize,
-    call: S2REngineTaskFn,
+    call: RSEngineTaskFn,
     data: *mut c_void,
-    release: S2REngineTaskFn,
+    release: RSEngineTaskFn,
 }
 
 impl Drop for Task {
@@ -40,7 +40,7 @@ fn queue(world_update: bool) -> &'static std::thread::LocalKey<RefCell<TaskQueue
     if world_update { &WORLD } else { &FRAME }
 }
 
-pub(crate) fn add(world_update: bool, call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+pub(crate) fn add(world_update: bool, call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     let owner = active_plugin();
     if !crate::plugins::can_register(owner) {
         return false;
@@ -63,7 +63,7 @@ pub(crate) fn run(world_update: bool) {
     run_queue(queue(world_update));
 }
 
-pub(crate) fn add_on_tick(tick: i32, call: S2REngineTaskFn, data: *mut c_void, release: S2REngineTaskFn) -> bool {
+pub(crate) fn add_on_tick(tick: i32, call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     let owner = active_plugin();
     if !crate::plugins::can_register(owner) || tick < 0 {
         return false;
@@ -342,8 +342,8 @@ mod tests {
             let calls = calls.clone();
             enqueue(world, 1, &released, move || calls.set(calls.get() + 1));
         }
-        crate::exports::timers::s2r_timer_on_map_end();
-        crate::exports::timers::s2r_timer_on_map_start();
+        crate::exports::timers::rs_timer_on_map_end();
+        crate::exports::timers::rs_timer_on_map_start();
         run(false);
         run(true);
         assert_eq!((calls.get(), released.get()), (2, 2));

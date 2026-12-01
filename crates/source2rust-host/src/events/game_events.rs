@@ -4,7 +4,7 @@ use std::ptr::NonNull;
 use std::rc::Rc;
 use std::sync::OnceLock;
 
-use source2rust_abi::{S2REventApi, S2REventCallback, S2REventContext};
+use source2rust_abi::{RSEventApi, RSEventCallback, RSEventContext};
 
 use crate::host::{event_api, with_c_str};
 use crate::{ApiError, string_from_c_ptr};
@@ -56,7 +56,7 @@ impl AsEventKey for str {
 #[derive(Clone, Copy)]
 pub struct GameEvent<'event> {
     handle: NonNull<c_void>,
-    context: *mut S2REventContext,
+    context: *mut RSEventContext,
     _lifetime: PhantomData<&'event ()>,
     _local: PhantomData<Rc<()>>,
 }
@@ -65,7 +65,7 @@ pub struct GameEvent<'event> {
 /// The event and optional writable context must remain valid until `call` returns.
 pub unsafe fn with_event<R>(
     handle: *mut c_void,
-    context: *mut S2REventContext,
+    context: *mut RSEventContext,
     call: impl for<'event> FnOnce(GameEvent<'event>) -> R,
 ) -> R {
     call(GameEvent {
@@ -255,7 +255,7 @@ pub fn load_events_from_file(path: &str, search_all: bool) -> Result<i32, ApiErr
 /// # Safety
 /// The plugin must have stopped using its event callbacks and owned events.
 pub unsafe fn clear_plugin(plugin_id: usize) {
-    if let Ok(S2REventApi {
+    if let Ok(RSEventApi {
         clear_plugin_events: Some(clear),
         ..
     }) = event_api()
@@ -281,7 +281,7 @@ pub fn register_all() -> Result<(), ApiError> {
 pub struct EventHook {
     name: String,
     mode: i32,
-    callback: S2REventCallback,
+    callback: RSEventCallback,
     _local: PhantomData<Rc<()>>,
 }
 
@@ -301,7 +301,7 @@ impl EventHook {
 
 /// # Safety
 /// `callback` must implement the event ABI and remain valid until unregistered or plugin unload.
-pub unsafe fn register(name: &str, mode: i32, callback: S2REventCallback) -> Result<EventHook, ApiError> {
+pub unsafe fn register(name: &str, mode: i32, callback: RSEventCallback) -> Result<EventHook, ApiError> {
     let function = event_api()?.hook_event.ok_or(ApiError::FunctionNotAvailable)?;
     with_c_str(name, |name| success(unsafe { function(name.as_ptr(), mode, callback) }))?;
     Ok(EventHook {

@@ -20,8 +20,8 @@ public:
     EventManager();
     bool Initialize(bool late, char* error, std::size_t maxlen);
     void Shutdown();
-    bool Hook(const char* name, int32_t mode, S2REventCallback callback);
-    bool Unhook(const char* name, int32_t mode, S2REventCallback callback);
+    bool Hook(const char* name, int32_t mode, RSEventCallback callback);
+    bool Unhook(const char* name, int32_t mode, RSEventCallback callback);
     void ClearPlugin(uintptr_t pluginId);
 
     IGameEvent* Create(const char* name, bool force);
@@ -44,21 +44,21 @@ private:
     {
         uintptr_t owner;
         int32_t mode;
-        S2REventCallback callback;
+        RSEventCallback callback;
         bool operator==(const Subscription&) const = default;
     };
 
     struct PendingEvent
     {
         IGameEvent* copy;
-        S2REventContext context;
+        RSEventContext context;
     };
 
     bool AddListener(const char* name);
     void BindManager(IGameEventManager2* manager);
     void RegisterListeners();
     bool TakeOwned(IGameEvent* event);
-    int32_t Dispatch(IGameEvent* event, S2REventContext& context, int32_t mode);
+    int32_t Dispatch(IGameEvent* event, RSEventContext& context, int32_t mode);
     KHook::Return<bool> Hook_Init(IGameEventManager2* manager);
     KHook::Return<bool> Hook_FireEvent(IGameEventManager2*, IGameEvent* event, bool dontBroadcast);
     KHook::Return<bool> Hook_FireEventPost(IGameEventManager2*, IGameEvent*, bool);

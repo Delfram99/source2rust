@@ -8,7 +8,7 @@ namespace source2rust
 
 KHook::Return<void*> ListenerHooks::ProcessUsercmds(CEntityInstance* controller, CUserCmd* commands, int count, bool paused, float margin)
 {
-    if (!s2r_listener_count(LISTENER_ON_PROCESS_USERCMDS))
+    if (!rs_listener_count(LISTENER_ON_PROCESS_USERCMDS))
         return {KHook::Action::Ignore};
 
     ListenerCollector listeners(LISTENER_ON_PROCESS_USERCMDS);
@@ -20,7 +20,7 @@ KHook::Return<void*> ListenerHooks::ProcessUsercmds(CEntityInstance* controller,
             continue;
 
         const auto& base = command.base();
-        S2RUserCmd data{};
+        RSUserCmd data{};
 
         data.command_number = base.legacy_command_number();
         data.client_tick = base.client_tick();
@@ -50,7 +50,7 @@ KHook::Return<void*> ListenerHooks::ProcessUsercmds(CEntityInstance* controller,
         for (std::size_t j = 0; j < listeners.total; ++j)
         {
             ActivePluginScope scope(listeners.owners[j]);
-            reinterpret_cast<void (*)(int32_t, S2RUserCmd*, bool, float)>(listeners.callbacks[j])(slot, &data, paused, margin);
+            reinterpret_cast<void (*)(int32_t, RSUserCmd*, bool, float)>(listeners.callbacks[j])(slot, &data, paused, margin);
         }
 
         if (data.command_number != original.command_number)

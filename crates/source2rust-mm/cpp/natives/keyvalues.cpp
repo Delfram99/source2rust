@@ -102,7 +102,7 @@ bool KeyValuesGetBool(uint64_t handle, const char* key, bool defaultValue)
     return Node(handle)->GetBool(key, defaultValue);
 }
 
-S2RColor KeyValuesGetColor(uint64_t handle, const char* key, S2RColor defaultValue)
+RSColor KeyValuesGetColor(uint64_t handle, const char* key, RSColor defaultValue)
 {
     const auto value = Node(handle)->GetColor(key, Color(defaultValue.r, defaultValue.g, defaultValue.b, defaultValue.a));
     return {static_cast<uint8_t>(value.r()), static_cast<uint8_t>(value.g()), static_cast<uint8_t>(value.b()), static_cast<uint8_t>(value.a())};
@@ -133,7 +133,7 @@ void KeyValuesSetBool(uint64_t handle, const char* key, bool value)
     Node(handle)->SetBool(key, value);
 }
 
-void KeyValuesSetColor(uint64_t handle, const char* key, S2RColor value)
+void KeyValuesSetColor(uint64_t handle, const char* key, RSColor value)
 {
     Node(handle)->SetColor(key, Color(value.r, value.g, value.b, value.a));
 }

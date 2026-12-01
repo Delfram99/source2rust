@@ -11,7 +11,7 @@
 #ifdef GetMessage
 #pragma push_macro("GetMessage")
 #undef GetMessage
-#define S2R_RESTORE_GET_MESSAGE
+#define RS_RESTORE_GET_MESSAGE
 #endif
 
 namespace source2rust::sdk_adapters
@@ -131,7 +131,7 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
     mutation.Commit();
 }
 
-#define S2R_PROTOBUF_VALUE(Name, Type, Kind)                                                                                                         \
+#define RS_PROTOBUF_VALUE(Name, Type, Kind)                                                                                                         \
     inline Type ProtobufMessage_Get##Name(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index)       \
     {                                                                                                                                                \
         protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_##Kind, index, false);                                \
@@ -154,15 +154,15 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
         mutation.Commit();                                                                                                                           \
     }
 
-S2R_PROTOBUF_VALUE(Int32, int32_t, INT32)
-S2R_PROTOBUF_VALUE(UInt32, uint32_t, UINT32)
-S2R_PROTOBUF_VALUE(Int64, int64_t, INT64)
-S2R_PROTOBUF_VALUE(UInt64, uint64_t, UINT64)
-S2R_PROTOBUF_VALUE(Float, float, FLOAT)
-S2R_PROTOBUF_VALUE(Double, double, DOUBLE)
-S2R_PROTOBUF_VALUE(Bool, bool, BOOL)
-S2R_PROTOBUF_VALUE(EnumValue, int, ENUM)
-#undef S2R_PROTOBUF_VALUE
+RS_PROTOBUF_VALUE(Int32, int32_t, INT32)
+RS_PROTOBUF_VALUE(UInt32, uint32_t, UINT32)
+RS_PROTOBUF_VALUE(Int64, int64_t, INT64)
+RS_PROTOBUF_VALUE(UInt64, uint64_t, UINT64)
+RS_PROTOBUF_VALUE(Float, float, FLOAT)
+RS_PROTOBUF_VALUE(Double, double, DOUBLE)
+RS_PROTOBUF_VALUE(Bool, bool, BOOL)
+RS_PROTOBUF_VALUE(EnumValue, int, ENUM)
+#undef RS_PROTOBUF_VALUE
 
 inline void ProtobufMessage_GetString(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index, CUtlBuffer* output)
 {
@@ -293,7 +293,7 @@ inline int ProtobufEnumValue_Number(const google::protobuf::EnumValueDescriptor*
 }
 }  // namespace source2rust::sdk_adapters
 
-#ifdef S2R_RESTORE_GET_MESSAGE
+#ifdef RS_RESTORE_GET_MESSAGE
 #pragma pop_macro("GetMessage")
-#undef S2R_RESTORE_GET_MESSAGE
+#undef RS_RESTORE_GET_MESSAGE
 #endif

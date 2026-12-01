@@ -47,7 +47,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
     };
     Ok(quote_spanned! {Span::mixed_site()=> {
         #[allow(unsafe_code)]
-        unsafe extern "C" fn __s2r_user_message_callback(handle: u64) -> i32 {
+        unsafe extern "C" fn __rs_user_message_callback(handle: u64) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("user_message", || {
                 unsafe { #sdk::__host::user_messages::with_message(handle, |#message| {
                     let result = #handler(#sdk::user_messages::UserMessage::from(#message));
@@ -61,7 +61,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
                 #message_id,
                 #sdk::events::HookMode::#mode as i32,
                 #incoming,
-                __s2r_user_message_callback,
+                __rs_user_message_callback,
             )
         }
     }})
@@ -114,11 +114,11 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
 
         #(#[#configuration])*
         const _: () = {
-            fn __s2r_register_user_message() -> ::core::result::Result<#sdk::user_messages::UserMessageHook, #sdk::ApiError> {
+            fn __rs_register_user_message() -> ::core::result::Result<#sdk::user_messages::UserMessageHook, #sdk::ApiError> {
                 #registration
             }
             #sdk::__host::__inventory::submit! {
-                #sdk::__host::user_messages::UserMessageRegistration { register: __s2r_register_user_message }
+                #sdk::__host::user_messages::UserMessageRegistration { register: __rs_register_user_message }
             }
         };
     })
