@@ -1,6 +1,7 @@
-use super::*;
 use core::ptr::NonNull;
 use source2rust_host::host_epoch;
+
+use super::*;
 
 thread_local! {
     static RESOLUTIONS: Cell<usize> = const { Cell::new(0) };
@@ -12,22 +13,25 @@ unsafe extern "C" fn function() {}
 
 unsafe extern "C" fn resolve(key: *const u8) -> Option<Function> {
     RESOLUTIONS.set(RESOLUTIONS.get() + 1);
+    // SAFETY: The resolver receives a pointer to a live operation key.
     (unsafe { *key } == 0).then_some(function)
 }
 
 unsafe extern "C" fn status(_: *const core::ffi::c_char, key: *const u8) -> u32 {
+    // SAFETY: The diagnostics callback receives the same live key as the resolver.
     unsafe { u32::from(*key) }
 }
 
 unsafe extern "C" fn cancel(_: u64, removed: *mut bool) -> bool {
     CANCEL_CALLS.set(CANCEL_CALLS.get() + 1);
+
     if CANCEL_FAILS.get() {
         return false;
     }
 
-    unsafe {
-        *removed = true;
-    }
+    // SAFETY: Subscription supplies a writable bool for the duration of cancellation.
+    unsafe { *removed = true };
+
     true
 }
 
@@ -48,6 +52,7 @@ fn sdk() -> Sdk {
 fn cache_is_lazy_and_caches_missing_operations() {
     RESOLUTIONS.set(0);
     let sdk = sdk();
+
     assert!(sdk.functions.get().is_none());
 
     sdk.resolve(0, &[0; 32], "found", "found").unwrap();
@@ -69,6 +74,7 @@ fn cache_is_lazy_and_caches_missing_operations() {
             );
         }
     }
+
     assert_eq!(RESOLUTIONS.get(), 4);
 
     let pages = sdk.functions.get().unwrap();
@@ -76,8 +82,16 @@ fn cache_is_lazy_and_caches_missing_operations() {
 
     sdk.resolve(CACHE_PAGE, &[0; 32], "another page", "another page").unwrap();
     assert_eq!(pages.iter().filter(|page| page.get().is_some()).count(), 2);
+    assert_eq!(RESOLUTIONS.get(), 5);
+}
+
+#[test]
+fn check_rejects_an_unknown_path_before_native_lookup() {
+    RESOLUTIONS.set(0);
+    let sdk = sdk();
 
     assert!(generated::OPERATIONS.windows(2).all(|pair| pair[0].0 < pair[1].0));
+    // SAFETY: This test SDK uses static interfaces on the calling thread.
     assert!(matches!(
         unsafe { sdk.check("not_an_sdk_operation") },
         Err(CallError::Unavailable {
@@ -85,13 +99,14 @@ fn cache_is_lazy_and_caches_missing_operations() {
             ..
         })
     ));
-    assert_eq!(RESOLUTIONS.get(), 5);
+    assert_eq!(RESOLUTIONS.get(), 0);
 }
 
 #[test]
 fn explicit_cancellation_retries_and_drop_is_idempotent() {
     CANCEL_CALLS.set(0);
     CANCEL_FAILS.set(true);
+
     assert!(Subscription::new(&sdk(), 0, cancel).is_none());
 
     let mut subscription = Subscription::new(&sdk(), 42, cancel).unwrap();
@@ -132,6 +147,8 @@ fn connection_requires_initialized_host() {
 #[test]
 fn inline_values_keep_their_contents_after_a_move() {
     let sdk = sdk();
+
+    // SAFETY: The initializer writes one i32 and retains no pointer to it.
     let value = unsafe {
         Value::<i32>::construct(&sdk, |output| {
             output.write(42);
@@ -140,6 +157,8 @@ fn inline_values_keep_their_contents_after_a_move() {
     }
     .unwrap();
     let moved = [value];
+
+    // SAFETY: Each access is sequential and the array keeps the initialized storage alive.
     unsafe {
         assert_eq!(*moved[0].as_ptr(), 42);
         *AsNativeMut::as_mut_ptr(&moved[0]) = 91;

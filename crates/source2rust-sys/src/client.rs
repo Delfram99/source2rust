@@ -1,5 +1,7 @@
 use core::marker::PhantomData;
+use core::ptr::NonNull;
 use std::cell::{Cell, OnceCell};
+use std::ffi::CString;
 use std::rc::Rc;
 
 mod error;
@@ -56,8 +58,8 @@ type CachePage = [Cell<Option<Cached>>; CACHE_PAGE];
 /// registrations before unloading. This handle does not keep the host loaded.
 pub struct Sdk {
     epoch: u64,
-    api: core::ptr::NonNull<Api>,
-    diagnostics: core::ptr::NonNull<Diagnostics>,
+    api: NonNull<Api>,
+    diagnostics: NonNull<Diagnostics>,
     functions: OnceCell<Box<[OnceCell<Box<CachePage>>]>>,
     _thread: PhantomData<Rc<()>>,
 }
@@ -101,33 +103,47 @@ impl Sdk {
     #[inline]
     fn resolve_operation(&self, index: usize) -> Result<Function, CallError> {
         let (operation, native, key) = &generated::OPERATIONS[index];
+
         self.resolve(index, key, operation, native)
     }
 
     #[inline]
     fn resolve(&self, index: usize, key: &[u8; 32], operation: &'static str, native: &str) -> Result<Function, CallError> {
+        let entry = self.cache_entry(index);
+        let result = entry.get().unwrap_or_else(|| {
+            let result = self.lookup(key, native);
+            entry.set(Some(result));
+            result
+        });
+
+        result.map_err(|reason| CallError::Unavailable { operation, reason })
+    }
+
+    fn cache_entry(&self, index: usize) -> &Cell<Option<Cached>> {
         let pages = self.functions.get_or_init(|| {
             (0..generated::OPERATIONS.len().div_ceil(CACHE_PAGE))
                 .map(|_| OnceCell::new())
                 .collect()
         });
         let page = pages[index / CACHE_PAGE].get_or_init(|| Box::new(core::array::from_fn(|_| Cell::new(None))));
-        let cached = &page[index % CACHE_PAGE];
 
-        if let Some(result) = cached.get() {
-            return result.map_err(|reason| CallError::Unavailable { operation, reason });
+        &page[index % CACHE_PAGE]
+    }
+
+    fn lookup(&self, key: &[u8; 32], native: &str) -> Cached {
+        // SAFETY: The connected resolver borrows the operation key for this call.
+        if let Some(function) = unsafe { (self.api.as_ref().resolve)(key.as_ptr()) } {
+            return Ok(function);
         }
 
-        let result = unsafe { (self.api.as_ref().resolve)(key.as_ptr()) }.ok_or_else(|| {
-            let name = std::ffi::CString::new(native.replace("::", "_")).expect("generated operation name");
-            match unsafe { (self.diagnostics.as_ref().status)(name.as_ptr(), key.as_ptr()) } {
-                2 => UnavailableReason::IncompatibleAbi,
-                3 => UnavailableReason::MissingService,
-                _ => UnavailableReason::MissingOperation,
-            }
-        });
+        let name = CString::new(native.replace("::", "_")).expect("generated operation name");
+        // SAFETY: The matching diagnostics interface borrows both buffers only for the call.
+        let status = unsafe { (self.diagnostics.as_ref().status)(name.as_ptr(), key.as_ptr()) };
 
-        cached.set(Some(result));
-        result.map_err(|reason| CallError::Unavailable { operation, reason })
+        Err(match status {
+            2 => UnavailableReason::IncompatibleAbi,
+            3 => UnavailableReason::MissingService,
+            _ => UnavailableReason::MissingOperation,
+        })
     }
 }

@@ -1,4 +1,5 @@
 use core::fmt;
+
 use source2rust_host::ApiError;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -43,15 +44,15 @@ pub enum UnavailableReason {
 impl fmt::Display for CallError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Unavailable { operation, reason } => write!(
-                f,
-                "SDK operation {operation}: {}",
-                match reason {
+            Self::Unavailable { operation, reason } => {
+                let message = match reason {
                     UnavailableReason::MissingOperation => "not provided by the installed extension",
                     UnavailableReason::IncompatibleAbi => "incompatible native contract; rebuild against the installed SDK",
                     UnavailableReason::MissingService => "required native service is unavailable; check the server log",
-                }
-            ),
+                };
+
+                write!(f, "SDK operation {operation}: {message}")
+            }
             Self::NativeException => f.write_str("s2sdk call raised a C++ exception"),
             Self::NullPointer { operation } => write!(f, "SDK operation {operation} returned a null pointer"),
         }

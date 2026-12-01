@@ -49,6 +49,7 @@ impl Subscription {
         }
 
         let mut removed = false;
+        // SAFETY: The registration belongs to the current host epoch and the output lives through the call.
         if !unsafe { (self.cancel)(self.token, &mut removed) } {
             return Err(CallError::NativeException);
         }
