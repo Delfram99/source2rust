@@ -17,13 +17,16 @@ static LOAD_HOT: AtomicBool = AtomicBool::new(false);
 static UNLOAD_HOT: AtomicBool = AtomicBool::new(false);
 
 type Queued = (RSEngineTaskFn, *mut c_void, RSEngineTaskFn);
+
 thread_local! {
     static PHASE_TASKS: RefCell<[Vec<Queued>; 2]> = const { RefCell::new([Vec::new(), Vec::new()]) };
 }
+
 unsafe extern "C" fn frame_task(call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     PHASE_TASKS.with_borrow_mut(|queues| queues[0].push((call, data, release)));
     true
 }
+
 unsafe extern "C" fn world_task(call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
     PHASE_TASKS.with_borrow_mut(|queues| queues[1].push((call, data, release)));
     true
@@ -37,6 +40,7 @@ fn check_game_thread_scheduling() {
             seen.store(true, Ordering::SeqCst);
             42
         }));
+
         let mut cx = Context::from_waker(Waker::noop());
         assert_eq!(future.as_mut().poll(&mut cx), Poll::Pending);
         source2rust_runtime::tasks::dispatch(world);
@@ -44,6 +48,7 @@ fn check_game_thread_scheduling() {
             !called.load(Ordering::SeqCst),
             "A later runtime listener must not run next-phase work in this frame"
         );
+
         let queued = PHASE_TASKS.with_borrow_mut(|queues| std::mem::take(&mut queues[usize::from(world)]));
         assert_eq!(queued.len(), 1);
         for (call, data, release) in queued {
@@ -108,6 +113,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         });
         return std::ptr::from_ref(&*API).cast();
     }
+
     macro_rules! interfaces {
         ($($api:ident),* $(,)?) => {$(
             if name == stringify!($api).as_bytes() {
@@ -116,6 +122,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             }
         )*};
     }
+
     interfaces!(
         RSPlayerApi,
         RSSchemaApi,
@@ -144,6 +151,7 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         log,
     };
     let api = unsafe { &*rs_get_plugin_api(API_VERSION) };
+
     // Reuse the same library state, as Linux can do after dlclose.
     for (success, hot_reload) in [(true, false), (false, false), (true, true), (false, true)] {
         STOP_RECEIVED.store(false, Ordering::SeqCst);
@@ -153,6 +161,7 @@ fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic(
         UNLOAD_HOT.store(!hot_reload, Ordering::SeqCst);
         assert_eq!(unsafe { api.on_load.unwrap()(&host, hot_reload) }, success);
         assert_eq!(LOAD_HOT.load(Ordering::SeqCst), hot_reload);
+
         if success {
             check_game_thread_scheduling();
         }

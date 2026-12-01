@@ -189,6 +189,7 @@ impl SchemaRead for Transform {
     fn read_schema(object: SchemaObject) -> Result<Self, ApiError> {
         let bytes = object.read_value::<32>(ValueType::Transform)?;
         let component = |offset| f32::from_ne_bytes(bytes[offset..offset + 4].try_into().unwrap());
+
         Ok(Self {
             position: Vector {
                 x: component(0),
@@ -208,6 +209,7 @@ impl SchemaRead for Transform {
 impl SchemaWrite for Transform {
     fn write_schema_with_state(&self, object: &SchemaObject, change_state: bool) -> Result<(), ApiError> {
         let mut bytes = [0; 32];
+
         for (offset, value) in [
             self.position.x,
             self.position.y,
@@ -223,6 +225,7 @@ impl SchemaWrite for Transform {
         {
             bytes[offset * 4..offset * 4 + 4].copy_from_slice(&value.to_ne_bytes());
         }
+
         object.write_value(ValueType::Transform, &bytes, change_state)
     }
 }
@@ -238,9 +241,11 @@ impl SchemaRead for Matrix3x4 {
     fn read_schema(object: SchemaObject) -> Result<Self, ApiError> {
         let bytes = object.read_value::<48>(ValueType::Matrix3x4)?;
         let mut value = Self::default();
+
         for (index, component) in value.0.iter_mut().flatten().enumerate() {
             *component = f32::from_ne_bytes(bytes[index * 4..index * 4 + 4].try_into().unwrap());
         }
+
         Ok(value)
     }
 }
@@ -248,9 +253,11 @@ impl SchemaRead for Matrix3x4 {
 impl SchemaWrite for Matrix3x4 {
     fn write_schema_with_state(&self, object: &SchemaObject, change_state: bool) -> Result<(), ApiError> {
         let mut bytes = [0; 48];
+
         for (index, component) in self.0.iter().flatten().enumerate() {
             bytes[index * 4..index * 4 + 4].copy_from_slice(&component.to_ne_bytes());
         }
+
         object.write_value(ValueType::Matrix3x4, &bytes, change_state)
     }
 }

@@ -162,6 +162,7 @@ pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<
             |slot, text| host::print_to_client(slot, destination as i32, text),
         ),
     };
+
     expect_api(result, "print_to_all_clients")
 }
 

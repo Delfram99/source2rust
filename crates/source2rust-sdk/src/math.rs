@@ -19,129 +19,21 @@
 //! let (forward, right, up) = view.to_vectors();
 //! ```
 
+mod arithmetic;
+
 pub use crate::schema::{QAngle, Vector, Vector2D, Vector4D};
-
-use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
-
-macro_rules! arithmetic {
-    ($name:ident, $($field:ident),+) => {
-        impl $name {
-            /// All components set to zero.
-            pub const ZERO: Self = Self { $($field: 0.0),+ };
-
-            #[inline]
-            /// Tests exact zero in every component; this is not an epsilon comparison.
-            pub const fn is_zero(self) -> bool {
-                $(self.$field == 0.0)&&+
-            }
-
-            #[inline]
-            /// Whether every component is finite (neither NaN nor infinity).
-            pub const fn is_finite(self) -> bool {
-                $(self.$field.is_finite())&&+
-            }
-        }
-
-        impl Add for $name {
-            type Output = Self;
-
-            #[inline]
-            fn add(self, rhs: Self) -> Self {
-                Self { $($field: self.$field + rhs.$field),+ }
-            }
-        }
-
-        impl AddAssign for $name {
-            #[inline]
-            fn add_assign(&mut self, rhs: Self) {
-                $(self.$field += rhs.$field;)+
-            }
-        }
-
-        impl Sub for $name {
-            type Output = Self;
-
-            #[inline]
-            fn sub(self, rhs: Self) -> Self {
-                Self { $($field: self.$field - rhs.$field),+ }
-            }
-        }
-
-        impl SubAssign for $name {
-            #[inline]
-            fn sub_assign(&mut self, rhs: Self) {
-                $(self.$field -= rhs.$field;)+
-            }
-        }
-
-        impl Neg for $name {
-            type Output = Self;
-
-            #[inline]
-            fn neg(self) -> Self {
-                Self { $($field: -self.$field),+ }
-            }
-        }
-
-        impl Mul<f32> for $name {
-            type Output = Self;
-
-            #[inline]
-            fn mul(self, rhs: f32) -> Self {
-                Self { $($field: self.$field * rhs),+ }
-            }
-        }
-
-        impl Mul<$name> for f32 {
-            type Output = $name;
-
-            #[inline]
-            fn mul(self, rhs: $name) -> $name {
-                rhs * self
-            }
-        }
-
-        impl MulAssign<f32> for $name {
-            #[inline]
-            fn mul_assign(&mut self, rhs: f32) {
-                $(self.$field *= rhs;)+
-            }
-        }
-
-        impl Div<f32> for $name {
-            type Output = Self;
-
-            #[inline]
-            fn div(self, rhs: f32) -> Self {
-                Self { $($field: self.$field / rhs),+ }
-            }
-        }
-
-        impl DivAssign<f32> for $name {
-            #[inline]
-            fn div_assign(&mut self, rhs: f32) {
-                $(self.$field /= rhs;)+
-            }
-        }
-    };
-}
-
-arithmetic!(Vector2D, x, y);
-arithmetic!(Vector, x, y, z);
-arithmetic!(Vector4D, x, y, z, w);
-arithmetic!(QAngle, x, y, z);
 
 macro_rules! vector_math {
     ($name:ident, $first:ident, $($field:ident),+) => {
         impl $name {
-            #[inline]
             /// Constructs a vector from components in axis order.
+            #[inline]
             pub const fn new($first: f32, $($field: f32),+) -> Self {
                 Self { $first, $($field),+ }
             }
 
-            #[inline]
             /// Returns the dot product.
+            #[inline]
             pub const fn dot(self, other: Self) -> f32 {
                 self.$first * other.$first $(+ self.$field * other.$field)+
             }
@@ -152,20 +44,20 @@ macro_rules! vector_math {
                 self.dot(self)
             }
 
-            #[inline]
             /// Returns Euclidean length.
+            #[inline]
             pub fn length(self) -> f32 {
                 self.length_squared().sqrt()
             }
 
-            #[inline]
             /// Returns squared Euclidean distance, avoiding a square root.
+            #[inline]
             pub fn distance_squared(self, other: Self) -> f32 {
                 (self - other).length_squared()
             }
 
-            #[inline]
             /// Returns Euclidean distance to another vector.
+            #[inline]
             pub fn distance(self, other: Self) -> f32 {
                 (self - other).length()
             }
@@ -187,6 +79,7 @@ macro_rules! vector_math {
                     *self = Self::ZERO;
                     return 0.0;
                 }
+
                 let scaled = *self / scale;
                 let length = scaled.length();
                 *self = scaled / length;
@@ -196,7 +89,6 @@ macro_rules! vector_math {
             /// Returns a normalized copy. Zero stays zero; see [`Self::normalize`].
             #[must_use]
             #[inline]
-            /// Returns a copy normalized using this type's `normalize` policy.
             pub fn normalized(mut self) -> Self {
                 self.normalize();
                 self
@@ -224,9 +116,9 @@ impl Vector {
     /// Unit vector along positive Z.
     pub const Z: Self = Self::new(0.0, 0.0, 1.0);
 
+    /// Returns the three-dimensional cross product.
     #[must_use]
     #[inline]
-    /// Returns the three-dimensional cross product.
     pub const fn cross(self, other: Self) -> Self {
         Self::new(
             self.y * other.z - self.z * other.y,
@@ -241,20 +133,20 @@ impl Vector {
         self.x * self.x + self.y * self.y
     }
 
-    #[inline]
     /// Returns length in the XY plane, ignoring Z.
+    #[inline]
     pub fn length_2d(self) -> f32 {
         self.length_2d_squared().sqrt()
     }
 
-    #[inline]
     /// Returns squared XY-plane distance, ignoring Z.
+    #[inline]
     pub fn distance_2d_squared(self, other: Self) -> f32 {
         (self - other).length_2d_squared()
     }
 
-    #[inline]
     /// Returns XY-plane distance, ignoring Z.
+    #[inline]
     pub fn distance_2d(self, other: Self) -> f32 {
         (self - other).length_2d()
     }
@@ -268,8 +160,10 @@ impl Vector {
         if self.x == 0.0 && self.y == 0.0 {
             return QAngle::new(if self.z > 0.0 { 270.0 } else { 90.0 }, 0.0, 0.0);
         }
+
         let pitch = (-self.z).atan2(self.length_2d()).to_degrees();
         let yaw = self.y.atan2(self.x).to_degrees();
+
         QAngle::new(
             if pitch < 0.0 { pitch + 360.0 } else { pitch },
             if yaw < 0.0 { yaw + 360.0 } else { yaw },
@@ -294,9 +188,9 @@ impl QAngle {
         self.z = normalize_degrees(self.z);
     }
 
+    /// Returns a copy normalized using this type's `normalize` policy.
     #[must_use]
     #[inline]
-    /// Returns a copy normalized using this type's `normalize` policy.
     pub fn normalized(mut self) -> Self {
         self.normalize();
         self
@@ -308,6 +202,7 @@ impl QAngle {
     pub fn forward(self) -> Vector {
         let (pitch_sin, pitch_cos) = self.x.to_radians().sin_cos();
         let (yaw_sin, yaw_cos) = self.y.to_radians().sin_cos();
+
         Vector::new(pitch_cos * yaw_cos, pitch_cos * yaw_sin, -pitch_sin)
     }
 
@@ -318,6 +213,7 @@ impl QAngle {
         let (pitch_sin, pitch_cos) = self.x.to_radians().sin_cos();
         let (yaw_sin, yaw_cos) = self.y.to_radians().sin_cos();
         let (roll_sin, roll_cos) = self.z.to_radians().sin_cos();
+
         (
             Vector::new(pitch_cos * yaw_cos, pitch_cos * yaw_sin, -pitch_sin),
             Vector::new(

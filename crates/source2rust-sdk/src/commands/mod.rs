@@ -163,6 +163,7 @@ impl<'a, P: Player> TypedCommandInfo<'a, P> {
                 source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{text}\n"))
             }
         });
+
         expect_api(result, "command.reply");
     }
 
@@ -173,25 +174,26 @@ impl<'a, P: Player> TypedCommandInfo<'a, P> {
 
     #[doc(hidden)]
     pub fn validate_with_reply(&self, usage: CommandUsage, min_args: usize, syntax: &str, reply: impl FnOnce(&str)) -> bool {
-        let error = match usage {
+        match usage {
             CommandUsage::ClientOnly if self.slot < 0 => {
                 reply("This command can only be executed by clients.");
                 return false;
             }
             CommandUsage::ServerOnly if self.slot >= 0 => return false,
-            _ if self.arguments.count() < min_args => Some(if syntax.is_empty() {
-                crate::translations::CORE.for_command(self, "command.usage_min_args", &[&self.command(), &min_args])
-            } else {
-                crate::translations::CORE.for_command(self, "command.usage", &[&self.command(), &syntax])
-            }),
-            _ => None,
-        };
-        if let Some(error) = error {
-            reply(&error);
-            false
-        } else {
-            true
+            _ => {}
         }
+
+        if self.arguments.count() >= min_args {
+            return true;
+        }
+
+        let error = if syntax.is_empty() {
+            crate::translations::CORE.for_command(self, "command.usage_min_args", &[&self.command(), &min_args])
+        } else {
+            crate::translations::CORE.for_command(self, "command.usage", &[&self.command(), &syntax])
+        };
+        reply(&error);
+        false
     }
 }
 

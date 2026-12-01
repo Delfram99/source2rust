@@ -408,6 +408,7 @@ pub fn query_client_value<P: Player>(player: &P, name: &str, callback: impl FnOn
             callback(player, status.into(), name, value);
         })
     });
+
     expect_api(result, "convar.query_client_value");
 }
 
