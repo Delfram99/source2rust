@@ -256,6 +256,9 @@ uintptr_t ConVarManager::HookGlobal(RSNativeConVarCallback callback, void* data,
 
 void ConVarManager::OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot slot, const char* value, const char* oldValue, ConVarUserInfoSet_t* userInfo)
 {
+    if (std::strcmp(ref->GetName(), "sv_logecho") == 0)
+        logger::SetConsoleEcho(ref->GetBool());
+
     extensions::CallScope dispatch;
     const uint64_t handle = static_cast<uint64_t>(ref->GetAccessIndex()) + 1;
     std::vector<std::shared_ptr<Change>> callbacks;

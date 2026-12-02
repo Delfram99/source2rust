@@ -48,6 +48,7 @@ Source2RustPlugin gPlugin;
 
 Source2RustPlugin::Source2RustPlugin()
     : m_GameFrame(&IServerGameDLL::GameFrame, this, nullptr, &Source2RustPlugin::Hook_GameFrame),
+      m_LogPrint(&IVEngineServer2::LogPrint, this, &Source2RustPlugin::Hook_LogPrint, nullptr),
       m_StartupServer(&INetworkServerService::StartupServer, this, nullptr, &Source2RustPlugin::Hook_StartupServer),
       m_OnClientConnected(&IServerGameClients::OnClientConnected, this, nullptr, &Source2RustPlugin::Hook_OnClientConnected),
       m_ClientPutInServer(&IServerGameClients::ClientPutInServer, this, nullptr, &Source2RustPlugin::Hook_ClientPutInServer),
@@ -74,6 +75,7 @@ Source2RustPlugin::Source2RustPlugin()
 void Source2RustPlugin::InstallHooks()
 {
     m_GameFrame.Add(g_pSource2Server);
+    m_LogPrint.Add(g_pEngineServer);
     m_StartupServer.Add(g_pNetworkServerService);
     m_OnClientConnected.Add(g_pSource2GameClients);
     m_ClientPutInServer.Add(g_pSource2GameClients);
@@ -97,6 +99,7 @@ void Source2RustPlugin::RemoveHooks()
 {
     voice::Shutdown();
     m_GameFrame.Detach();
+    m_LogPrint.Detach();
     m_StartupServer.Detach();
     m_OnClientConnected.Detach();
     m_ClientPutInServer.Detach();
@@ -227,11 +230,14 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
     g_UserMessages.Initialize();
     typed_hooks::Initialize(m_TypedHookApi);
+    logger::Initialize(g_SMAPI->GetBaseDir());
 
     if (late)
     {
         auto* server = g_pNetworkServerService->GetIGameServer();
         m_LevelInitialized = server && server->IsActive();
+        if (m_LevelInitialized)
+            logger::MapStart(GetCurrentMap());
         if (server)
         {
             for (auto* client : server->m_Clients)
@@ -267,6 +273,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     if (!rs_core_start(&m_hostApi, g_SMAPI->GetBaseDir(), late))
     {
         rs_core_stop();
+        logger::Shutdown();
         typed_hooks::Shutdown();
         g_Translations.Clear();
         RemoveHooks();
@@ -321,11 +328,13 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     g_Events.Shutdown();
     vscript::Shutdown();
 
+    logger::Shutdown();
     return true;
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    logger::FlushGameLog();
     rs_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
@@ -347,8 +356,14 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
     return {KHook::Action::Ignore};
 }
 
+KHook::Return<void> Source2RustPlugin::Hook_LogPrint(IVEngineServer2*, const char* message)
+{
+    return {logger::BlockGameLog(message) ? KHook::Action::Supersede : KHook::Action::Ignore};
+}
+
 KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*, const char* pszMapName)
 {
+    logger::MapStart(pszMapName);
     rs_timer_on_map_start();
     typed_hooks::MapStart();
     rs_admin_rebuild_cache();

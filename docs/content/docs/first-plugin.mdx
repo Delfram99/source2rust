@@ -152,6 +152,73 @@ It should reply **`Pong!`**.
 </Step>
 </Steps>
 
+## Write plugin logs
+
+From a game-thread callback, use `info!` for lifecycle messages, `warn!` for
+recoverable problems and `error!` for failures. The server administrator chooses the
+[log destination](./server-setup.mdx#logs).
+
+For a separate file, pass its name to `logging::log_to_file`. Source2Rust uses
+the installed library path relative to `plugins/` and removes the final extension.
+For the plugin built above, `audit.log` goes under `logs/my_plugin/` on Windows
+and `logs/libmy_plugin/` on Linux. Each entry includes a timestamp and the plugin path.
+
+```rust
+use source2rust_cs2::{logging, ApiError};
+
+fn record_purchase(item: &str, price: u32) -> Result<(), ApiError> {
+    logging::log_to_file("audit.log", &format!("Purchased {item} for {price}"))
+}
+```
+
+Use `logging::log_to_file_ex` when you want only the timestamp and message.
+Both functions create missing directories and return an error if the write fails.
+With framework logging disabled, valid calls return `Ok(())` without creating a file.
+Subdirectories are preserved, so `plugins/vendor/shop.so` writes under `logs/vendor/shop/`.
+
+### Intercept an action or a game log message
+
+Use `logging::log_action(client, target, message)` to let other plugins observe
+or redirect an admin action. For a player, pass `player.slot() + 1`. Use `0` for
+the server and `-1` for an absent participant. For example,
+`logging::log_action(0, -1, "Reloaded map rotation")?` records a console action
+with no target.
+
+`OnLogAction` receives the calling plugin's owner ID, its installed path relative
+to `plugins/` (with `/` separators on both platforms), and the three action arguments.
+It runs before the default write, even when framework logging is off. Calling `log_action` inside the handler
+dispatches a new action. To redirect the original, write to the journal with
+`info!` or to a named file. Here, console actions from plugins go to a file in
+the receiving plugin's log directory.
+
+```rust
+use source2rust_cs2::prelude::*;
+
+#[listener(OnLogAction)]
+fn route_action(_source: usize, plugin: &str, client: i32, _target: i32, message: &str) -> Action {
+    if client != 0 || plugin.is_empty() {
+        return Action::Continue;
+    }
+
+    let entry = format!("[{plugin}] {message}");
+    match logging::log_to_file_ex("server-actions.log", &entry) {
+        Ok(()) => Action::Handled,
+        Err(_) => Action::Continue,
+    }
+}
+```
+
+`OnGameLog` receives lines sent to the engine game log on the game thread,
+including any trailing newline. Its handler is `fn(message: &str) -> Action`.
+Game-log writes made during this callback bypass the hook.
+
+For both hooks, return `Continue` to observe, `Handled` to suppress the original
+write and let later listeners run, or `Stop` to suppress it and end dispatch.
+Attribute handlers use priority `0`. Use
+`register_listener!(OnGameLog, handler, priority)` to set a priority at runtime.
+Higher priorities run first. Equal priorities follow registration order. Call
+`unregister()` on the returned handle to remove the listener early.
+
 ## Optional Sys bindings
 
 The ping example uses only the high-level SDK. If your plugin needs a native

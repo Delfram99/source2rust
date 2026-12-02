@@ -55,6 +55,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
     if (!name || version != static_cast<int>(API_VERSION))
         return nullptr;
 
+    static const RSLogApi logApi{&logger::WriteFile, &logger::LogAction};
     static const InterfaceEntry kInterfaces[] = {
         {"RSNativeEngineApi001", NativeEngineApi()           },
         {"RSNativeConVarApi001", NativeConVarApi()           },
@@ -65,6 +66,7 @@ const void* Source2RustPlugin::GetInterface(const char* name, int version) noexc
         {"RSCommandApi",         &gPlugin.m_CommandApi       },
         {"RSAdminApi",           &gPlugin.m_AdminApi         },
         {"RSConsoleApi",         &gPlugin.m_ConsoleApi       },
+        {"RSLogApi",             &logApi                     },
         {"RSTimerApi",           &gPlugin.m_TimerApi         },
         {"RSConVarApi",          &gPlugin.m_ConVarApi        },
         {"RSEntityApi",          &gPlugin.m_EntityApi        },

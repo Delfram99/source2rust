@@ -160,13 +160,20 @@ fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
 #[test]
 fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     thread_local! {
-        static EVENTS: RefCell<Vec<(usize, String)>> = const { RefCell::new(Vec::new()) };
+        static EVENTS: RefCell<Vec<(usize, String, String)>> = const { RefCell::new(Vec::new()) };
     }
 
     unsafe extern "C" fn record(_: u32, message: *const c_char) {
         // SAFETY: Both fixture binaries pass static NUL-terminated event names.
         let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap();
-        EVENTS.with_borrow_mut(|events| events.push((crate::plugins::active_plugin(), message.to_owned())));
+        let tag = crate::exports::rs_plugin_log_tag();
+        let filename = if tag.is_null() {
+            String::new()
+        } else {
+            // SAFETY: The active plugin owns the NUL-terminated tag throughout this callback.
+            unsafe { CStr::from_ptr(tag) }.to_string_lossy().into_owned()
+        };
+        EVENTS.with_borrow_mut(|events| events.push((crate::plugins::active_plugin(), message.to_owned(), filename)));
     }
 
     let builds = tempfile::tempdir().unwrap();
@@ -175,7 +182,9 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     let bad = crate::test_library::compile(builds.path(), "bad", &source, &["REJECT_LOAD"]);
 
     let plugins = tempfile::tempdir().unwrap();
-    let installed = plugins.path().join("fixture").with_extension(std::env::consts::DLL_EXTENSION);
+    let relative = format!("vendor/fixture.{}", std::env::consts::DLL_EXTENSION);
+    let installed = plugins.path().join(&relative);
+    std::fs::create_dir(installed.parent().unwrap()).unwrap();
     std::fs::copy(&good, &installed).unwrap();
     let host = RSHostApi {
         version: API_VERSION as i32,
@@ -199,7 +208,7 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
 
     let final_owner = manager.plugins[0].id;
     manager.unload();
-    assert_eq!(std::fs::read_dir(plugins.path()).unwrap().count(), 1);
+    assert_eq!(std::fs::read_dir(installed.parent().unwrap()).unwrap().count(), 1);
 
     let events = EVENTS.take();
     let expected = [
@@ -217,10 +226,13 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
         let owner = cycle[0].0;
         assert!(owner != 0 && owners.insert(owner));
 
-        for ((actual_owner, event), expected_event) in cycle.iter().zip(expected) {
+        for ((actual_owner, event, filename), expected_event) in cycle.iter().zip(expected) {
             assert_eq!(*actual_owner, owner);
             assert_eq!(event, expected_event);
+            assert_eq!(filename, &relative);
         }
+        let _active = crate::plugins::ActivePlugin::enter(owner);
+        assert!(crate::exports::rs_plugin_log_tag().is_null());
     }
     assert_eq!(
         [cycles[0][0].0, cycles[2][0].0, cycles[3][0].0],

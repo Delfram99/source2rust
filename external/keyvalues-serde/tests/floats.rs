@@ -40,7 +40,10 @@ fn non_finite_values_are_rejected_in_both_directions() {
     }
     for value in ["NaN", "inf", "-inf", "1e999"] {
         let text = format!(r#""Settings" {{ "value" "{value}" }}"#);
-        assert!(matches!(from_str::<Number<f64>>(&text), Err(Error::NonFiniteFloat(_))));
+        assert!(matches!(
+            from_str::<Number<f64>>(&text),
+            Err(Error::NonFiniteFloat(_))
+        ));
     }
 }
 

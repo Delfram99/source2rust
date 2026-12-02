@@ -83,6 +83,7 @@ include = [
     "rs_listener_count",
     "rs_plugin_set_active",
     "rs_plugin_get_active",
+    "rs_plugin_log_tag",
     "rs_plugin_can_register",
     "rs_plugin_command",
     "rs_plugin_process_commands",

@@ -11,6 +11,8 @@ pub enum ApiError {
     FunctionNotAvailable,
     /// A string cannot be passed through the C-string API, for example because it contains NUL.
     InvalidString,
+    /// The log path is invalid or the file could not be written.
+    LogFileFailed,
     /// The stored player identity no longer resolves to the current controller.
     InvalidPlayer,
     /// A schema object, field, type or collection access could not be validated.
@@ -54,6 +56,7 @@ impl fmt::Display for ApiError {
             Self::AdminOperationFailed => "admin operation failed (invalid cache record, player, flags or override type)",
             Self::FunctionNotAvailable => "host function is not available",
             Self::InvalidString => "invalid string argument",
+            Self::LogFileFailed => "invalid log path or could not append to the log file",
             Self::InvalidPlayer => "player controller is no longer valid",
             Self::SchemaAccessFailed => "native schema access failed",
             Self::ListenerRegistrationFailed => "listener registration failed",

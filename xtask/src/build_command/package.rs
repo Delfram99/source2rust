@@ -50,6 +50,7 @@ pub(super) fn install(
     let metamod_directory = addons.join("metamod");
 
     fs::create_dir_all(&binary_directory)?;
+    fs::create_dir_all(plugin_directory.join("logs"))?;
     fs::create_dir_all(plugin_directory.join("plugins"))?;
     fs::create_dir_all(&metamod_directory)?;
 

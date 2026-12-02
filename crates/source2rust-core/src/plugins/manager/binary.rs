@@ -73,7 +73,9 @@ impl LoadedPlugin {
         }))
     }
 
-    pub(super) fn load(&self, host: &RSHostApi, hot_reload: bool) -> bool {
+    pub(super) fn load(&self, host: &RSHostApi, directory: &Path, hot_reload: bool) -> bool {
+        crate::logging::register_plugin(self.id, super::display_path(&self.path, directory));
+
         let _active = ActivePlugin::enter(self.id);
         // SAFETY: open validated the callback and self keeps its library loaded.
         unsafe { self.api.on_load.expect("validated on_load")(host, hot_reload) }
@@ -111,6 +113,7 @@ impl LoadedPlugin {
             unsafe { self.api.on_finalize.expect("validated on_finalize")() };
         }
 
+        crate::logging::remove_plugin(self.id);
         match self.library.close() {
             Ok(()) => log::info!("Unloaded plugin '{}'", self.info.name),
             Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),

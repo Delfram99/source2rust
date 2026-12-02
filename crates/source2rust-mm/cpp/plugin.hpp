@@ -102,6 +102,7 @@ private:
     void RemoveEntityListener();
 
     KHook::Return<void> Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick);
+    KHook::Return<void> Hook_LogPrint(IVEngineServer2*, const char* message);
     KHook::Return<void> Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t& config, ISource2WorldSession* pSession, const char* pszMapName);
     KHook::Return<void> Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, const char* pszAddress,
                                                bool bFakePlayer);
@@ -131,6 +132,7 @@ private:
     void RemoveServerHooks();
 
     PluginHook<IServerGameDLL, void, bool, bool, bool> m_GameFrame;
+    PluginHook<IVEngineServer2, void, const char*> m_LogPrint;
     PluginHook<INetworkServerService, void, const GameSessionConfiguration_t&, ISource2WorldSession*, const char*> m_StartupServer;
     PluginHook<IServerGameClients, void, CPlayerSlot, const char*, uint64, const char*, const char*, bool> m_OnClientConnected;
     PluginHook<IServerGameClients, void, CPlayerSlot, const char*, ClientPutInServerType_t, uint64> m_ClientPutInServer;

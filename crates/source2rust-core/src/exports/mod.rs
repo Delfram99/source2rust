@@ -88,6 +88,13 @@ pub extern "C" fn rs_plugin_get_active() -> usize {
     crate::plugins::active_plugin()
 }
 
+/// Borrows the active plugin's log tag until that plugin unloads on this thread.
+/// A null pointer identifies a message from the framework.
+#[unsafe(no_mangle)]
+pub extern "C" fn rs_plugin_log_tag() -> *const c_char {
+    crate::logging::active_tag()
+}
+
 #[unsafe(no_mangle)]
 pub extern "C" fn rs_plugin_can_register(plugin_id: usize) -> bool {
     crate::plugins::can_register(plugin_id)

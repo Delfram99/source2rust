@@ -2,6 +2,7 @@ use core::ffi::c_char;
 
 pub const IFACE_COMMAND: &[u8] = b"RSCommandApi\0";
 pub const IFACE_CONSOLE: &[u8] = b"RSConsoleApi\0";
+pub const IFACE_LOG: &[u8] = b"RSLogApi\0";
 
 /// Strings and argument pointers are borrowed for the duration of the callback.
 #[repr(C)]
@@ -51,4 +52,14 @@ pub struct RSConsoleApi {
     pub print_center_html: Option<unsafe extern "C" fn(slot: i32, message: *const c_char, duration: i32)>,
     pub print_center_html_all: Option<unsafe extern "C" fn(message: *const c_char, duration: i32)>,
     pub enable_html_hud_fix: Option<unsafe extern "C" fn()>,
+}
+
+/// File logging for plugins. Paths are relative to the active plugin's log directory.
+#[repr(C)]
+#[derive(Clone, Copy, Default)]
+pub struct RSLogApi {
+    /// Appends a timestamped UTF-8 message on the game thread. Both strings are borrowed for this call.
+    pub write_file: Option<unsafe extern "C" fn(path: *const c_char, message: *const c_char, tagged: bool) -> bool>,
+    /// Dispatches an action on the game thread. The message is borrowed for this call.
+    pub log_action: Option<unsafe extern "C" fn(client: i32, target: i32, message: *const c_char)>,
 }

@@ -17,6 +17,7 @@
     "cpp/core/input.cpp",
     "cpp/core/listeners.cpp",
     "cpp/core/logger.cpp",
+    "cpp/core/log_files.cpp",
     "cpp/core/native_functions.cpp",
     "cpp/core/typed_hooks.cpp",
     "cpp/core/players.cpp",

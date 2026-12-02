@@ -18,6 +18,7 @@ pub mod gamedata;
 pub mod interfaces;
 pub mod keyvalues;
 pub mod listeners;
+pub mod logging;
 pub mod math;
 pub mod native_functions;
 mod paths;

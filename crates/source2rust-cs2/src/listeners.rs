@@ -1,4 +1,4 @@
-//! Engine listener reference: **50 listeners**, with typed handlers and callback semantics.
+//! Engine listener reference: **52 listeners**, with typed handlers and callback semantics.
 //!
 //! Listener names are identifiers accepted by [`crate::listener`] and [`crate::register_listener`],
 //! not structs to instantiate. Use the catalog links to jump to a handler's signature,
@@ -23,6 +23,13 @@
 //! | [`OnSteamAPIDeactivated`](#onsteamapideactivated) | The server Steam API deactivation callback completed. |
 //! | [`OnPreFatalShutdown`](#onprefatalshutdown) | The engine fatal-shutdown notification was received. |
 //! | [`OnServerHibernationUpdate`](#onserverhibernationupdate) | The engine reported its hibernation state. |
+//!
+//! **Logging**
+//!
+//! | Listener | When to use it |
+//! | --- | --- |
+//! | [`OnLogAction`](#onlogaction) | Observe or redirect an explicitly logged action. |
+//! | [`OnGameLog`](#ongamelog) | Filter a line sent to the game log. |
 //!
 //! **Frame callbacks**
 //!
@@ -353,6 +360,53 @@
 //! #[listener(OnServerHibernationUpdate)]
 //! fn on_listener(hibernating: bool) {
 //!     info!("Server hibernating: {hibernating}");
+//! }
+//! ```
+//!
+//! # Logging
+//!
+//! Both hooks run on the game thread. Return `Action::Continue` to allow the original write.
+//! `Handled` suppresses the write while later listeners can still observe it. `Stop` also skips
+//! later listeners. The message is read-only, so `Changed` has the same effect as `Continue`.
+//!
+//! ## OnLogAction
+//!
+//! Receives calls to [`crate::logging::log_action`], including when journal writes are disabled.
+//! `source` identifies this load of the calling plugin. `plugin` is its path relative to
+//! `plugins/`, with forward slashes and the library extension. Core actions use `0` and `""`.
+//! Player indices start at 1 (CS2 slot + 1). A server action uses client `0`.
+//! A client or target that does not apply is `-1`.
+//!
+//! To redirect an action, write to a named file and return `Handled` on success.
+//! Calling `log_action` here dispatches a new action to the listeners.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnLogAction)]
+//! fn audit_server(_source: usize, _plugin: &str, client: i32, _target: i32, message: &str) -> Action {
+//!     if client == 0 && logging::log_to_file_ex("server-actions.log", message).is_ok() {
+//!         return Action::Handled;
+//!     }
+//!     Action::Continue
+//! }
+//! ```
+//!
+//! ## OnGameLog
+//!
+//! Receives the original text sent to the engine's game log, including any trailing newline.
+//! Ordinary console output uses a separate destination. Game-log writes made during this
+//! callback bypass the hook, so a replacement line can be written once.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnGameLog)]
+//! fn filter_heartbeat(message: &str) -> Action {
+//!     if message.trim_end() == "plugin heartbeat" {
+//!         return Action::Handled;
+//!     }
+//!     Action::Continue
 //! }
 //! ```
 //!

@@ -38,13 +38,7 @@ struct Slot {
 
 impl Slot {
     fn discovered(path: PathBuf, directory: &Path) -> Self {
-        let name = path
-            .strip_prefix(directory)
-            .unwrap_or(&path)
-            .to_string_lossy()
-            .chars()
-            .map(|c| if c.is_control() { '\u{fffd}' } else { c })
-            .collect();
+        let name = display_path(&path, directory);
         Self {
             path,
             info: PluginInfo {
@@ -57,6 +51,13 @@ impl Slot {
             last_used_sys: false,
         }
     }
+}
+
+fn display_path(path: &Path, directory: &Path) -> String {
+    path.strip_prefix(directory)
+        .unwrap_or(path)
+        .to_string_lossy()
+        .replace(char::is_control, "\u{fffd}")
 }
 
 impl PluginManager {
@@ -126,7 +127,7 @@ impl PluginManager {
             }
 
             log::info!("Loading plugin '{}'.", plugin.info.name);
-            if !plugin.load(host, hot_reload) {
+            if !plugin.load(host, &manager.directory, hot_reload) {
                 log::error!("Cannot load plugin '{}': on_load failed", plugin.path.display());
                 manager.slots[plugin.slot - 1].failed = true;
                 plugin.unload(hot_reload);
@@ -307,7 +308,7 @@ impl PluginManager {
         }
 
         self.remember(&plugin);
-        if !plugin.load(&self.host, true) {
+        if !plugin.load(&self.host, &self.directory, true) {
             let stamp = plugin.watch.current;
             self.slots[slot - 1].failed = true;
             plugin.unload(true);
@@ -358,7 +359,7 @@ impl PluginManager {
             .open_shadow(slot, path, shadow, stamp)?
             .ok_or("previous library has no Source2Rust entry point")?;
         self.check_candidate(&plugin)?;
-        if !plugin.load(&self.host, true) {
+        if !plugin.load(&self.host, &self.directory, true) {
             plugin.unload(true);
             return Err("previous version's on_load failed".into());
         }

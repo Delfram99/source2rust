@@ -374,6 +374,34 @@ fn callback(id: i32) -> usize {
     CALLBACKS.with_borrow(|callbacks| callbacks[&id])
 }
 
+#[listener(OnLogAction)]
+fn observe_action(owner: usize, plugin: &str, client: i32, target: i32, message: &str) -> Action {
+    if (owner, plugin, client, target, message) == (7, "admin.so", 0, 1, "kick") {
+        Action::Handled
+    } else {
+        Action::Continue
+    }
+}
+
+#[listener(OnGameLog)]
+fn observe_game_log(message: &str) -> Action {
+    if message == "game line\n" { Action::Stop } else { Action::Continue }
+}
+
+fn check_log_hooks() {
+    let action: unsafe extern "C" fn(usize, *const c_char, i32, i32, *const c_char) -> i32 =
+        unsafe { std::mem::transmute(callback(LISTENER_ON_LOG_ACTION)) };
+    let game_log: unsafe extern "C" fn(*const c_char) -> i32 = unsafe { std::mem::transmute(callback(LISTENER_ON_GAME_LOG)) };
+
+    // SAFETY: The registered hooks have the signatures above. String literals live throughout each call.
+    unsafe {
+        assert_eq!(action(7, c"admin.so".as_ptr(), 0, 1, c"kick".as_ptr()), HOOK_HANDLED);
+        assert_eq!(action(0, c"".as_ptr(), -1, -1, c"notice".as_ptr()), HOOK_CONTINUE);
+        assert_eq!(game_log(c"game line\n".as_ptr()), HOOK_STOP);
+        assert_eq!(game_log(c"unfiltered".as_ptr()), HOOK_CONTINUE);
+    }
+}
+
 fn check_notifications() {
     type LevelInit = unsafe extern "C" fn(*const c_char, *const c_char, *const c_char, *const c_char, bool, bool);
     let level: LevelInit = unsafe { std::mem::transmute(callback(LISTENER_ON_LEVEL_INIT)) };
@@ -469,6 +497,7 @@ fn listener_contracts_preserve_returns_and_mutable_data() {
     assert_eq!(command.forward_move, 100.0);
     assert_eq!(command.buttons[0], 2);
 
+    check_log_hooks();
     check_notifications();
 
     let transmit: unsafe extern "C" fn(i32, *mut RSTransmitInfo) = unsafe { std::mem::transmute(callback(LISTENER_ON_CHECK_TRANSMIT)) };

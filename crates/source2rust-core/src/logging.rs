@@ -1,4 +1,7 @@
 use std::borrow::Cow;
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::ffi::{CString, c_char};
 use std::sync::{Condvar, Mutex, OnceLock};
 
 use log::{Level, LevelFilter, Log, Metadata, Record};
@@ -11,6 +14,32 @@ static HOST: Mutex<HostState> = Mutex::new(HostState {
     active_calls: 0,
 });
 static HOST_IDLE: Condvar = Condvar::new();
+
+// Load and unload callbacks can log while the plugin manager is mutably borrowed.
+thread_local! {
+    static PLUGIN_TAGS: RefCell<HashMap<usize, CString>> = RefCell::default();
+}
+
+pub(crate) fn register_plugin(id: usize, label: String) {
+    #[cfg(windows)]
+    let label = label.replace('\\', "/");
+
+    let tag = CString::new(label).expect("sanitized plugin paths contain no NUL bytes");
+    PLUGIN_TAGS.with_borrow_mut(|tags| tags.insert(id, tag));
+}
+
+pub(crate) fn remove_plugin(id: usize) {
+    PLUGIN_TAGS.with_borrow_mut(|tags| tags.remove(&id));
+}
+
+pub(crate) fn active_tag() -> *const c_char {
+    let id = crate::plugins::active_plugin();
+    if id == 0 {
+        return std::ptr::null();
+    }
+
+    PLUGIN_TAGS.with_borrow(|tags| tags.get(&id).map_or(std::ptr::null(), |tag| tag.as_ptr()))
+}
 
 struct HostState {
     api: Option<RSHostApi>,
@@ -69,6 +98,7 @@ impl Log for CoreLogger {
             None => Cow::Owned(record.args().to_string()),
         };
         let _ = source2rust_host::with_c_str(&message, |message| {
+            // SAFETY: HostCall keeps the callback available and the message is borrowed for this call.
             unsafe { (host.api.log)(level, message.as_ptr()) };
             Ok(())
         });

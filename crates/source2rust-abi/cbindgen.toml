@@ -82,6 +82,7 @@ include = [
     "RSAdminCachePart",
     "RSAdminApi",
     "RSConsoleApi",
+    "RSLogApi",
     "RSTimerApi",
     "RSConVarApi",
     "RSEntityApi",

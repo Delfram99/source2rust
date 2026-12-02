@@ -34,7 +34,6 @@
 #include "voice.hpp"
 
 #include "core_config.hpp"
-#include "logger.hpp"
 #include "translations.hpp"
 #include "../natives/console.hpp"
 #include "dispatch.hpp"
@@ -75,7 +74,7 @@ void PluginCommand(const CCommandContext& context, const CCommand& args)
     const bool listing = args.ArgC() == 2 || (args.ArgC() == 3 && std::string_view(args[2]) == "list");
     if (args.ArgC() < 2 || std::string_view(args[1]) != "plugins" || (!listing && args.ArgC() != 4))
     {
-        logger::Write(LOG_ERROR, "Usage: rs plugins list | load/unload/reload <ID|name|file>");
+        ConMsg("[Source2Rust] Usage: rs plugins list | load/unload/reload <ID|name|file>\n");
         return;
     }
     rs_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);

@@ -73,7 +73,9 @@ pub mod user_messages;
 pub use error::ApiError;
 #[doc(hidden)]
 pub use error::{expect_api, panic_message};
-pub use host::{clear_host, host_epoch, init_host, is_initialized, log, query_host_interface, string_from_c_ptr, with_c_str};
+pub use host::{
+    clear_host, host_epoch, init_host, is_initialized, log, log_action, query_host_interface, string_from_c_ptr, with_c_str, write_log_file,
+};
 
 #[doc(hidden)]
 pub use inventory as __inventory;

@@ -5,11 +5,11 @@ use std::sync::RwLock;
 
 use source2rust_abi::{
     API_VERSION, IFACE_ADMIN, IFACE_COMMAND, IFACE_CONSOLE, IFACE_CONVAR, IFACE_CUSTOM_HUD, IFACE_ENGINE, IFACE_ENTITY, IFACE_EVENT,
-    IFACE_GAMEDATA, IFACE_INTERFACE, IFACE_KEYVALUES, IFACE_LISTENER, IFACE_MENU, IFACE_NATIVE_FUNCTION, IFACE_NAV_MESH, IFACE_PLAYER,
-    IFACE_SCHEMA, IFACE_TIMER, IFACE_TRACE, IFACE_TRANSLATION, IFACE_TRANSMIT, IFACE_TYPED_HOOK, IFACE_USER_MESSAGE, RSAdminApi,
-    RSCommandApi, RSConVarApi, RSConsoleApi, RSCustomHudApi, RSEngineApi, RSEntityApi, RSEventApi, RSGameDataApi, RSHostApi,
-    RSInterfaceApi, RSKeyValuesApi, RSListenerApi, RSMenuApi, RSNativeFunctionApi, RSNavMeshApi, RSPlayerApi, RSSchemaApi, RSTimerApi,
-    RSTraceApi, RSTranslationApi, RSTransmitApi, RSTypedHookApi, RSUserMessageApi,
+    IFACE_GAMEDATA, IFACE_INTERFACE, IFACE_KEYVALUES, IFACE_LISTENER, IFACE_LOG, IFACE_MENU, IFACE_NATIVE_FUNCTION, IFACE_NAV_MESH,
+    IFACE_PLAYER, IFACE_SCHEMA, IFACE_TIMER, IFACE_TRACE, IFACE_TRANSLATION, IFACE_TRANSMIT, IFACE_TYPED_HOOK, IFACE_USER_MESSAGE,
+    RSAdminApi, RSCommandApi, RSConVarApi, RSConsoleApi, RSCustomHudApi, RSEngineApi, RSEntityApi, RSEventApi, RSGameDataApi, RSHostApi,
+    RSInterfaceApi, RSKeyValuesApi, RSListenerApi, RSLogApi, RSMenuApi, RSNativeFunctionApi, RSNavMeshApi, RSPlayerApi, RSSchemaApi,
+    RSTimerApi, RSTraceApi, RSTranslationApi, RSTransmitApi, RSTypedHookApi, RSUserMessageApi,
 };
 
 use crate::ApiError;
@@ -24,6 +24,7 @@ struct InterfaceTable {
     command: RSCommandApi,
     admin: RSAdminApi,
     console: RSConsoleApi,
+    log: RSLogApi,
     timer: RSTimerApi,
     convar: RSConVarApi,
     entity: RSEntityApi,
@@ -55,6 +56,7 @@ impl InterfaceTable {
                 event: read_interface(host, IFACE_EVENT)?,
                 command: read_interface(host, IFACE_COMMAND)?,
                 console: read_interface(host, IFACE_CONSOLE)?,
+                log: read_interface(host, IFACE_LOG).unwrap_or_default(),
                 timer: read_interface(host, IFACE_TIMER)?,
                 convar: read_interface(host, IFACE_CONVAR)?,
                 entity: read_interface(host, IFACE_ENTITY)?,
@@ -151,6 +153,32 @@ pub fn log(level: u32, message: &str) -> Result<(), ApiError> {
     with_c_str(message, |message| {
         unsafe { (api.log)(level, message.as_ptr()) };
         Ok(())
+    })
+}
+
+/// Sends an action to the game-thread listeners and the configured journal.
+pub fn log_action(client: i32, target: i32, message: &str) -> Result<(), ApiError> {
+    let write = interface(|table| table.log.log_action)?.ok_or(ApiError::FunctionNotAvailable)?;
+    with_c_str(message, |message| {
+        // SAFETY: The host borrows the message only for this call on the game thread.
+        unsafe { write(client, target, message.as_ptr()) };
+        Ok(())
+    })
+}
+
+/// Appends a message to a named file in the active plugin's log directory.
+pub fn write_log_file(path: &str, message: &str, tagged: bool) -> Result<(), ApiError> {
+    let write = interface(|table| table.log.write_file)?.ok_or(ApiError::FunctionNotAvailable)?;
+
+    with_c_str(path, |path| {
+        with_c_str(message, |message| {
+            // SAFETY: Both strings are live for the call through the current game-thread host.
+            if unsafe { write(path.as_ptr(), message.as_ptr(), tagged) } {
+                Ok(())
+            } else {
+                Err(ApiError::LogFileFailed)
+            }
+        })
     })
 }
 

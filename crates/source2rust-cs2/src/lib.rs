@@ -26,7 +26,8 @@ pub mod trace;
 pub mod user_messages;
 
 pub use source2rust_sdk::{
-    self, configs, convars, entity_keyvalues, gamedata, interfaces, keyvalues, math, native_functions, serde, tasks, timers, translations,
+    self, configs, convars, entity_keyvalues, gamedata, interfaces, keyvalues, logging, math, native_functions, serde, tasks, timers,
+    translations,
 };
 
 pub use builders::{Damage, Particle, Sound};

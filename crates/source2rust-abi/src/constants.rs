@@ -81,8 +81,10 @@ pub const LISTENER_ON_LEVEL_INIT: i32 = 46;
 pub const LISTENER_ON_LOAD_EVENTS_FROM_FILE: i32 = 47;
 pub const LISTENER_ON_ENTITY_TOUCH: i32 = 48;
 pub const LISTENER_ON_CLIENT_SVC_USER_MESSAGE: i32 = 49;
+pub const LISTENER_ON_LOG_ACTION: i32 = 50;
+pub const LISTENER_ON_GAME_LOG: i32 = 51;
 
-pub const LISTENER_COUNT: usize = 50;
+pub const LISTENER_COUNT: usize = 52;
 
 pub const SCHEMA_PATH_SKELETON_INSTANCE: i32 = -2;
 pub const SCHEMA_PATH_VDATA: i32 = -3;

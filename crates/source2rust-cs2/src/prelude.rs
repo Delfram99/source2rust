@@ -7,7 +7,7 @@ pub use crate::{ApiError, error, info, plugin, warn};
 pub use crate::CCSPlayerController;
 pub use crate::players::{self, ListenOverride, NetworkFlow, Player, VoiceFlags};
 
-pub use crate::{listener, listeners, register_listener};
+pub use crate::{listener, listeners, logging, register_listener};
 
 pub use crate::hooks::{self, HookPoint, HookTarget, TypedHook};
 pub use crate::math::{QAngle, Vector, Vector2D, Vector4D};

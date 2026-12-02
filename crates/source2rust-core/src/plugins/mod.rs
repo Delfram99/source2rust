@@ -57,10 +57,11 @@ pub(crate) fn command(action: &str, selector: &str) {
 }
 
 fn reply(result: Result<String, String>) {
-    match result {
-        Ok(message) => log::info!("{}", message.trim_matches('\n')),
-        Err(error) => log::error!("{error}"),
-    }
+    let (level, message) = match result {
+        Ok(message) => ("INFO", message),
+        Err(message) => ("ERROR", message),
+    };
+    let _ = source2rust_host::console::print_to_server(&format!("[Source2Rust][{level}] {}\n", message.trim_matches('\n')));
 }
 
 pub(crate) fn process_commands(safe: bool, hot_reload: bool) {

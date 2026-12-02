@@ -5,7 +5,7 @@ use core::mem::{align_of, offset_of, size_of};
 use source2rust_abi::{
     API_VERSION, EXTENSION_ABI_VERSION, RSAdminApi, RSColor, RSCommandApi, RSCommandArgs, RSConVarApi, RSConsoleApi, RSCustomHudApi,
     RSDamageParams, RSEngineApi, RSEntityApi, RSEventApi, RSEventContext, RSExtensionApi, RSGameDataApi, RSHostApi, RSKeyValuesApi,
-    RSListenerApi, RSMenuApi, RSNativeCall, RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi,
+    RSListenerApi, RSLogApi, RSMenuApi, RSNativeCall, RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi,
     RSNativeValue, RSNavArea, RSNavAreaData, RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSSchemaApi, RSSchemaField,
     RSSchemaObject, RSTimerApi, RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo,
     RSUserMessageApi,
@@ -20,6 +20,9 @@ fn plugin_entry_points_layout() {
     assert_eq!(offset_of!(RSHostApi, version), 0);
     assert_eq!(offset_of!(RSHostApi, get_interface), 8);
     assert_eq!(offset_of!(RSHostApi, log), 16);
+    assert_eq!(size_of::<RSLogApi>(), 16);
+    assert_eq!(offset_of!(RSLogApi, write_file), 0);
+    assert_eq!(offset_of!(RSLogApi, log_action), 8);
 
     assert_eq!(size_of::<RSPluginInfo>(), 32);
 

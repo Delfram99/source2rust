@@ -5,6 +5,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <algorithm>
+#include <cctype>
 #include <filesystem>
 #include <fstream>
 #include <utility>
@@ -13,6 +15,15 @@ namespace source2rust
 {
 
 CoreConfig g_CoreConfig;
+
+namespace
+{
+bool IsKeyword(const nlohmann::json& value, std::string_view keyword)
+{
+    const auto* text = value.get_ptr<const std::string*>();
+    return text && std::equal(text->begin(), text->end(), keyword.begin(), keyword.end(), [](unsigned char ch, char expected) { return std::tolower(ch) == expected; });
+}
+}  // namespace
 
 bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen)
 {
@@ -94,8 +105,33 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
     };
 
     if (!readBool("follow_cs2_server_guidelines", config.m_FollowCS2ServerGuidelines) || !readBool("unlock_con_commands", config.m_UnlockConCommands) ||
-        !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("plugin_hot_reload", config.m_PluginHotReload))
+        !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("plugin_hot_reload", config.m_PluginHotReload) || !readBool("logging", config.m_LoggingEnabled))
         return false;
+
+    if (const auto mode = data.find("log_mode"); mode != data.end())
+    {
+        if (IsKeyword(*mode, "map"))
+            config.m_LogMode = LogMode::Map;
+        else if (IsKeyword(*mode, "game"))
+            config.m_LogMode = LogMode::Game;
+        else if (!IsKeyword(*mode, "daily"))
+            return fail("log_mode must be daily, map or game");
+    }
+
+    if (const auto format = data.find("log_time_format"); format != data.end() && !IsKeyword(*format, "default"))
+    {
+        if (!format->is_string())
+            return fail("log_time_format must be a strftime format string");
+        const auto& value = format->get_ref<const std::string&>();
+        if (value.empty() || value.find_first_of("\r\n") != value.npos || value.find('\0') != value.npos)
+            return fail("log_time_format must be a non-empty, single-line format");
+
+        constexpr std::string_view directives = "aAbBcCdDeFgGhHIjmMprRSTuUVwWxXyYzZ%";
+        for (auto pos = value.find('%'); pos != value.npos; pos = value.find('%', pos + 1))
+            if (++pos == value.size() || directives.find(value[pos]) == directives.npos)
+                return fail("log_time_format contains an unsupported strftime directive");
+        config.m_LogTimeFormat = value;
+    }
 
     if (const auto language = data.find("server_language"); language != data.end())
     {
@@ -151,6 +187,21 @@ bool CoreConfig::UnlockConVars() const
 bool CoreConfig::PluginHotReload() const
 {
     return m_PluginHotReload;
+}
+
+bool CoreConfig::LoggingEnabled() const
+{
+    return m_LoggingEnabled;
+}
+
+LogMode CoreConfig::LoggingMode() const
+{
+    return m_LogMode;
+}
+
+const std::string& CoreConfig::LogTimeFormat() const
+{
+    return m_LogTimeFormat;
 }
 
 }  // namespace source2rust

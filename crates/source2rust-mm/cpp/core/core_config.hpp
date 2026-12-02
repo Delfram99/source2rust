@@ -8,6 +8,13 @@
 namespace source2rust
 {
 
+enum class LogMode
+{
+    Daily,
+    Map,
+    Game
+};
+
 class CoreConfig
 {
 public:
@@ -18,6 +25,9 @@ public:
     bool UnlockConCommands() const;
     bool UnlockConVars() const;
     bool PluginHotReload() const;
+    bool LoggingEnabled() const;
+    LogMode LoggingMode() const;
+    const std::string& LogTimeFormat() const;
 
 private:
     std::vector<std::string> m_PublicChatTriggers{"!"};
@@ -27,6 +37,9 @@ private:
     bool m_UnlockConCommands = true;
     bool m_UnlockConVars = true;
     bool m_PluginHotReload = false;
+    bool m_LoggingEnabled = true;
+    LogMode m_LogMode = LogMode::Daily;
+    std::string m_LogTimeFormat = "%m/%d/%Y - %H:%M:%S";
 };
 
 extern CoreConfig g_CoreConfig;

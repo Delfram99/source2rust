@@ -2,6 +2,11 @@
     // Default translation language. Files are stored in translations/<plugin>/<language>.jsonc.
     "server_language": "en",
 
+    // Enable framework and plugin logging. Errors use a separate daily file.
+    "logging": true,
+    "log_mode": "daily",
+    "log_time_format": "default",
+
     // Prefixes for commands that remain visible in chat. Use [] to disable.
     "public_chat_trigger": ["!"],
 

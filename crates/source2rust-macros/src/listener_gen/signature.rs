@@ -31,6 +31,18 @@ pub(super) fn for_event(event: &Ident, sdk: &Path) -> syn::Result<Signature> {
         ),
 
         "OnMapStart" => ("LISTENER_ON_MAP_START", Unit, vec![string(sdk, "map_name")]),
+        "OnLogAction" => (
+            "LISTENER_ON_LOG_ACTION",
+            Action,
+            vec![
+                scalar("source", quote!(usize)),
+                string(sdk, "plugin"),
+                scalar("client", quote!(i32)),
+                scalar("target", quote!(i32)),
+                string(sdk, "message"),
+            ],
+        ),
+        "OnGameLog" => ("LISTENER_ON_GAME_LOG", Action, vec![string(sdk, "message")]),
         "OnLevelInit" => (
             "LISTENER_ON_LEVEL_INIT",
             Unit,

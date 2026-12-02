@@ -15,7 +15,7 @@ pub use crate::players::{self, NetworkFlow};
 pub use crate::timers::{self, TimerFlags, TimerHandle, add_timer};
 pub use crate::translations::{self, Localizer};
 pub use crate::user_messages::{self, OwnedUserMessage, UserMessage, UserMessageHook};
-pub use crate::{ApiError, Client, Player, engine, interfaces, listeners, schema, tasks};
+pub use crate::{ApiError, Client, Player, engine, interfaces, listeners, logging, schema, tasks};
 
 pub use crate::{
     command_helper, command_listener, console_command, error, game_event_handler, hook_command_listener, info, listener, on_command,
