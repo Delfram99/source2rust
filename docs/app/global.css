@@ -44,7 +44,7 @@ html {
 }
 
 @media screen and (min-width: 80rem) {
-  #nd-docs-layout { --fd-toc-width: 16.75rem; }
+  #nd-docs-layout:not(:has(#nd-page[data-full='true'])) { --fd-toc-width: 16.75rem; }
 }
 
 html > body[data-scroll-locked] {

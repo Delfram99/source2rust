@@ -4,6 +4,9 @@
 # generated content
 .source
 /public/rustdoc/
+/public/sys-catalog/
+/scripts/catalog/__pycache__/
+/scripts/catalog/.venv/
 
 # test & build
 /coverage

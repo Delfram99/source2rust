@@ -8,12 +8,12 @@ import { BotMemory, FirstSysMemory } from '@/components/benchmark-memory';
 
 | Test server | Timing session |
 | --- | --- |
-| CS2 dedicated 1.42.0.1 (2000950), Linux x64 | Dust II, 64 Hz configured, 31 stress bots and one human player |
+| CS2 dedicated 1.42.0.1 (2000950), Linux x64 | Dust II with 31 stress bots and one human player |
 | AMD Ryzen 9 9950X3D, four logical CPUs, 12 GiB RAM | Five runs per suite on 1 December 2026, one fresh map per measured pair |
 
 ## SDK reference workloads
 
-Each 30-second run recorded 44.2 - 46.7 simulation ticks per second. Times cover a full batch on the game thread. The median and range summarize the five runs' mean batch times.
+Across the five 30-second runs, the profiler recorded 44.2–46.7 simulation ticks per second under load. Times cover a full batch on the game thread. The median and range summarize the five runs' mean batch times.
 
 ### Entity lifecycle
 

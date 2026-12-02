@@ -10,6 +10,8 @@
     "build",
     "first-plugin",
     "custom-bindings",
-    "benchmarks"
+    "benchmarks",
+    "---Reference---",
+    "sys-catalog"
   ]
 }

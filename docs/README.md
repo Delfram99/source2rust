@@ -57,6 +57,29 @@ JavaScript is disabled. There is no separate landing page.
 Fumadocs generates syntax highlighting, the sidebar, table of contents and search
 index at build time. Search runs in the browser; hosting needs no Node.js server.
 
+## Sys API catalogue
+
+The [Sys API catalogue](content/docs/sys-catalog.mdx) maps S2SDK declarations to
+the bundled bindings for each target. Normal builds validate the SDK gitlink,
+binding configuration, native binding inputs, both coverage reports and the generated Rust sources against
+`data/sys-catalog.json.gz`. They export static search indexes and symbol
+details; Python and an application server are unnecessary for hosting.
+
+After updating S2SDK or regenerating Sys, refresh the snapshot from `docs/`
+with initialized submodules and Python 3.12+ on Windows or Linux:
+
+```sh
+python -m pip install -r scripts/catalog/requirements.txt
+python scripts/catalog/build_catalog.py
+python -m unittest discover -s scripts/catalog
+npm run build:catalog
+```
+
+The importer reads declarations from tracked headers and protobuf schemas.
+Overloads share a symbol page. Source files list parser notes where syntax
+recovery was necessary. Generated bindings without an exact source match
+are browsable under **Scope → Generated bindings**.
+
 ## Rust API reference
 
 The **Rust API** navigation link opens the CS2 SDK's rustdoc reference in a new
@@ -70,7 +93,7 @@ then copies the generated reference to `public/rustdoc/`. It uses
 `../target/docs-api/` for Cargo artifacts and requires no C++ SDK submodules.
 Both generated directories are ignored by Git.
 
-Rustdoc uses the site's `public/rs-favicon.png` through its HTML header option,
+Rustdoc uses the site's SVG favicon and its 32×32 PNG fallback through its HTML header option,
 including nested API pages. The favicon URL respects `NEXT_PUBLIC_BASE_PATH`;
 changing the deployment prefix requires rebuilding both guides and API docs.
 

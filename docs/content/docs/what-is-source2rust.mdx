@@ -40,7 +40,8 @@ To build the server module itself, see [Build Source2Rust](./build.mdx).
 Add `source2rust-sys` when you need a lower-level operation, such as querying
 `EngineServer::is_recording`. Its `api` module provides typed views and `raw`
 exposes pointer-based calls. When using unsafe bindings, keep native objects
-alive and follow the threading rules for each call.
+alive and follow the threading rules for each call. Check the
+[Sys API catalogue](./sys-catalog.mdx) for signatures and platform coverage.
 
 The server package includes `sdk-cs2`. At startup, the core reads its manifest.
 The library stays unloaded until a plugin requests a Sys interface, normally
