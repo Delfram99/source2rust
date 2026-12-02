@@ -14,6 +14,16 @@ use std::{
 thread_local! {
     static CALLBACKS: RefCell<BTreeMap<i32, usize>> = const { RefCell::new(BTreeMap::new()) };
     static RESOURCES: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    static OBSERVED: RefCell<Vec<Observation>> = const { RefCell::new(Vec::new()) };
+}
+
+#[derive(Debug, PartialEq)]
+enum Observation {
+    Level([String; 4], bool, bool),
+    EventFile(String, bool),
+    Touch(bool, bool),
+    ClientMessage(i32, i32, Vec<u8>),
+    HudClick(String),
 }
 
 unsafe extern "C" fn register(id: i32, callback: *const c_void, _: i32) -> bool {
@@ -22,6 +32,10 @@ unsafe extern "C" fn register(id: i32, callback: *const c_void, _: i32) -> bool 
 
 unsafe extern "C" fn player_handle(_: i32) -> i32 {
     -1
+}
+
+unsafe extern "C" fn valid_entity(object: *const RSSchemaObject, class: *const c_char) -> bool {
+    unsafe { (*object).entity_handle == TRANSMIT_ENTITY && CStr::from_ptr(class) == c"CBaseEntity" }
 }
 
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
@@ -85,7 +99,10 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         register_listener_with_priority: Some(register),
         unregister_listener: None,
     });
-    static SCHEMA: LazyLock<RSSchemaApi> = LazyLock::new(RSSchemaApi::default);
+    static SCHEMA: LazyLock<RSSchemaApi> = LazyLock::new(|| RSSchemaApi {
+        schema_is_valid: Some(valid_entity),
+        ..Default::default()
+    });
     static EVENT: LazyLock<RSEventApi> = LazyLock::new(RSEventApi::default);
     static COMMAND: LazyLock<RSCommandApi> = LazyLock::new(RSCommandApi::default);
     static CONSOLE: LazyLock<RSConsoleApi> = LazyLock::new(RSConsoleApi::default);
@@ -146,6 +163,17 @@ fn on_game_frame(_: bool, _: bool, _: bool) {}
 
 #[listener(OnMapStart)]
 fn on_map_start(_: &str) {}
+
+#[listener(OnLevelInit)]
+fn on_level_init(map: &str, entities: &str, previous: &str, landmark: &str, load_game: bool, background: bool) {
+    let names = [map, entities, previous, landmark].map(str::to_owned);
+    OBSERVED.with_borrow_mut(|events| events.push(Observation::Level(names, load_game, background)));
+}
+
+#[listener(OnLoadEventsFromFile)]
+fn on_load_events_from_file(filename: &str, search_all: bool) {
+    OBSERVED.with_borrow_mut(|events| events.push(Observation::EventFile(filename.into(), search_all)));
+}
 
 #[listener(OnMapEnd)]
 fn on_map_end() {}
@@ -247,6 +275,11 @@ fn on_check_transmit(_: Option<CCSPlayerController>, mut info: TransmitInfo<'_>)
 #[listener(OnEntityStartTouch)]
 fn on_entity_start_touch(_: Option<CBaseEntity>, _: Option<CBaseEntity>) {}
 
+#[listener(OnEntityTouch)]
+fn on_entity_touch(entity: Option<CBaseEntity>, other: Option<CBaseEntity>) {
+    OBSERVED.with_borrow_mut(|events| events.push(Observation::Touch(entity.is_some(), other.is_some())));
+}
+
 #[listener(OnEntityEndTouch)]
 fn on_entity_end_touch(_: Option<CBaseEntity>, _: Option<CBaseEntity>) {}
 
@@ -290,11 +323,17 @@ fn on_entity_spawned(_: i32, _: &str) {}
 #[listener(OnClientVoice)]
 fn on_client_voice(_: Option<CCSPlayerController>) {}
 
+#[listener(OnClientSvcUserMessage)]
+fn on_client_message(slot: i32, message_type: i32, payload: &[u8]) {
+    OBSERVED.with_borrow_mut(|events| events.push(Observation::ClientMessage(slot, message_type, payload.to_vec())));
+}
+
 #[listener(OnCustomHudClicked)]
 fn on_custom_hud_clicked(player: Option<CCSPlayerController>, layout: Option<CCSCustomHudLayout>, button_id: &str) {
     assert!(player.is_none());
     assert!(layout.is_none());
     assert_eq!(button_id, "Close");
+    OBSERVED.with_borrow_mut(|events| events.push(Observation::HudClick(button_id.into())));
 }
 
 #[listener(OnHostNameChanged)]
@@ -333,6 +372,61 @@ unsafe extern "C" fn add_resource(_: *mut c_void, name: *const c_char) {
 
 fn callback(id: i32) -> usize {
     CALLBACKS.with_borrow(|callbacks| callbacks[&id])
+}
+
+fn check_notifications() {
+    type LevelInit = unsafe extern "C" fn(*const c_char, *const c_char, *const c_char, *const c_char, bool, bool);
+    let level: LevelInit = unsafe { std::mem::transmute(callback(LISTENER_ON_LEVEL_INIT)) };
+    let file: unsafe extern "C" fn(*const c_char, bool) = unsafe { std::mem::transmute(callback(LISTENER_ON_LOAD_EVENTS_FROM_FILE)) };
+    let touch: unsafe extern "C" fn(i32, i32) = unsafe { std::mem::transmute(callback(LISTENER_ON_ENTITY_TOUCH)) };
+    let message: unsafe extern "C" fn(i32, i32, RSInterfaceBytes) =
+        unsafe { std::mem::transmute(callback(LISTENER_ON_CLIENT_SVC_USER_MESSAGE)) };
+    let clicked: unsafe extern "C" fn(i32, i32, *const c_char) = unsafe { std::mem::transmute(callback(LISTENER_ON_CUSTOM_HUD_CLICKED)) };
+
+    let bytes = [0, 0xff, 2];
+    unsafe {
+        level(
+            c"de_nuke".as_ptr(),
+            std::ptr::null(),
+            c"de_train".as_ptr(),
+            c"entry".as_ptr(),
+            true,
+            false,
+        );
+        file(c"resource/gameevents.res".as_ptr(), false);
+        touch(TRANSMIT_ENTITY, -1);
+        message(
+            3,
+            42,
+            RSInterfaceBytes {
+                data: bytes.as_ptr(),
+                length: bytes.len(),
+            },
+        );
+        message(
+            4,
+            17,
+            RSInterfaceBytes {
+                data: std::ptr::null(),
+                length: 0,
+            },
+        );
+        clicked(-1, -1, c"Close".as_ptr());
+    }
+
+    OBSERVED.with_borrow(|events| {
+        assert_eq!(
+            events.as_slice(),
+            [
+                Observation::Level(["de_nuke", "", "de_train", "entry"].map(str::to_owned), true, false),
+                Observation::EventFile("resource/gameevents.res".into(), false),
+                Observation::Touch(true, false),
+                Observation::ClientMessage(3, 42, bytes.to_vec()),
+                Observation::ClientMessage(4, 17, vec![]),
+                Observation::HudClick("Close".into()),
+            ]
+        );
+    });
 }
 
 #[test]
@@ -375,8 +469,7 @@ fn listener_contracts_preserve_returns_and_mutable_data() {
     assert_eq!(command.forward_move, 100.0);
     assert_eq!(command.buttons[0], 2);
 
-    let clicked: unsafe extern "C" fn(i32, i32, *const c_char) = unsafe { std::mem::transmute(callback(LISTENER_ON_CUSTOM_HUD_CLICKED)) };
-    unsafe { clicked(-1, -1, c"Close".as_ptr()) };
+    check_notifications();
 
     let transmit: unsafe extern "C" fn(i32, *mut RSTransmitInfo) = unsafe { std::mem::transmute(callback(LISTENER_ON_CHECK_TRANSMIT)) };
     let mut context = TestTransmit {

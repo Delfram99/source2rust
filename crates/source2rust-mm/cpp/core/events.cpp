@@ -46,7 +46,9 @@ namespace source2rust
 
 EventManager g_Events;
 
-EventManager::EventManager() : m_FireHook(&IGameEventManager2::FireEvent, this, &EventManager::Hook_FireEvent, &EventManager::Hook_FireEventPost)
+EventManager::EventManager()
+    : m_FireHook(&IGameEventManager2::FireEvent, this, &EventManager::Hook_FireEvent, &EventManager::Hook_FireEventPost),
+      m_LoadEventsHook(&IGameEventManager2::LoadEventsFromFile, this, nullptr, &EventManager::Hook_LoadEventsFromFilePost)
 {
 }
 
@@ -69,18 +71,32 @@ bool EventManager::Initialize(bool late, char* error, std::size_t maxlen)
             return false;
         }
         m_FireHook.AddGlobal(reinterpret_cast<IGameEventManager2*>(&table));
+        m_LoadEventsHook.AddGlobal(reinterpret_cast<IGameEventManager2*>(&table));
     }
 
     m_GetClientListener = reinterpret_cast<decltype(m_GetClientListener)>(listener);
-    m_InitHook = std::make_unique<KHook::Function<bool, IGameEventManager2*>>(this, nullptr, &EventManager::Hook_Init);
+    m_InitHook = std::make_unique<KHook::Function<bool, IGameEventManager2*>>(this, &EventManager::Hook_InitPre, &EventManager::Hook_Init);
     m_InitHook->Configure(reinterpret_cast<bool (*)(IGameEventManager2*)>(init));
     return true;
+}
+
+KHook::Return<bool> EventManager::Hook_InitPre(IGameEventManager2* manager)
+{
+    m_LoadEventsHook.AddGlobal(manager);
+    return {KHook::Action::Ignore, false};
 }
 
 KHook::Return<bool> EventManager::Hook_Init(IGameEventManager2* manager)
 {
     BindManager(manager);
     return {KHook::Action::Ignore, true};
+}
+
+KHook::Return<int> EventManager::Hook_LoadEventsFromFilePost(IGameEventManager2*, const char* filename, bool searchAll)
+{
+    if (!KHook::WasOriginalFunctionSkipped())
+        RSDispatchListeners<void (*)(const char*, bool)>(LISTENER_ON_LOAD_EVENTS_FROM_FILE, filename, searchAll);
+    return {KHook::Action::Ignore, 0};
 }
 
 void EventManager::BindManager(IGameEventManager2* manager)
@@ -256,9 +272,9 @@ int EventManager::LoadFromFile(const char* path, bool searchAll)
 {
     if (!m_Manager || !path)
         return 0;
-    const int count = m_Manager->LoadEventsFromFile(path, searchAll);
+    const int result = m_Manager->LoadEventsFromFile(path, searchAll);
     RegisterListeners();
-    return count;
+    return result;
 }
 
 void EventManager::ClearPlugin(uintptr_t pluginId)
@@ -280,6 +296,7 @@ void EventManager::ClearPlugin(uintptr_t pluginId)
 void EventManager::Shutdown()
 {
     m_InitHook.reset();
+    m_LoadEventsHook.Detach();
     m_FireHook.Detach();
     if (m_Manager)
     {

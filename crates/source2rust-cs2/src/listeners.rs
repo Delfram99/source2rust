@@ -1,4 +1,4 @@
-//! Engine listener reference: **46 listeners**, with typed handlers and callback semantics.
+//! Engine listener reference: **50 listeners**, with typed handlers and callback semantics.
 //!
 //! Listener names are identifiers accepted by [`crate::listener`] and [`crate::register_listener`],
 //! not structs to instantiate. Use the catalog links to jump to a handler's signature,
@@ -11,6 +11,8 @@
 //! | Listener | When to use it |
 //! | --- | --- |
 //! | [`OnMapStart`](#onmapstart) | Map startup completed. |
+//! | [`OnLevelInit`](#onlevelinit) | Metamod initialized a level with map-transition metadata. |
+//! | [`OnLoadEventsFromFile`](#onloadeventsfromfile) | The engine processed a game-event definition file. |
 //! | [`OnMapEnd`](#onmapend) | The initialized map is ending. |
 //! | [`OnServerStartup`](#onserverstartup) | The engine server startup callback completed. |
 //! | [`OnServerSpawn`](#onserverspawn) | The engine successfully spawned a server. |
@@ -45,6 +47,7 @@
 //! | [`OnClientDisconnect`](#onclientdisconnect) | A client is about to disconnect. |
 //! | [`OnClientDisconnectPost`](#onclientdisconnectpost) | The engine finished disconnecting a client. |
 //! | [`OnClientVoice`](#onclientvoice) | The engine reported client voice activity. |
+//! | [`OnClientSvcUserMessage`](#onclientsvcusermessage) | A client sent a user message to the game server. |
 //!
 //! **Entities and resources**
 //!
@@ -57,6 +60,7 @@
 //! | [`OnCheckTransmit`](#onchecktransmit) | Inspect or edit an outgoing entity transmission set. |
 //! | [`OnEntityParentChanged`](#onentityparentchanged) | The entity system reported a parent change. |
 //! | [`OnEntityStartTouch`](#onentitystarttouch) | An entity starts touching another entity. |
+//! | [`OnEntityTouch`](#onentitytouch) | The engine processes an entity's touch callback. |
 //! | [`OnEntityEndTouch`](#onentityendtouch) | An entity ends touching another entity. |
 //!
 //! **CS2 gameplay**
@@ -141,6 +145,36 @@
 //! #[listener(OnMapStart)]
 //! fn on_listener(map_name: &str) {
 //!     info!("Map started: {map_name}");
+//! }
+//! ```
+//!
+//! ## OnLevelInit
+//!
+//! Receives Metamod's level initialization notification. Use [OnMapStart](#onmapstart) for server startup.
+//! The CS2 provider supplies the map name, previous level, landmark and load-game flag.
+//! It currently passes an empty entity string and `false` for background. Optional names can be empty.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnLevelInit)]
+//! fn level_init(map: &str, _entities: &str, previous: &str, _landmark: &str, _load_game: bool, _background: bool) {
+//!     info!("Level transition: {previous} -> {map}");
+//! }
+//! ```
+//!
+//! ## OnLoadEventsFromFile
+//!
+//! Observes completed calls to `IGameEventManager2::LoadEventsFromFile`, including calls made by plugins.
+//! The arguments identify the requested file and whether the engine searched all mounted paths.
+//! Register before the file is loaded to receive the notification. Loading the same file inside this callback re-enters it.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnLoadEventsFromFile)]
+//! fn events_loaded(filename: &str, _search_all: bool) {
+//!     info!("Processed {filename}");
 //! }
 //! ```
 //!
@@ -504,7 +538,9 @@
 //!
 //! ## OnClientFullyConnect
 //!
-//! Runs after `ClientFullyConnect`. The framework starts an asynchronous language query before this notification, so the player language may still fall back to the server language. Use [OnClientAuthenticated](#onclientauthenticated) when verified identity is required.
+//! Runs after `ISource2GameClients::ClientFullyConnect`. Use this listener when the engine reports that a client has fully connected.
+//! The client's language query may still be pending. Use [OnClientAuthenticated](#onclientauthenticated) for verified Steam identity.
+//! To subscribe to the CS2 game event `player_connect_full`, use [`PlayerConnectFullEvent`](crate::events::PlayerConnectFullEvent).
 //!
 //! | Argument | Rust type | Meaning |
 //! | --- | --- | --- |
@@ -605,6 +641,21 @@
 //! #[listener(OnClientDisconnectPost)]
 //! fn on_listener(slot: i32, reason: i32) {
 //!     info!("Slot {slot} disconnected (reason {reason})");
+//! }
+//! ```
+//!
+//! ## OnClientSvcUserMessage
+//!
+//! Runs before the game handles `ISource2GameClients::ClientSvcUserMessage`. The slot identifies the sender.
+//! The payload contains the serialized bytes for this message type and is borrowed only during the callback.
+//! The listener observes the message and has no return value. Use [OnCustomHudClicked](#oncustomhudclicked) for decoded HUD clicks.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnClientSvcUserMessage)]
+//! fn client_message(slot: i32, message_type: i32, payload: &[u8]) {
+//!     info!("Slot {slot} sent message {message_type} ({} bytes)", payload.len());
 //! }
 //! ```
 //!
@@ -789,6 +840,21 @@
 //!         let _ = (entity, other);
 //!         // Update the plugin's contact tracking.
 //!     }
+//! }
+//! ```
+//!
+//! ## OnEntityTouch
+//!
+//! Runs before `CBaseEntity::Touch` for the receiving entity and the entity it touches.
+//! The engine can call it repeatedly during contact. For enter/exit tracking use
+//! [OnEntityStartTouch](#onentitystarttouch) and [OnEntityEndTouch](#onentityendtouch).
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[listener(OnEntityTouch)]
+//! fn touch(entity: Option<wrappers::CBaseEntity>, other: Option<wrappers::CBaseEntity>) {
+//!     let _ = (entity, other);
 //! }
 //! ```
 //!

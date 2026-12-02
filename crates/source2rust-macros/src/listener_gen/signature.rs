@@ -31,6 +31,23 @@ pub(super) fn for_event(event: &Ident, sdk: &Path) -> syn::Result<Signature> {
         ),
 
         "OnMapStart" => ("LISTENER_ON_MAP_START", Unit, vec![string(sdk, "map_name")]),
+        "OnLevelInit" => (
+            "LISTENER_ON_LEVEL_INIT",
+            Unit,
+            vec![
+                string(sdk, "map_name"),
+                string(sdk, "map_entities"),
+                string(sdk, "previous_map"),
+                string(sdk, "landmark"),
+                scalar("load_game", quote!(bool)),
+                scalar("background", quote!(bool)),
+            ],
+        ),
+        "OnLoadEventsFromFile" => (
+            "LISTENER_ON_LOAD_EVENTS_FROM_FILE",
+            Unit,
+            vec![string(sdk, "filename"), scalar("search_all", quote!(bool))],
+        ),
         "OnMapEnd" => ("LISTENER_ON_MAP_END", Unit, vec![]),
         "OnServerStartup" => ("LISTENER_ON_SERVER_STARTUP", Unit, vec![string(sdk, "map_name")]),
         "OnServerSpawn" => ("LISTENER_ON_SERVER_SPAWN", Unit, vec![string(sdk, "map_name")]),
@@ -68,6 +85,25 @@ pub(super) fn for_event(event: &Ident, sdk: &Path) -> syn::Result<Signature> {
         "OnClientSettingsChanged" => ("LISTENER_ON_CLIENT_SETTINGS_CHANGED", Unit, vec![player(sdk)]),
         "OnClientFullyConnect" => ("LISTENER_ON_CLIENT_FULLY_CONNECT", Unit, vec![player(sdk)]),
         "OnClientVoice" => ("LISTENER_ON_CLIENT_VOICE", Unit, vec![player(sdk)]),
+        "OnClientSvcUserMessage" => (
+            "LISTENER_ON_CLIENT_SVC_USER_MESSAGE",
+            Unit,
+            vec![
+                scalar("slot", quote!(i32)),
+                scalar("message_type", quote!(i32)),
+                Argument {
+                    name: Ident::new("payload", Span::call_site()),
+                    abi_type: quote!(#sdk::__abi::RSInterfaceBytes),
+                    rust_type: quote!(&[u8]),
+                    value: quote!(if payload.length == 0 {
+                        &[]
+                    } else {
+                        // SAFETY: The host provides a readable, non-null buffer for the callback.
+                        unsafe { ::core::slice::from_raw_parts(payload.data, payload.length) }
+                    }),
+                },
+            ],
+        ),
         "OnCustomHudClicked" => (
             "LISTENER_ON_CUSTOM_HUD_CLICKED",
             Unit,
@@ -118,6 +154,11 @@ pub(super) fn for_event(event: &Ident, sdk: &Path) -> syn::Result<Signature> {
         ),
         "OnEntityStartTouch" => (
             "LISTENER_ON_ENTITY_START_TOUCH",
+            Unit,
+            vec![entity(sdk, "entity", "Entity"), entity(sdk, "other", "Entity")],
+        ),
+        "OnEntityTouch" => (
+            "LISTENER_ON_ENTITY_TOUCH",
             Unit,
             vec![entity(sdk, "entity", "Entity"), entity(sdk, "other", "Entity")],
         ),

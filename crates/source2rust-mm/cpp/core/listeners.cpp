@@ -132,15 +132,17 @@ bool ListenerHooks::Initialize(char* error, std::size_t maxlen)
 
     auto** gameSystem = static_cast<void**>(utils::CModule::FindVirtualTable(damage, "CGameRulesGameSystem"));
     const int start = g_GameData.GetOffset("CBaseEntity::StartTouch");
+    const int touch = g_GameData.GetOffset("CBaseEntity::Touch");
     const int end = g_GameData.GetOffset("CBaseEntity::EndTouch");
-    if (!gameSystem || start < 0 || end < 0)
+    if (!gameSystem || start < 0 || touch < 0 || end < 0)
     {
         utils::SetError(error, maxlen, "Source2Rust could not resolve listener virtual functions");
         return false;
     }
 
-    m_StartTouch = std::make_unique<TouchHook>(start, this, &ListenerHooks::StartTouch, nullptr);
-    m_EndTouch = std::make_unique<TouchHook>(end, this, &ListenerHooks::EndTouch, nullptr);
+    m_TouchListeners[0].Initialize(LISTENER_ON_ENTITY_START_TOUCH, start);
+    m_TouchListeners[1].Initialize(LISTENER_ON_ENTITY_TOUCH, touch);
+    m_TouchListeners[2].Initialize(LISTENER_ON_ENTITY_END_TOUCH, end);
 
     m_PostThink = std::make_unique<KHook::Function<void, CEntityInstance*>>(reinterpret_cast<void (*)(CEntityInstance*)>(think), this, nullptr, &ListenerHooks::PostThink);
 
@@ -185,35 +187,33 @@ void ListenerHooks::Shutdown()
     m_CanAcquire.reset();
     m_TakeDamage.reset();
     m_PostThink.reset();
-    m_EndTouch.reset();
-    m_StartTouch.reset();
-    m_EntityTables.clear();
+    m_TouchListeners = {};
 }
 
-void ListenerHooks::AddEntity(CEntityInstance* entity)
+void ListenerHooks::TouchListener::Initialize(int32_t listenerId, int offset)
 {
-    if (!m_StartTouch || (!rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH)))
+    id = listenerId;
+    hook = std::make_unique<TouchHook>(offset, this, &TouchListener::OnTouch, nullptr);
+}
+
+void ListenerHooks::TouchListener::AddEntity(CEntityInstance* entity)
+{
+    auto* table = *reinterpret_cast<void**>(entity);
+    if (tables.contains(table))
         return;
 
-    auto* table = *reinterpret_cast<void**>(entity);
-    if (m_EntityTables.contains(table))
-        return;
     const auto* info = entity->Schema_DynamicBinding().Get();
     if (!info)
         return;
-    m_EntityTables.insert(table);
-    if (!schema_access::detail::IsClass(info, "CBaseEntity"))
-        return;
 
-    m_StartTouch->AddGlobal(entity);
-    m_EndTouch->AddGlobal(entity);
+    tables.insert(table);
+    if (schema_access::detail::IsClass(info, "CBaseEntity"))
+        hook->AddGlobal(entity);
 }
 
-void ListenerHooks::RefreshEntities()
+void ListenerHooks::TouchListener::RefreshEntities()
 {
-    if (!m_StartTouch || !g_pGameResourceServiceServer || !GameEntitySystem())
-        return;
-    if (!rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH) && !rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
+    if (!g_pGameResourceServiceServer || !GameEntitySystem())
         return;
 
     EntityInstanceIter_t iterator;
@@ -221,18 +221,32 @@ void ListenerHooks::RefreshEntities()
         AddEntity(entity);
 }
 
-KHook::Return<void> ListenerHooks::StartTouch(CEntityInstance* entity, CEntityInstance* other)
+KHook::Return<void> ListenerHooks::TouchListener::OnTouch(CEntityInstance* entity, CEntityInstance* other)
 {
-    if (rs_listener_count(LISTENER_ON_ENTITY_START_TOUCH))
-        RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_START_TOUCH, Handle(entity), Handle(other));
+    if (rs_listener_count(id))
+        RSDispatchListeners<void (*)(int32_t, int32_t)>(id, Handle(entity), Handle(other));
     return {KHook::Action::Ignore};
 }
 
-KHook::Return<void> ListenerHooks::EndTouch(CEntityInstance* entity, CEntityInstance* other)
+void ListenerHooks::AddEntity(CEntityInstance* entity)
 {
-    if (rs_listener_count(LISTENER_ON_ENTITY_END_TOUCH))
-        RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_END_TOUCH, Handle(entity), Handle(other));
-    return {KHook::Action::Ignore};
+    for (auto& listener : m_TouchListeners)
+        if (listener.hook && rs_listener_count(listener.id))
+            listener.AddEntity(entity);
+}
+
+void ListenerHooks::RefreshEntities()
+{
+    for (auto& listener : m_TouchListeners)
+        if (listener.hook && rs_listener_count(listener.id))
+            listener.RefreshEntities();
+}
+
+void ListenerHooks::OnListenerRegistered(int32_t listenerId)
+{
+    const auto listener = std::ranges::find(m_TouchListeners, listenerId, &TouchListener::id);
+    if (listener != m_TouchListeners.end() && listener->hook && rs_listener_count(listenerId) == 1)
+        listener->RefreshEntities();
 }
 
 KHook::Return<void> ListenerHooks::PostThink(CEntityInstance* pawn)
@@ -283,7 +297,7 @@ KHook::Return<int64_t> ListenerHooks::TakeDamagePost(CEntityInstance* entity, CT
 
     const auto data = ReadDamage(*info);
     const RSDamageResult outcome{result->m_nHealthLost,         result->m_nHealthBefore,         result->m_flDamageDealt,       result->m_flPreModifiedDamage,
-                                  result->m_nTotalledHealthLost, result->m_flTotalledDamageDealt, result->m_bWasDamageSuppressed};
+                                 result->m_nTotalledHealthLost, result->m_flTotalledDamageDealt, result->m_bWasDamageSuppressed};
     RSDispatchListeners<void (*)(int32_t, const RSDamageInfo*, const RSDamageResult*)>(LISTENER_ON_ENTITY_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);
     if (rs_listener_count(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST) && vscript::IsPlayerPawn(entity))
         RSDispatchListeners<void (*)(int32_t, const RSDamageInfo*, const RSDamageResult*)>(LISTENER_ON_PLAYER_TAKE_DAMAGE_POST, Handle(entity), &data, &outcome);

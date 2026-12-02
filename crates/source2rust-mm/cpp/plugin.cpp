@@ -360,10 +360,12 @@ KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*
     return {KHook::Action::Ignore};
 }
 
-void Source2RustPlugin::OnLevelInit(const char*, const char*, const char*, const char*, bool, bool)
+void Source2RustPlugin::OnLevelInit(const char* mapName, const char* mapEntities, const char* previousMap, const char* landmark, bool loadGame, bool background)
 {
     navmesh::Invalidate();
     m_LevelInitialized = true;
+    RSDispatchListeners<void (*)(const char*, const char*, const char*, const char*, bool, bool)>(LISTENER_ON_LEVEL_INIT, mapName, mapEntities, previousMap, landmark, loadGame,
+                                                                                                  background);
 }
 
 void Source2RustPlugin::OnLevelShutdown()

@@ -5,6 +5,7 @@
 #include "entity2/entityinstance.h"
 #include "igamesystem.h"
 
+#include <array>
 #include <memory>
 #include <unordered_set>
 
@@ -23,10 +24,9 @@ public:
     void Shutdown();
     void AddEntity(CEntityInstance* entity);
     void RefreshEntities();
+    void OnListenerRegistered(int32_t listenerId);
 
 private:
-    KHook::Return<void> StartTouch(CEntityInstance* entity, CEntityInstance* other);
-    KHook::Return<void> EndTouch(CEntityInstance* entity, CEntityInstance* other);
     KHook::Return<void> PostThink(CEntityInstance* pawn);
     KHook::Return<int64_t> TakeDamage(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
     KHook::Return<int64_t> TakeDamagePost(CEntityInstance* entity, CTakeDamageInfo* info, CTakeDamageResult* result);
@@ -44,9 +44,20 @@ private:
     using TouchHook = KHook::Virtual<CEntityInstance, void, CEntityInstance*>;
     using DamageHook = KHook::Function<int64_t, CEntityInstance*, CTakeDamageInfo*, CTakeDamageResult*>;
     using OutputHook = KHook::Function<void, CEntityIOOutput*, CEntityInstance*, CEntityInstance*, CPulseArgumentPack*, float, CPulseInputParamMap*, const CVariant*>;
-    std::unique_ptr<TouchHook> m_StartTouch;
-    std::unique_ptr<TouchHook> m_EndTouch;
-    std::unordered_set<void*> m_EntityTables;
+
+    struct TouchListener
+    {
+        int32_t id;
+        std::unique_ptr<TouchHook> hook;
+        std::unordered_set<void*> tables;
+
+        void Initialize(int32_t listenerId, int offset);
+        void AddEntity(CEntityInstance* entity);
+        void RefreshEntities();
+        KHook::Return<void> OnTouch(CEntityInstance* entity, CEntityInstance* other);
+    };
+
+    std::array<TouchListener, 3> m_TouchListeners{};
     std::unique_ptr<KHook::Function<void, CEntityInstance*>> m_PostThink;
     std::unique_ptr<DamageHook> m_TakeDamage;
     std::unique_ptr<KHook::Function<int, void*, void*, int, uint64_t>> m_CanAcquire;

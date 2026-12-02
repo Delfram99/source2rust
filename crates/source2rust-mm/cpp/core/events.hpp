@@ -59,7 +59,9 @@ private:
     void RegisterListeners();
     bool TakeOwned(IGameEvent* event);
     int32_t Dispatch(IGameEvent* event, RSEventContext& context, int32_t mode);
+    KHook::Return<bool> Hook_InitPre(IGameEventManager2* manager);
     KHook::Return<bool> Hook_Init(IGameEventManager2* manager);
+    KHook::Return<int> Hook_LoadEventsFromFilePost(IGameEventManager2*, const char* filename, bool searchAll);
     KHook::Return<bool> Hook_FireEvent(IGameEventManager2*, IGameEvent* event, bool dontBroadcast);
     KHook::Return<bool> Hook_FireEventPost(IGameEventManager2*, IGameEvent*, bool);
 
@@ -67,6 +69,7 @@ private:
     IGameEventListener2* (*m_GetClientListener)(CPlayerSlot) = nullptr;
     std::unique_ptr<KHook::Function<bool, IGameEventManager2*>> m_InitHook;
     PluginHook<IGameEventManager2, bool, IGameEvent*, bool> m_FireHook;
+    PluginHook<IGameEventManager2, int, const char*, bool> m_LoadEventsHook;
     std::map<std::string, std::vector<Subscription>, std::less<>> m_Subscriptions;
     std::map<IGameEvent*, uintptr_t> m_OwnedEvents;
     std::vector<PendingEvent> m_Pending;

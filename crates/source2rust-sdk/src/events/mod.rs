@@ -317,10 +317,10 @@ impl IntoAction for () {
     }
 }
 
-/// Loads event definitions through the engine and returns its loaded-event count.
+/// Loads event definitions through the engine. The returned integer is engine-specific.
 ///
 /// `path` is an engine filesystem path; `search_all` controls searching all mounted paths.
-/// This defines event schemas, not plugin-to-plugin Rust subscriptions.
+/// CS2 does not provide a reliable event count or success flag through this return value.
 #[track_caller]
 pub fn load_events_from_file(path: &str, search_all: bool) -> i32 {
     expect_api(host::load_events_from_file(path, search_all), "load_events_from_file")

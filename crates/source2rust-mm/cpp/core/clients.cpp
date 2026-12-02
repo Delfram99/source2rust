@@ -140,6 +140,12 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientVoice(IServerGameClients*, CPl
 // GPL-3.0-only; see LICENSE.
 KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClients*, CPlayerSlot slot, int type, uint32 size, const void* buffer)
 {
+    if (buffer || size == 0)
+    {
+        const RSInterfaceBytes payload{static_cast<const uint8_t*>(buffer), size};
+        RSDispatchListeners<void (*)(int32_t, int32_t, RSInterfaceBytes)>(LISTENER_ON_CLIENT_SVC_USER_MESSAGE, slot.Get(), type, payload);
+    }
+
     if (type != CS_UM_CustomHudClicked || !rs_listener_count(LISTENER_ON_CUSTOM_HUD_CLICKED))
         return {KHook::Action::Ignore};
 

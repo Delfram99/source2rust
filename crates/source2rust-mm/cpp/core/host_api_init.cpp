@@ -37,10 +37,11 @@ static bool UnregisterListener(int32_t listenerId, const void* callback)
 
 static bool RegisterListenerWithPriority(int32_t listenerId, const void* callback, int32_t priority)
 {
-    const bool registered = rs_listener_register_with_priority(listenerId, callback, priority);
-    if (registered && (listenerId == LISTENER_ON_ENTITY_START_TOUCH || listenerId == LISTENER_ON_ENTITY_END_TOUCH) && rs_listener_count(listenerId) == 1)
-        g_ListenerHooks.RefreshEntities();
-    return registered;
+    if (!rs_listener_register_with_priority(listenerId, callback, priority))
+        return false;
+
+    g_ListenerHooks.OnListenerRegistered(listenerId);
+    return true;
 }
 
 struct InterfaceEntry
