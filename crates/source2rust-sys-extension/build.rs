@@ -93,27 +93,20 @@ fn run() -> BuildResult<()> {
 
     builder::run(Some(&sources), protobuf_inputs.as_ref(), Some(game))?;
 
-    if !preparing {
-        write_manifest(&out, plugin_bindings.as_deref(), game)?;
-    }
-
-    Ok(())
-}
-
-fn write_manifest(out: &Path, plugin_bindings: Option<&Path>, game: &str) -> BuildResult<()> {
-    let destination = out.join("extension.json");
-
-    if let Some(directory) = plugin_bindings {
-        let manifest = directory.join("extension.json");
-        println!("cargo::rerun-if-changed={}", manifest.display());
-        fs::copy(manifest, destination)?;
-    } else {
-        let manifest = serde_json::json!({
-            "name": format!("sdk-{game}"),
-            "interfaces": [format!("RS.Sdk.{game}.Api001"), format!("RS.Sdk.{game}.Diagnostics001")],
-            "dependencies": [],
-        });
-        fs::write(destination, serde_json::to_vec_pretty(&manifest)?)?;
+    if let Some(report) = report {
+        if plugin.is_some() {
+            let id = report["shared_provider"]
+                .as_str()
+                .ok_or("regenerate custom plugin bindings with cargo sdk --plugin")?;
+            fs::write(out.join("bindings-id"), id)?;
+        } else {
+            let manifest = serde_json::json!({
+                "name": format!("sdk-{game}"),
+                "interfaces": [format!("RS.Sdk.{game}.Api001"), format!("RS.Sdk.{game}.Diagnostics001")],
+                "dependencies": [],
+            });
+            fs::write(out.join("extension.json"), serde_json::to_vec_pretty(&manifest)?)?;
+        }
     }
 
     Ok(())

@@ -6,6 +6,36 @@ const TARGET: &str = if cfg!(windows) {
     "x86_64-unknown-linux-gnu"
 };
 
+#[test]
+fn shared_provider_id_tracks_nested_native_sources() -> Result<()> {
+    let workspace = tempfile::tempdir()?;
+    let root = workspace.path();
+    let native = root.join("crates/source2rust-sys/native");
+    let header = native.join("adapters/fixture.hpp");
+    let stock_table = native.join("generated/linux.inc");
+    for path in [
+        &header,
+        &stock_table,
+        &root.join("generated/sdk_abi.hpp"),
+        &root.join("generated/rust_abi.hpp"),
+        &root.join("generated/rust_abi_layout.inl"),
+        &root.join("crates/source2rust-mm/build_config.json"),
+    ] {
+        fs::create_dir_all(path.parent().unwrap())?;
+        fs::write(path, "original\n")?;
+    }
+
+    let id = || provider::shared_id(root, root, "plugin operations", "revision", &[]);
+    let original = id()?;
+    fs::write(&stock_table, "updated bundled operations\n")?;
+    fs::write(&header, "original\r\n")?;
+    assert_eq!(id()?, original);
+
+    fs::write(&header, "updated adapter body\n")?;
+    assert_ne!(id()?, original);
+    Ok(())
+}
+
 fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     let fixture = r#"
         struct Vector { float x, y, z; };
@@ -265,7 +295,7 @@ fn main() {{
 }
 
 #[test]
-fn game_selection_and_provider_identity() -> Result<()> {
+fn game_selection() -> Result<()> {
     let config: Config = serde_json::from_str(r#"{"headers": [], "types": []}"#)?;
     assert_eq!(config.game, "cs2");
     config.validate_game()?;
@@ -275,13 +305,6 @@ fn game_selection_and_provider_identity() -> Result<()> {
         assert!(config.validate_game().is_err());
     }
 
-    let cs2 = crate::provider::Provider::new("example", "cs2")?;
-    let other = crate::provider::Provider::new("example", "deadlock")?;
-
-    assert_ne!(cs2.interface, other.interface);
-    assert_ne!(cs2.diagnostics, other.diagnostics);
-    assert!(crate::provider::Provider::new(&"x".repeat(51), "cs2").is_ok());
-    assert!(crate::provider::Provider::new(&"x".repeat(52), "cs2").is_err());
     Ok(())
 }
 

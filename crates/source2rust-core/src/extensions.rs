@@ -14,6 +14,7 @@ struct Loaded {
     name: String,
     api: RSExtensionApi,
     library: Library,
+    _shadow: Option<tempfile::TempPath>,
 }
 
 struct State {
@@ -59,8 +60,8 @@ impl Drop for Loading {
 }
 
 pub(crate) fn initialize(host: &RSHostApi, base: &Path) {
-    let directory = base.join("addons/source2rust/extensions");
-    let catalog = catalog::discover(&directory).unwrap_or_else(|error| {
+    let directory = base.join("addons/source2rust");
+    let catalog = catalog::discover(&directory.join("extensions")).unwrap_or_else(|error| {
         log::error!("Cannot discover extensions: {error}");
         Default::default()
     });
@@ -80,7 +81,12 @@ pub(crate) fn initialize(host: &RSHostApi, base: &Path) {
 
 pub(crate) fn find(name: &str) -> *const c_void {
     let owner = crate::plugins::active_plugin();
-    let provider = STATE.with_borrow(|state| state.as_ref()?.catalog.providers.get(name).cloned());
+    let provider = STATE.with_borrow(|state| {
+        let state = state.as_ref()?;
+        shared_binding_id(name)
+            .map(|id| format!("bindings:{id}"))
+            .or_else(|| state.catalog.providers.get(name).cloned())
+    });
     let Some(provider) = provider else {
         return std::ptr::null();
     };
@@ -112,6 +118,12 @@ pub(crate) fn find(name: &str) -> *const c_void {
             std::ptr::null()
         }
     }
+}
+
+fn shared_binding_id(interface: &str) -> Option<&str> {
+    let (id, table) = interface.strip_prefix("RS.Bindings.cs2.")?.split_once('.')?;
+    (matches!(table, "Api001" | "Diagnostics001") && id.len() == 64 && id.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b)))
+        .then_some(id)
 }
 
 pub(crate) fn uses_sys(owner: usize) -> bool {
@@ -170,26 +182,30 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
         return Ok(api);
     }
 
-    let (manifest, directory, host) = STATE.with_borrow_mut(|state| {
+    let (dependencies, directory, host) = STATE.with_borrow_mut(|state| {
         let state = state.as_mut().ok_or("extension manager is not running")?;
         if state.stopping {
             return Err("extensions are shutting down".to_owned());
         }
 
-        let manifest = state
-            .catalog
-            .manifests
-            .get(name)
-            .cloned()
-            .ok_or_else(|| format!("extension '{name}' is not installed"))?;
+        let (dependencies, directory) = if name.starts_with("bindings:") {
+            (Vec::new(), state.directory.join("plugins").join(crate::plugins::BINDINGS_DIRECTORY))
+        } else {
+            let manifest = state
+                .catalog
+                .manifests
+                .get(name)
+                .ok_or_else(|| format!("extension '{name}' is not installed"))?;
+            (manifest.dependencies.clone(), state.directory.join("extensions"))
+        };
         if !state.loading.insert(name.to_owned()) {
             return Err(format!("cyclic extension dependency involving '{name}'"));
         }
-        Ok((manifest, state.directory.clone(), state.host))
+        Ok((dependencies, directory, state.host))
     })?;
 
     let _loading = Loading(name.to_owned());
-    for dependency in &manifest.dependencies {
+    for dependency in &dependencies {
         load(dependency)?;
     }
 
@@ -200,15 +216,23 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
         ("linuxsteamrt64", "so")
     };
 
-    let path = directory.join(platform).join(format!("{name}.{suffix}"));
+    let filename = name.strip_prefix("bindings:").unwrap_or(name);
+    let path = directory.join(platform).join(format!("{filename}.{suffix}"));
     let path = std::fs::canonicalize(&path).map_err(|e| format!("{}: {e}", path.display()))?;
     let root = std::fs::canonicalize(&directory).map_err(|e| e.to_string())?;
     if !path.starts_with(root) {
-        return Err(format!("extension '{name}' resolves outside extensions directory"));
+        return Err(format!("extension '{name}' resolves outside {}", directory.display()));
     }
 
+    // Another plugin package may overwrite this shared file while the server is running.
+    let shadow = if name.starts_with("bindings:") {
+        Some(crate::plugins::copy_library(&path).map_err(|e| e.to_string())?.0)
+    } else {
+        None
+    };
+    let load_path = shadow.as_ref().map_or(path.as_path(), |copy| copy.as_ref());
     // SAFETY: Installed extensions and their native initializers must satisfy the host ABI.
-    let library = unsafe { crate::library::open(&path) }.map_err(|e| e.to_string())?;
+    let library = unsafe { crate::library::open(load_path) }.map_err(|e| e.to_string())?;
     let entry = unsafe { library.get::<RSGetExtensionApi>(b"rs_extension_entry\0") }.map_err(|e| e.to_string())?;
     let pointer = unsafe { entry(EXTENSION_ABI_VERSION) };
     if pointer.is_null() || unsafe { (*pointer).size } != std::mem::size_of::<RSExtensionApi>() as u32 {
@@ -235,6 +259,7 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
             name: name.to_owned(),
             api,
             library,
+            _shadow: shadow,
         })
     });
 

@@ -85,10 +85,15 @@ fn format_rust(source: &str, config: &Path) -> Result<String> {
 }
 
 pub fn generate(model: &Model, includes: &str, target: &str) -> Result<(RustBindings, String)> {
-    generate_named(model, includes, target, "RS.Sdk.cs2.Api001", "RS.Sdk.cs2.Diagnostics001")
+    generate_with_interface(model, includes, target, |_| Ok("RS.Sdk.cs2".into()))
 }
 
-pub fn generate_named(model: &Model, includes: &str, target: &str, interface: &str, diagnostics: &str) -> Result<(RustBindings, String)> {
+pub fn generate_with_interface(
+    model: &Model,
+    includes: &str,
+    target: &str,
+    select: impl FnOnce(&str) -> Result<String>,
+) -> Result<(RustBindings, String)> {
     let contracts = contracts(model, target)?;
     let mut cpp = String::new();
     if !model.virtual_hooks.is_empty() {
@@ -131,11 +136,20 @@ static_assert((sizeof(wchar_t) == 2 && !std::is_signed_v<wchar_t>) || (sizeof(wc
         writeln!(raw, "\npub mod {module} {{\n{imports}{methods}}}")?;
     }
 
-    write_resolver(&mut cpp, model, &contracts, interface, diagnostics)?;
+    write_resolver(&mut cpp, model, &contracts)?;
+    let prefix = select(&cpp)?;
+    let interface = format!("{prefix}.Api001");
+    let diagnostics = format!("{prefix}.Diagnostics001");
+    writeln!(cpp, "    if (std::strcmp(name, {interface:?}) == 0)\n        return &api;")?;
+    writeln!(
+        cpp,
+        "    if (std::strcmp(name, {diagnostics:?}) == 0)\n        return &diagnostics;"
+    )?;
+    cpp.push_str("    return nullptr;\n}\n}\n");
     let operations = generate_operations(&api.raw, &contracts)?;
     let rust = RustBindings {
-        interface: interface.to_owned(),
-        diagnostics: diagnostics.to_owned(),
+        interface,
+        diagnostics,
         types,
         raw,
         api: api.code,
@@ -327,7 +341,7 @@ pub(crate) static OPERATIONS: &[(&str, &str, [u8; 32])] = &[
     Ok(operations)
 }
 
-fn write_resolver(cpp: &mut String, model: &Model, contracts: &BTreeMap<String, String>, interface: &str, diagnostics: &str) -> Result<()> {
+fn write_resolver(cpp: &mut String, model: &Model, contracts: &BTreeMap<String, String>) -> Result<()> {
     cpp.push_str(
         "
 struct Entry
@@ -434,13 +448,6 @@ const void* GetInterface(const char* name) noexcept
         return nullptr;
 "#,
     );
-    writeln!(cpp, "    if (std::strcmp(name, {interface:?}) == 0)\n        return &api;")?;
-    writeln!(
-        cpp,
-        "    if (std::strcmp(name, {diagnostics:?}) == 0)\n        return &diagnostics;"
-    )?;
-    cpp.push_str("    return nullptr;\n}\n}\n");
-
     Ok(())
 }
 

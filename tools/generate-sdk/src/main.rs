@@ -31,8 +31,6 @@ struct Config {
     #[serde(default = "default_game")]
     game: String,
     #[serde(default)]
-    extension: Option<String>,
-    #[serde(default)]
     sdk_libraries: libraries::SdkLibraries,
     #[serde(default)]
     requirements: BTreeMap<String, Vec<String>>,
@@ -45,6 +43,7 @@ struct Config {
     ergonomic: ergonomic::Config,
     #[serde(default)]
     abi_revisions: BTreeMap<String, u32>,
+    #[serde(default)]
     types: Vec<String>,
     #[serde(default)]
     type_headers: Vec<String>,
@@ -135,7 +134,7 @@ fn run() -> Result<()> {
             "--root" => root = args.next().ok_or("--root requires a path")?.into(),
             "--plugin" => {
                 plugin = Some(std::path::absolute(
-                    args.next().ok_or("--plugin requires a bindings crate directory")?,
+                    args.next().ok_or("--plugin requires a plugin or bindings crate directory")?,
                 )?)
             }
             "--build" => build = true,
@@ -146,7 +145,7 @@ fn run() -> Result<()> {
             "--accept-breaking" => accept_breaking = true,
             "--help" | "-h" => {
                 println!(
-                    "cargo sdk [--plugin <bindings-crate> [--build]] [--target <linux|windows>] [--compile-commands <path>] [--clang-arg <arg>] [--check] [--accept-breaking]"
+                    "cargo sdk [--plugin <plugin-dir|bindings-crate> [--build]] [--target <linux|windows>] [--compile-commands <path>] [--clang-arg <arg>] [--check] [--accept-breaking]"
                 );
                 return Ok(());
             }
@@ -166,9 +165,27 @@ fn run() -> Result<()> {
 
     let root = std::path::absolute(root)?;
     let sys = root.join("crates/source2rust-sys");
-    let project = plugin.as_deref().unwrap_or(&sys);
+    let plugin_root = plugin.as_deref().filter(|dir| dir.join("bindings/bindings.json").is_file());
+    let bindings = plugin_root.map(|dir| dir.join("bindings"));
+    let project = bindings.as_deref().or(plugin.as_deref()).unwrap_or(&sys);
 
-    let config_bytes = fs::read(project.join("bindings.json"))?;
+    let config_path = project.join("bindings.json");
+    // Generation and packaging share target-specific files in the bindings crate.
+    let _lock = if plugin.is_some() && config_path.is_file() {
+        let target = project.join("target");
+        fs::create_dir_all(&target)?;
+        let lock = fs::File::options()
+            .create(true)
+            .truncate(false)
+            .read(true)
+            .write(true)
+            .open(target.join("source2rust-bindings.lock"))?;
+        lock.lock()?;
+        Some(lock)
+    } else {
+        None
+    };
+    let config_bytes = fs::read(&config_path).map_err(|error| format!("cannot read {}: {error}", config_path.display()))?;
     let mut config: Config = serde_json::from_slice(&config_bytes)?;
     config.validate_game()?;
     if let Some(sdk) = std::env::var_os("SOURCE2RUST_SDK")
@@ -180,13 +197,6 @@ fn run() -> Result<()> {
     let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
     config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
 
-    let provider = match (plugin.as_ref(), config.extension.as_deref()) {
-        (Some(_), Some(name)) => Some(provider::Provider::new(name, &config.game)?),
-        (Some(_), None) => return Err("plugin bindings.json must specify a unique extension name".into()),
-        (None, Some(_)) => return Err("use --plugin for a named extension".into()),
-        (None, None) => None,
-    };
-
     let target = target.unwrap_or_else(|| std::env::consts::OS.to_owned());
     let triple = match target.as_str() {
         "linux" => "x86_64-unknown-linux-gnu",
@@ -194,13 +204,14 @@ fn run() -> Result<()> {
         _ => return Err("target must be linux or windows".into()),
     };
 
-    config.sdk_libraries.resolve(&root.join("external/s2sdk"), &target)?;
+    let libraries = config.sdk_libraries.resolve(&root.join("external/s2sdk"), &target)?;
 
+    let can_use_bundled = libraries.is_empty() && config.requirements.is_empty() && config.aliases.is_empty();
     let database = match database {
         Some(path) => path,
         None => prepare_database(&root, triple, &config.game)?,
     };
-    let commands: Vec<CompileCommand> = serde_json::from_slice(&fs::read(database)?)?;
+    let commands: Vec<CompileCommand> = serde_json::from_slice(&fs::read(&database)?)?;
     let command = commands.first().ok_or("empty compilation database")?;
 
     let mut clang_args = compilation_args(command);
@@ -216,14 +227,7 @@ fn run() -> Result<()> {
         clang_args.extend(["-fms-extensions".into(), "-fms-compatibility".into()]);
     }
 
-    let directory = if provider.is_some() {
-        project.join("generated")
-    } else {
-        sys.clone()
-    };
-    if let Some(provider) = &provider {
-        provider.check_identity(&directory)?;
-    }
+    let directory = if plugin.is_some() { project.join("generated") } else { sys.clone() };
 
     clang_args.insert(0, format!("-I{}", sys.join("native").display()));
     let mut source = config
@@ -231,7 +235,7 @@ fn run() -> Result<()> {
         .iter()
         .map(|header| format!("#include <{header}>\n"))
         .collect::<String>();
-    if provider.is_some() {
+    if plugin.is_some() {
         source.insert_str(0, "#include \"bridge.hpp\"\n");
     }
     source.insert_str(
@@ -326,15 +330,26 @@ fn run() -> Result<()> {
     let ownership = parse_bindings(&index, &input, &clang_args, &ownership_source, false)?;
     ergonomic::read_ownership(&mut model, ownership.get_entity())?;
 
-    let (mut rust, cpp) = match &provider {
-        Some(provider) => {
-            if model.functions.is_empty() {
-                return Err("the selected headers and declarations produced no SDK operations".into());
-            }
-
-            emit::generate_named(&model, &source, triple, &provider.interface, &provider.diagnostics)?
+    let operations = emit::contracts(&model, triple)?;
+    let mut shared_id = None;
+    let (mut rust, cpp) = if plugin.is_some() {
+        if operations.is_empty() {
+            return Err("the selected headers and declarations produced no SDK operations".into());
         }
-        None => emit::generate(&model, &source, triple)?,
+
+        let bundled = sys.join(format!("coverage/{target}.json"));
+        if can_use_bundled && provider::bundled_covers(&bundled, triple, &revision, &operations)? {
+            emit::generate(&model, &source, triple)?
+        } else {
+            emit::generate_with_interface(&model, &source, triple, |cpp| {
+                let id = provider::shared_id(&root, database.parent().unwrap(), cpp, &revision, &libraries)?;
+                let prefix = format!("RS.Bindings.{}.{id}", config.game);
+                shared_id = Some(id);
+                Ok(prefix)
+            })?
+        }
+    } else {
+        emit::generate(&model, &source, triple)?
     };
 
     let validation_source = format!(
@@ -383,7 +398,7 @@ fn run() -> Result<()> {
     digest.update(&cpp);
     let contract = format!("{:x}", digest.finalize());
 
-    let report = serde_json::to_string_pretty(&serde_json::json!({
+    let mut report = serde_json::json!({
         "game": config.game,
         "sdk_revision": revision,
         "target": triple,
@@ -397,8 +412,12 @@ fn run() -> Result<()> {
         "declarations": model.coverage,
         "public_api": public_api,
         "ergonomic_api": ergonomic_api,
-        "operation_contracts": emit::contracts(&model, triple)?,
-    }))? + "\n";
+        "operation_contracts": operations,
+    });
+    if let Some(id) = &shared_id {
+        report["shared_provider"] = serde_json::json!(id);
+    }
+    let report = serde_json::to_string_pretty(&report)? + "\n";
 
     let report_path = directory.join(format!("coverage/{target}.json"));
     if report_path.exists() {
@@ -420,8 +439,8 @@ fn run() -> Result<()> {
         rust.into_iter()
             .map(|(path, contents)| (directory.join("src/generated").join(path), contents)),
     );
-    if let Some(provider) = &provider {
-        files.extend(provider.files(&directory));
+    if plugin.is_some() {
+        files.extend(provider::files(&directory));
     }
 
     for (path, contents) in files {
@@ -449,7 +468,7 @@ fn run() -> Result<()> {
     );
 
     if build {
-        provider.unwrap().package(&root, project, triple)?;
+        provider::package(&root, project, plugin_root, triple, &config.game, shared_id.as_deref())?;
     }
 
     Ok(())

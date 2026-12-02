@@ -105,6 +105,49 @@ pub(super) fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Opt
     Ok((build_output.ok_or("missing SDK extension build output")?, library))
 }
 
+pub(super) fn build_plugin(project: &Path, triple: &str) -> Result<PathBuf> {
+    let manifest = project.join("Cargo.toml").canonicalize()?;
+    let output = Command::new(std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
+        .current_dir(project)
+        .args(["build", "--release", "--lib", "--target", triple, "--manifest-path"])
+        .arg(&manifest)
+        .arg("--message-format=json-render-diagnostics")
+        .stderr(Stdio::inherit())
+        .output()?;
+    if !output.status.success() {
+        return Err("Cargo could not build the gameplay plugin".into());
+    }
+
+    for line in output.stdout.split(|byte| *byte == b'\n') {
+        let Ok(message) = serde_json::from_slice::<serde_json::Value>(line) else {
+            continue;
+        };
+        if message["reason"] != "compiler-artifact"
+            || !message["target"]["crate_types"]
+                .as_array()
+                .is_some_and(|types| types.iter().any(|kind| kind == "cdylib"))
+            || message["manifest_path"]
+                .as_str()
+                .and_then(|path| Path::new(path).canonicalize().ok())
+                .as_ref()
+                != Some(&manifest)
+        {
+            continue;
+        }
+        if let Some(library) = message["filenames"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|s| s.as_str())
+            .map(PathBuf::from)
+            .find(|path| path.extension().is_some_and(|s| s == std::env::consts::DLL_EXTENSION))
+        {
+            return Ok(library);
+        }
+    }
+    Err("the plugin manifest must define a cdylib library target".into())
+}
+
 pub(super) fn compilation_args(command: &CompileCommand) -> Vec<String> {
     let mut result = vec![format!("-working-directory={}", command.directory.display())];
     let mut args = command.arguments.iter().skip(1);

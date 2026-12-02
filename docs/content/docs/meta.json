@@ -9,6 +9,7 @@
     "---Development---",
     "build",
     "first-plugin",
+    "custom-bindings",
     "benchmarks"
   ]
 }

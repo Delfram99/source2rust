@@ -12,11 +12,11 @@ clang-sys = { version = "1.9", features = ["runtime"] }
 serde.workspace = true
 serde_json.workspace = true
 sha2 = "0.10"
+tempfile.workspace = true
 
 [dev-dependencies]
 cc.workspace = true
 cbindgen.workspace = true
-tempfile.workspace = true
 
 [lints]
 workspace = true

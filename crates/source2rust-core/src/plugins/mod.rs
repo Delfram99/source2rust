@@ -7,6 +7,10 @@ mod dependencies;
 mod discovery;
 mod manager;
 
+pub(crate) use manager::shadow::copy_library;
+
+pub(crate) const BINDINGS_DIRECTORY: &str = "_bindings";
+
 thread_local! {
     static MANAGER: RefCell<Option<manager::PluginManager>> = const { RefCell::new(None) };
     static ACTIVE_PLUGIN: Cell<usize> = const { Cell::new(0) };

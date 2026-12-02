@@ -10,7 +10,7 @@ use shadow::{FileStamp, FileWatch, copy_library};
 
 mod binary;
 mod listing;
-mod shadow;
+pub(super) mod shadow;
 
 pub(super) struct PluginManager {
     plugins: Vec<LoadedPlugin>,

@@ -151,15 +151,33 @@ fn rejects_unavailable_games_and_conflicting_native_selection() {
 #[ignore = "builds a native SDK provider; requires initialized submodules, libclang and a C++ toolchain"]
 fn package_external_bindings() {
     let temp = tempfile::tempdir().unwrap();
-    let project = temp.path().join("bindings with spaces");
-    fs::create_dir(&project).unwrap();
+    let plugin = temp.path().join("plugin with spaces");
+    let project = plugin.join("bindings");
+    fs::create_dir_all(&project).unwrap();
+    fs::create_dir(plugin.join("src")).unwrap();
+    let sdk_crate = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sdk");
+    fs::write(plugin.join("Cargo.toml"), format!(
+        "[package]\nname='fixture-plugin'\nversion='0.1.0'\nedition='2024'\n[lib]\nname='gameplay'\ncrate-type=['cdylib']\n[dependencies]\ntest-bindings={{path='bindings'}}\nsource2rust-sdk={{path={}}}\n[workspace]\n",
+        serde_json::json!(sdk_crate)
+    )).unwrap();
+    fs::write(
+        plugin.join("src/lib.rs"),
+        r#"
+use source2rust_sdk::prelude::*;
+plugin! {
+    name: "Bindings fixture", version: "1", author: "Tests", description: "Plugin bindings smoke test",
+    fn on_load(_hot_reload: bool) -> bool { test_bindings::Sdk::connect().is_ok() }
+    fn on_unload(_hot_reload: bool) {}
+}
+"#,
+    )
+    .unwrap();
     let host = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-host");
     fs::write(project.join("Cargo.toml"), format!(
-        "[package]\nname='test-bindings'\nversion='0.1.0'\nedition='2024'\n[lib]\npath='generated/src/lib.rs'\n[dependencies]\nsource2rust-host={{path={}}}\n[workspace]\n",
+        "[package]\nname='test-bindings'\nversion='0.1.0'\nedition='2024'\n[lib]\npath='generated/src/lib.rs'\n[dependencies]\nsource2rust-host={{path={}}}\n",
         serde_json::json!(host)
     )).unwrap();
     let mut config = serde_json::json!({
-        "extension": "test-server-config",
         "headers": ["engine2/isource2serverconfig.h", "resourcesystem/iresourcesystem.h", "filesystem/ifilesystem.h", "networkbasetypes.pb.h", "tier0/icvar.h", "mathlib/mathlib.h", "steam/steam_gameserver.h", "steam/steam_api_flat.h",
             "matchmaking/igametypes.h", "resourcesystem/imanifestregistry.h", "engine2/iengineservicemgr.h"
         ],
@@ -186,23 +204,41 @@ fn package_external_bindings() {
         command.current_dir(&project).args(["--plugin", "."]);
         command
     };
-    run(sdk().arg("--build"));
+    let package_plugin = || {
+        let mut command = Command::new(env!("CARGO_BIN_EXE_generate-sdk"));
+        command.arg("--plugin").arg(&plugin).arg("--build");
+        command
+    };
+    run(&mut package_plugin());
     let (platform, suffix) = if cfg!(windows) {
         ("win64", "dll")
     } else {
         ("linuxsteamrt64", "so")
     };
-    let package = project.join("target/package").join(platform).join("extensions");
-    let name = "bindings-cs2-test-server-config";
-    assert!(package.join(platform).join(format!("{name}.{suffix}")).is_file());
+    let report = project.join(format!("generated/coverage/{}.json", std::env::consts::OS));
+    let coverage: serde_json::Value = serde_json::from_slice(&fs::read(&report).unwrap()).unwrap();
+    let id = coverage["shared_provider"].as_str().unwrap();
+    let package = plugin.join("target/package").join(platform);
+    let providers = package.join("plugins/_bindings").join(platform);
+    let library = providers.join(format!("{id}.{suffix}"));
+    assert!(library.is_file());
+    let gameplay = package
+        .join("plugins")
+        .join(format!("{}gameplay.{suffix}", std::env::consts::DLL_PREFIX));
+    assert!(gameplay.is_file());
+    assert!(!package.join("extensions").exists());
+    let generated = project.join(format!("generated/src/generated/{}.rs", std::env::consts::OS));
+    let client = fs::read_to_string(&generated).unwrap();
+    assert!(client.contains(&format!("RS.Bindings.cs2.{id}.Api001")));
+    assert!(client.contains(&format!("RS.Bindings.cs2.{id}.Diagnostics001")));
 
-    let manifest: serde_json::Value = serde_json::from_slice(&fs::read(package.join(format!("{name}.json"))).unwrap()).unwrap();
+    let independent = temp.path().join("another-author");
+    fs::create_dir(&independent).unwrap();
+    fs::write(independent.join("bindings.json"), serde_json::to_string_pretty(&config).unwrap()).unwrap();
+    run(Command::new(env!("CARGO_BIN_EXE_generate-sdk")).arg("--plugin").arg(&independent));
     assert_eq!(
-        manifest["interfaces"],
-        serde_json::json!([
-            "RS.Bindings.cs2.test-server-config.Api001",
-            "RS.Bindings.cs2.test-server-config.Diagnostics001"
-        ])
+        fs::read_to_string(independent.join(generated.strip_prefix(&project).unwrap())).unwrap(),
+        client
     );
     fs::create_dir(project.join("tests")).unwrap();
     fs::write(
@@ -224,7 +260,6 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
     run(Command::new(env!("CARGO")).current_dir(&project).args(["check", "--tests"]));
     run(sdk().arg("--check"));
 
-    let report = project.join(format!("generated/coverage/{}.json", std::env::consts::OS));
     let previous = fs::read(&report).unwrap();
     config["abi_revisions"] = serde_json::json!({"ISource2ServerConfig_GetNetworkVersion": 1});
     fs::write(&config_path, config.to_string()).unwrap();
@@ -335,4 +370,22 @@ pub unsafe fn load(sdk: Sdk, owner: *mut types::ICvar) -> Result<Option<State>, 
 
     assert!(!rejected.status.success());
     assert!(String::from_utf8_lossy(&rejected.stderr).contains("invalid unsafe_allow entry"));
+
+    let stock = serde_json::json!({"headers":["tier0/logging.h"], "functions":["LoggingSystem_GetChannelCount"], "linked":["LoggingSystem_GetChannelCount"]});
+    fs::write(&config_path, stock.to_string()).unwrap();
+
+    let manifest = plugin.join("Cargo.toml");
+    let renamed = fs::read_to_string(&manifest)
+        .unwrap()
+        .replace("name='gameplay'", "name='renamed_gameplay'");
+    fs::write(manifest, renamed).unwrap();
+    run(package_plugin().arg("--accept-breaking"));
+    assert!(fs::read_to_string(generated).unwrap().contains("RS.Sdk.cs2.Api001"));
+    assert!(
+        gameplay
+            .with_file_name(format!("{}renamed_gameplay.{suffix}", std::env::consts::DLL_PREFIX))
+            .is_file()
+    );
+    assert!(!gameplay.exists(), "stale gameplay library after renaming the Cargo target");
+    assert!(!library.exists(), "stale provider after switching to bundled Sys");
 }

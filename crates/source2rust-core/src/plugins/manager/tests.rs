@@ -28,6 +28,9 @@ fn listing_discovers_files_without_opening_libraries() {
     std::fs::create_dir(&subdirectory).unwrap();
     let path = subdirectory.join(if cfg!(windows) { "plugin.dll" } else { "plugin.so" });
     std::fs::write(&path, b"not a library").unwrap();
+    let providers = directory.join("_bindings").join("platform");
+    std::fs::create_dir_all(&providers).unwrap();
+    std::fs::write(providers.join(path.file_name().unwrap()), b"not a gameplay plugin").unwrap();
     let output = manager.command("list", "").unwrap();
     assert!(output.contains(&path.strip_prefix(&directory).unwrap().to_string_lossy().to_string()));
     assert_eq!(manager.slots.len(), 1);

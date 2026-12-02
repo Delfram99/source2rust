@@ -4,7 +4,8 @@ use std::path::{Path, PathBuf};
 
 pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
     fs::create_dir_all(directory)?;
-    let mut directories = vec![directory.canonicalize()?];
+    let root = directory.canonicalize()?;
+    let mut directories = vec![root.clone()];
     let mut libraries = Vec::new();
 
     while let Some(directory) = directories.pop() {
@@ -39,6 +40,12 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
             }
 
             if metadata.is_dir() {
+                let name = entry.file_name();
+                if directory == root
+                    && (name == super::BINDINGS_DIRECTORY || (cfg!(windows) && name.eq_ignore_ascii_case(super::BINDINGS_DIRECTORY)))
+                {
+                    continue;
+                }
                 directories.push(path);
             } else if metadata.is_file() && is_library(&path) {
                 libraries.push(path);

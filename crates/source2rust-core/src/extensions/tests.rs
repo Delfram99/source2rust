@@ -114,6 +114,59 @@ fn lazy_loading_keeps_dependencies_alive_and_rejects_bad_extensions() {
 }
 
 #[test]
+fn ten_plugins_share_one_binding_library_and_other_contracts_stay_separate() {
+    let base = tempfile::tempdir().unwrap();
+    let directory = base.path().join("addons/source2rust/plugins/_bindings");
+    let id = "a".repeat(64);
+    let other_id = "b".repeat(64);
+    let interface = format!("RS.Bindings.cs2.{id}.Api001");
+    let other = format!("RS.Bindings.cs2.{other_id}.Api001");
+    initialize(&host(), base.path());
+    let _owner = crate::plugins::ActivePlugin::enter(1);
+    assert!(find(&interface).is_null());
+
+    fixture(&directory, &id, &interface, "", "sizeof(RSExtensionApi)", true);
+    fixture(&directory, &other_id, &other, "", "sizeof(RSExtensionApi)", true);
+    EVENTS.with_borrow_mut(Vec::clear);
+    let first = find(&interface);
+    assert!(!first.is_null());
+    let platform = if cfg!(windows) { "win64" } else { "linuxsteamrt64" };
+    let installed = directory.join(platform).join(&id).with_extension(std::env::consts::DLL_EXTENSION);
+    std::fs::write(&installed, std::fs::read(&installed).unwrap()).unwrap();
+
+    for owner in 1..=10 {
+        let _owner = crate::plugins::ActivePlugin::enter(owner);
+        assert_eq!(find(&interface), first);
+        assert!(uses_sys(owner));
+    }
+
+    clear_plugin(1);
+    assert!(!uses_sys(1));
+    let _next = crate::plugins::ActivePlugin::enter(2);
+    assert!(uses_sys(2));
+    assert_eq!(find(&interface), first);
+    let second = find(&other);
+    assert!(!second.is_null());
+    assert_ne!(second, first);
+    shutdown();
+
+    let events = EVENTS.take().into_iter().map(|(name, _)| name).collect::<Vec<_>>();
+    assert_eq!(
+        events,
+        [
+            format!("load {id}"),
+            format!("clear {id}"),
+            format!("load {other_id}"),
+            format!("unload {other_id}"),
+            format!("unload {id}")
+        ]
+    );
+    for malformed in ["RS.Bindings.cs2.../lib.Api001", &format!("RS.Bindings.cs2.{id}.Other")] {
+        assert!(shared_binding_id(malformed).is_none());
+    }
+}
+
+#[test]
 fn only_plugins_that_obtain_a_sys_resolver_are_marked() {
     let base = tempfile::tempdir().unwrap();
     let directory = base.path().join("addons/source2rust/extensions");

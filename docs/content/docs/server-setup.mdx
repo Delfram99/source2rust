@@ -183,7 +183,8 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 | `configs/<plugin>/` | Plugin settings in JSONC or KeyValues (`.kv`), as chosen by the plugin. |
 | `extensions/` | Native extension manifests, with their libraries under `win64/` or `linuxsteamrt64/`. |
 | `gamedata/` | Core and plugin signatures and offsets. |
-| `plugins/` | Gameplay plugin libraries. The loader also scans subdirectories. |
+| `plugins/` | Gameplay plugin libraries, including plugins in subdirectories. |
+| `plugins/_bindings/` | Shared native libraries shipped with plugins. The core loads them on demand. |
 | `translations/core/` | Built-in messages, one `.jsonc` file per language. |
 | `translations/<plugin>/` | A plugin's translation files. |
 
@@ -216,6 +217,10 @@ Use the plugin's **Linux x64 `.so`** library, for example `libmy_plugin.so`.
 
 </Tab>
 </Tabs>
+
+If the plugin package includes a `_bindings/` directory, merge it into the server's
+`plugins/_bindings/` and keep any libraries already installed there. Multiple
+plugins can share the same file.
 
 Install its accompanying configs, translations and gamedata in the locations
 above. Plugins load automatically on server startup. On a running server, finish
@@ -294,13 +299,21 @@ platform binary, kept its required files, and supplied valid configuration.
 Plugin API compatibility errors require a plugin built for your runtime version.
 
 </Accordion>
-<Accordion title="A plugin reports that the Sys extension could not load">
+<Accordion title="A plugin cannot connect to its native bindings">
 
-Check for `extensions/sdk-cs2.json` and the matching library,
-`extensions/win64/sdk-cs2.dll` on Windows or
-`extensions/linuxsteamrt64/sdk-cs2.so` on Linux. Restore the pair from the
-same package as the server module, restart and retry the plugin operation.
-The server log identifies manifest, library and initialization errors.
+Check the first extension or interface error in the server log. Paths below
+are relative to `addons/source2rust/`.
+
+- **Bundled Sys (`sdk-cs2` or `RS.Sdk.cs2.*`).** Restore `extensions/sdk-cs2.json`
+  and its library from the same package as the server module. The library is
+  `extensions/win64/sdk-cs2.dll` on Windows or `extensions/linuxsteamrt64/sdk-cs2.so`
+  on Linux. Restart the server to read the manifest.
+- **Plugin bindings (`bindings:<id>` or `RS.Bindings.cs2.<id>.*`).** Restore
+  `plugins/_bindings/win64/<id>.dll` or `plugins/_bindings/linuxsteamrt64/<id>.so`
+  from the same release as the gameplay plugin. The server needs write access to
+  that directory to create its temporary load copy. After restoring a missing
+  file, retry the operation or reload the plugin. If you replaced an already
+  loaded library, restart the server.
 
 </Accordion>
 </Accordions>

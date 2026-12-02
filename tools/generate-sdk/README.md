@@ -37,12 +37,11 @@ native integer types. Use `ergonomic.enum_modules` to resolve ambiguous module n
 1. Create a library crate named `acme-bindings` in your plugin's `bindings/`
    directory. In its `Cargo.toml`, put `path = "generated/src/lib.rs"` under `[lib]`
    and depend on the same `source2rust-host` version and source as your plugin.
-2. Select the SDK declarations in `bindings/bindings.json`. Use a unique extension ID.
+2. Select the SDK declarations in `bindings/bindings.json`.
 
    ```json
    {
      "game": "cs2",
-     "extension": "acme-steam",
      "headers": ["steam/steam_gameserver.h"],
      "types": ["ISteamGameServer"],
      "functions": ["SteamGameServer"],
@@ -60,17 +59,25 @@ native integer types. Use `ergonomic.enum_modules` to resolve ambiguous module n
    virtual methods; `steam_callbacks: true` adds subscriptions/call results for
    selected Steam callback structs. Coverage lists unsupported signatures.
 
-3. From the Source2Rust checkout, generate the bindings and build the provider
-   on each platform you support.
+3. Add `acme-bindings = { path = "bindings" }` to the plugin's dependencies.
+   From the Source2Rust checkout, build once on each platform you ship.
 
    ```sh
-   cargo sdk --plugin ../my-plugin/bindings --build
-   cargo sdk --plugin ../my-plugin/bindings --check
+   cargo sdk --plugin ../my-plugin --build
+   cargo sdk --plugin ../my-plugin --check
    ```
 
-4. Add `acme-bindings = { path = "bindings" }` to the plugin's dependencies and
-   commit `bindings/generated/`. Copy the contents of
-   `bindings/target/package/<platform>/extensions/` into the server's
-   `addons/source2rust/extensions/`, keeping the directory structure.
-   Restart Source2Rust to discover the manifest. The first
-   `acme_bindings::Sdk::connect()` loads the provider.
+4. Ship the contents of `my-plugin/target/package/<platform>/plugins/`, including
+   `_bindings/` when present. Server owners extract this into `addons/source2rust/plugins/`.
+   Keep this staging folder exclusive to one plugin. A successful build removes
+   old gameplay libraries and superseded providers from it.
+   Exact matches in bundled Sys use the installed `sdk-cs2` provider. Custom
+   native libraries live under `_bindings/<platform>/`. Their identity depends
+   on the generated native code, SDK, ABI and link inputs, so independent authors
+   building the same native implementation share a single loaded provider.
+   Explicit custom libraries, C++ aliases or service requirements select a custom
+   build. A mixed selection ships together as one provider.
+
+Keep `bindings/generated/` in the plugin repository. Passing the bindings crate
+itself to `--plugin` is also supported for authors publishing a reusable crate.
+In that mode `--build` stages only the native library if one is needed.

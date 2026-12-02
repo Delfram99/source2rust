@@ -1,0 +1,89 @@
+---
+title: Generate custom bindings
+description: Generate selected S2SDK calls and ship them with a gameplay plugin.
+icon: Hammer
+---
+
+Use [Sys](./first-plugin.mdx#optional-sys-bindings) directly for operations it
+already exposes. To add a missing call such as `SimpleSpline(float)`, select it
+in your plugin repository. The generator builds a package that server owners
+can install in `plugins/`.
+
+## Select the declarations
+
+Start with `my-plugin/` and `source2rust/` side by side, as in
+[Create a plugin](./first-plugin.mdx). Use `source2rust-host` from the same
+source and revision as the plugin's SDK. Create two files in `my-plugin/bindings/`:
+
+```toml title="my-plugin/bindings/Cargo.toml"
+[package]
+name = "my-bindings"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+path = "generated/src/lib.rs"
+
+[dependencies]
+source2rust-host = { path = "../../source2rust/crates/source2rust-host" }
+```
+
+```json title="my-plugin/bindings/bindings.json"
+{
+  "headers": ["mathlib/mathlib.h"],
+  "functions": ["SimpleSpline"]
+}
+```
+
+Use C++ include paths in `headers`, class or struct names in `types`, and
+free function names in `functions`. For calls supplied by a separate SDK
+library, see the [generator's linker options](https://github.com/Delfram99/source2rust/blob/main/tools/generate-sdk/README.md#bindings-owned-by-a-plugin).
+
+Add the bindings crate to your plugin's dependencies.
+
+```toml title="my-plugin/Cargo.toml"
+[dependencies]
+my-bindings = { path = "bindings" }
+```
+
+## Use the bindings
+
+Call this helper from a game-thread callback. For repeated calls, keep the
+connection and pass `&sdk` to each operation.
+
+```rust
+fn sample_curve() -> Result<f32, Box<dyn std::error::Error>> {
+    let sdk = my_bindings::Sdk::connect()?;
+    // SAFETY: The host is active on the game thread and 0.5 is in [0, 1].
+    Ok(unsafe { my_bindings::api::simple_spline(&sdk, 0.5) }?)
+}
+```
+
+## Build and install
+
+Install the [native build prerequisites](./build.mdx#requirements) and libclang.
+From the Source2Rust checkout, run the following on each platform you ship.
+
+```sh
+git submodule update --init --recursive
+cargo sdk --plugin ../my-plugin --build
+```
+
+This generates the Rust bindings, builds the gameplay plugin and stages the
+server files in `my-plugin/target/package/<platform>/plugins/`. Use `win64`
+for Windows or `linuxsteamrt64` for Linux. Ship the contents of that folder,
+including `_bindings/` when present. The server owner extracts the package into
+`game/csgo/addons/source2rust/plugins/` and loads the gameplay plugin.
+Each build removes obsolete plugin binaries from its own staging folder.
+If you rename the gameplay library, remove its previous filename from the
+server when installing the update.
+
+| What the plugin requests | What the server loads on first use |
+| --- | --- |
+| Operations covered by the bundled Sys ABI, using the default native settings | The bundled `sdk-cs2` extension |
+| A custom native implementation | The library supplied under `plugins/_bindings/` |
+| The same custom library used by several plugins | One shared instance for that platform |
+
+Keep `bindings/generated/` in the plugin repository. To verify it after
+an SDK update, run `cargo sdk --plugin ../my-plugin --check`. The report in
+`bindings/generated/coverage/` lists the generated and skipped declarations.

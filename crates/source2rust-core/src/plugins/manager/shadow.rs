@@ -4,7 +4,7 @@ use std::path::Path;
 use std::time::SystemTime;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
-pub(super) struct FileStamp {
+pub(crate) struct FileStamp {
     length: u64,
     modified: SystemTime,
     created: Option<SystemTime>,
@@ -51,7 +51,7 @@ impl FileWatch {
     }
 }
 
-pub(super) fn copy_library(path: &Path) -> io::Result<(tempfile::TempPath, FileStamp)> {
+pub(crate) fn copy_library(path: &Path) -> io::Result<(tempfile::TempPath, FileStamp)> {
     let mut source = File::open(path)?;
     let before = FileStamp::read(&source.metadata()?)?;
 
