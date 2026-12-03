@@ -6,6 +6,7 @@ pub(crate) struct PluginInput {
     pub(super) version: Expr,
     pub(super) author: Expr,
     pub(super) description: Expr,
+    pub(super) chat_prefix: Option<Expr>,
     pub(super) dependencies: Vec<syn::LitStr>,
     pub(super) on_load: Option<ItemFn>,
     pub(super) on_unload: Option<ItemFn>,
@@ -27,6 +28,7 @@ impl Parse for PluginInput {
         let mut version = None;
         let mut author = None;
         let mut description = None;
+        let mut chat_prefix = None;
         let mut dependencies = None;
 
         let mut on_load = None;
@@ -45,11 +47,12 @@ impl Parse for PluginInput {
                     "version" => &mut version,
                     "author" => &mut author,
                     "description" => &mut description,
+                    "chat_prefix" => &mut chat_prefix,
                     "dependencies" => &mut dependencies,
                     _ => {
                         return Err(syn::Error::new_spanned(
                             key,
-                            "expected name, version, author, description or dependencies",
+                            "expected name, version, author, description, chat_prefix or dependencies",
                         ));
                     }
                 };
@@ -80,6 +83,7 @@ impl Parse for PluginInput {
             version: version.ok_or_else(|| input.error("missing version"))?,
             author: author.ok_or_else(|| input.error("missing author"))?,
             description: description.ok_or_else(|| input.error("missing description"))?,
+            chat_prefix,
             dependencies,
             on_load,
             on_unload,

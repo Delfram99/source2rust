@@ -108,6 +108,16 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
         !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("plugin_hot_reload", config.m_PluginHotReload) || !readBool("logging", config.m_LoggingEnabled))
         return false;
 
+    if (const auto activity = data.find("show_activity"); activity != data.end())
+    {
+        const auto* positive = activity->get_ptr<const nlohmann::json::number_unsigned_t*>();
+        const auto* signedValue = activity->get_ptr<const nlohmann::json::number_integer_t*>();
+        if (positive ? !std::in_range<std::int32_t>(*positive) : !signedValue || !std::in_range<std::int32_t>(*signedValue))
+            return fail("show_activity must be a signed 32-bit integer");
+
+        config.m_ShowActivity = activity->get<std::int32_t>();
+    }
+
     if (const auto mode = data.find("log_mode"); mode != data.end())
     {
         if (IsKeyword(*mode, "map"))
@@ -172,6 +182,11 @@ bool CoreConfig::FollowCS2ServerGuidelines() const
 const char* CoreConfig::ServerLanguage() const
 {
     return m_ServerLanguage;
+}
+
+std::int32_t CoreConfig::ShowActivity() const
+{
+    return m_ShowActivity;
 }
 
 bool CoreConfig::UnlockConCommands() const

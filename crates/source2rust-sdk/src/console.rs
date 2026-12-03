@@ -30,6 +30,14 @@ use std::borrow::Cow;
 use crate::{expect_api, players::Player, translations::Translation};
 use source2rust_host::console as host;
 
+#[doc(hidden)]
+pub mod prefix;
+
+#[doc(hidden)]
+pub fn __set_chat_prefix(prefix: impl Into<prefix::ChatPrefix>) {
+    prefix::install(prefix, |text| Cow::Borrowed(text));
+}
+
 /// Plain text or a phrase whose language is selected when it is sent.
 pub enum Message<'a> {
     /// Plain borrowed or owned text.
@@ -76,9 +84,9 @@ impl<'a> From<Translation<'a>> for Message<'a> {
 
 impl Message<'_> {
     #[doc(hidden)]
-    pub fn with_text<T>(self, slot: i32, use_text: impl FnOnce(&str) -> T) -> T {
+    pub fn with_text<T>(&self, slot: i32, use_text: impl FnOnce(&str) -> T) -> T {
         match self {
-            Self::Text(text) => use_text(&text),
+            Self::Text(text) => use_text(text),
             Self::Translation(translation) => use_text(&translation.for_slot(slot)),
         }
     }
@@ -111,9 +119,13 @@ pub fn print_to_server<'a>(message: impl Into<Message<'a>>) {
 pub fn print_to_client<'a>(player: &impl Player, destination: HudDestination, message: impl Into<Message<'a>>) {
     expect_api(
         player.checked_slot().and_then(|slot| {
-            message
-                .into()
-                .with_text(slot, |text| host::print_to_client(slot, destination as i32, text))
+            message.into().with_text(slot, |text| {
+                if destination == HudDestination::Chat {
+                    host::print_to_client(slot, destination as i32, &prefix::plain_message(&prefix::for_slot(slot), text))
+                } else {
+                    host::print_to_client(slot, destination as i32, text)
+                }
+            })
         }),
         "print_to_client",
     )
@@ -152,9 +164,10 @@ pub fn print_to_alert<'a>(player: &impl Player, message: impl Into<Message<'a>>)
 /// Sends text to all clients; deferred translations are formatted per language.
 #[track_caller]
 pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<Message<'a>>) {
-    let result = match message.into() {
-        Message::Text(text) => host::print_to_all_clients(destination as i32, &text),
-        Message::Translation(translation) => translation.send_to_all(
+    let result = match (destination, message.into()) {
+        (HudDestination::Chat, message) => prefix::broadcast(message, prefix::plain_message),
+        (_, Message::Text(text)) => host::print_to_all_clients(destination as i32, &text),
+        (_, Message::Translation(translation)) => translation.send_to_all(
             |mut text| {
                 text.truncate(host::truncate_text(&text).len());
                 text

@@ -1,4 +1,4 @@
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
 
@@ -39,6 +39,8 @@ thread_local! {
     static AIM: RefCell<i32> = const { RefCell::new(-1) };
     static OUTPUT: RefCell<Vec<(i32, i32, String)>> = const { RefCell::new(Vec::new()) };
     static TRANSLATIONS: RefCell<Vec<(i32, String)>> = const { RefCell::new(Vec::new()) };
+    static ACTIVITY: Cell<i32> = const { Cell::new(13) };
+    static DISCONNECT_ON_CONFIRMATION: Cell<bool> = const { Cell::new(false) };
 }
 
 fn player<T>(slot: i32, read: impl FnOnce(&Player) -> T) -> T {
@@ -84,6 +86,27 @@ unsafe extern "C" fn can_target(source: i32, target: i32) -> bool {
     READS.with_borrow_mut(|reads| reads.immunity += 1);
     // The admin core owns the policy; exercise both allowed and denied responses here.
     source == 0 && player(target, |player| !player.immune)
+}
+
+unsafe extern "C" fn find_convar(name: *const c_char) -> u64 {
+    u64::from(unsafe { CStr::from_ptr(name) } == c"rs_show_activity")
+}
+
+unsafe extern "C" fn read_activity(handle: u64, output: *mut i32) -> bool {
+    if handle != 1 {
+        return false;
+    }
+
+    unsafe { *output = ACTIVITY.get() };
+    true
+}
+
+unsafe extern "C" fn player_flags(slot: i32, effective: bool) -> u32 {
+    match (slot, effective) {
+        (0, true) => AdminFlags::GENERIC.bits(),
+        (3, true) => AdminFlags::ROOT.bits(),
+        _ => 0,
+    }
 }
 
 unsafe extern "C" fn aim(_: *const RSSchemaObject) -> i32 {
@@ -163,6 +186,9 @@ unsafe extern "C" fn read_string(object: *const RSSchemaObject, output: *mut u8,
 unsafe extern "C" fn translate(_: *const c_char, slot: i32, key: *const c_char) -> *const c_char {
     let key = unsafe { CStr::from_ptr(key) };
     TRANSLATIONS.with_borrow_mut(|calls| calls.push((slot, key.to_str().unwrap().into())));
+    if key == c"activity" {
+        return if slot == 1 { c"Fertig." } else { c"Done." }.as_ptr();
+    }
     if key == c"command.usage_min_args" {
         return c"Usage: {0} (requires at least {1} arguments)".as_ptr();
     }
@@ -175,6 +201,12 @@ unsafe extern "C" fn translate(_: *const c_char, slot: i32, key: *const c_char) 
 
 unsafe extern "C" fn print(slot: i32, destination: i32, message: *const c_char) {
     OUTPUT.with_borrow_mut(|messages| messages.push((slot, destination, unsafe { CStr::from_ptr(message) }.to_str().unwrap().into())));
+    if slot == 0 && DISCONNECT_ON_CONFIRMATION.replace(false) {
+        PLAYERS.with_borrow_mut(|players| {
+            players[0].connected = false;
+            players[0].controller = -1;
+        });
+    }
 }
 
 unsafe extern "C" fn print_server(message: *const c_char) {
@@ -194,7 +226,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             is_fake_client: Some(bot), get_userid: Some(userid), get_steamid: Some(steam), find_picker_entity: Some(aim)),
         b"RSSchemaApi" => table!(RSSchemaApi, schema_get_bool: Some(get_bool), schema_read: Some(read),
             schema_read_string: Some(read_string), schema_is_valid: Some(valid), schema_get_handle: Some(get_handle)),
-        b"RSAdminApi" => table!(RSAdminApi, can_target: Some(can_target)),
+        b"RSAdminApi" => table!(RSAdminApi, can_target: Some(can_target), player_flags: Some(player_flags)),
         b"RSEntityApi" => table!(RSEntityApi, ent_handle_to_index: Some(entity_index)),
         b"RSConsoleApi" => table!(RSConsoleApi, print_to_client: Some(print), print_to_server: Some(print_server)),
         b"RSTranslationApi" => table!(RSTranslationApi, find_for_player: Some(translate)),
@@ -208,7 +240,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"RSEventApi" => table!(RSEventApi),
         b"RSCommandApi" => table!(RSCommandApi),
         b"RSTimerApi" => table!(RSTimerApi),
-        b"RSConVarApi" => table!(RSConVarApi),
+        b"RSConVarApi" => table!(RSConVarApi, find_convar: Some(find_convar), get_convar_i32: Some(read_activity)),
         b"RSTransmitApi" => table!(RSTransmitApi),
         b"RSUserMessageApi" => table!(RSUserMessageApi),
         b"RSEngineApi" => table!(RSEngineApi),
@@ -463,6 +495,68 @@ fn with_command(slot: i32, context: i32, target: Option<&CStr>, call: impl FnOnc
         args_string: target.unwrap_or(c"").as_ptr(),
     };
     unsafe { source2rust_host::events::commands::with_arguments(&raw, |args| call(&CommandInfo::new(slot, context, args))) };
+}
+
+#[test]
+fn activity_confirms_once_and_localizes_for_visible_recipients() {
+    let _fixture = Fixture::new();
+    console::__set_chat_prefix("{green}[Ops]");
+    PLAYERS.with_borrow_mut(|players| players[0].name = "{red}Ada\n");
+
+    let announce = |slot| {
+        with_command(slot, COMMAND_CONTEXT_CONSOLE, None, |command| {
+            command.show_activity(translations::CORE.message("activity", &[]));
+        });
+        OUTPUT.take()
+    };
+
+    let prefix = " \x04[Ops]\x01 ";
+    assert_eq!(
+        announce(0),
+        [
+            (0, 3, format!("{prefix}Done.")),
+            (1, 3, format!("{prefix}ADMIN: Fertig.")),
+            (2, 3, format!("{prefix}ADMIN: Done.")),
+            (3, 3, format!("{prefix}{{red}}Ada: Done.")),
+            (5, 3, format!("{prefix}ADMIN: Done.")),
+        ]
+    );
+
+    ACTIVITY.set(16);
+    assert_eq!(
+        announce(-1),
+        [(-1, 0, "[Ops] Done.\n".into()), (3, 3, format!("{prefix}Console: Done."))]
+    );
+
+    ACTIVITY.set(4);
+    assert_eq!(
+        announce(1),
+        [
+            (1, 3, format!("{prefix}Fertig.")),
+            (0, 3, format!("{prefix}PLAYER: Done.")),
+            (3, 3, format!("{prefix}PLAYER: Done.")),
+        ]
+    );
+
+    ACTIVITY.set(0);
+    READS.replace(Reads::default());
+    assert_eq!(announce(0), [(0, 3, format!("{prefix}Done."))]);
+    assert_eq!(READS.with_borrow(|reads| reads.max_players), 0);
+    assert!(announce(8).is_empty());
+}
+
+#[test]
+fn activity_preserves_the_actor_if_a_message_hook_disconnects_them() {
+    let _fixture = Fixture::new();
+    DISCONNECT_ON_CONFIRMATION.set(true);
+
+    with_command(0, COMMAND_CONTEXT_CHAT, None, |command| command.show_activity("Ready."));
+
+    let output = OUTPUT.take();
+    assert_eq!(output.len(), 5);
+    assert_eq!(output[0], (0, 3, "Ready.".into()));
+    assert_eq!(output[1], (1, 3, "ADMIN: Ready.".into()));
+    assert_eq!(output[3], (3, 3, "Admin: Ready.".into()));
 }
 
 #[test]

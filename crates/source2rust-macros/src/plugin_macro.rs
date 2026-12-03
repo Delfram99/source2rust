@@ -12,12 +12,19 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
         version,
         author,
         description,
+        chat_prefix,
         dependencies,
         on_load,
         on_unload,
         on_map_start,
         on_tick,
     } = input;
+
+    let chat_prefix = chat_prefix.map(|prefix| {
+        quote! {
+            #sdk::console::__set_chat_prefix(const { #prefix });
+        }
+    });
 
     let load = on_load.as_ref().map_or_else(
         || quote!(true),
@@ -111,6 +118,7 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                         return false;
                     }
 
+                    #chat_prefix
                     #sdk::__runtime::tasks::initialize(__rs_register_async);
 
                     if let Err(error) = #sdk::__host::events::listeners::register_all() {

@@ -107,7 +107,7 @@ impl<'a> Localizer<'a> {
     }
 
     /// Selects a phrase for console output or a command reply, without formatting it yet.
-    pub fn message<'b>(&self, key: &'b str, args: &'b [&'b dyn Display]) -> Translation<'b>
+    pub const fn message<'b>(&self, key: &'b str, args: &'b [&'b dyn Display]) -> Translation<'b>
     where
         'a: 'b,
     {
@@ -169,6 +169,10 @@ pub struct Translation<'a> {
 }
 
 impl Translation<'_> {
+    pub(crate) fn for_language(&self, language: &str) -> String {
+        self.localizer.t(self.key, language, self.args)
+    }
+
     #[doc(hidden)]
     pub fn for_slot(&self, slot: i32) -> String {
         self.localizer.for_slot(slot, self.key, self.args)
@@ -178,29 +182,35 @@ impl Translation<'_> {
     pub fn send_to_all(
         &self,
         prepare: impl Fn(String) -> String,
-        mut send: impl FnMut(i32, &str) -> Result<(), ApiError>,
+        send: impl FnMut(i32, &str) -> Result<(), ApiError>,
     ) -> Result<(), ApiError> {
-        let mut messages: SmallVec<[(String, String); 4]> = SmallVec::new();
+        send_by_language(|language| prepare(self.for_language(language)), send)
+    }
+}
 
-        for slot in 0..players::get_max_players()? {
-            if !players::is_in_game(slot)? || players::is_fake_client(slot)? {
-                continue;
-            }
+pub(crate) fn send_by_language(
+    prepare: impl Fn(&str) -> String,
+    mut send: impl FnMut(i32, &str) -> Result<(), ApiError>,
+) -> Result<(), ApiError> {
+    let mut messages: SmallVec<[(String, String); 4]> = SmallVec::new();
 
-            players::with_client_language(slot, |language| {
-                let index = match messages.iter().position(|(cached, _)| cached == language) {
-                    Some(index) => index,
-                    None => {
-                        let text = self.localizer.t(self.key, language, self.args);
-                        messages.push((language.to_owned(), prepare(text)));
-                        messages.len() - 1
-                    }
-                };
-
-                send(slot, &messages[index].1)
-            })??;
+    for slot in 0..players::get_max_players()? {
+        if !players::is_in_game(slot)? || players::is_fake_client(slot)? {
+            continue;
         }
 
-        Ok(())
+        players::with_client_language(slot, |language| {
+            let index = match messages.iter().position(|(cached, _)| cached == language) {
+                Some(index) => index,
+                None => {
+                    messages.push((language.to_owned(), prepare(language)));
+                    messages.len() - 1
+                }
+            };
+
+            send(slot, &messages[index].1)
+        })??;
     }
+
+    Ok(())
 }

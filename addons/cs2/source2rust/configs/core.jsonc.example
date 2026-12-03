@@ -13,6 +13,9 @@
     // Prefixes for commands hidden from chat. Use [] to disable.
     "silent_chat_trigger": ["/"],
 
+    // Command activity bitmask: 1/2 anonymous/named for players, 4/8 for admins, 16 named for root.
+    "show_activity": 13,
+
     // Follow Valve's server guidelines: https://blog.counter-strike.net/server_guidelines/
     "follow_cs2_server_guidelines": true,
 

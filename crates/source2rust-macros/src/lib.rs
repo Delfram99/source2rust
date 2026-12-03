@@ -24,6 +24,9 @@ mod user_message_gen;
 /// such as `env!("CARGO_PKG_VERSION")`. They cannot contain NUL bytes.
 /// `dependencies: ["Provider Plugin"]` is optional and uses exact plugin names,
 /// not crate or file names. Providers load first and consumers unload first.
+/// Omit `chat_prefix` to write your own tags, or set it to a literal such as `"[Shop]"`.
+/// Use `chat_prefix: Localizer::new("shop").message("chat.prefix", &[])` to label chat
+/// and command replies in the recipient's language. Server replies use the server language.
 ///
 /// | Optional callback | Signature | Behavior |
 /// | --- | --- | --- |

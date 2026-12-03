@@ -93,22 +93,15 @@ fn tag_color(tag: &[u8]) -> Option<&'static str> {
 /// Unknown tags remain unchanged; unchanged text is borrowed without allocating.
 /// Chat output functions already apply this automatically.
 pub fn colorize(message: &str) -> Cow<'_, str> {
-    replace_tags(message, false)
-}
+    if !message.as_bytes().contains(&b'{') {
+        return Cow::Borrowed(message);
+    }
 
-pub(crate) fn prepare_chat(message: &str) -> Cow<'_, str> {
-    replace_tags(message, true)
-}
-
-fn replace_tags(message: &str, chat: bool) -> Cow<'_, str> {
-    let prefix = chat && !message.starts_with(' ');
     let mut output: Option<String> = None;
     let mut opening = None;
     let mut copied = 0;
-    let mut has_color = false;
 
     for (index, byte) in message.bytes().enumerate() {
-        has_color |= matches!(byte, 0x01..=0x0C | 0x0E..=0x10);
         match byte {
             b'{' => opening = Some(index),
             b'}' => {
@@ -117,14 +110,7 @@ fn replace_tags(message: &str, chat: bool) -> Cow<'_, str> {
                     continue;
                 };
 
-                let text = output.get_or_insert_with(|| {
-                    let mut text = String::with_capacity(message.len() + usize::from(prefix));
-                    if prefix {
-                        text.push(' ');
-                    }
-                    text
-                });
-
+                let text = output.get_or_insert_with(|| String::with_capacity(message.len()));
                 text.push_str(&message[copied..start]);
                 text.push_str(color);
                 copied = index + 1;
@@ -136,19 +122,82 @@ fn replace_tags(message: &str, chat: bool) -> Cow<'_, str> {
     if let Some(mut output) = output {
         output.push_str(&message[copied..]);
         Cow::Owned(output)
-    } else if prefix && has_color {
-        let mut output = String::with_capacity(message.len() + 1);
-        output.push(' ');
-        output.push_str(message);
-        Cow::Owned(output)
     } else {
         Cow::Borrowed(message)
     }
 }
 
+fn is_color(ch: char) -> bool {
+    matches!(ch, '\x01'..='\x0C' | '\x0E'..='\x10')
+}
+
+pub(super) fn plain_prefix(prefix: &str) -> Cow<'_, str> {
+    let colored = colorize(prefix);
+    if colored.contains(is_color) {
+        Cow::Owned(colored.replace(is_color, ""))
+    } else {
+        colored
+    }
+}
+
+pub(super) fn chat_line<'a>(label: &str, message: &'a str, actor: Option<&str>) -> Cow<'a, str> {
+    let prefix = colorize(label.trim_matches(|ch: char| ch.is_whitespace() && !is_color(ch)));
+    let prefix = if prefix.chars().all(|ch| ch.is_whitespace() || is_color(ch)) {
+        ""
+    } else {
+        &prefix
+    };
+    let mut body = colorize(message);
+
+    let colored_prefix = prefix.contains(is_color);
+    let first = if prefix.is_empty() { actor.unwrap_or(&body) } else { prefix };
+    let pad = !first.starts_with(' ') && (colored_prefix || body.contains(is_color));
+
+    if prefix.is_empty() && actor.is_none() {
+        if pad {
+            body.to_mut().insert(0, ' ');
+        }
+        return body;
+    }
+
+    let mut line = String::with_capacity(prefix.len() + actor.map_or(0, str::len) + body.len() + 4);
+    if pad {
+        line.push(' ');
+    }
+
+    if !prefix.is_empty() {
+        line.push_str(prefix);
+        if colored_prefix && !prefix.ends_with(ChatColor::DEFAULT) {
+            line.push_str(ChatColor::DEFAULT);
+        }
+        line.push(' ');
+    }
+
+    if let Some(actor) = actor {
+        line.push_str(actor);
+        line.push_str(": ");
+    }
+
+    line.push_str(&body);
+    Cow::Owned(line)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn prepare_chat(text: &str) -> Cow<'_, str> {
+        chat_line(&source2rust_sdk::console::prefix::for_slot(-1), text, None)
+    }
+
+    #[test]
+    fn plugin_prefix_preserves_raw_chat_colors_that_are_also_whitespace() {
+        for prefix in ["\x09[Ops]", "\x0A[Ops]", "\x0B[Ops]", "\x0C[Ops]"] {
+            crate::console::__set_chat_prefix(prefix);
+            assert_eq!(prepare_chat("Ready"), format!(" {prefix}\x01 Ready"));
+        }
+        crate::console::__set_chat_prefix("");
+    }
 
     #[test]
     fn tags_preserve_unknown_text_utf8_and_unmatched_braces() {

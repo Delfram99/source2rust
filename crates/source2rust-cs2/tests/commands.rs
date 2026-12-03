@@ -5,6 +5,14 @@ use std::sync::LazyLock;
 use source2rust_abi::*;
 use source2rust_cs2::prelude::*;
 
+plugin! {
+    name: "Chat test",
+    version: "1",
+    author: "Source2Rust",
+    description: "Checks plugin chat output.",
+    chat_prefix: Localizer::new("shop").message("chat.prefix", &[]),
+}
+
 thread_local! {
     static REQUIREMENTS: RefCell<Vec<(String, u32, String)>> = const { RefCell::new(Vec::new()) };
     static COMMANDS: RefCell<Vec<(String, RSCommandCallback)>> = const { RefCell::new(Vec::new()) };
@@ -19,6 +27,7 @@ thread_local! {
     static CLIENT_COMMANDS: RefCell<Vec<(bool, i32, String)>> = const { RefCell::new(Vec::new()) };
     static LANGUAGE_READS: Cell<usize> = const { Cell::new(0) };
     static GERMAN: Cell<bool> = const { Cell::new(true) };
+    static PREFIX_LOOKUPS: Cell<usize> = const { Cell::new(0) };
 }
 
 unsafe extern "C" fn translate(catalog: *const c_char, slot: i32, key: *const c_char) -> *const c_char {
@@ -26,8 +35,16 @@ unsafe extern "C" fn translate(catalog: *const c_char, slot: i32, key: *const c_
     unsafe { find_translation(catalog, language.as_ptr(), key) }
 }
 
-unsafe extern "C" fn find_translation(_: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char {
+unsafe extern "C" fn find_translation(catalog: *const c_char, language: *const c_char, key: *const c_char) -> *const c_char {
     match unsafe { CStr::from_ptr(key) }.to_bytes() {
+        b"chat.prefix" if unsafe { CStr::from_ptr(catalog) } == c"shop" => {
+            PREFIX_LOOKUPS.set(PREFIX_LOOKUPS.get() + 1);
+            if unsafe { CStr::from_ptr(language) } == c"de" {
+                c"{green}[Laden]".as_ptr()
+            } else {
+                c"{green}[Shop]".as_ptr()
+            }
+        }
         b"greeting" => {
             if unsafe { CStr::from_ptr(language) }.to_bytes() == b"de" {
                 c"{green}Hallo, {0}!".as_ptr()
@@ -712,6 +729,85 @@ fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
     console::print_to_server(&argument);
     OUTPUT.with_borrow(|output| assert_eq!(output[0].2, argument));
     source2rust_host::clear_host();
+}
+
+#[test]
+fn plugin_prefix_is_installed_on_load_for_chat_and_command_replies() {
+    unsafe extern "C" {
+        fn rs_get_plugin_api(version: u32) -> *const RSPluginApi;
+    }
+
+    let plugin = unsafe { &*rs_get_plugin_api(API_VERSION) };
+    let host = RSHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    assert!(unsafe { plugin.on_load.unwrap()(&host, false) });
+    assert_eq!(PREFIX_LOOKUPS.get(), 0);
+
+    let player = CCSPlayerController::from_slot(7).unwrap();
+    console::print_to_chat(&player, "Ready!");
+    console::print_to_chat_all("Ready!");
+    console::print_to_chat_all(translations::CORE.message("greeting", &[&"Player"]));
+    console::print_to_center(&player, "Ready!");
+    assert_eq!(PREFIX_LOOKUPS.get(), 5);
+
+    let values = [c"rs_echo".as_ptr(), c"Ready!".as_ptr()];
+    let args = RSCommandArgs {
+        count: 2,
+        values: values.as_ptr(),
+        command_line: c"rs_echo Ready!".as_ptr(),
+        args_string: values[1],
+    };
+    let echo = COMMANDS.with_borrow(|commands| commands.iter().find(|(name, _)| name == "rs_echo").unwrap().1.unwrap());
+    unsafe {
+        echo(7, COMMAND_CONTEXT_CHAT, &args);
+        echo(7, COMMAND_CONTEXT_CONSOLE, &args);
+        echo(-1, COMMAND_CONTEXT_CONSOLE, &args);
+    }
+
+    let german = " \x04[Laden]\x01 ";
+    let english = " \x04[Shop]\x01 ";
+    assert_eq!(
+        OUTPUT.take(),
+        [
+            (7, 3, format!("{german}Ready!")),
+            (7, 3, format!("{german}Ready!")),
+            (8, 3, format!("{english}Ready!")),
+            (9, 3, format!("{english}Ready!")),
+            (7, 3, format!("{german}\x04Hallo, Player!")),
+            (8, 3, format!("{english}\x04Hello, Player!")),
+            (9, 3, format!("{english}\x04Hello, Player!")),
+            (7, 4, "Ready!".into()),
+            (7, 3, format!("{german}Ready!")),
+            (7, 2, "[Laden] Ready!\n".into()),
+            (-1, 0, "[Shop] Ready!\n".into()),
+        ]
+    );
+
+    GERMAN.set(false);
+    console::print_to_chat(&player, "Ready!");
+    assert_eq!(OUTPUT.take(), [(7, 3, format!("{english}Ready!"))]);
+
+    source2rust_sdk::console::prefix::broadcast("  Ready!  ".into(), |_, text| text.trim().into()).unwrap();
+    assert_eq!(
+        OUTPUT.take(),
+        [(7, 3, "Ready!".into()), (8, 3, "Ready!".into()), (9, 3, "Ready!".into())]
+    );
+
+    console::__set_chat_prefix("[Shop]");
+    console::print_to_chat_all("Ready!");
+    assert_eq!(OUTPUT.take(), [(-1, 3, "[Shop] Ready!".into())]);
+
+    console::__set_chat_prefix("");
+    console::print_to_chat_all("[Manual] Ready!");
+    assert_eq!(OUTPUT.take(), [(-1, 3, "[Manual] Ready!".into())]);
+
+    unsafe {
+        plugin.on_unload.unwrap()(false);
+        plugin.on_finalize.unwrap()();
+    }
 }
 
 #[console_command("rs_protected", "Protected command")]

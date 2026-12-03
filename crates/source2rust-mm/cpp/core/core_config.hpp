@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -18,10 +19,13 @@ enum class LogMode
 class CoreConfig
 {
 public:
+    static constexpr std::int32_t DefaultShowActivity = 13;
+
     bool Load(const char* gameDirectory, char* error, std::size_t maxlen);
     std::size_t MatchChatTrigger(std::string_view message, bool& silent) const;
     bool FollowCS2ServerGuidelines() const;
     const char* ServerLanguage() const;
+    std::int32_t ShowActivity() const;
     bool UnlockConCommands() const;
     bool UnlockConVars() const;
     bool PluginHotReload() const;
@@ -34,6 +38,7 @@ private:
     std::vector<std::string> m_SilentChatTriggers{"/"};
     bool m_FollowCS2ServerGuidelines = true;
     const char* m_ServerLanguage = "en";
+    std::int32_t m_ShowActivity = DefaultShowActivity;
     bool m_UnlockConCommands = true;
     bool m_UnlockConVars = true;
     bool m_PluginHotReload = false;

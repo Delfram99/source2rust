@@ -155,10 +155,12 @@ impl<'a, P: Player> TypedCommandInfo<'a, P> {
     #[track_caller]
     pub fn reply<'m>(&self, message: impl Into<console::Message<'m>>) {
         let result = message.into().with_text(self.slot, |text| {
+            let text = console::prefix::plain_message(&console::prefix::for_slot(self.slot), text);
+
             if self.slot == -1 {
                 source2rust_host::console::print_to_server(&format!("{text}\n"))
             } else if self.is_chat() {
-                source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, text)
+                source2rust_host::console::print_to_client(self.slot, console::HudDestination::Chat as i32, &text)
             } else {
                 source2rust_host::console::print_to_client(self.slot, console::HudDestination::Console as i32, &format!("{text}\n"))
             }

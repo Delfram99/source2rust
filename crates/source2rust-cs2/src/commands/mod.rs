@@ -23,6 +23,7 @@
 //! Use `register_command!` and `hook_command_listener!` for registration in `on_load`.
 //! `CommandArgs::get(0)` is the first argument after the command name.
 
+mod activity;
 pub mod targeting;
 
 use crate::CCSPlayerController;
@@ -82,13 +83,14 @@ impl<'a> CommandInfo<'a> {
     /// Replies through the caller's chat or console, applying CS2 chat tags only for chat output.
     #[track_caller]
     pub fn reply<'m>(&self, message: impl Into<crate::console::Message<'m>>) {
-        message.into().with_text(self.caller_slot(), |text| {
-            if self.is_chat() {
-                self.0.reply(crate::console::prepare_chat(text));
-            } else {
-                self.0.reply(text);
-            }
-        });
+        let slot = self.caller_slot();
+        if self.is_chat() && slot >= 0 {
+            message.into().with_text(slot, |text| {
+                crate::expect_api(crate::console::send_chat(slot, None, text), "command.reply")
+            });
+        } else {
+            self.0.reply(message);
+        }
     }
 }
 

@@ -81,6 +81,8 @@ void PluginCommand(const CCommandContext& context, const CCommand& args)
 }
 
 ConCommand rs("rs", PluginCommand, "Source2Rust plugin management (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
+CConVar<int32> rs_show_activity("rs_show_activity", FCVAR_RELEASE | FCVAR_GAMEDLL, "Command activity: 1/2 anonymous/named for players, 4/8 for admins, 16 named for root",
+                                CoreConfig::DefaultShowActivity);
 }  // namespace
 
 CommandManager g_Commands;
@@ -94,6 +96,7 @@ CommandManager::CommandManager()
 void CommandManager::Initialize()
 {
     ConVar_Register(FCVAR_RELEASE | FCVAR_GAMEDLL);
+    rs_show_activity.Set(g_CoreConfig.ShowActivity());
     m_DispatchHook.Add(g_pCVar);
     m_ClientHook.Add(g_pSource2GameClients);
 }

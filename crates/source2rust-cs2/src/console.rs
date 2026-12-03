@@ -29,19 +29,30 @@
 //! this happens once per language. Split long text into messages explicitly when needed.
 //! Server console and HTML output do not use this TextMsg budget; HTML stays intact.
 
-use std::borrow::Cow;
-
 use crate::{CCSPlayerController, expect_api, players::Player};
 use source2rust_host::console as host;
+use source2rust_sdk::console::prefix;
 
 mod colors;
-pub(crate) use colors::prepare_chat;
 pub use colors::{ChatColor, colorize};
 
 pub use source2rust_sdk::console::{
     HudDestination, Message, print_to_alert, print_to_alert_all, print_to_center, print_to_center_all, print_to_console,
     print_to_console_all, print_to_notify, print_to_notify_all, print_to_server,
 };
+
+#[doc(hidden)]
+pub fn __set_chat_prefix(value: impl Into<prefix::ChatPrefix>) {
+    prefix::install(value, colors::plain_prefix);
+}
+
+pub(crate) fn send_chat(slot: i32, actor: Option<&str>, text: &str) -> Result<(), crate::ApiError> {
+    host::print_to_client(
+        slot,
+        HudDestination::Chat as i32,
+        &colors::chat_line(&prefix::for_slot(slot), text, actor),
+    )
+}
 
 /// Sends text to one player; chat destinations apply CS2 color tags.
 #[track_caller]
@@ -50,7 +61,7 @@ pub fn print_to_client<'a>(player: &CCSPlayerController, destination: HudDestina
         player.checked_slot().and_then(|slot| {
             message.into().with_text(slot, |text| {
                 if destination == HudDestination::Chat {
-                    host::print_to_client(slot, destination as i32, &prepare_chat(text))
+                    send_chat(slot, None, text)
                 } else {
                     host::print_to_client(slot, destination as i32, text)
                 }
@@ -69,27 +80,11 @@ pub fn print_to_chat<'a>(player: &CCSPlayerController, message: impl Into<Messag
 /// Broadcasts to the selected HUD destination, formatting translations per language.
 #[track_caller]
 pub fn print_to_all_clients<'a>(destination: HudDestination, message: impl Into<Message<'a>>) {
-    let result = match message.into() {
-        Message::Text(text) => {
-            if destination == HudDestination::Chat {
-                host::print_to_all_clients(destination as i32, &prepare_chat(&text))
-            } else {
-                host::print_to_all_clients(destination as i32, &text)
-            }
-        }
-        Message::Translation(translation) => translation.send_to_all(
-            |mut text| {
-                if destination == HudDestination::Chat
-                    && let Cow::Owned(colored) = prepare_chat(&text)
-                {
-                    text = colored;
-                }
-                text.truncate(host::truncate_text(&text).len());
-                text
-            },
-            |slot, text| host::print_to_client(slot, destination as i32, text),
-        ),
-    };
+    if destination != HudDestination::Chat {
+        return source2rust_sdk::console::print_to_all_clients(destination, message);
+    }
+
+    let result = prefix::broadcast(message.into(), |label, text| colors::chat_line(label, text, None));
     expect_api(result, "print_to_all_clients")
 }
 

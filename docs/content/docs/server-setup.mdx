@@ -123,6 +123,7 @@ if it does not exist. These are the defaults:
   "log_time_format": "default",
   "public_chat_trigger": ["!"],
   "silent_chat_trigger": ["/"],
+  "show_activity": 13,
   "follow_cs2_server_guidelines": true,
   "unlock_con_commands": true,
   "unlock_con_vars": true,
@@ -142,6 +143,34 @@ JSONC supports comments; use double-quoted property names and no trailing commas
 
 `server_language` sets the default translation language, such as `en`, `de` or
 `fr`. Messages sent to a player can use that player's language instead.
+
+</Accordion>
+<Accordion title="Logging">
+
+| Setting | Values |
+| --- | --- |
+| `logging` | `true` enables framework and plugin logs. `false` disables them. |
+| `log_mode` | `daily` writes one file per day. `map` starts a file each map session. `game` sends messages to the CS2 game log. To save that log to disk, enable `log on` and `sv_logfile 1`. |
+| `log_time_format` | `default` uses `%m/%d/%Y - %H:%M:%S`. For year-first timestamps, use `%Y-%m-%d %H:%M:%S`. |
+
+Daily and map files are under `addons/source2rust/logs/`. Errors go to `errors_YYYYMMDD.log` there in all three modes.
+
+</Accordion>
+<Accordion title="Command activity">
+
+`show_activity` controls who sees announcements from `command.show_activity()`.
+Add the flags for the audiences you want.
+
+| Audience | Show action anonymously | Show actor's name |
+| --- | ---: | ---: |
+| Players without `generic` or `root` access | 1 | 2 |
+| Admins with `generic` or `root` access | 4 | 8 |
+| Root only | — | 16 |
+
+The caller always gets a confirmation. Use `0` for caller only, `13` (default)
+for anonymous announcements to players and named announcements to admins, or
+`31` to show names to everyone. To change it live, enter `rs_show_activity 13`
+in the server console. The next startup uses the value in `core.jsonc`.
 
 </Accordion>
 <Accordion title="Chat command prefixes">
@@ -176,33 +205,6 @@ Follow that plugin's instructions for filenames, formats and reload behavior.
 </Accordion>
 </Accordions>
 
-### Logs
-
-The installed Source2Rust module writes logs under `game/csgo/addons/source2rust/logs/`.
-It creates each file on its first write. Existing configs that omit the logging
-settings use `logging: true` and `log_mode: "daily"`.
-
-| `log_mode` | Destination for `info!` and `warn!` |
-| --- | --- |
-| `daily` (default) | `logs/LYYYYMMDD.log`, using the server’s local date. |
-| `map` | A new numbered file for each map session, such as `logs/L202612020.log` and `logs/L202612021.log`. |
-| `game` | The CS2 game log, normally under `game/csgo/logs/`. Enable it with `log on` and `sv_logfile 1`. |
-
-In `game` mode, messages from native worker threads wait for the next server frame.
-If the queue fills, additional messages go to the server console.
-
-In all three modes, `error!` writes to `logs/errors_YYYYMMDD.log`. Its session
-header identifies the map. Plugins can also [write named logs](./first-plugin.mdx#write-plugin-logs)
-in their own directories under `logs/`.
-
-`log_time_format` defaults to `%m/%d/%Y - %H:%M:%S`. For example, use
-`"%Y-%m-%d %H:%M:%S"` for year-first timestamps. Framework journal names always use `YYYYMMDD`.
-`sv_logecho` controls console copies of file entries. Set `"logging": false` to
-silence framework and plugin logs. Explicit console commands still print their replies.
-If an expected file is missing after a write, check the running server's addon
-directory and its write permissions. Journal write failures are reported in the
-server console and, when writable, `game/csgo/source2rust_fatal.log`.
-
 ### File locations
 
 Paths below are relative to `game/csgo/addons/source2rust/`.
@@ -213,7 +215,6 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 | `configs/<plugin>/` | Plugin settings in JSONC or KeyValues (`.kv`), as chosen by the plugin. |
 | `extensions/` | Native extension manifests, with their libraries under `win64/` or `linuxsteamrt64/`. |
 | `gamedata/` | Core and plugin signatures and offsets. |
-| `logs/` | Framework errors, daily or per-map logs, and named plugin log files. |
 | `plugins/` | Gameplay plugin libraries, including plugins in subdirectories. |
 | `plugins/_bindings/` | Shared native libraries shipped with plugins. The core loads them on demand. |
 | `translations/core/` | Built-in messages, one `.jsonc` file per language. |
