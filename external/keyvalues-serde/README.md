@@ -7,7 +7,7 @@ for the patch history. Original source: <https://codeberg.org/CosmicHarper/vdf-r
 The original MIT OR Apache-2.0 license and copyright notices are retained.
 
 The library import name remains `keyvalues_serde`.
-This fork supports Rust 1.99.1 and later, matching the tested Source2Rust toolchain.
+This fork supports Rust 1.100.1 and later, matching the tested Source2Rust toolchain.
 
 Upstream deliberately converts floats through `f32` to reflect Steam's behavior.
 This fork instead preserves `f64` for Rust configuration files read and written by

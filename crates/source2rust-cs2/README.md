@@ -93,7 +93,7 @@ modules. A game update may require new bindings and server gamedata.
 This is an experimental API. Use the SDK and server installation from the same
 Source2Rust release; do not assume compatibility with other releases or game builds.
 Supported targets are `x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`.
-The current minimum supported Rust version is 1.99.1.
+The current minimum supported Rust version is 1.100.1.
 
 Host operations belong on the game thread, in plugin callbacks. Use `tasks::run`
 for background I/O. Inside those tasks, await `engine::next_frame_async` or

@@ -21,7 +21,7 @@ the native engine's KeyValues types or claim identical floating-point behavior.
 - Include Serde's derive macros for the library documentation test.
 - Document compound serializer states with explicit Serde links instead of inherited broken rustdoc anchors.
 - Add standalone float regression tests under `tests/`.
-- Set the fork's minimum Rust version to the tested Source2Rust toolchain (1.99.1).
+- Set the fork's minimum Rust version to the tested Source2Rust toolchain (1.100.1).
 
 Source2Rust checks typed configuration round trips before persisting files.
 KV1 cannot distinguish an omitted field from an empty repeated-key sequence or

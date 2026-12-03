@@ -3,7 +3,7 @@ use sha2::{Digest, Sha256};
 pub fn digest(bytes: &[u8]) -> String {
     let mut hash = Sha256::new();
     update(&mut hash, bytes);
-    format!("{:x}", hash.finalize())
+    hex::encode(hash.finalize())
 }
 
 pub(super) fn update(hash: &mut Sha256, bytes: &[u8]) {

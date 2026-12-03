@@ -396,7 +396,7 @@ fn run() -> Result<()> {
     digest.update(triple);
     digest.update(&revision);
     digest.update(&cpp);
-    let contract = format!("{:x}", digest.finalize());
+    let contract = hex::encode(digest.finalize());
 
     let mut report = serde_json::json!({
         "game": config.game,

@@ -34,8 +34,10 @@ exceptions = [
     { allow = ["GPL-3.0-only"], crate = "source2rust-runtime" },
     { allow = ["GPL-3.0-only"], crate = "source2rust-sdk" },
     { allow = ["GPL-3.0-only"], crate = "source2rust-cs2" },
+    { allow = ["GPL-3.0-only"], crate = "source2rust-sys" },
 
     { allow = ["MPL-2.0"], crate = "cbindgen" },
+    { allow = ["Apache-2.0 WITH LLVM-exception"], crate = "ar_archive_writer" },
 ]
 
 [bans]

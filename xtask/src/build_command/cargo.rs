@@ -97,7 +97,7 @@ impl ExtensionPackage {
 
 pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOutput> {
     let cargo = env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
-    let mut extensions = workspace_extensions(root, &cargo)?;
+    let (core_id, mut extensions) = workspace_packages(root, &cargo)?;
 
     let mut command = Command::new(cargo);
     command
@@ -116,7 +116,7 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
 
     let mut child = command.spawn()?;
     let stdout = child.stdout.take().ok_or("failed to capture Cargo output")?;
-    let core_out = read_build_messages(BufReader::new(stdout), &mut extensions)?;
+    let core_out = read_build_messages(BufReader::new(stdout), &core_id, &mut extensions)?;
 
     let status = child.wait()?;
     if !status.success() {
@@ -129,7 +129,7 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
     })
 }
 
-fn workspace_extensions(root: &Path, cargo: &OsStr) -> TaskResult<Vec<ExtensionPackage>> {
+fn workspace_packages(root: &Path, cargo: &OsStr) -> TaskResult<(String, Vec<ExtensionPackage>)> {
     let output = Command::new(cargo)
         .current_dir(root)
         .args(["metadata", "--format-version=1", "--no-deps", "--locked"])
@@ -143,19 +143,20 @@ fn workspace_extensions(root: &Path, cargo: &OsStr) -> TaskResult<Vec<ExtensionP
     let members = metadata["workspace_members"].as_array().ok_or("missing workspace members")?;
     let packages = metadata["packages"].as_array().ok_or("missing workspace packages")?;
 
+    let mut core_id = None;
     let mut extensions = Vec::new();
-    for package in packages {
-        if members.contains(&package["id"])
-            && let Some(config) = package.pointer("/metadata/source2rust-extension")
-        {
+    for package in packages.iter().filter(|package| members.contains(&package["id"])) {
+        if package["name"] == "source2rust" {
+            core_id = package["id"].as_str();
+        } else if let Some(config) = package.pointer("/metadata/source2rust-extension") {
             extensions.push(ExtensionPackage::from_metadata(package, config)?);
         }
     }
 
-    Ok(extensions)
+    Ok((core_id.ok_or("missing source2rust workspace package")?.to_owned(), extensions))
 }
 
-fn read_build_messages(stdout: impl BufRead, extensions: &mut [ExtensionPackage]) -> TaskResult<Option<PathBuf>> {
+fn read_build_messages(stdout: impl BufRead, core_id: &str, extensions: &mut [ExtensionPackage]) -> TaskResult<Option<PathBuf>> {
     let mut core_out = None;
 
     for line in stdout.lines() {
@@ -175,11 +176,8 @@ fn read_build_messages(stdout: impl BufRead, extensions: &mut [ExtensionPackage]
         let package_id = message["package_id"].as_str();
         if let Some(extension) = extensions.iter_mut().find(|extension| Some(extension.id.as_str()) == package_id) {
             extension.record_artifact(&message);
-        } else if reason == Some("build-script-executed")
-            && let Some(directory) = message["out_dir"].as_str().map(Path::new)
-            && is_core_output_directory(directory)
-        {
-            core_out = Some(directory.to_owned());
+        } else if package_id == Some(core_id) && reason == Some("build-script-executed") {
+            core_out = message["out_dir"].as_str().map(PathBuf::from);
         }
     }
 
@@ -190,14 +188,4 @@ fn is_cdylib(target: &Value) -> bool {
     target["crate_types"]
         .as_array()
         .is_some_and(|types| types.iter().any(|kind| kind == "cdylib"))
-}
-
-fn is_core_output_directory(directory: &Path) -> bool {
-    let Some(parent_name) = directory.parent().and_then(Path::file_name).and_then(OsStr::to_str) else {
-        return false;
-    };
-
-    parent_name
-        .strip_prefix("source2rust-")
-        .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
 }

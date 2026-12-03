@@ -104,7 +104,7 @@ pub fn read_ownership(model: &mut Model, root: clang::Entity<'_>) -> Result<()> 
 }
 
 fn probe_id(name: &str) -> String {
-    format!("RSOwnership_{:x}", Sha256::digest(name.as_bytes()))
+    format!("RSOwnership_{}", hex::encode(Sha256::digest(name.as_bytes())))
 }
 
 #[derive(Debug)]

@@ -51,6 +51,15 @@ pub(super) fn prepare_database(root: &Path, triple: &str, game: &str) -> Result<
 }
 
 pub(super) fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Option<PathBuf>)> {
+    let id = Command::new(command.get_program())
+        .current_dir(command.get_current_dir().ok_or("missing SDK workspace directory")?)
+        .args(["pkgid", "--locked", "-p", "source2rust-sys-extension"])
+        .output()?;
+    if !id.status.success() {
+        return Err(String::from_utf8_lossy(&id.stderr).into_owned().into());
+    }
+    let package_id = std::str::from_utf8(&id.stdout)?.trim();
+
     let mut child = command
         .arg("--message-format=json-render-diagnostics")
         .stdout(Stdio::piped())
@@ -72,18 +81,11 @@ pub(super) fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Opt
             eprint!("{rendered}");
         }
 
-        if message["reason"] == "build-script-executed"
-            && let Some(out) = message["out_dir"].as_str()
-            && Path::new(out)
-                .parent()
-                .and_then(Path::file_name)
-                .and_then(|name| name.to_str())
-                .is_some_and(|name| {
-                    name.strip_prefix("source2rust-sys-extension-")
-                        .is_some_and(|hash| !hash.is_empty() && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
-                })
-        {
-            build_output = Some(PathBuf::from(out));
+        if message["package_id"] != package_id {
+            continue;
+        }
+        if message["reason"] == "build-script-executed" {
+            build_output = message["out_dir"].as_str().map(PathBuf::from);
         }
 
         if message["reason"] == "compiler-artifact"

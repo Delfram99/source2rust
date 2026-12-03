@@ -66,7 +66,7 @@ pub fn fingerprint(
         }
     }
 
-    Ok(format!("{:x}", abi.finalize()))
+    Ok(hex::encode(abi.finalize()))
 }
 
 fn collect_headers(directory: &Path, headers: &mut Vec<PathBuf>) -> std::io::Result<()> {

@@ -65,7 +65,7 @@ built DLL/SO extensions can also be installed with their manifest directly.
 ## Compatibility
 
 Experimental; use the same release as your Source2Rust server and SDK.
-Minimum Rust version: 1.99.1. Supported plugin targets: Windows x64 MSVC and Linux x64.
+Minimum Rust version: 1.100.1. Supported plugin targets: Windows x64 MSVC and Linux x64.
 
 ## License
 

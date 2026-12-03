@@ -59,7 +59,7 @@ pub fn shared_id(root: &Path, build_output: &Path, cpp: &str, revision: &str, li
         digest.update([0]);
         digest.update(Sha256::digest(fs::read(library)?));
     }
-    Ok(format!("{:x}", digest.finalize()))
+    Ok(hex::encode(digest.finalize()))
 }
 
 fn collect_native_sources(root: &Path, directory: &Path, sources: &mut Vec<PathBuf>) -> Result<()> {

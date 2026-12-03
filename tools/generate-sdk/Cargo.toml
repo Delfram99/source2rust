@@ -11,7 +11,8 @@ clang = { version = "2.1", features = ["runtime", "clang_10_0"] }
 clang-sys = { version = "1.9", features = ["runtime"] }
 serde.workspace = true
 serde_json.workspace = true
-sha2 = "0.10"
+hex.workspace = true
+sha2.workspace = true
 tempfile.workspace = true
 
 [dev-dependencies]

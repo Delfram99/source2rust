@@ -52,14 +52,14 @@ fn game_features_require_a_supported_selection() {
                     .is_some_and(|id| id.contains("source2rust-sys-extension"))
         })
         .expect("Cargo did not report the extension build script");
-    let executable_name = format!("build-script-build{}", std::env::consts::EXE_SUFFIX);
     let executable = artifact["filenames"]
         .as_array()
         .unwrap()
         .iter()
         .filter_map(serde_json::Value::as_str)
-        .find(|file| Path::new(file).file_name().unwrap() == executable_name.as_str())
-        .unwrap();
+        .map(Path::new)
+        .find(|file| file.extension().unwrap_or_default() == std::env::consts::EXE_EXTENSION)
+        .expect("Cargo did not report the build script executable");
     let workspace = target.path().join("selection");
     let config = workspace.join("crates/source2rust-mm/build_config.json");
     fs::create_dir_all(config.parent().unwrap()).unwrap();

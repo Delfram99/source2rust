@@ -501,7 +501,7 @@ pub fn contracts(model: &Model, target: &str) -> Result<BTreeMap<String, String>
             model.abi_revisions.get(&function.name).copied().unwrap_or(0),
         ))?;
 
-        let key = format!("{:x}", Sha256::digest(descriptor));
+        let key = hex::encode(Sha256::digest(descriptor));
         if let Some(previous) = seen.insert(key.clone(), &function.name) {
             return Err(format!("duplicate operation contract: {previous}, {}", function.name).into());
         }

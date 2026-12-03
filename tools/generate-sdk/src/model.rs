@@ -803,9 +803,9 @@ impl Model {
 
                 let mut id = self.native_names.get(&name).cloned().unwrap_or_else(|| identifier(&name));
                 if name.contains('<') && !self.native_names.contains_key(&name) {
-                    let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
+                    let hash = hex::encode(&Sha256::digest(name.as_bytes())[..4]);
                     id.truncate(112);
-                    id = format!("{id}_{}", &hash[..8]);
+                    id = format!("{id}_{hash}");
                 }
                 if let Some(existing) = self.types.get(&id) {
                     if existing.cpp != name {
@@ -1128,10 +1128,10 @@ impl Model {
 
             let owner = self.wire(owner.ok_or("special member without class")?)?;
             let base_name = owner.rust.trim_start_matches("types::");
-            let hash = format!("{:x}", Sha256::digest(original_args.join(",").as_bytes()));
             let (name, result, record_result, body) = if kind == EntityKind::Constructor {
+                let hash = hex::encode(&Sha256::digest(original_args.join(",").as_bytes())[..4]);
                 (
-                    format!("{base_name}_construct_{}", &hash[..8]),
+                    format!("{base_name}_construct_{hash}"),
                     Some(owner.clone()),
                     true,
                     format!("::new (static_cast<void*>(result)) {}({});", owner.cpp, call_args.join(", ")),
@@ -1259,7 +1259,8 @@ impl Model {
                 entity.is_const_method(),
                 entity.is_static_method()
             );
-            name.push_str(&format!("_{:x}", Sha256::digest(signature.as_bytes()))[..9]);
+            name.push('_');
+            name.push_str(&hex::encode(&Sha256::digest(signature.as_bytes())[..4]));
         }
 
         Ok(Function {

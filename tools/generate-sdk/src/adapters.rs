@@ -484,7 +484,7 @@ template<class T> struct RSHookType<T, std::void_t<decltype(sizeof(T))>> {
     );
 
     for (declaration, method) in hook_methods(root, config) {
-        let hash = format!("{:x}", Sha256::digest(declaration.as_bytes()));
+        let hash = hex::encode(Sha256::digest(declaration.as_bytes()));
         let result = method.get_result_type().unwrap().get_canonical_type();
         if result.get_kind() == TypeKind::Record {
             writeln!(
@@ -600,7 +600,7 @@ pub fn native_hooks(root: Entity<'_>, config: &mut Config) -> Result<String> {
         })
             .collect::<String>();
         let const_ = if method.is_const_method() { " const" } else { "" };
-        let hash = format!("{:x}", Sha256::digest(declaration.as_bytes()));
+        let hash = hex::encode(Sha256::digest(declaration.as_bytes()));
         if result.get_kind() == TypeKind::Record {
             let probe = declarations
                 .get(&format!("RSHookReturn_{hash}"))

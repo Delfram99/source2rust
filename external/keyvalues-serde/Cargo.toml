@@ -3,7 +3,7 @@
 name = "source2rust-keyvalues-serde"
 version = "0.0.1"
 edition = "2021"
-rust-version = "1.99.1"
+rust-version = "1.100.1"
 authors = ["Cosmic <CosmicHorrorDev@pm.me>"]
 description = "Source2Rust fork of keyvalues-serde with lossless finite f64 support"
 license = "MIT OR Apache-2.0"

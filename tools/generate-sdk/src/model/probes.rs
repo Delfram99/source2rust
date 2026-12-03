@@ -46,8 +46,8 @@ pub fn constant_probes(root: Entity<'_>, config: &mut Config) -> Result<String> 
                 continue;
             }
 
-            let hash = format!("{:x}", Sha256::digest(name.as_bytes()));
-            let probe = format!("RSConstant_{}", &hash[..16]);
+            let hash = hex::encode(&Sha256::digest(name.as_bytes())[..8]);
+            let probe = format!("RSConstant_{hash}");
             source.push_str(&format!(
                 "\ninline constexpr auto {probe} = ({name});\nusing {probe}_type = decltype({name});\n"
             ));
@@ -255,7 +255,7 @@ pub fn template_probes(root: Entity<'_>, config: &Config) -> Result<String> {
 }
 
 pub(super) fn destructor_probe(name: &str) -> String {
-    format!("RSNeedsDestructor_{:x}", Sha256::digest(name.as_bytes()))
+    format!("RSNeedsDestructor_{}", hex::encode(Sha256::digest(name.as_bytes())))
 }
 
 fn qualify_injected_name(value: &str, name: &str, specialization: &str) -> String {
@@ -301,8 +301,8 @@ pub fn template_bases(root: Entity<'_>, config: &Config) -> BTreeMap<String, Str
                 let ty = ty.get_canonical_type();
                 let cpp = ty.get_display_name();
                 if !known.contains(&cpp) && ty.get_declaration().and_then(|e| e.get_template()).is_some() {
-                    let hash = format!("{:x}", Sha256::digest(cpp.as_bytes()));
-                    additions.insert(format!("Base_{}", &hash[..12]), cpp);
+                    let hash = hex::encode(&Sha256::digest(cpp.as_bytes())[..6]);
+                    additions.insert(format!("Base_{hash}"), cpp);
                 }
             }
         }

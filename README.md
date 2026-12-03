@@ -15,7 +15,7 @@ Supports CS2.
 
 ## Building
 
-- Rust 1.99.1 via rustup.
+- Rust 1.100.1 via rustup.
 - Windows x64: MSVC Build Tools with C++20 support and Windows SDK.
 - Linux x64: GCC 12+ or Clang with C++20 support and libstdc++ development files.
 
