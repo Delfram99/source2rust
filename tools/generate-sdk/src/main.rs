@@ -33,7 +33,7 @@ struct Config {
     #[serde(default)]
     sdk_libraries: libraries::SdkLibraries,
     #[serde(default)]
-    requirements: BTreeMap<String, Vec<String>>,
+    requirements: BTreeMap<String, BTreeSet<String>>,
     #[serde(skip)]
     generated_adapters: BTreeMap<String, String>,
     #[serde(skip)]

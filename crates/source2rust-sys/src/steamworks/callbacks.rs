@@ -16,10 +16,12 @@ pub(super) fn subscribe<T, F: Fn(*const T, bool) + 'static>(
     let result = register(invoke::<T, F>, data, release::<F>)
         .map_err(Error::from)
         .and_then(|sub| sub.ok_or(Error::RegistrationRejected));
+
     if result.is_err() {
         // SAFETY: Sys takes ownership only on success. A rejected registration leaves the callback with us.
         unsafe { drop(Box::from_raw(data.cast::<F>())) };
     }
+
     result
 }
 

@@ -12,7 +12,7 @@
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
   "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
-  "contract": "613f6c4e282a6db36e3a4405ba0e4a831f56c8785205715c50463a6a8e0cb1bb",
+  "contract": "5755a49a3958013a536120be9f2dec5ac376a8ae314f1f451f015222bd8206d3",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",

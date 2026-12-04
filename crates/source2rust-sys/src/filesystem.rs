@@ -47,6 +47,7 @@ impl Sdk {
 impl SearchPaths<'_> {
     fn filesystem(&self) -> Result<api::FileSystem<'_>, NativeAccessError> {
         self.sdk.check_session()?;
+
         // SAFETY: the SDK belongs to the current game thread and host session.
         Ok(unsafe { api::FileSystem::get(self.sdk)? })
     }
@@ -54,11 +55,16 @@ impl SearchPaths<'_> {
     /// Checks the engine's semicolon-separated list, including packed content.
     /// Use the full path the engine reports. A split VPK's base and index names match.
     pub fn contains(&self, path: &Path) -> Result<bool, NativeAccessError> {
-        let path = native_path(path)?;
-        let expected = path_key(path.to_bytes());
+        let bytes = path_bytes(path)?;
+        if bytes.contains(&0) {
+            return Err(ApiError::InvalidString.into());
+        }
+        let expected = path_key(bytes);
+
         let filesystem = self.filesystem()?;
         // SAFETY: the growable buffer and group string live through the synchronous query.
         let mut buffer = unsafe { api::BufferString::new_with_bool(self.sdk, true)? };
+
         // SAFETY: the engine writes only into this live buffer and borrows the group name.
         let found = unsafe {
             filesystem.search_path(
@@ -71,6 +77,7 @@ impl SearchPaths<'_> {
         if !found {
             return Ok(false);
         }
+
         // SAFETY: Get returns a NUL-terminated string owned by the live, unmodified buffer.
         let text = unsafe { buffer.get()? };
         if text.is_null() {
@@ -79,6 +86,7 @@ impl SearchPaths<'_> {
             }
             .into());
         }
+
         // SAFETY: the non-null string remains valid until this buffer is modified or dropped.
         let paths = unsafe { CStr::from_ptr(text) }.to_bytes();
         Ok(paths
@@ -91,6 +99,7 @@ impl SearchPaths<'_> {
     pub fn add(&self, path: &Path, position: Position, priority: Priority) -> Result<(), NativeAccessError> {
         let path = native_path(path)?;
         let filesystem = self.filesystem()?;
+
         let position = match position {
             Position::Head => api::search_path_add::PATH_ADD_TO_HEAD,
             Position::Tail => api::search_path_add::PATH_ADD_TO_TAIL,
@@ -100,6 +109,7 @@ impl SearchPaths<'_> {
             Priority::LooseFiles => api::search_path_priority::LOOSE_FILES,
             Priority::Vpk => api::search_path_priority::VPK,
         };
+
         // SAFETY: the engine copies the path. Both strings and the merge token live through the call.
         unsafe {
             let token = filesystem.merge_token_for_path(path.as_ptr(), self.group.as_ptr())?;
@@ -112,20 +122,26 @@ impl SearchPaths<'_> {
     pub fn remove(&self, path: &Path) -> Result<bool, NativeAccessError> {
         let path = native_path(path)?;
         let filesystem = self.filesystem()?;
+
         // SAFETY: both C strings stay alive for this synchronous game-thread call.
         Ok(unsafe { filesystem.remove_search_path(path.as_ptr(), self.group.as_ptr())? })
     }
 }
 
 fn native_path(path: &Path) -> Result<CString, ApiError> {
+    CString::new(path_bytes(path)?).map_err(|_| ApiError::InvalidString)
+}
+
+fn path_bytes(path: &Path) -> Result<&[u8], ApiError> {
     #[cfg(windows)]
     let bytes = path.to_str().ok_or(ApiError::InvalidString)?.as_bytes();
     #[cfg(unix)]
     let bytes = path.as_os_str().as_encoded_bytes();
+
     if bytes.is_empty() {
         return Err(ApiError::InvalidString);
     }
-    CString::new(bytes).map_err(|_| ApiError::InvalidString)
+    Ok(bytes)
 }
 
 fn path_key(path: &[u8]) -> impl Iterator<Item = u8> + Clone + '_ {
@@ -133,6 +149,7 @@ fn path_key(path: &[u8]) -> impl Iterator<Item = u8> + Clone + '_ {
     let mut path = path.strip_prefix(b"vpk:").map_or(path, |vpk| {
         vpk.strip_suffix(b":.\\").or_else(|| vpk.strip_suffix(b":./")).unwrap_or(vpk)
     });
+
     // On Windows, C: is drive-relative while C:\ is the root of that drive.
     let root_len = if cfg!(windows) && path.get(1) == Some(&b':') && path[0].is_ascii_alphabetic() {
         3
@@ -142,6 +159,7 @@ fn path_key(path: &[u8]) -> impl Iterator<Item = u8> + Clone + '_ {
     while path.len() > root_len && matches!(path.last(), Some(b'/' | b'\\')) {
         path = &path[..path.len() - 1];
     }
+
     let index = b"_dir.vpk";
     let (base, suffix) = path.split_at(path.len().saturating_sub(index.len()));
     let is_index = if cfg!(windows) {
@@ -150,6 +168,7 @@ fn path_key(path: &[u8]) -> impl Iterator<Item = u8> + Clone + '_ {
         suffix == index
     };
     let (stem, extension) = if is_index { (base, &b".vpk"[..]) } else { (path, &[][..]) };
+
     stem.iter().chain(extension).map(|&byte| match byte {
         b'\\' => b'/',
         _ if cfg!(windows) => byte.to_ascii_lowercase(),

@@ -103,6 +103,28 @@ fn check_rejects_an_unknown_path_before_native_lookup() {
 }
 
 #[test]
+fn invalid_search_paths_are_rejected_before_native_lookup() {
+    use source2rust_host::ApiError;
+    use std::path::Path;
+
+    RESOLUTIONS.set(0);
+    let sdk = sdk();
+    let paths = sdk.search_paths(c"GAME");
+
+    for path in [Path::new(""), Path::new("some\0path")] {
+        for result in [
+            paths.contains(path).map(|_| ()),
+            paths.add(path, filesystem::Position::Tail, filesystem::Priority::Default),
+            paths.remove(path).map(|_| ()),
+        ] {
+            assert!(matches!(result, Err(NativeAccessError::Host(ApiError::InvalidString))));
+        }
+    }
+
+    assert_eq!(RESOLUTIONS.get(), 0);
+}
+
+#[test]
 fn explicit_cancellation_retries_and_drop_is_idempotent() {
     CANCEL_CALLS.set(0);
     CANCEL_FAILS.set(true);

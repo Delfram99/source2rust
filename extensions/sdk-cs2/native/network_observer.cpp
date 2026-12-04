@@ -31,6 +31,7 @@ namespace
 using namespace sdk_adapters;
 
 constexpr size_t max_subscribers = 64;
+constexpr size_t max_name_bytes = 256;
 const RSTimerApi* timers = nullptr;
 const RSNativePluginContextApi* plugin_context = nullptr;
 
@@ -72,9 +73,14 @@ struct Event
     std::shared_ptr<const Metadata> metadata;
     std::shared_ptr<const std::vector<uint8_t>> payload;
 
+    static size_t Bytes(size_t name_size, size_t payload_size)
+    {
+        return sizeof(Event) + sizeof(Metadata) + name_size + 1 + payload_size;
+    }
+
     size_t Bytes() const
     {
-        return sizeof(Event) + sizeof(Metadata) + metadata->name.size() + 1 + (payload ? payload->size() : 0);
+        return Bytes(metadata->name.size(), payload ? payload->size() : 0);
     }
 };
 
@@ -154,11 +160,14 @@ public:
     {
         try
         {
-            std::unique_lock lock(m_Mutex, std::try_to_lock);
-            if (lock.owns_lock() && Active() && event)
+            if (event)
             {
-                m_Queue.push_back(*event);
-                return;
+                std::unique_lock lock(m_Mutex, std::try_to_lock);
+                if (lock.owns_lock() && Active())
+                {
+                    m_Queue.push_back(*event);
+                    return;
+                }
             }
         }
         catch (...)
@@ -366,75 +375,96 @@ private:
         if (!snapshot || !message)
             return;
 
-        struct Reservation
+        struct Reservations
         {
-            Observer* observer = nullptr;
-            size_t bytes = 0;
-
-            ~Reservation()
+            struct Entry
             {
-                if (observer)
-                    observer->Commit(bytes, nullptr);
+                Observer* observer;
+                size_t bytes;
+            };
+
+            std::array<Entry, max_subscribers> entries;
+            size_t count = 0;
+
+            ~Reservations()
+            {
+                for (size_t i = 0; i < count; ++i)
+                    entries[i].observer->Commit(entries[i].bytes, nullptr);
             }
 
-            void Commit(const Event& event)
+            void Commit(const Event& metadata_only, const Event* with_payload) noexcept
             {
-                auto* target = std::exchange(observer, nullptr);
-                target->Commit(bytes, &event);
-            }
-        };
+                for (size_t i = 0; i < count; ++i)
+                {
+                    const auto& [observer, bytes] = entries[i];
+                    observer->Commit(bytes, observer->WantsPayload() ? with_payload : &metadata_only);
+                }
 
-        std::array<Reservation, max_subscribers> reservations;
-        size_t count = 0;
+                count = 0;
+            }
+        } reservations;
+
+        // The snapshot keeps matching observers alive. A source has at most max_subscribers entries.
+        std::array<Observer*, max_subscribers> matches;
+        size_t matched = 0;
 
         try
         {
             const int id = message->GetMessageId();
             bool wants_payload = false;
-            bool interested = false;
 
             for (const auto& observer : *snapshot)
                 if (observer->Matches(outgoing, id))
                 {
-                    interested = true;
+                    matches[matched++] = observer.get();
                     wants_payload |= observer->WantsPayload();
                 }
 
-            if (!interested)
+            if (!matched)
                 return;
 
             const auto* info = message->GetNetMessage();
             const char* name = info ? info->GetName() : nullptr;
             size_t name_size = 0;
             if (name)
-                while (name_size < 256 && name[name_size])
+                while (name_size < max_name_bytes && name[name_size])
                     ++name_size;
 
-            const auto* proto = wants_payload ? static_cast<const google::protobuf::Message*>(message->AsProto()) : nullptr;
-            const size_t payload_size = proto ? proto->ByteSizeLong() : 0;
+            const google::protobuf::Message* proto = nullptr;
+            size_t payload_size = 0;
+            if (wants_payload && name_size < max_name_bytes)
+            {
+                try
+                {
+                    proto = static_cast<const google::protobuf::Message*>(message->AsProto());
+                    if (proto)
+                        payload_size = proto->ByteSizeLong();
+                }
+                catch (...)
+                {
+                    proto = nullptr;
+                }
+            }
             bool capture_payload = false;
 
-            for (const auto& observer : *snapshot)
+            for (size_t i = 0; i < matched; ++i)
             {
-                if (!observer->Matches(outgoing, id))
-                    continue;
-
-                if (name_size == 256 || (observer->WantsPayload() && (!proto || payload_size > 1024 * 1024)))
+                auto* observer = matches[i];
+                if (name_size == max_name_bytes || (observer->WantsPayload() && (!proto || payload_size > 1024 * 1024)))
                 {
                     observer->Drop();
                     continue;
                 }
 
-                const size_t bytes = sizeof(Event) + sizeof(Metadata) + name_size + 1 + (observer->WantsPayload() ? payload_size : 0);
+                const size_t bytes = Event::Bytes(name_size, observer->WantsPayload() ? payload_size : 0);
                 if (observer->Reserve(bytes))
                 {
-                    reservations[count].observer = observer.get();
-                    reservations[count++].bytes = bytes;
+                    reservations.entries[reservations.count++] = {observer, bytes};
                     capture_payload |= observer->WantsPayload();
                 }
             }
 
-            if (!count)
+            if (!reservations.count)
                 return;
 
             auto metadata = std::make_shared<Metadata>(
@@ -442,28 +472,32 @@ private:
                          static_cast<uint64_t>(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count()),
                          std::this_thread::get_id() != m_Thread, std::string(name ? name : "", name_size)});
 
-            std::shared_ptr<std::vector<uint8_t>> payload;
+            std::shared_ptr<const std::vector<uint8_t>> payload;
             if (capture_payload)
             {
-                payload = std::make_shared<std::vector<uint8_t>>(payload_size);
-                if (payload_size && !proto->SerializePartialToArray(payload->data(), static_cast<int>(payload_size)))
-                    payload.reset();
+                try
+                {
+                    auto bytes = std::make_shared<std::vector<uint8_t>>(payload_size);
+                    if (!payload_size || proto->SerializePartialToArray(bytes->data(), static_cast<int>(payload_size)))
+                        payload = std::move(bytes);
+                }
+                catch (...)
+                {
+                    // Payload failures leave the metadata available to its subscribers.
+                }
             }
 
-            for (size_t i = 0; i < count; ++i)
-            {
-                auto& reservation = reservations[i];
-                if (!reservation.observer->WantsPayload() || payload)
-                    reservation.Commit(Event{metadata, reservation.observer->WantsPayload() ? payload : nullptr});
-            }
+            const Event metadata_only{metadata, nullptr};
+            const Event with_payload{std::move(metadata), std::move(payload)};
+            reservations.Commit(metadata_only, with_payload.payload ? &with_payload : nullptr);
         }
         catch (...)
         {
             // Reservations release their budgets and count failed captures.
-            if (!count)
-                for (const auto& observer : *snapshot)
-                    if (observer->Active())
-                        observer->Drop();
+            if (!reservations.count)
+                for (size_t i = 0; i < matched; ++i)
+                    if (matches[i]->Active())
+                        matches[i]->Drop();
         }
     }
 

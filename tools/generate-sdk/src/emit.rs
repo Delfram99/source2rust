@@ -356,31 +356,29 @@ struct Entry
     );
 
     let mut entries = BTreeMap::new();
+    let mut availability = BTreeMap::new();
     for (index, function) in model.functions.iter().enumerate() {
-        entries.insert(&contracts[&function.name], index);
+        let predicate = model
+            .requirements
+            .get(&function.name)
+            .filter(|services| !services.is_empty())
+            .map(|services| *availability.entry(services).or_insert(index));
+        entries.insert(&contracts[&function.name], (index, predicate));
+    }
 
-        if let Some(services) = model.requirements.get(&function.name) {
-            let checks = services
-                .iter()
-                .map(|name| format!("Available({name:?})"))
-                .collect::<Vec<_>>()
-                .join(" && ");
-            writeln!(
-                cpp,
-                "static bool available{index}() noexcept\n{{\n    return {};\n}}\n",
-                if checks.is_empty() { "true" } else { &checks }
-            )?;
-        }
+    for (services, index) in availability {
+        let checks = services
+            .iter()
+            .map(|name| format!("Available({name:?})"))
+            .collect::<Vec<_>>()
+            .join(" && ");
+        writeln!(cpp, "static bool available{index}() noexcept\n{{\n    return {checks};\n}}\n")?;
     }
 
     cpp.push_str("\nstatic const Entry entries[] = {\n");
-    for (key, index) in entries {
+    for (key, (index, predicate)) in entries {
         let function = &model.functions[index];
-        let available = if model.requirements.contains_key(&function.name) {
-            format!("&available{index}")
-        } else {
-            "nullptr".into()
-        };
+        let available = predicate.map_or_else(|| "nullptr".into(), |id| format!("&available{id}"));
         writeln!(
             cpp,
             "    {{{{{}}}, reinterpret_cast<Function>(&f{index}), {:?}, {available}}},",
