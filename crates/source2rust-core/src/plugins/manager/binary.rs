@@ -5,7 +5,7 @@ use libloading::Library;
 use source2rust_abi::{API_VERSION, RSGetPluginApi, RSGetPluginDependency, RSHostApi, RSPluginApi, RSPluginInfo};
 
 use super::PluginInfo;
-use super::shadow::{FileStamp, FileWatch};
+use super::shadow::{FileStamp, FileWatch, ShadowLibrary};
 use crate::dispatch::listener_dispatch;
 use crate::plugins::ActivePlugin;
 
@@ -17,15 +17,15 @@ pub(super) struct LoadedPlugin {
     api: RSPluginApi,
     library: Library,
     // The library must close before Windows can remove the shadow file.
-    pub(super) shadow: tempfile::TempPath,
+    shadow: ShadowLibrary,
     pub(super) dependencies: Vec<String>,
     pub(super) watch: FileWatch,
 }
 
 impl LoadedPlugin {
-    pub(super) fn open(id: usize, slot: usize, path: &Path, shadow: tempfile::TempPath, stamp: FileStamp) -> Result<Option<Self>, String> {
+    pub(super) fn open(id: usize, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<Self>, String> {
         // SAFETY: The installed plugin and its native dependencies are trusted to run in the host.
-        let library = unsafe { crate::library::open(&shadow) }.map_err(|error| error.to_string())?;
+        let library = unsafe { crate::library::open(shadow.path()) }.map_err(|error| error.to_string())?;
 
         // SAFETY: This reserved symbol has the RSGetPluginApi signature in the plugin ABI.
         let entry = match unsafe { library.get::<RSGetPluginApi>(b"rs_get_plugin_api\0") } {
@@ -81,7 +81,7 @@ impl LoadedPlugin {
         unsafe { self.api.on_load.expect("validated on_load")(host, hot_reload) }
     }
 
-    pub(super) fn unload(self, hot_reload: bool) {
+    pub(super) fn unload(self, hot_reload: bool) -> ShadowLibrary {
         crate::interfaces::begin_unload(self.id);
         {
             let _active = ActivePlugin::enter(self.id);
@@ -119,6 +119,7 @@ impl LoadedPlugin {
             Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),
         }
         crate::interfaces::finish_unload(self.id);
+        self.shadow
     }
 }
 

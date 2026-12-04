@@ -26,7 +26,10 @@ source2rust-sdk = "=0.0.1"
 panic = "unwind"
 
 [profile.release]
+codegen-units = 1
+lto = "thin"
 panic = "unwind"
+strip = "symbols"
 ```
 
 In `src/lib.rs`:

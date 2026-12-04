@@ -20,6 +20,7 @@
 
 #include "console.hpp"
 
+#include "../core/core_config.hpp"
 #include "../core/events.hpp"
 #include "../core/logger.hpp"
 #include "../core/sdk/schema_access.hpp"
@@ -40,7 +41,6 @@ IGameEventSystem* g_pGameEventSystem = nullptr;
 
 namespace
 {
-bool g_HtmlHudFixEnabled = false;
 bool g_ForcedGameRestart = false;
 int32_t g_GameRulesProxy = -1;
 float g_NextHtmlHudFixUpdate = 0;
@@ -158,14 +158,9 @@ void PrintCenterHtmlAll(const char* message, int32_t duration)
     PrintHtml(-1, message, duration);
 }
 
-void EnableHtmlHudFix()
-{
-    g_HtmlHudFixEnabled = true;
-}
-
 void UpdateHtmlHudFix()
 {
-    if (!g_HtmlHudFixEnabled)
+    if (!g_CoreConfig.HtmlHudFix())
         return;
 
     auto* globals = g_pEngineServer->GetServerGlobals();
@@ -210,7 +205,7 @@ void UpdateHtmlHudFix()
 
 void OnHtmlHudGameEvent(const char* name)
 {
-    if (!g_HtmlHudFixEnabled)
+    if (!g_CoreConfig.HtmlHudFix())
         return;
 
     if (std::strcmp(name, "round_end") == 0)
@@ -227,7 +222,6 @@ void ResetHtmlHudFix()
 void ShutdownConsole()
 {
     RestoreGameRestart();
-    g_HtmlHudFixEnabled = false;
     ResetHtmlHudFix();
 }
 }  // namespace source2rust

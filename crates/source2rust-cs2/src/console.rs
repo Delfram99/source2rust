@@ -16,8 +16,7 @@
 //!
 //! Chat destinations accept color tags and raw `ChatColor` codes. Other destinations
 //! pass text through unchanged. In `format!()`, escape tags as `{{green}}`.
-//! HTML output does not enable the global flicker workaround automatically.
-//! Call `enable_html_hud_fix()` explicitly if needed.
+//! The server administrator controls the center HTML flicker workaround with `html_hud_fix` in `core.jsonc`.
 //! Pass `localizer.message(key, args)` to select the recipient's language automatically.
 //! Translated broadcasts are localized separately for each recipient.
 //!
@@ -115,11 +114,4 @@ pub fn print_center_html_all<'a>(message: impl Into<Message<'a>>, duration: i32)
         }
     };
     expect_api(result, "print_center_html_all")
-}
-
-/// Enables the server-wide HTML flicker workaround until framework unload.
-/// It modifies the game restart flag outside warmup and completed rounds.
-#[track_caller]
-pub fn enable_html_hud_fix() {
-    expect_api(host::enable_html_hud_fix(), "enable_html_hud_fix")
 }

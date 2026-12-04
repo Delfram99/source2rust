@@ -274,7 +274,6 @@ void Source2RustPlugin::InitializeHostApi()
     m_ConsoleApi.print_to_all_clients = &PrintToAllClients;
     m_ConsoleApi.print_center_html = &PrintCenterHtml;
     m_ConsoleApi.print_center_html_all = &PrintCenterHtmlAll;
-    m_ConsoleApi.enable_html_hud_fix = &EnableHtmlHudFix;
 
     m_TimerApi.create_timer = &rs_timer_create;
     m_TimerApi.kill_timer = &rs_timer_kill;

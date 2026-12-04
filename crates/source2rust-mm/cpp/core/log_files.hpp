@@ -17,7 +17,7 @@ enum class Journal
 
 struct JournalOutput
 {
-    std::string echo;
+    std::string closedSessions;
     std::string diagnostic;
 
     void AddDiagnostic(std::string_view message);
@@ -29,7 +29,7 @@ public:
     LogFiles(const std::filesystem::path& gameDirectory, LogMode mode, std::string version, std::string timeFormat);
     bool MapStart(const std::tm& time, std::string_view map, JournalOutput& output);
     void Close(const std::tm& time, JournalOutput& output);
-    void Write(const std::tm& time, Journal journal, std::string_view text, JournalOutput& output);
+    std::string Write(const std::tm& time, Journal journal, std::string_view text, JournalOutput& output);
     std::string WriteNamed(const std::tm& time, std::string_view plugin, std::string_view path, std::string_view text);
     void WriteFatal(const std::tm& time, std::string_view message) const;
 

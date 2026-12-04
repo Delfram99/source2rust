@@ -28,6 +28,7 @@ public:
     std::int32_t ShowActivity() const;
     bool UnlockConCommands() const;
     bool UnlockConVars() const;
+    bool HtmlHudFix() const;
     bool PluginHotReload() const;
     bool LoggingEnabled() const;
     LogMode LoggingMode() const;
@@ -41,6 +42,7 @@ private:
     std::int32_t m_ShowActivity = DefaultShowActivity;
     bool m_UnlockConCommands = true;
     bool m_UnlockConVars = true;
+    bool m_HtmlHudFix = false;
     bool m_PluginHotReload = false;
     bool m_LoggingEnabled = true;
     LogMode m_LogMode = LogMode::Daily;

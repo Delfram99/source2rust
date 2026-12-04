@@ -72,7 +72,7 @@ fn commands_and_access_control_layout() {
 
     assert_eq!(size_of::<RSConsoleApi>(), 48);
     assert_eq!(offset_of!(RSConsoleApi, print_to_client), 8);
-    assert_eq!(offset_of!(RSConsoleApi, enable_html_hud_fix), 40);
+    assert_eq!(offset_of!(RSConsoleApi, reserved), 40);
 
     assert_eq!(size_of::<RSAdminApi>(), 384);
 }

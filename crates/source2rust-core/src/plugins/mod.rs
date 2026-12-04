@@ -7,7 +7,7 @@ mod dependencies;
 mod discovery;
 mod manager;
 
-pub(crate) use manager::shadow::copy_library;
+pub(crate) use manager::shadow::{ShadowLibrary, copy_library};
 
 pub(crate) const BINDINGS_DIRECTORY: &str = "_bindings";
 
@@ -125,7 +125,7 @@ pub(crate) fn load(host: &RSHostApi, base_dir: &Path, late: bool) -> std::io::Re
     let _managing = Managing;
 
     let directory = base_dir.join("addons/source2rust/plugins");
-    let manager = manager::PluginManager::load(host, &directory, late)?;
+    let manager = manager::PluginManager::load(host, &directory, base_dir, late)?;
     MANAGER.with(|state| *state.borrow_mut() = Some(manager));
     Ok(())
 }

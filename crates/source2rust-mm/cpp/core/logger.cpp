@@ -105,11 +105,12 @@ std::string PlainText(std::string text)
     return text;
 }
 
-void Console(std::uint32_t level, std::string_view text, const char* tag = nullptr)
+void Console(std::uint32_t level, std::string_view text, const char* tag = nullptr, std::string_view prefix = {})
 {
     const Style style = GetStyle(level);
     std::string output;
-    output.reserve(text.size() + 128);
+    output.reserve(prefix.size() + text.size() + 128);
+    output.append(prefix);
     output.append(kAnsiBoldOrange).append("[").append(PLUGIN_NAME).append("]").append(kAnsiReset);
     output.append(style.color).append("[").append(style.name).append("]").append(kAnsiReset).append(" ");
     output.append(kAnsiGreen);
@@ -117,12 +118,6 @@ void Console(std::uint32_t level, std::string_view text, const char* tag = nullp
         output.append("[").append(tag).append("] ");
     output.append(text).append(kAnsiReset).append("\n");
     LoggingSystem_LogDirect(LOG_CONSOLE, LS_MESSAGE, output.c_str());
-}
-
-void EchoFile(const std::string& lines)
-{
-    if (!lines.empty() && g_ConsoleEcho.load(std::memory_order_relaxed))
-        LoggingSystem_LogDirect(LOG_CONSOLE, LS_MESSAGE, lines.c_str());
 }
 
 void SaveDiagnostic(const JournalOutput& output)
@@ -141,7 +136,8 @@ void SaveDiagnostic(const JournalOutput& output)
 
 void PrintJournalOutput(const JournalOutput& output)
 {
-    EchoFile(output.echo);
+    if (!output.closedSessions.empty() && g_ConsoleEcho.load(std::memory_order_relaxed))
+        Console(LOG_INFO, std::string_view(output.closedSessions).substr(0, output.closedSessions.size() - 1));
     if (!output.diagnostic.empty())
         Console(LOG_ERROR, output.diagnostic);
 }
@@ -287,11 +283,10 @@ void Write(std::uint32_t level, const char* message) noexcept
 
     const auto journal = level == LOG_ERROR ? Journal::Error : Journal::Normal;
     JournalOutput output;
-    bool written = false;
+    std::string prefix;
     try
     {
-        g_Files->Write(LocalTime(), journal, line, output);
-        written = true;
+        prefix = g_Files->Write(LocalTime(), journal, line, output);
         g_FileErrorReported = false;
     }
     catch (const std::exception& error)
@@ -302,8 +297,9 @@ void Write(std::uint32_t level, const char* message) noexcept
     SaveDiagnostic(output);
     lock.unlock();
     PrintJournalOutput(output);
-    if (!written)
-        Console(level, text, tag);
+    // A failed write always reaches the console, even when file echo is disabled.
+    if (prefix.empty() || g_ConsoleEcho.load(std::memory_order_relaxed))
+        Console(level, text, tag, prefix);
 }
 
 void LogAction(int32_t client, int32_t target, const char* message)
@@ -335,15 +331,16 @@ bool WriteFile(const char* path, const char* message, bool tagged) noexcept
     if (!g_CoreConfig.LoggingEnabled())
         return true;
 
-    std::string text;
+    const char* plugin = rs_plugin_log_tag();
+    const char* tag = tagged ? plugin : nullptr;
+    std::string prefix;
     try
     {
         std::lock_guard lock(g_Mutex);
-        const char* plugin = rs_plugin_log_tag();
         if (!g_Files || !plugin)
             return false;
 
-        text = g_Files->WriteNamed(LocalTime(), plugin, path, PlainText(Tagged(tagged ? plugin : nullptr, message)));
+        prefix = g_Files->WriteNamed(LocalTime(), plugin, path, PlainText(Tagged(tag, message)));
     }
     catch (const std::exception& error)
     {
@@ -351,7 +348,8 @@ bool WriteFile(const char* path, const char* message, bool tagged) noexcept
         return false;
     }
 
-    EchoFile(text);
+    if (g_ConsoleEcho.load(std::memory_order_relaxed))
+        Console(LOG_INFO, message, tag, prefix);
     return true;
 }
 

@@ -25,6 +25,9 @@
     // Remove hidden and development-only flags from console variables.
     "unlock_con_vars": true,
 
+    // Reduce flicker of center HTML messages and menus during live rounds.
+    "html_hud_fix": false,
+
     // Reload loaded plugins when their DLL/SO changes. Requires a restart.
     "plugin_hot_reload": false
 }
