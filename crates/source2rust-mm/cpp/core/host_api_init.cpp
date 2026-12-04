@@ -399,6 +399,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_UserMessageApi.umsg_create_by_id = &UserMessageCreateById;
     m_UserMessageApi.umsg_get_type_name = &UserMessageGetTypeName;
     m_UserMessageApi.umsg_get_sender = &UserMessageGetSender;
+    m_UserMessageApi.umsg_get_direct_recipient = &UserMessageGetDirectRecipient;
 
     m_EngineApi.get_current_map = &GetCurrentMap;
     m_EngineApi.is_map_valid = &IsMapValid;

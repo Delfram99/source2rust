@@ -13,6 +13,7 @@ const char* UserMessageGetName(uint64_t handle);
 const char* UserMessageGetTypeName(uint64_t handle);
 int32_t UserMessageGetId(uint64_t handle);
 int32_t UserMessageGetSender(uint64_t handle);
+bool UserMessageGetDirectRecipient(uint64_t handle, RSMessageRecipient* output);
 bool UserMessageGetRecipients(uint64_t handle, uint64_t* output);
 bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients);
 bool UserMessageGetReliable(uint64_t handle, uint8_t* output);

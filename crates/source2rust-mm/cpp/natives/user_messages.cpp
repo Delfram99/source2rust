@@ -2,6 +2,8 @@
 
 #include "../core/user_messages.hpp"
 #include "../core/sdk/protobuf.hpp"
+#include <engine2/networkgameserverbase.h>
+#include <engine2/serversideclientbase.h>
 
 #include <google/protobuf/text_format.h>
 #include <google/protobuf/unknown_field_set.h>
@@ -54,10 +56,27 @@ int32_t UserMessageGetSender(uint64_t handle)
     return message ? message->sender : -1;
 }
 
+bool UserMessageGetDirectRecipient(uint64_t handle, RSMessageRecipient* output)
+{
+    auto* message = g_UserMessages.Find(handle);
+    if (!message || !message->directClient || !output)
+        return false;
+    auto* client = message->directClient;
+    auto* server = client->GetServer();
+    auto* channel = client->GetNetChannel();
+    output->steam_id = client->GetClientSteamID().ConvertToUint64();
+    output->slot = client->GetPlayerSlot().Get();
+    output->connection = channel ? channel->GetSteamNetConnection() : 0;
+    output->server_port = server ? server->GetUDPPort() : 0;
+    output->is_hltv = server && server->IsHLTV();
+    output->is_fake = client->IsFakeClient();
+    return true;
+}
+
 bool UserMessageGetRecipients(uint64_t handle, uint64_t* output)
 {
     auto* message = g_UserMessages.Find(handle);
-    if (!message || message->sender >= 0 || !output)
+    if (!message || message->sender >= 0 || message->directClient || !output)
         return false;
     *output = message->recipients;
     return true;
@@ -66,7 +85,7 @@ bool UserMessageGetRecipients(uint64_t handle, uint64_t* output)
 bool UserMessageSetRecipients(uint64_t handle, uint64_t recipients)
 {
     auto* message = g_UserMessages.Find(handle, true);
-    if (!message || message->sender >= 0)
+    if (!message || message->sender >= 0 || message->directClient)
         return false;
     message->recipients = recipients;
     return true;
@@ -77,7 +96,8 @@ bool UserMessageGetReliable(uint64_t handle, uint8_t* output)
     auto* message = g_UserMessages.Find(handle);
     if (!message || message->sender >= 0 || !output)
         return false;
-    *output = message->buffer == BUF_RELIABLE;
+    const auto buffer = message->buffer == BUF_DEFAULT ? message->type->GetBufType() : message->buffer;
+    *output = buffer == BUF_RELIABLE;
     return true;
 }
 
@@ -104,7 +124,7 @@ bool UserMessageRead(uint64_t handle, const char* field, int32_t index, RSUserMe
 
 bool UserMessageWrite(uint64_t handle, const char* field, int32_t index, RSUserMessageValueType kind, const uint8_t* input, uint32_t size)
 {
-    auto* message = g_UserMessages.Find(handle, true);
+    auto* message = g_UserMessages.EditPayload(handle);
     return message && protobuf::Write(message->Proto(), field, index, kind, input, size);
 }
 
@@ -116,7 +136,7 @@ bool UserMessageReadString(uint64_t handle, const char* field, int32_t index, ui
 
 bool UserMessageWriteString(uint64_t handle, const char* field, int32_t index, const uint8_t* input, uint32_t length)
 {
-    auto* message = g_UserMessages.Find(handle, true);
+    auto* message = g_UserMessages.EditPayload(handle);
     return message && protobuf::WriteString(message->Proto(), field, index, input, length);
 }
 
@@ -128,19 +148,19 @@ bool UserMessageRepeatedCount(uint64_t handle, const char* field, int32_t* outpu
 
 bool UserMessageRemoveRepeated(uint64_t handle, const char* field, int32_t index)
 {
-    auto* message = g_UserMessages.Find(handle, true);
+    auto* message = g_UserMessages.EditPayload(handle);
     return message && protobuf::RemoveRepeated(message->Proto(), field, index);
 }
 
 bool UserMessageAddMessage(uint64_t handle, const char* field, int32_t* index)
 {
-    auto* message = g_UserMessages.Find(handle, true);
+    auto* message = g_UserMessages.EditPayload(handle);
     return message && protobuf::AddMessage(message->Proto(), field, index);
 }
 
 bool UserMessageClearField(uint64_t handle, const char* field)
 {
-    auto* message = g_UserMessages.Find(handle, true);
+    auto* message = g_UserMessages.EditPayload(handle);
     return message && protobuf::ClearField(message->Proto(), field);
 }
 

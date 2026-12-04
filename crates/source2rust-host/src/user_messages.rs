@@ -2,6 +2,7 @@ use std::ffi::CStr;
 use std::marker::PhantomData;
 use std::rc::Rc;
 
+pub use source2rust_abi::RSMessageRecipient as DirectRecipient;
 pub use source2rust_abi::RSUserMessageValueType as ValueType;
 use source2rust_abi::{RSUserMessageApi, RSUserMessageCallback};
 
@@ -46,6 +47,15 @@ fn read_buffer(mut call: impl FnMut(*mut u8, u32, *mut u32) -> bool) -> Result<V
 }
 
 impl UserMessage<'_> {
+    pub fn direct_recipient(&self) -> Result<Option<DirectRecipient>, ApiError> {
+        let function = user_message_api()?
+            .umsg_get_direct_recipient
+            .ok_or(ApiError::FunctionNotAvailable)?;
+        let mut recipient = DirectRecipient::default();
+        // SAFETY: The host validates the callback handle and writes only during the call.
+        Ok(unsafe { function(self.handle, &mut recipient) }.then_some(recipient))
+    }
+
     pub fn sender_slot(&self) -> Result<Option<i32>, ApiError> {
         let function = user_message_api()?.umsg_get_sender.ok_or(ApiError::FunctionNotAvailable)?;
         let slot = unsafe { function(self.handle) };

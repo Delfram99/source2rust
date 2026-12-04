@@ -14,6 +14,8 @@
 #include <unordered_map>
 #include <vector>
 
+class CServerSideClientBase;
+
 namespace source2rust
 {
 
@@ -45,6 +47,8 @@ public:
         bool postDispatched = false;
         MessageContext* previous = nullptr;
         int sender = -1;
+        CServerSideClientBase* directClient = nullptr;
+        std::unique_ptr<CNetMessage> privateCopy{};
 
         google::protobuf::Message& Proto() const
         {
@@ -53,6 +57,7 @@ public:
     };
 
     MessageContext* Find(uint64_t handle, bool writing = false);
+    MessageContext* EditPayload(uint64_t handle);
 
 private:
     struct ClientFilter final : INetworkMessageProcessingPreFilter
@@ -76,6 +81,10 @@ private:
     };
 
     using Subscriptions = std::vector<Subscription>;
+    using SubscriptionMap = std::unordered_map<int, std::shared_ptr<const Subscriptions>>;
+    SubscriptionMap& SubscriptionsFor(int32_t mode, bool incoming);
+    bool EnableDirectHooks();
+    static KHook::Return<bool> Hook_SendNetMessage(CServerSideClientBase* client, const CNetMessage* data, NetChannelBufType_t buffer);
     using PostEvent = void (IGameEventSystem::*)(CSplitScreenSlot, bool, int, const uint64*, NetMessageInfo_t*, const CNetMessage*, unsigned long, NetChannelBufType_t);
     static constexpr PostEvent kPostEvent = &IGameEventSystem::PostEventAbstract;
 
@@ -90,8 +99,8 @@ private:
 
     PluginHook<IGameEventSystem, void, CSplitScreenSlot, bool, int, const uint64*, NetMessageInfo_t*, const CNetMessage*, unsigned long, NetChannelBufType_t> m_PostEvent;
     PluginHook<INetChannel, void, ENetworkDisconnectionReason, const char*> m_ChannelShutdown;
-    using SubscriptionMap = std::unordered_map<int, std::shared_ptr<const Subscriptions>>;
-    std::array<SubscriptionMap, 2> m_Subscriptions;
+    std::unique_ptr<KHook::Virtual<CServerSideClientBase, bool, const CNetMessage*, NetChannelBufType_t>> m_DirectHook;
+    std::array<SubscriptionMap, 3> m_Subscriptions;
     std::array<ClientFilter, ABSOLUTE_PLAYER_LIMIT> m_ClientFilters;
     std::unordered_map<uint64_t, std::unique_ptr<OwnedMessage>> m_Messages;
     MessageContext* m_Current = nullptr;

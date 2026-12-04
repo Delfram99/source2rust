@@ -139,7 +139,7 @@ bool Read(const Message& message, const char* path, int32_t index, RSUserMessage
     const auto* reflection = object.GetReflection();
 
 #define READ_VALUE(Kind, Type, Method, CppType)                 \
-    case RSUserMessageValueType::Kind:                         \
+    case RSUserMessageValueType::Kind:                          \
         if (descriptor->cpp_type() != FieldDescriptor::CppType) \
             return false;                                       \
         return Store<Type>(index < 0 ? reflection->Get##Method(object, descriptor) : reflection->GetRepeated##Method(object, descriptor, index), output, size);
@@ -176,13 +176,13 @@ bool Write(Message& root, const char* path, int32_t index, RSUserMessageValueTyp
         return false;
     const auto* descriptor = field.descriptor;
     const auto* reflection = field.message->GetReflection();
-    const bool scalar = descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE && descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING &&
-                        descriptor->cpp_type() != FieldDescriptor::CPPTYPE_ENUM;
+    // Enum values are stored as integers; the enum branch validates the value before writing.
+    const bool scalar = descriptor->cpp_type() != FieldDescriptor::CPPTYPE_MESSAGE && descriptor->cpp_type() != FieldDescriptor::CPPTYPE_STRING;
     Mutation mutation(root, !materialized || index == -2 || !scalar);
     auto& message = mutation.Get();
 
 #define WRITE_VALUE(Kind, Type, Method, CppType)                                        \
-    case RSUserMessageValueType::Kind:                                                 \
+    case RSUserMessageValueType::Kind:                                                  \
     {                                                                                   \
         if (descriptor->cpp_type() != FieldDescriptor::CppType || size != sizeof(Type)) \
             return false;                                                               \

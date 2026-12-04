@@ -271,7 +271,8 @@ pub fn hook_command_listener(input: TokenStream) -> TokenStream {
     command_gen::register_listener(parse_macro_input!(input as command_gen::ListenerRegistration)).into()
 }
 
-/// Registers a UserMessage hook by string literal, enum or numeric ID. Defaults to Post; accepts pre/post or incoming in any ASCII case.
+/// Registers a user-message hook by name, enum or numeric ID.
+/// Modes are `pre`, `post` (default), `incoming` and `direct`, in any ASCII case.
 #[proc_macro]
 pub fn register_user_message(input: TokenStream) -> TokenStream {
     let sdk = crate::sdk_path();
@@ -282,7 +283,7 @@ pub fn register_user_message(input: TokenStream) -> TokenStream {
     )
 }
 
-/// Registers a UserMessage hook by string literal, enum or numeric ID when the plugin loads. Defaults to Post; incoming selects client-to-server filtering.
+/// Registers a user-message hook on plugin load. Accepts the same IDs and modes as [`register_user_message!`].
 #[proc_macro_attribute]
 pub fn user_message_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
     finish(user_message_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn)))

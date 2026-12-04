@@ -91,6 +91,8 @@ pub const SCHEMA_PATH_VDATA: i32 = -3;
 
 pub const EVENT_HOOK_PRE: i32 = 0;
 pub const EVENT_HOOK_POST: i32 = 1;
+/// Pre-send hook on a single engine client, separate from game event dispatch.
+pub const USER_MESSAGE_HOOK_DIRECT: i32 = 2;
 
 pub const COMMAND_CONTEXT_CONSOLE: i32 = 0;
 pub const COMMAND_CONTEXT_CHAT: i32 = 1;

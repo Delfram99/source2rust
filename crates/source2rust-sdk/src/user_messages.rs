@@ -10,7 +10,7 @@
 //! use source2rust_sdk::user_messages::UserMessage;
 //!
 //! fn inspect(message: &UserMessage<'_>) {
-//!     source2rust_sdk::info!("{}: recipients {:#x}", message.name(), message.recipients());
+//!     source2rust_sdk::info!("{} (ID {})", message.name(), message.id());
 //!     // Useful for diagnostics, but allocates a full protobuf text dump.
 //!     source2rust_sdk::info!("{}", message.debug_string());
 //! }
@@ -65,6 +65,9 @@
 //! IDs in the common SDK; game SDKs additionally resolve names and generated IDs.
 //! All engine operations require the game thread. SDK wrappers panic on host errors.
 //!
+//! In a `direct` hook, [`UserMessage::direct_recipient`] identifies the destination
+//! connection. Field edits and blocking apply only to that send.
+//!
 //! `incoming` hooks use the same reflection API for client-to-server protobufs
 //! before processing. [`UserMessage::sender_slot`] identifies the sender. Incoming
 //! hooks can edit or block a packet; they have no Post phase and no outgoing
@@ -77,7 +80,7 @@ use source2rust_host::{expect_api, user_messages as host};
 
 use crate::players::Player;
 
-pub use host::UserMessageHook;
+pub use host::{DirectRecipient, UserMessageHook};
 
 /// A message borrowed for the duration of a hook callback.
 pub struct UserMessage<'a>(host::UserMessage<'a>);
@@ -89,6 +92,13 @@ impl<'a> From<host::UserMessage<'a>> for UserMessage<'a> {
 }
 
 impl UserMessage<'_> {
+    /// Returns the destination connection in a `direct` hook, including during signon.
+    /// Returns `None` outside a direct hook.
+    #[track_caller]
+    pub fn direct_recipient(&self) -> Option<DirectRecipient> {
+        expect_api(self.0.direct_recipient(), "user_message.direct_recipient")
+    }
+
     /// Returns the sender slot for an incoming hook, or `None` for an outgoing hook.
     /// Resolve a player separately: early connection messages may precede its controller.
     #[track_caller]
@@ -120,7 +130,8 @@ macro_rules! delivery_methods {
             expect_api(self.native().id(), "user_message.id")
         }
 
-        /// Bit zero addresses player slot zero.
+        /// Returns the slot mask for game event dispatch. Bit zero addresses player slot zero.
+        /// In a `direct` hook, use [`UserMessage::direct_recipient`].
         #[track_caller]
         pub fn recipients(&self) -> u64 {
             expect_api(self.native().recipients(), "user_message.recipients")
@@ -156,7 +167,7 @@ macro_rules! delivery_methods {
             self.set_recipients(u64::MAX);
         }
 
-        /// Returns whether reliable delivery is requested.
+        /// Returns whether this send uses reliable delivery, including the message type's default.
         #[track_caller]
         pub fn reliable(&self) -> bool {
             expect_api(self.native().reliable(), "user_message.reliable")

@@ -13,6 +13,7 @@ thread_local! {
     static SENT: Cell<usize> = const { Cell::new(0) };
     static READS: Cell<usize> = const { Cell::new(0) };
     static READ_ONLY: Cell<bool> = const { Cell::new(false) };
+    static DIRECT_HANDLE: Cell<Option<u64>> = const { Cell::new(None) };
     static HOOKS: RefCell<Vec<(i32, i32, RSUserMessageCallback, bool)>> = const { RefCell::new(Vec::new()) };
     static OBSERVED: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
 }
@@ -21,7 +22,30 @@ unsafe extern "C" fn sender(_: u64) -> i32 {
     7
 }
 
+unsafe extern "C" fn direct_recipient(handle: u64, output: *mut RSMessageRecipient) -> bool {
+    if DIRECT_HANDLE.get() != Some(handle) {
+        return false;
+    }
+    unsafe {
+        output.write(RSMessageRecipient {
+            slot: 2,
+            connection: 41,
+            is_hltv: true,
+            ..Default::default()
+        })
+    };
+    true
+}
+
+fn direct_message(message: UserMessage<'_>) -> Action {
+    let recipient = message.direct_recipient().unwrap();
+    assert_eq!((recipient.slot, recipient.connection, recipient.is_hltv), (2, 41, true));
+    message.set_string("addons", "123");
+    Action::Changed
+}
+
 fn incoming_message(message: UserMessage<'_>) -> Action {
+    assert!(message.direct_recipient().is_none());
     assert_eq!(message.sender_slot(), Some(7));
     message.set_bytes("data", &[0, 255, 128, 7]);
     assert_eq!(message.get_bytes("data"), [0, 255, 128, 7]);
@@ -118,6 +142,7 @@ static API: LazyLock<RSUserMessageApi> = LazyLock::new(|| RSUserMessageApi {
     umsg_create_by_id: Some(create_by_id),
     umsg_get_type_name: Some(type_name),
     umsg_get_sender: Some(sender),
+    umsg_get_direct_recipient: Some(direct_recipient),
     ..Default::default()
 });
 
@@ -306,6 +331,16 @@ fn ownership_hooks_and_callback_failures() {
     let named = register_user_message!("clc_Move", incoming, incoming_message);
     named.unregister();
     assert_eq!(user_messages::message_id("net_Tick"), 4);
+    let direct = register_user_message!(NET_Messages::net_SignonState, direct, direct_message);
+    let (id, mode, callback, incoming) = HOOKS.with_borrow(|hooks| *hooks.last().unwrap());
+    assert_eq!((id, mode, incoming), (7, USER_MESSAGE_HOOK_DIRECT, false));
+    let handle = unsafe { create(c"SignonState".as_ptr()) };
+    DIRECT_HANDLE.set(Some(handle));
+    assert_eq!(unsafe { callback(handle) }, HOOK_CHANGED);
+    DIRECT_HANDLE.set(None);
+    assert_eq!(MESSAGES.with_borrow(|messages| messages[&handle].clone()), b"123");
+    unsafe { destroy(handle) };
+    direct.unregister();
     assert_eq!(HOOKS.with_borrow(Vec::len), 3);
     source2rust_host::clear_host();
 }

@@ -41,6 +41,23 @@ pub enum RSUserMessageValueType {
     Color,
 }
 
+/// Snapshot of the connection receiving a direct engine message.
+#[repr(C)]
+#[derive(Debug, Clone, Copy, Default)]
+pub struct RSMessageRecipient {
+    /// Steam ID, or zero when unavailable during signon.
+    pub steam_id: u64,
+    /// Slot in the receiving game or SourceTV server.
+    pub slot: i32,
+    /// Steam Networking connection handle, or zero without a network channel.
+    pub connection: u32,
+    /// Listening UDP port of the receiving server, or zero if unavailable.
+    pub server_port: u16,
+    /// True for a viewer on a SourceTV server.
+    pub is_hltv: bool,
+    pub is_fake: bool,
+}
+
 /// Creates and inspects protobuf user messages and registers message hooks.
 #[repr(C)]
 #[derive(Clone, Copy, Default)]
@@ -99,4 +116,6 @@ pub struct RSUserMessageApi {
     pub umsg_get_type_name: Option<unsafe extern "C" fn(message: u64) -> *const c_char>,
     /// Returns the incoming sender slot; -1 for outgoing messages or an invalid handle.
     pub umsg_get_sender: Option<unsafe extern "C" fn(message: u64) -> i32>,
+    /// Copies the receiving connection during a direct hook. Returns false outside direct dispatch.
+    pub umsg_get_direct_recipient: Option<unsafe extern "C" fn(message: u64, output: *mut RSMessageRecipient) -> bool>,
 }

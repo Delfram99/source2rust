@@ -174,7 +174,7 @@ fn entity_transmission_and_user_messages_layout() {
     assert_eq!(size_of::<RSTransmitApi>(), 112);
     assert_eq!(offset_of!(RSTransmitApi, transmit_is_full_update), 104);
 
-    assert_eq!(size_of::<RSUserMessageApi>(), 200);
+    assert_eq!(size_of::<RSUserMessageApi>(), 208);
     assert_eq!(align_of::<RSUserMessageApi>(), 8);
     assert_eq!(offset_of!(RSUserMessageApi, umsg_read), 80);
     assert_eq!(offset_of!(RSUserMessageApi, umsg_hook), 152);
@@ -182,6 +182,7 @@ fn entity_transmission_and_user_messages_layout() {
     assert_eq!(offset_of!(RSUserMessageApi, umsg_create_by_id), 176);
     assert_eq!(offset_of!(RSUserMessageApi, umsg_get_type_name), 184);
     assert_eq!(offset_of!(RSUserMessageApi, umsg_get_sender), 192);
+    assert_eq!(offset_of!(RSUserMessageApi, umsg_get_direct_recipient), 200);
 }
 
 #[test]

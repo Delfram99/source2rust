@@ -3,11 +3,11 @@
 use crate::{
     RSAdminApi, RSColor, RSCommandApi, RSCommandArgs, RSConVarApi, RSConsoleApi, RSCustomHudApi, RSDamageInfo, RSDamageParams,
     RSDamageResult, RSEngineApi, RSEntityApi, RSEntityOutput, RSEventApi, RSEventContext, RSExtensionApi, RSGameDataApi, RSHostApi,
-    RSInterfaceApi, RSInterfaceBuffer, RSInterfaceBytes, RSKeyValuesApi, RSListenerApi, RSLogApi, RSMenuApi, RSNativeCall,
-    RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi, RSNativeValue, RSNavArea, RSNavAreaData,
-    RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSResourceManifest, RSSchemaApi, RSSchemaField, RSSchemaObject, RSTimerApi,
-    RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo, RSTypedHookApi, RSTypedHookCall, RSUserCmd,
-    RSUserMessageApi,
+    RSInterfaceApi, RSInterfaceBuffer, RSInterfaceBytes, RSKeyValuesApi, RSListenerApi, RSLogApi, RSMenuApi, RSMessageRecipient,
+    RSNativeCall, RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi, RSNativeValue, RSNavArea,
+    RSNavAreaData, RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSResourceManifest, RSSchemaApi, RSSchemaField, RSSchemaObject,
+    RSTimerApi, RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo, RSTypedHookApi,
+    RSTypedHookCall, RSUserCmd, RSUserMessageApi,
 };
 
 pub struct AbiField {
@@ -386,6 +386,14 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         transmit_get_player_slot,
         transmit_is_full_update,
     }),
+    abi_struct!(RSMessageRecipient {
+        steam_id,
+        slot,
+        connection,
+        server_port,
+        is_hltv,
+        is_fake,
+    }),
     abi_struct!(RSUserMessageApi {
         umsg_create,
         umsg_destroy,
@@ -412,6 +420,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         umsg_create_by_id,
         umsg_get_type_name,
         umsg_get_sender,
+        umsg_get_direct_recipient,
     }),
     abi_struct!(RSEngineApi {
         get_current_map,

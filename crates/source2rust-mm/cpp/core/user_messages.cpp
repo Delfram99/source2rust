@@ -1,6 +1,7 @@
 #include "user_messages.hpp"
 
 #include "dispatch.hpp"
+#include "utils/module.hpp"
 #include <engine2/ivengineserver2.h>
 #include <engine2/inetworkserverservice.h>
 #include <engine2/networkgameserverbase.h>
@@ -14,6 +15,8 @@ namespace source2rust
 {
 namespace
 {
+thread_local bool g_OnGameThread = false;
+
 NetMessageInfo_t* FindMessage(const char* name)
 {
     if (!name || !*name || !g_pNetworkMessages)
@@ -39,6 +42,7 @@ UserMessageManager::UserMessageManager()
 
 void UserMessageManager::Initialize()
 {
+    g_OnGameThread = true;
     m_PostEvent.Add(g_pGameEventSystem);
     if (auto* server = g_pNetworkServerService->GetIGameServer())
         for (auto* client : server->m_Clients)
@@ -48,6 +52,8 @@ void UserMessageManager::Initialize()
 
 void UserMessageManager::Shutdown()
 {
+    g_OnGameThread = false;
+    m_DirectHook.reset();
     m_PostEvent.Detach();
     for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
         DisconnectClient(slot);
@@ -206,13 +212,53 @@ UserMessageManager::MessageContext* UserMessageManager::Find(uint64_t handle, bo
     return found != m_Messages.end() && found->second->owner == owner ? found->second.get() : nullptr;
 }
 
+UserMessageManager::MessageContext* UserMessageManager::EditPayload(uint64_t handle)
+{
+    auto* context = Find(handle, true);
+    if (context && context->directClient && !context->privateCopy)
+    {
+        // The engine can send the same source message to several clients.
+        context->privateCopy.reset(context->data->CopyConstruct());
+        if (!context->privateCopy)
+            return nullptr;
+        context->data = context->privateCopy.get();
+    }
+    return context;
+}
+
+UserMessageManager::SubscriptionMap& UserMessageManager::SubscriptionsFor(int32_t mode, bool incoming)
+{
+    return m_Subscriptions[mode == USER_MESSAGE_HOOK_DIRECT ? 2 : static_cast<size_t>(incoming)];
+}
+
+bool UserMessageManager::EnableDirectHooks()
+{
+    if (m_DirectHook)
+        return true;
+    if (!g_pEngineServer)
+        return false;
+    auto* engine = *reinterpret_cast<void**>(g_pEngineServer);
+    auto* player = utils::CModule::FindVirtualTable(engine, "CServerSideClient");
+    auto* viewer = utils::CModule::FindVirtualTable(engine, "CHLTVClient");
+    if (!player || !viewer)
+        return false;
+    auto hook = std::make_unique<KHook::Virtual<CServerSideClientBase, bool, const CNetMessage*, NetChannelBufType_t>>(&CServerSideClientBase::SendNetMessage, &Hook_SendNetMessage,
+                                                                                                                       nullptr);
+    hook->AddGlobal(reinterpret_cast<CServerSideClientBase*>(&player));
+    hook->AddGlobal(reinterpret_cast<CServerSideClientBase*>(&viewer));
+    m_DirectHook = std::move(hook);
+    return true;
+}
+
 bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
     const auto owner = rs_plugin_get_active();
-    if (messageId < 0 || !rs_plugin_can_register(owner) || !callback || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || (incoming && mode != EVENT_HOOK_PRE))
+    if (messageId < 0 || !rs_plugin_can_register(owner) || !callback || (incoming && mode != EVENT_HOOK_PRE))
+        return false;
+    if (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST && (mode != USER_MESSAGE_HOOK_DIRECT || !EnableDirectHooks()))
         return false;
 
-    auto& current = m_Subscriptions[incoming][messageId];
+    auto& current = SubscriptionsFor(mode, incoming)[messageId];
     auto subscriptions = current ? std::make_shared<Subscriptions>(*current) : std::make_shared<Subscriptions>();
     const Subscription entry{owner, mode, callback};
 
@@ -227,7 +273,9 @@ bool UserMessageManager::Hook(int32_t messageId, int32_t mode, bool incoming, RS
 
 bool UserMessageManager::Unhook(int32_t messageId, int32_t mode, bool incoming, RSUserMessageCallback callback)
 {
-    auto& entries = m_Subscriptions[incoming];
+    if (incoming && mode != EVENT_HOOK_PRE)
+        return false;
+    auto& entries = SubscriptionsFor(mode, incoming);
     const auto found = entries.find(messageId);
     if (found == entries.end())
         return false;
@@ -263,7 +311,7 @@ void UserMessageManager::ClearPlugin(uintptr_t owner)
 int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
 {
     const auto id = message.type->GetMessageId();
-    auto& entries = m_Subscriptions[message.sender >= 0];
+    auto& entries = SubscriptionsFor(mode, message.sender >= 0);
     const auto found = entries.find(id);
     if (found == entries.end())
         return HOOK_CONTINUE;
@@ -291,10 +339,46 @@ int32_t UserMessageManager::Dispatch(MessageContext& message, int32_t mode)
 
         result = (std::max) (result, action);
 
-        if (mode == EVENT_HOOK_PRE && action >= HOOK_STOP)
+        if (mode != EVENT_HOOK_POST && action >= HOOK_STOP)
             break;
     }
     return result;
+}
+
+KHook::Return<bool> UserMessageManager::Hook_SendNetMessage(CServerSideClientBase* client, const CNetMessage* data, NetChannelBufType_t buffer)
+{
+    // Engine send jobs can run off-thread. Plugin handles and callbacks belong to the game thread.
+    if (!g_OnGameThread)
+        return {KHook::Action::Ignore, false};
+    auto& manager = g_UserMessages;
+    const auto& hooks = manager.SubscriptionsFor(USER_MESSAGE_HOOK_DIRECT, false);
+    if (hooks.empty() || !data)
+        return {KHook::Action::Ignore, false};
+    auto* type = data->GetNetMessage();
+    if (!type || !hooks.contains(type->GetMessageId()) || !data->AsProto())
+        return {KHook::Action::Ignore, false};
+
+    MessageContext message;
+    message.handle = manager.NextHandle();
+    if (!message.handle)
+        return {KHook::Action::Ignore, false};
+    message.type = type;
+    message.data = const_cast<CNetMessage*>(data);
+    message.directClient = client;
+    message.buffer = buffer;
+    message.previous = manager.m_Current;
+    manager.m_Current = &message;
+    const auto action = manager.Dispatch(message, USER_MESSAGE_HOOK_DIRECT);
+    manager.m_Current = message.previous;
+
+    if (action >= HOOK_HANDLED)
+        return {KHook::Action::Supersede, true};
+    if (!message.privateCopy && buffer == message.buffer)
+        return {KHook::Action::Ignore, false};
+    if (!message.Proto().IsInitialized())
+        return {KHook::Action::Supersede, false};
+    // Recall runs the rest of the chain synchronously while the private copy is alive.
+    return KHook::Recall(&CServerSideClientBase::SendNetMessage, KHook::Return<bool>{KHook::Action::Ignore, false}, client, message.data, message.buffer);
 }
 
 KHook::Return<void> UserMessageManager::Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount, const uint64* clients,
@@ -324,7 +408,7 @@ KHook::Return<void> UserMessageManager::Hook_PostEventPost(IGameEventSystem*, CS
     auto& manager = g_UserMessages;
     auto* message = manager.m_Current;
 
-    if (message && message->sender < 0 && !message->postDispatched)
+    if (message && !message->directClient && message->sender < 0 && !message->postDispatched)
     {
         message->postDispatched = true;
         if (!KHook::WasOriginalFunctionSkipped())

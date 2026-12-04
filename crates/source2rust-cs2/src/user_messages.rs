@@ -92,6 +92,29 @@
 //! Dropping the handle leaves the hook registered. Plugin unload removes it.
 //! Do not also annotate the same handler for automatic registration.
 //!
+//! # Direct sends to one client
+//!
+//! Use `direct` to intercept game-thread calls to a client's `SendNetMessage`, including signon
+//! and SourceTV viewers. `pre` and `post` observe game event system dispatch instead.
+//! The receiving connection is available before a player controller exists:
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[user_message_handler(NET_Messages::net_SignonState, direct)]
+//! fn observe_signon(message: UserMessage<'_>) {
+//!     if let Some(client) = message.direct_recipient() {
+//!         info!("Slot {} entered signon state {}", client.slot, message.get_i32("signon_state"));
+//!     }
+//! }
+//! ```
+//!
+//! A direct hook can change fields for this send or block it with `Handled` or
+//! `Stop`. Reading leaves the original message in place. The first field edit
+//! creates a private copy shared by the remaining direct handlers for that send.
+//! Use `direct_recipient()` for the destination. Recipient masks apply to game
+//! event dispatch. The earlier connection reply is outside both protobuf paths.
+//!
 //! # Incoming network messages
 //!
 //! `incoming` filters client-to-server protobufs before the engine processes them.

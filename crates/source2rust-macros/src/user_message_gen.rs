@@ -14,7 +14,7 @@ impl Parse for Registration {
         let message_id = input.parse()?;
         input.parse::<Token![,]>()?;
 
-        let (mode, handler) = crate::handler::mode_and_handler(input, syn::parse_quote!(post), "expected pre, post or incoming")?;
+        let (mode, handler) = crate::handler::mode_and_handler(input, syn::parse_quote!(post), "expected pre, post, incoming or direct")?;
         Ok(Self { message_id, mode, handler })
     }
 }
@@ -32,10 +32,11 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
     };
 
     let (mode, incoming) = match mode.to_string().to_ascii_lowercase().as_str() {
-        "pre" => (quote!(Pre), false),
-        "post" => (quote!(Post), false),
-        "incoming" => (quote!(Pre), true),
-        _ => return Err(syn::Error::new_spanned(mode, "expected pre, post or incoming")),
+        "pre" => (quote!(#sdk::__abi::EVENT_HOOK_PRE), false),
+        "post" => (quote!(#sdk::__abi::EVENT_HOOK_POST), false),
+        "incoming" => (quote!(#sdk::__abi::EVENT_HOOK_PRE), true),
+        "direct" => (quote!(#sdk::__abi::USER_MESSAGE_HOOK_DIRECT), false),
+        _ => return Err(syn::Error::new_spanned(mode, "expected pre, post, incoming or direct")),
     };
 
     Ok(quote_spanned! {Span::mixed_site()=> {
@@ -55,7 +56,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
         unsafe {
             #sdk::__host::user_messages::register(
                 #message_id,
-                #sdk::events::HookMode::#mode as i32,
+                #mode,
                 #incoming,
                 __rs_user_message_callback,
             )
