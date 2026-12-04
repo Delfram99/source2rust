@@ -61,7 +61,7 @@ impl fmt::Display for CallError {
 
 impl std::error::Error for CallError {}
 
-/// Failure to resolve an SDK virtual method or bind its native hook signature.
+/// A native SDK operation or its host interface was unavailable or rejected the call.
 #[derive(Debug)]
 pub enum NativeAccessError {
     Sdk(CallError),

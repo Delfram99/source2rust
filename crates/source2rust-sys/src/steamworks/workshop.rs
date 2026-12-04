@@ -1,11 +1,10 @@
 //! Workshop item downloads, progress, installation data and completion notifications.
 
-use crate::{Error, Subscription, callbacks::subscribe};
-use source2rust_sys::{CallError, ConstObject, Sdk, api, types};
+use super::{Error, callbacks::subscribe, check_session};
+use crate::{CallError, ConstObject, Sdk, Subscription, api, types};
 use std::ffi::CStr;
 use std::num::NonZeroU64;
 use std::path::PathBuf;
-use std::rc::Rc;
 
 /// The directory and size of an installed Workshop item.
 #[derive(Debug)]
@@ -32,11 +31,12 @@ impl DownloadResult {
 
 /// Access to Steam's game-server UGC interface on the game thread.
 pub struct Workshop<'a> {
-    pub(super) sdk: &'a Rc<Sdk>,
+    pub(super) sdk: &'a Sdk,
 }
 
 impl Workshop<'_> {
     fn ugc(&self) -> Result<api::SteamUGC<'_>, Error> {
+        check_session(self.sdk)?;
         // SAFETY: the calling thread owns the SDK handle. Callers use the interface synchronously.
         unsafe { api::steam_game_server_ugc(self.sdk)? }.ok_or(Error::ServiceUnavailable)
     }
@@ -91,7 +91,7 @@ impl Workshop<'_> {
     /// Observes all game-server Workshop download results on the game thread. Keep the returned handle alive.
     pub fn on_download(&self, handler: impl Fn(DownloadResult) + 'static) -> Result<Subscription, Error> {
         self.ugc()?;
-        let sdk = Rc::clone(self.sdk);
+        let sdk = self.sdk.clone();
         for field in [
             "download_item_result_t::m_un_app_id",
             "download_item_result_t::m_n_published_file_id",
@@ -115,8 +115,15 @@ impl Workshop<'_> {
                 };
                 match result {
                     Some(Ok(result)) => handler(result),
-                    Some(Err(error)) => source2rust_sdk::error!("Cannot read Steam download notification: {error}"),
-                    None => source2rust_sdk::error!("Steam returned an empty download notification"),
+                    Some(Err(error)) => {
+                        let _ = source2rust_host::log(
+                            source2rust_abi::LOG_ERROR,
+                            &format!("Cannot read Steam download notification: {error}"),
+                        );
+                    }
+                    None => {
+                        let _ = source2rust_host::log(source2rust_abi::LOG_ERROR, "Steam returned an empty download notification");
+                    }
                 }
             },
             |call, data, release| {

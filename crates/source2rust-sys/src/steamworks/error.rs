@@ -1,4 +1,4 @@
-use source2rust_sys::CallError;
+use crate::CallError;
 use std::fmt;
 
 /// A Steamworks operation could not be completed.

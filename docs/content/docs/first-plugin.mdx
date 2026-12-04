@@ -152,21 +152,6 @@ It should reply **`Pong!`**.
 </Step>
 </Steps>
 
-## Steam Workshop
-
-For Workshop downloads on a dedicated server, add the optional Rust dependency:
-
-```toml
-[dependencies]
-source2rust-steamworks = { path = "../source2rust/crates/source2rust-steamworks" }
-```
-
-Call `Steamworks::connect()` on the game thread and keep the handle in plugin state.
-Use `steam.game_server()` for Steam sign-in status and `steam.workshop()` for
-downloads. Register `on_download` before calling `download` and keep the returned
-subscription until completion. Match both the app and item IDs because Steam
-also reports other callers' downloads.
-
 ## Optional Sys bindings
 
 The ping example uses only the high-level SDK. If your plugin needs a native
@@ -183,6 +168,14 @@ Reuse the handle for repeated calls. The server package supplies the matching
 Check the [Sys API catalogue](./sys-catalog.mdx) for per-platform coverage.
 For a declaration missing from the bundled bindings, see
 [Generate custom bindings](./custom-bindings.mdx).
+
+### Steam Workshop
+
+On a dedicated server, use the same `Sdk` handle for Steam sign-in
+(`sdk.steam_game_server()`) and downloads (`sdk.workshop()`). Subscribe with
+`on_download` before calling `download` and keep the subscription until the
+download completes. Match both the app and item IDs because Steam also reports
+other callers' downloads.
 
 ## Execution model
 

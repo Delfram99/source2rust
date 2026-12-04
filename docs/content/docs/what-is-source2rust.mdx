@@ -38,8 +38,8 @@ Plugins for CS2 use `source2rust_cs2::prelude::*`, which also exports the common
 SDK. Building a Rust plugin does not require the C++ SDK submodules.
 To build the server module itself, see [Build Source2Rust](./build.mdx).
 
-For dedicated-server Workshop downloads, the optional
-`source2rust-steamworks` crate provides a safe API over the bundled extension.
+For dedicated-server Workshop downloads, `source2rust_sys::steamworks`
+provides a safe API over the bundled extension.
 See [Steam Workshop](./first-plugin.mdx#steam-workshop).
 
 Add `source2rust-sys` when you need a lower-level operation, such as querying

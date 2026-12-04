@@ -1,8 +1,8 @@
 //! Game-thread bridge that keeps Rust handlers alive until Sys releases the registration.
 
-use crate::{Error, Subscription};
-use source2rust_runtime::panic_guard::catch_or_ignore;
-use source2rust_sys::CallError;
+use super::Error;
+use crate::{CallError, Subscription};
+use source2rust_host::panic_guard::catch_or_ignore;
 use std::ffi::c_void;
 
 type Notify<T> = unsafe extern "C" fn(*mut c_void, *const T, bool);

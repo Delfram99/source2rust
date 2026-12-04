@@ -56,6 +56,10 @@ void* GetGlobal(const char* name)
     RS_GLOBAL(g_pFullFileSystem);
     RS_GLOBAL(g_pResourceSystem);
     RS_GLOBAL(g_pGameResourceServiceServer);
+    RS_GLOBAL(g_pSource2Server);
+    RS_GLOBAL(g_pSource2GameClients);
+    RS_GLOBAL(g_pSource2GameEntities);
+    RS_GLOBAL(g_pEngineServiceMgr);
 #undef RS_GLOBAL
     return nullptr;
 }

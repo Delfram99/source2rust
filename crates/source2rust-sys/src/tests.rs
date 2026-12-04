@@ -43,8 +43,7 @@ fn sdk() -> Sdk {
         epoch: host_epoch(),
         api: NonNull::from(&API),
         diagnostics: NonNull::from(&DIAGNOSTICS),
-        functions: OnceCell::new(),
-        _thread: PhantomData,
+        functions: Rc::default(),
     }
 }
 
@@ -55,8 +54,9 @@ fn cache_is_lazy_and_caches_missing_operations() {
 
     assert!(sdk.functions.get().is_none());
 
+    let shared = sdk.clone();
     sdk.resolve(0, &[0; 32], "found", "found").unwrap();
-    sdk.resolve(0, &[0; 32], "found", "found").unwrap();
+    shared.resolve(0, &[0; 32], "found", "found").unwrap();
 
     for (index, reason) in [
         (1, UnavailableReason::MissingOperation),
@@ -142,6 +142,43 @@ fn expired_registration_never_calls_its_provider() {
 #[test]
 fn connection_requires_initialized_host() {
     assert!(matches!(Sdk::connect(), Err(ConnectError::HostUnavailable)));
+}
+
+#[test]
+fn steam_services_reject_an_expired_sdk_before_native_lookup() {
+    let mut old = sdk();
+    old.epoch = host_epoch().wrapping_sub(1);
+    RESOLUTIONS.set(0);
+    assert!(matches!(
+        old.steam_game_server().logged_on(),
+        Err(steamworks::Error::ServiceUnavailable)
+    ));
+    let item = std::num::NonZeroU64::MIN;
+    assert!(matches!(
+        old.workshop().is_installed(item),
+        Err(steamworks::Error::ServiceUnavailable)
+    ));
+    assert_eq!(RESOLUTIONS.get(), 0);
+}
+
+#[test]
+fn expired_search_paths_do_not_touch_the_native_filesystem() {
+    let mut old = sdk();
+    old.epoch = host_epoch().wrapping_sub(1);
+    let paths = old.search_paths(c"GAME");
+    let path = std::path::Path::new("example.vpk");
+    RESOLUTIONS.set(0);
+    for result in [
+        paths.contains(path).map(|_| ()),
+        paths.add(path, filesystem::Position::Head, filesystem::Priority::Vpk),
+        paths.remove(path).map(|_| ()),
+    ] {
+        assert!(matches!(
+            result,
+            Err(NativeAccessError::Host(source2rust_host::ApiError::NotInitialized))
+        ));
+    }
+    assert_eq!(RESOLUTIONS.get(), 0);
 }
 
 #[test]

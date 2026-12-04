@@ -1,6 +1,6 @@
 #include "network_observer.hpp"
 #include "adapters.hpp"
-#include "bridge.hpp"
+#include "hooks.hpp"
 #include "rust_abi.hpp"
 #include "sdk_abi.hpp"
 
@@ -12,9 +12,11 @@
 #include <atomic>
 #include <chrono>
 #include <deque>
+#include <iterator>
 #include <map>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <stdexcept>
 #include <string>
 #include <thread>
@@ -30,7 +32,7 @@ using namespace sdk_adapters;
 
 constexpr size_t max_subscribers = 64;
 const RSTimerApi* timers = nullptr;
-uint64_t next_token = 0;
+const RSNativePluginContextApi* plugin_context = nullptr;
 
 template <class T, class R, class... Args>
 class ObserverHook : public KHook::Virtual<T, R, Args...>
@@ -38,10 +40,15 @@ class ObserverHook : public KHook::Virtual<T, R, Args...>
     using Base = KHook::Virtual<T, R, Args...>;
 
 public:
-    using Base::Base;
-
-    bool Installed()
+    template <class Method, class Owner, class Handler>
+    ObserverHook(Method method, Owner* owner, Handler handler) : Base(method, owner, handler, nullptr)
     {
+        *this->_fake_return = R{};
+    }
+
+    bool Install(T* sample)
+    {
+        this->AddGlobal(sample);
         std::lock_guard lock(this->_hooks_stored);
         return !this->_addr_hook_ids.empty();
     }
@@ -74,9 +81,10 @@ struct Event
 class Observer
 {
 public:
-    Observer(bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data,
+    Observer(uintptr_t owner, bool incoming, bool outgoing, bool payload, int message_id, uint32_t max_events, uint32_t max_bytes, NetworkObserverCallback callback, void* data,
              CallbackDrop release)
-        : m_Incoming(incoming),
+        : m_Owner(owner),
+          m_Incoming(incoming),
           m_Outgoing(outgoing),
           m_Payload(payload),
           m_Message(message_id),
@@ -98,9 +106,19 @@ public:
         return m_Payload;
     }
 
+    uintptr_t Owner() const
+    {
+        return m_Owner;
+    }
+
+    bool Observes(bool outgoing) const
+    {
+        return outgoing ? m_Outgoing : m_Incoming;
+    }
+
     bool Matches(bool outgoing, int message) const
     {
-        return Active() && (outgoing ? m_Outgoing : m_Incoming) && (m_Message == -1 || m_Message == message);
+        return Active() && Observes(outgoing) && (m_Message == -1 || m_Message == message);
     }
 
     void Drop()
@@ -152,9 +170,13 @@ public:
             Drop();
     }
 
-    void Activate(uintptr_t timer)
+    void SetTimer(uintptr_t timer)
     {
         m_Timer = timer;
+    }
+
+    void Activate()
+    {
         m_Owned = true;
         m_Active.store(true, std::memory_order_release);
     }
@@ -234,6 +256,7 @@ public:
     }
 
 private:
+    const uintptr_t m_Owner;
     const bool m_Incoming;
     const bool m_Outgoing;
     const bool m_Payload;
@@ -260,14 +283,13 @@ using Observers = std::vector<std::shared_ptr<Observer>>;
 class Source
 {
 public:
-    Source()
-        : m_Thread(std::this_thread::get_id()),
-          m_Incoming(&INetworkMessageProcessingPreFilter::FilterMessage, this, &Source::Incoming, nullptr),
-          m_Outgoing(&CServerSideClientBase::SendNetMessage, this, &Source::Outgoing, nullptr)
+    bool Full() const
     {
+        const auto current = std::atomic_load(&m_Observers);
+        return current && current->size() == max_subscribers && std::all_of(current->begin(), current->end(), [](const auto& entry) { return entry->Active(); });
     }
 
-    bool Add(CServerSideClientBase* sample, bool incoming, bool outgoing, const std::shared_ptr<Observer>& observer)
+    bool Add(CServerSideClientBase* sample, const std::shared_ptr<Observer>& observer)
     {
         auto next = std::make_shared<Observers>();
         if (auto current = std::atomic_load(&m_Observers))
@@ -275,43 +297,57 @@ public:
                 if (entry->Active())
                     next->push_back(entry);
 
-        if (next->size() >= max_subscribers)
+        if (observer->Observes(false) && !EnsureHook(m_Incoming, sample, &INetworkMessageProcessingPreFilter::FilterMessage, &Source::Incoming))
             return false;
-
-        if (incoming && !m_Incoming.Installed())
-            m_Incoming.AddGlobal(static_cast<INetworkMessageProcessingPreFilter*>(sample));
-        if (outgoing && !m_Outgoing.Installed())
-            m_Outgoing.AddGlobal(sample);
-
-        if ((incoming && !m_Incoming.Installed()) || (outgoing && !m_Outgoing.Installed()))
+        if (observer->Observes(true) && !EnsureHook(m_Outgoing, sample, &CServerSideClientBase::SendNetMessage, &Source::Outgoing))
             return false;
 
         next->push_back(observer);
+        observer->Activate();
         std::atomic_store_explicit(&m_Observers, std::shared_ptr<const Observers>(std::move(next)), std::memory_order_release);
         return true;
     }
 
-    void Collect() noexcept
+    bool Collect() noexcept
     {
-        try
+        auto current = std::atomic_load(&m_Observers);
+        const auto needed = [&](bool outgoing)
         {
-            auto current = std::atomic_load(&m_Observers);
-            if (!current || std::all_of(current->begin(), current->end(), [](const auto& observer) { return observer->Active(); }))
-                return;
+            return current && std::any_of(current->begin(), current->end(), [outgoing](const auto& entry) { return entry->Active() && entry->Observes(outgoing); });
+        };
+        if (!needed(false))
+            m_Incoming.reset();
+        if (!needed(true))
+            m_Outgoing.reset();
+        if (!m_Incoming && !m_Outgoing)
+            return true;
 
-            auto next = std::make_shared<Observers>();
-            for (const auto& observer : *current)
-                if (observer->Active())
-                    next->push_back(observer);
-
-            std::atomic_store(&m_Observers, next->empty() ? std::shared_ptr<const Observers>{} : std::move(next));
-        }
-        catch (...)
+        if (std::any_of(current->begin(), current->end(), [](const auto& entry) { return !entry->Active(); }))
         {
+            try
+            {
+                auto next = std::make_shared<Observers>();
+                std::copy_if(current->begin(), current->end(), std::back_inserter(*next), [](const auto& entry) { return entry->Active(); });
+                std::atomic_store(&m_Observers, std::shared_ptr<const Observers>(std::move(next)));
+            }
+            catch (const std::bad_alloc&)
+            {
+                // Inactive entries cannot capture. The next subscription also compacts this snapshot.
+            }
         }
+        return false;
     }
 
 private:
+    bool EnsureHook(auto& hook, CServerSideClientBase* sample, auto method, auto handler)
+    {
+        if (hook || hook.emplace(method, this, handler).Install(sample))
+            return true;
+
+        hook.reset();
+        return false;
+    }
+
     KHook::Return<bool> Incoming(INetworkMessageProcessingPreFilter* client, const CNetMessage* message, INetChannel*)
     {
         Capture(static_cast<CServerSideClientBase*>(client), message, false, BUF_DEFAULT);
@@ -431,18 +467,17 @@ private:
         }
     }
 
-    const std::thread::id m_Thread;
+    const std::thread::id m_Thread = std::this_thread::get_id();
     std::shared_ptr<const Observers> m_Observers;
-    ObserverHook<INetworkMessageProcessingPreFilter, bool, const CNetMessage*, INetChannel*> m_Incoming;
-    ObserverHook<CServerSideClientBase, bool, const CNetMessage*, NetChannelBufType_t> m_Outgoing;
+    std::optional<ObserverHook<INetworkMessageProcessingPreFilter, bool, const CNetMessage*, INetChannel*>> m_Incoming;
+    std::optional<ObserverHook<CServerSideClientBase, bool, const CNetMessage*, NetChannelBufType_t>> m_Outgoing;
 };
 
-std::map<std::pair<uintptr_t, uintptr_t>, std::unique_ptr<Source>> sources;
+std::map<std::pair<uintptr_t, uintptr_t>, Source> sources;
 std::unordered_map<uint64_t, std::shared_ptr<Observer>> observers;
 
 bool Drain(uintptr_t, void* data)
 {
-    CollectNetworkObservers();
     return (*static_cast<std::shared_ptr<Observer>*>(data))->Drain();
 }
 
@@ -450,33 +485,39 @@ void Release(void* data)
 {
     CallScope scope;
     std::unique_ptr<std::shared_ptr<Observer>> observer(static_cast<std::shared_ptr<Observer>*>(data));
+    observers.erase((*observer)->Timer());
+    ScheduleHookCollection();
     (*observer)->Release();
 }
 }  // namespace
 
-bool InitializeNetworkObservers(const RSHostApi* host, const RSNativeEngineApi* engine)
+void InitializeNetworkObservers(const RSHostApi* host, const RSNativePluginContextApi* context)
 {
-    auto* hook = static_cast<KHook::IKHook*>(engine->get_global("KHook::IKHook/" RS_KHOOK_ABI));
-    auto* api = static_cast<const RSTimerApi*>(host->get_interface("RSTimerApi", API_VERSION));
-    if (!hook || !api || !api->create_timer || !api->kill_timer)
-        return false;
-
-    timers = api;
-    KHook::__exported__khook = hook;
-    return true;
+    timers = static_cast<const RSTimerApi*>(host->get_interface("RSTimerApi", API_VERSION));
+    plugin_context = context;
 }
 
 bool NetworkObserversAvailable() noexcept
 {
-    return timers && KHook::__exported__khook;
+    return timers && timers->create_timer && timers->kill_timer && plugin_context && plugin_context->active;
 }
 
 void CollectNetworkObservers()
 {
-    std::erase_if(observers, [](auto& entry) { return !entry.second->Owned(); });
+    for (auto it = sources.begin(); it != sources.end();)
+        if (it->second.Collect())
+            it = sources.erase(it);
+        else
+            ++it;
+}
 
-    for (const auto& [_, source] : sources)
-        source->Collect();
+void ClearPluginNetworkObservers(uintptr_t owner)
+{
+    for (const auto& [_, observer] : observers)
+        if (observer->Owner() == owner)
+            observer->Stop();
+
+    CollectNetworkObservers();
 }
 
 void ShutdownNetworkObservers()
@@ -486,7 +527,7 @@ void ShutdownNetworkObservers()
     observers.clear();
 
     timers = nullptr;
-    KHook::__exported__khook = nullptr;
+    plugin_context = nullptr;
 }
 }  // namespace source2rust::raw_sdk
 
@@ -497,36 +538,34 @@ uint64_t NetworkObserver_Subscribe(CServerSideClientBase* sample, bool incoming,
 {
     using namespace raw_sdk;
 
-    CollectNetworkObservers();
-    if (!NetworkObserversAvailable() || !sample || (!incoming && !outgoing) || !callback || !release || next_token == UINT64_MAX || message_id < -1 || !max_events ||
-        max_events > 65536 || max_bytes < 256 || max_bytes > 64 * 1024 * 1024)
+    if (!Available("network_observer") || !sample || (!incoming && !outgoing) || !callback || !release || message_id < -1 || !max_events || max_events > 65536 || max_bytes < 256 ||
+        max_bytes > 64 * 1024 * 1024)
         return 0;
 
     const auto key = std::pair(reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(static_cast<INetworkMessageProcessingPreFilter*>(sample))),
                                reinterpret_cast<uintptr_t>(*reinterpret_cast<void***>(sample)));
-    auto found_source = sources.find(key);
-    if (found_source == sources.end())
-    {
-        auto source = std::make_unique<Source>();
-        found_source = sources.emplace(key, std::move(source)).first;
-    }
-
-    auto& source = found_source->second;
-    auto observer = std::make_shared<Observer>(incoming, outgoing, payload, message_id, max_events, max_bytes, callback, data, release);
-    auto retained = std::make_unique<std::shared_ptr<Observer>>(observer);
-
-    const auto token = ++next_token;
-    observers.emplace(token, observer);
-    if (!source->Add(sample, incoming, outgoing, observer))
+    auto source = sources.find(key);
+    if (source != sources.end() && source->second.Full())
         return 0;
 
+    auto observer = std::make_shared<Observer>(plugin_context->active(), incoming, outgoing, payload, message_id, max_events, max_bytes, callback, data, release);
+    auto retained = std::make_unique<std::shared_ptr<Observer>>(observer);
     const auto timer = timers->create_timer(0, &Drain, retained.get(), TIMER_FLAG_REPEAT, &Release);
     if (!timer)
         return 0;
-
     retained.release();
-    observer->Activate(timer);
-    return token;
+    observer->SetTimer(timer);
+
+    // Until Activate succeeds the caller owns data. An inactive timer expires on its first frame.
+    observers.emplace(timer, observer);
+    if (source == sources.end())
+        source = sources.try_emplace(key).first;
+
+    if (source->second.Add(sample, observer))
+        return timer;
+
+    timers->kill_timer(timer);
+    return 0;
 }
 
 bool NetworkObserver_Unsubscribe(uint64_t token)

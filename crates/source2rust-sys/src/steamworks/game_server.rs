@@ -1,7 +1,7 @@
 //! Dedicated-server Steam session and connection notifications.
 
-use crate::{Error, Subscription, callbacks::subscribe};
-use source2rust_sys::{CallError, Sdk, api, types};
+use super::{Error, callbacks::subscribe, check_session};
+use crate::{Sdk, Subscription, api, types};
 
 /// Steam sign-in status and notifications for the dedicated server.
 pub struct GameServer<'a> {
@@ -9,9 +9,10 @@ pub struct GameServer<'a> {
 }
 
 impl GameServer<'_> {
-    fn interface(&self) -> Result<Option<api::SteamGameServer<'_>>, CallError> {
+    fn interface(&self) -> Result<Option<api::SteamGameServer<'_>>, Error> {
+        check_session(self.sdk)?;
         // SAFETY: this view borrows the game-thread SDK. Each operation uses the current session.
-        unsafe { api::steam_game_server(self.sdk) }
+        Ok(unsafe { api::steam_game_server(self.sdk)? })
     }
 
     /// Whether the dedicated server is signed in to Steam. Returns false before activation.

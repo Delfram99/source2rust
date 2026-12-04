@@ -52,6 +52,17 @@ std::weak_ptr<source2rust::raw_sdk::Callback> attempted_subscription;
 namespace source2rust::raw_sdk
 {
 thread_local unsigned call_depth = 0;
+bool collection_requested = false;
+
+bool Available(const char*) noexcept
+{
+    return KHook::__exported__khook != nullptr;
+}
+
+void ScheduleHookCollection() noexcept
+{
+    collection_requested = true;
+}
 
 uint64_t Subscribe(std::shared_ptr<Callback> callback)
 {
@@ -340,7 +351,7 @@ void CheckDeferredCollection(HookHost& host)
     auto callback = +[](void* data, bool, Target<int>*, int*, int*)
     {
         CallScope generated_call;
-        CollectNativeHooks(true);
+        CollectNativeHooks();
         assert(!static_cast<HookHost*>(data)->removed);
         return 0;
     };
@@ -361,6 +372,7 @@ void CheckFailedRegistration(HookHost& host, bool reject)
     using namespace source2rust::raw_sdk;
     Target<int> target;
     reject_subscription = reject;
+    collection_requested = false;
     auto callback = +[](void*, bool, Target<int>*, int*, int*)
     {
         return 0;
@@ -381,8 +393,9 @@ void CheckFailedRegistration(HookHost& host, bool reject)
         {
             assert(!reject);
         }
-        CollectNativeHooks(true);
-        assert(!attempted_subscription.expired());
+        CollectNativeHooks();
+        assert(attempted_subscription.expired() == reject);
+        assert(collection_requested == !reject);
         if (!reject)
             assert(!host.removed);
     }

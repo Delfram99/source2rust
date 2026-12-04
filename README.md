@@ -31,7 +31,7 @@ For a debug build, run `cargo xtask build` without `--release`.
 
 ## Repository layout
 
-- `crates/` contains the server core, Metamod module and Rust libraries used by plugins, including `source2rust-sys` and `source2rust-steamworks`.
+- `crates/` contains the server core, Metamod module and Rust libraries used by plugins. The `source2rust-sys` crate provides native bindings and Steamworks services.
 - `extensions/` contains the bundled native extensions. The Rust entry point, C++ implementation and generated native tables for `sdk-cs2` live in `extensions/sdk-cs2/`.
 - `tools/generate-sdk/` generates the Rust bindings in `crates/source2rust-sys/` and the matching C++ tables in `extensions/sdk-cs2/native/generated/`.
 

@@ -1,4 +1,3 @@
-use core::marker::PhantomData;
 use core::ptr::NonNull;
 use std::cell::{Cell, OnceCell};
 use std::ffi::CString;
@@ -50,18 +49,20 @@ struct Diagnostics {
 const CACHE_PAGE: usize = 64;
 type Cached = Result<Function, UnavailableReason>;
 type CachePage = [Cell<Option<Cached>>; CACHE_PAGE];
+type OperationCache = OnceCell<Box<[OnceCell<Box<CachePage>>]>>;
 
 /// Generated s2sdk operations, available on the plugin's game thread.
+/// Clones share the connection and its operation cache.
 ///
 /// Calls are unsafe: the caller must keep the host and all referenced native
 /// objects alive, obey the C++ method's preconditions and clean up any native
 /// registrations before unloading. This handle does not keep the host loaded.
+#[derive(Clone)]
 pub struct Sdk {
     epoch: u64,
     api: NonNull<Api>,
     diagnostics: NonNull<Diagnostics>,
-    functions: OnceCell<Box<[OnceCell<Box<CachePage>>]>>,
-    _thread: PhantomData<Rc<()>>,
+    functions: Rc<OperationCache>,
 }
 
 impl Sdk {
@@ -79,8 +80,7 @@ impl Sdk {
             epoch: source2rust_host::host_epoch(),
             api: pointer.cast(),
             diagnostics: diagnostics.cast(),
-            functions: OnceCell::new(),
-            _thread: PhantomData,
+            functions: Rc::default(),
         })
     }
 

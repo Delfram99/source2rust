@@ -21,9 +21,11 @@ inline std::vector<std::shared_ptr<NativeHookRegistration>>& NativeHooks()
     return hooks;
 }
 
-inline void CollectNativeHooks(bool inside_call = false)
+void ScheduleHookCollection() noexcept;
+
+inline void CollectNativeHooks()
 {
-    if (call_depth <= static_cast<unsigned>(inside_call))
+    if (!Dispatching())
         std::erase_if(NativeHooks(),
                       [](const auto& hook)
                       {
@@ -128,6 +130,7 @@ public:
     void Detach() noexcept override
     {
         m_Hook.ClearHooks();
+        ScheduleHookCollection();
     }
 
     void Remove() noexcept override
@@ -197,17 +200,27 @@ uint64_t SubscribeNativeHook(Method method, typename NativeHookTraits<Method>::C
                              typename NativeHookTraits<Method>::Function function, void* data, void (*release)(void*))
 {
     using R = typename NativeHookTraits<Method>::Result;
-    if (!KHook::__exported__khook || !sample || !function || !release)
+    if (!Available("typed_hooks") || !sample || !function || !release)
         return 0;
 
     if constexpr (std::is_void_v<R> ||
                   (std::is_default_constructible_v<R> && std::is_copy_constructible_v<R> && std::is_copy_assignable_v<R> && std::is_nothrow_destructible_v<R>) )
     {
-        CollectNativeHooks(true);
         auto hook = std::make_shared<NativeHook<Method>>(method, sample, global, post, any_thread, function, data, release);
         auto& hooks = NativeHooks();
         hooks.push_back(hook);
-        return Subscribe(std::move(hook));
+        try
+        {
+            const auto token = Subscribe(hook);
+            if (!token)
+                std::erase(hooks, hook);
+            return token;
+        }
+        catch (...)
+        {
+            ScheduleHookCollection();
+            throw;
+        }
     }
     return 0;
 }

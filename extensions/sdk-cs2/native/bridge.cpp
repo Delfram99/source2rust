@@ -30,6 +30,8 @@ struct ConVarCallback
     source2rust::sdk_adapters::CallbackDrop release;
 };
 
+const RSEngineApi* engine = nullptr;
+bool collection_scheduled = false;
 const RSNativeConVarApi* native_convars = nullptr;
 const RSNativePluginContextApi* plugin_context = nullptr;
 
@@ -78,19 +80,19 @@ bool Load(const RSHostApi* host)
     RS_GLOBAL(g_pFullFileSystem);
     RS_GLOBAL(g_pResourceSystem);
     RS_GLOBAL(g_pGameResourceServiceServer);
+    RS_GLOBAL(g_pSource2Server);
+    RS_GLOBAL(g_pSource2GameClients);
+    RS_GLOBAL(g_pSource2GameEntities);
+    RS_GLOBAL(g_pEngineServiceMgr);
 #undef RS_GLOBAL
 
-    const auto* engine = static_cast<const RSEngineApi*>(host->get_interface("RSEngineApi", API_VERSION));
+    engine = static_cast<const RSEngineApi*>(host->get_interface("RSEngineApi", API_VERSION));
     if (engine && engine->query_interface)
     {
-        g_pSource2Server = static_cast<ISource2Server*>(engine->query_interface("server", SOURCE2SERVER_INTERFACE_VERSION));
-        g_pSource2GameClients = static_cast<ISource2GameClients*>(engine->query_interface("server", SOURCE2GAMECLIENTS_INTERFACE_VERSION));
-        g_pSource2GameEntities = static_cast<ISource2GameEntities*>(engine->query_interface("server", SOURCE2GAMEENTITIES_INTERFACE_VERSION));
         g_pSource2ServerConfig = static_cast<ISource2ServerConfig*>(engine->query_interface("server", SOURCE2SERVERCONFIG_INTERFACE_VERSION));
         g_pGameTypes = static_cast<IGameTypes*>(engine->query_interface("engine", GAMETYPES_INTERFACE_VERSION));
         g_pResourceManifestRegistry = static_cast<IResourceManifestRegistry*>(engine->query_interface("engine", RESOURCEMANIFESTREGISTRY_INTERFACE_VERSION));
         g_pResourceHandleUtils = static_cast<IResourceHandleUtils*>(engine->query_interface("engine", RESOURCEHANDLEUTILS_INTERFACE_VERSION));
-        g_pEngineServiceMgr = static_cast<IEngineServiceMgr*>(engine->query_interface("engine", ENGINESERVICEMGR_INTERFACE_VERSION));
         g_pHostStateMgr = static_cast<IHostStateMgr*>(engine->query_interface("engine", HOSTSTATEMGR_INTERFACE_VERSION));
         g_pScriptManager = static_cast<IScriptManager*>(engine->query_interface("vscript", SCRIPTMANAGER_INTERFACE_VERSION));
         g_pLocalize = static_cast<ILocalize*>(engine->query_interface("localize", LOCALIZE_INTERFACE_VERSION));
@@ -104,8 +106,9 @@ bool Load(const RSHostApi* host)
     {
         native_convars = static_cast<const RSNativeConVarApi*>(host->get_interface("RSNativeConVarApi001", API_VERSION));
 
-        if (!source2rust::raw_sdk::InitializeNetworkObservers(host, api))
-            host->log(LOG_WARN, "SDK extension: network observers unavailable (KHook or timers missing)");
+        source2rust::raw_sdk::InitializeNetworkObservers(host, plugin_context);
+        if (!source2rust::raw_sdk::Available("network_observer"))
+            host->log(LOG_WARN, "SDK extension: network observers unavailable (native hook, scheduler or plugin context missing)");
 
         if (!source2rust::raw_sdk::Available("convar_callbacks"))
             host->log(LOG_WARN, "SDK extension: global ConVar callbacks unavailable (native ConVar service missing)");
@@ -126,6 +129,7 @@ void Unload()
     callbacks.clear();
     plugin_context = nullptr;
     native_convars = nullptr;
+    engine = nullptr;
     KHook::__exported__khook = nullptr;
 }
 
@@ -135,7 +139,7 @@ void ClearPlugin(uintptr_t owner)
     source2rust::raw_sdk::CollectNativeHooks();
 
     if constexpr (kBuiltinAdapters)
-        source2rust::raw_sdk::CollectNetworkObservers();
+        source2rust::raw_sdk::ClearPluginNetworkObservers(owner);
 }
 
 bool Busy()
@@ -169,12 +173,28 @@ namespace source2rust::raw_sdk
 {
 thread_local unsigned call_depth = 0;
 
+void ScheduleHookCollection() noexcept
+{
+    // Removing KHook registrations waits for in-flight calls, including a callback cancelling itself.
+    // On plugin unload, ClearPlugin collects before the host discards that owner's frame tasks.
+    if (!collection_scheduled)
+        collection_scheduled = engine->next_frame(
+            [](void*)
+            {
+                CollectNativeHooks();
+                if constexpr (kBuiltinAdapters)
+                    CollectNetworkObservers();
+            },
+            nullptr, [](void*) { collection_scheduled = false; });
+}
+
 bool Available(const char* service) noexcept
 {
+    const bool native_hooks = KHook::__exported__khook && engine && engine->next_frame;
     if (std::strcmp(service, "typed_hooks") == 0)
-        return KHook::__exported__khook && Available("callbacks");
+        return native_hooks && Available("callbacks");
     if (std::strcmp(service, "network_observer") == 0)
-        return kBuiltinAdapters && NetworkObserversAvailable();
+        return kBuiltinAdapters && native_hooks && NetworkObserversAvailable();
 
     if (std::strcmp(service, "callbacks") == 0)
         return plugin_context && plugin_context->active && plugin_context->can_register && plugin_context->invoke;
