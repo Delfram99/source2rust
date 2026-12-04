@@ -88,7 +88,6 @@ unsafe extern "C" fn html(slot: i32, text: *const c_char, _: i32) {
     OUTPUT.with_borrow_mut(|output| output.push((slot, text as usize)));
 }
 
-unsafe extern "C" fn enable() {}
 unsafe extern "C" fn translate(_: *const c_char, _: *const c_char, _: *const c_char) -> *const c_char {
     TRANSLATIONS.set(TRANSLATIONS.get() + 1);
     c"W/S Space=Select Ctrl=Exit".as_ptr()
@@ -143,11 +142,11 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             RSConsoleApi,
             RSConsoleApi {
                 print_center_html: Some(html),
-                enable_html_hud_fix: Some(enable),
                 print_to_server: None,
                 print_to_client: None,
                 print_to_all_clients: None,
-                print_center_html_all: None
+                print_center_html_all: None,
+                reserved: 0
             }
         ),
         b"RSTranslationApi" => api!(

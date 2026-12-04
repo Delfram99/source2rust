@@ -26,13 +26,13 @@ fn game_features_require_a_supported_selection() {
     run(&mut check("source2rust-sys"));
     run(check("source2rust-sys").args(["--no-default-features", "--features", "cs2"]));
 
-    for package in ["source2rust-sys", "source2rust-sys-extension"] {
+    for package in ["source2rust-sys", "source2rust-extension-sdk-cs2"] {
         let rejected = check(package).arg("--no-default-features").output().unwrap();
         assert!(!rejected.status.success());
         assert!(String::from_utf8_lossy(&rejected.stderr).contains("select exactly one game feature"));
     }
 
-    let rejected = check("source2rust-sys-extension")
+    let rejected = check("source2rust-extension-sdk-cs2")
         .env("SOURCE2RUST_SDK", "deadlock")
         .arg("--message-format=json")
         .output()
@@ -49,7 +49,7 @@ fn game_features_require_a_supported_selection() {
                 && message["target"]["kind"] == serde_json::json!(["custom-build"])
                 && message["package_id"]
                     .as_str()
-                    .is_some_and(|id| id.contains("source2rust-sys-extension"))
+                    .is_some_and(|id| id.contains("source2rust-extension-sdk-cs2"))
         })
         .expect("Cargo did not report the extension build script");
     let executable = artifact["filenames"]
@@ -81,7 +81,7 @@ fn game_features_require_a_supported_selection() {
         fs::write(&config, value.to_string()).unwrap();
         let mut command = Command::new(executable);
         command
-            .env("CARGO_MANIFEST_DIR", workspace.join("crates/source2rust-sys-extension"))
+            .env("CARGO_MANIFEST_DIR", workspace.join("extensions/sdk-cs2"))
             .env("OUT_DIR", workspace.join("out"))
             .env(
                 "TARGET",

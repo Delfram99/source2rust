@@ -155,6 +155,7 @@ void Source2RustPlugin::InitializeHostApi()
     m_PlayerApi.set_voice_flags = &SetPlayerVoiceFlags;
     m_PlayerApi.get_listen_override = &GetPlayerListenOverride;
     m_PlayerApi.set_listen_override = &SetPlayerListenOverride;
+    m_PlayerApi.disconnect_connection = &DisconnectConnection;
 
     m_ListenerApi.unregister_listener = &UnregisterListener;
     m_ListenerApi.register_listener_with_priority = &RegisterListenerWithPriority;
@@ -273,7 +274,6 @@ void Source2RustPlugin::InitializeHostApi()
     m_ConsoleApi.print_to_all_clients = &PrintToAllClients;
     m_ConsoleApi.print_center_html = &PrintCenterHtml;
     m_ConsoleApi.print_center_html_all = &PrintCenterHtmlAll;
-    m_ConsoleApi.enable_html_hud_fix = &EnableHtmlHudFix;
 
     m_TimerApi.create_timer = &rs_timer_create;
     m_TimerApi.kill_timer = &rs_timer_kill;
@@ -437,6 +437,8 @@ void Source2RustPlugin::InitializeHostApi()
     m_EngineApi.next_frame = &rs_engine_next_frame;
     m_EngineApi.next_world_update = &rs_engine_next_world_update;
     m_EngineApi.run_on_tick = &rs_engine_run_on_tick;
+    m_EngineApi.current_map_workshop_id = &CurrentMapWorkshopId;
+    m_EngineApi.reload_current_map = &ReloadCurrentMap;
     m_EngineApi.clear_plugin_resources = &ClearPluginResources;
 
     m_KeyValuesApi.kv_create = &KeyValuesCreate;

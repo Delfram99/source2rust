@@ -78,7 +78,10 @@ source2rust-cs2 = { path = "../source2rust/crates/source2rust-cs2" }
 panic = "unwind"
 
 [profile.release]
+codegen-units = 1
+lto = "thin"
 panic = "unwind"
+strip = "symbols"
 ```
 
 </CodeBlockTab>
@@ -121,7 +124,11 @@ Build on the same platform as your server:
 cargo build --release
 ```
 
-Cargo writes the library to `target/release/`. Hyphens in the crate name become
+Set the release profile in the plugin's workspace root. Cargo reads profile settings
+there even when the SDK comes from a separate checkout. The release build strips
+symbols for deployment. Use `cargo build` for local debugging.
+
+Cargo writes the release library to `target/release/`. Hyphens in the crate name become
 underscores in the library filename:
 
 <Tabs items={['Windows', 'Linux']} groupId="rs-server-platform" persist>
@@ -168,6 +175,14 @@ Reuse the handle for repeated calls. The server package supplies the matching
 Check the [Sys API catalogue](./sys-catalog.mdx) for per-platform coverage.
 For a declaration missing from the bundled bindings, see
 [Generate custom bindings](./custom-bindings.mdx).
+
+### Steam Workshop
+
+On a dedicated server, use the same `Sdk` handle for Steam sign-in
+(`sdk.steam_game_server()`) and downloads (`sdk.workshop()`). Subscribe with
+`on_download` before calling `download` and keep the subscription until the
+download completes. Match both the app and item IDs because Steam also reports
+other callers' downloads.
 
 ## Execution model
 

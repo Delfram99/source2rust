@@ -14,11 +14,11 @@ struct Loaded {
     name: String,
     api: RSExtensionApi,
     library: Library,
-    _shadow: Option<tempfile::TempPath>,
+    _shadow: Option<crate::plugins::ShadowLibrary>,
 }
 
 struct State {
-    directory: PathBuf,
+    game_directory: PathBuf,
     host: RSHostApi,
     catalog: Catalog,
     loaded: Vec<Loaded>,
@@ -68,7 +68,7 @@ pub(crate) fn initialize(host: &RSHostApi, base: &Path) {
 
     STATE.with_borrow_mut(|state| {
         *state = Some(State {
-            directory,
+            game_directory: base.to_owned(),
             host: *host,
             catalog,
             loaded: Vec::new(),
@@ -182,26 +182,27 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
         return Ok(api);
     }
 
-    let (dependencies, directory, host) = STATE.with_borrow_mut(|state| {
+    let (dependencies, directory, game_directory, host) = STATE.with_borrow_mut(|state| {
         let state = state.as_mut().ok_or("extension manager is not running")?;
         if state.stopping {
             return Err("extensions are shutting down".to_owned());
         }
 
+        let framework = state.game_directory.join("addons/source2rust");
         let (dependencies, directory) = if name.starts_with("bindings:") {
-            (Vec::new(), state.directory.join("plugins").join(crate::plugins::BINDINGS_DIRECTORY))
+            (Vec::new(), framework.join("plugins").join(crate::plugins::BINDINGS_DIRECTORY))
         } else {
             let manifest = state
                 .catalog
                 .manifests
                 .get(name)
                 .ok_or_else(|| format!("extension '{name}' is not installed"))?;
-            (manifest.dependencies.clone(), state.directory.join("extensions"))
+            (manifest.dependencies.clone(), framework.join("extensions"))
         };
         if !state.loading.insert(name.to_owned()) {
             return Err(format!("cyclic extension dependency involving '{name}'"));
         }
-        Ok((dependencies, directory, state.host))
+        Ok((dependencies, directory, state.game_directory.clone(), state.host))
     })?;
 
     let _loading = Loading(name.to_owned());
@@ -226,11 +227,11 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
 
     // Another plugin package may overwrite this shared file while the server is running.
     let shadow = if name.starts_with("bindings:") {
-        Some(crate::plugins::copy_library(&path).map_err(|e| e.to_string())?.0)
+        Some(crate::plugins::copy_library(&path, &game_directory).map_err(|e| e.to_string())?.0)
     } else {
         None
     };
-    let load_path = shadow.as_ref().map_or(path.as_path(), |copy| copy.as_ref());
+    let load_path = shadow.as_ref().map_or(path.as_path(), |copy| copy.path());
     // SAFETY: Installed extensions and their native initializers must satisfy the host ABI.
     let library = unsafe { crate::library::open(load_path) }.map_err(|e| e.to_string())?;
     let entry = unsafe { library.get::<RSGetExtensionApi>(b"rs_extension_entry\0") }.map_err(|e| e.to_string())?;

@@ -7,7 +7,7 @@ authors.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = ["crates-io"]
-description = "Game-specific unsafe S2SDK bindings for Source2Rust plugins"
+description = "Game-specific S2SDK bindings and Steamworks APIs for Source2Rust plugins"
 readme = "README.md"
 include = ["src/**", "README.md", "LICENSE"]
 
@@ -16,6 +16,7 @@ default = ["cs2"]
 cs2 = []
 
 [dependencies]
+source2rust-abi.workspace = true
 source2rust-host.workspace = true
 
 [lints]

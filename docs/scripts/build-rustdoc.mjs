@@ -27,6 +27,7 @@ for (const [parent, directory] of [[targetDir, generatedDocs], [siteRoot, public
 const packages = [
   'source2rust-cs2',
   'source2rust-sdk',
+  'source2rust-sys',
   'source2rust-runtime',
   'source2rust-host',
   'source2rust-macros',

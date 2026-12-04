@@ -119,7 +119,7 @@ message Implicit {
         .include(sdk.join("public/tier1"))
         .include(sdk.join("public/mathlib"))
         .include(root.join("crates/source2rust-mm/cpp"))
-        .include(root.join("crates/source2rust-sys/native"))
+        .include(root.join("extensions/sdk-cs2/native"))
         .get_compiler();
     let source = root.join("tools/generate-sdk/tests/protobuf_runtime.cpp");
     let build = |name: &str, define: Option<&str>, exports: &[&str]| {

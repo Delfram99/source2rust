@@ -73,4 +73,5 @@ pub struct RSPlayerApi {
         Option<unsafe extern "C" fn(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, value: *mut u8) -> bool>,
     pub set_listen_override:
         Option<unsafe extern "C" fn(receiver: *const RSSchemaObject, sender: *const RSSchemaObject, value: u8) -> bool>,
+    pub disconnect_connection: Option<unsafe extern "C" fn(connection: u32, reason: u32, detail: *const c_char) -> bool>,
 }

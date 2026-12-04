@@ -40,7 +40,7 @@ pub struct Coverage {
 }
 
 pub struct Model {
-    pub requirements: BTreeMap<String, Vec<String>>,
+    pub requirements: BTreeMap<String, BTreeSet<String>>,
     pub adapter_contracts: BTreeMap<String, String>,
     pub subscriptions: BTreeMap<String, String>,
     pub virtual_hooks: BTreeMap<String, String>,
@@ -65,12 +65,13 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
     let mut declarations = BTreeMap::new();
     index(root, &mut declarations);
 
+    let mut requirements = BTreeMap::<_, BTreeSet<_>>::new();
+    for (name, services) in &config.requirements {
+        requirements.entry(operation_id(name)).or_default().extend(services.iter().cloned());
+    }
+
     let mut model = Model {
-        requirements: config
-            .requirements
-            .iter()
-            .map(|(name, required)| (operation_id(name), required.clone()))
-            .collect(),
+        requirements,
         adapter_contracts: config
             .generated_adapters
             .iter()
@@ -301,7 +302,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
 
     model.functions.sort_by(|a, b| a.name.cmp(&b.name));
     for (name, services) in &model.requirements {
-        if !model.functions.iter().any(|f| &f.name == name)
+        if model.functions.binary_search_by(|function| function.name.cmp(name)).is_err()
             || services
                 .iter()
                 .any(|s| s.is_empty() || !s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_'))

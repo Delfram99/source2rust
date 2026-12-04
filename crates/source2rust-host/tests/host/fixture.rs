@@ -229,7 +229,7 @@ static CONSOLE: RSConsoleApi = RSConsoleApi {
     print_to_all_clients: None,
     print_center_html: None,
     print_center_html_all: None,
-    enable_html_hud_fix: None,
+    reserved: 0,
 };
 
 pub(super) unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {

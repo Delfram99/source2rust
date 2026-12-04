@@ -13,6 +13,7 @@ bool IsPlayerFakeClient(int32_t slot) noexcept;
 bool IsPlayerAuthorized(int32_t slot) noexcept;
 uint64_t GetPlayerSteamId(int32_t slot) noexcept;
 int32_t GetPlayerCount() noexcept;
+bool DisconnectConnection(uint32_t connection, uint32_t reason, const char* detail);
 bool KickPlayer(int32_t slot, const char* reason) noexcept;
 bool SwitchPlayerTeam(const RSSchemaObject* object, int32_t team) noexcept;
 bool ChangePlayerTeam(const RSSchemaObject* object, int32_t team) noexcept;

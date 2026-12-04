@@ -1,12 +1,15 @@
 #pragma once
 
+#include <cstdint>
+
 struct RSHostApi;
-struct RSNativeEngineApi;
+struct RSNativePluginContextApi;
 
 namespace source2rust::raw_sdk
 {
-bool InitializeNetworkObservers(const RSHostApi* host, const RSNativeEngineApi* engine);
+void InitializeNetworkObservers(const RSHostApi* host, const RSNativePluginContextApi* context);
 bool NetworkObserversAvailable() noexcept;
 void CollectNetworkObservers();
+void ClearPluginNetworkObservers(uintptr_t owner);
 void ShutdownNetworkObservers();
 }  // namespace source2rust::raw_sdk

@@ -10,7 +10,7 @@ const TARGET: &str = if cfg!(windows) {
 fn shared_provider_id_tracks_nested_native_sources() -> Result<()> {
     let workspace = tempfile::tempdir()?;
     let root = workspace.path();
-    let native = root.join("crates/source2rust-sys/native");
+    let native = root.join("extensions/sdk-cs2/native");
     let header = native.join("adapters/fixture.hpp");
     let stock_table = native.join("generated/linux.inc");
     for path in [
@@ -321,7 +321,7 @@ fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
         .host(TARGET)
         .opt_level(0)
         .cargo_metadata(false)
-        .include(root.join("crates/source2rust-sys/native"))
+        .include(root.join("extensions/sdk-cs2/native"))
         .include(root.join("crates/source2rust-mm/cpp/core"))
         .include(root.join("external/metamod-source/third_party/khook/include"))
         .get_compiler();
@@ -498,6 +498,7 @@ inline int Overload(int v) { return v + 1; }
 inline double Overload(double v) { return v + 0.5; }
 inline void Variadic(int, ...) {}
 inline int NeedsService() { return 1; }
+inline void AlsoNeedsService() {}
 template<class T> struct Box {
     T value;
     Box(T v) : value(v) {}
@@ -536,10 +537,14 @@ fn generated_bridge_round_trip() -> Result<()> {
     manual_subscriptions(&index, directory.path())?;
     let input = directory.path().join("fixture-input.cpp");
     let mut config: Config = serde_json::from_value(serde_json::json!({
-        "requirements": {"demo::NeedsService": ["absent_service"]},
+        "requirements": {
+            "demo::NeedsService": ["absent_service"],
+            "demo_NeedsService": ["other_service"],
+            "demo::AlsoNeedsService": ["other_service", "absent_service", "absent_service"]
+        },
         "headers": [], "types": ["demo::Object", "demo::Implicit", "demo::PrivateDestructor", "demo::Value", "demo::Movable"],
         "aliases": {"IntBox": "demo::Box<int>", "OwnedIntBox": "demo::ImplicitBox<int>"},
-        "functions": ["source2rust::sdk_adapters::Probe_Read", "Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::MakeMovable", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
+        "functions": ["source2rust::sdk_adapters::Probe_Read", "Read", "other::Read", "demo::Read", "demo::Buffers", "demo::CallBuffer", "demo::Wide", "demo::Overload", "demo::Variadic", "demo::NeedsService", "demo::AlsoNeedsService", "demo::HiddenValue", "demo::MakeImplicit", "demo::CopyImplicit", "demo::MakeMovable", "demo::ReadNestedInt", "demo::ReadNestedDouble"],
         "globals": ["slot", "other::slot", "demo::slot", "demo::destroyed", "demo::living", "demo::global", "demo::movable_constructed"],
         "ergonomic": {"inline_values": ["demo::Movable"]},
         "enum_headers": ["fixture-input.cpp"],
@@ -814,6 +819,12 @@ fn generated_bridge_round_trip() -> Result<()> {
     }
 
     let (rust, cpp) = emit::generate(&model, FIXTURE, TARGET)?;
+    assert_eq!(model.requirements["demo_NeedsService"], model.requirements["demo_AlsoNeedsService"]);
+    assert_eq!(
+        cpp.matches(r#"return Available("absent_service") && Available("other_service");"#)
+            .count(),
+        1
+    );
     let format_config = directory.path().join("rustfmt.toml");
     fs::write(&format_config, "hard_tabs = true\n")?;
 
@@ -830,7 +841,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         "expected the supplied rustfmt configuration"
     );
 
-    let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
+    let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../extensions/sdk-cs2/native/bridge.hpp");
     let cpp = format!(
         "#include \"{}\"\n{cpp}\nnamespace source2rust::raw_sdk {{ bool Available(const char*) noexcept {{ return false; }} }}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
         bridge.display().to_string().replace('\\', "/")
@@ -896,6 +907,7 @@ fn check_sdk(updated: bool, missing_destructor: bool) { unsafe {
     let sdk = Sdk::connect().unwrap();
     assert!(matches!(sdk.check("demo::needs_service"), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
     assert!(matches!(raw::demo::needs_service(&sdk), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
+    assert!(matches!(raw::demo::also_needs_service(&sdk), Err(CallError::Unavailable { reason: UnavailableReason::MissingService, .. })));
     if updated && !missing_destructor {
         assert!(matches!(sdk.check("probe::read"), Err(CallError::Unavailable {
             operation: "probe::read", reason: UnavailableReason::IncompatibleAbi,
@@ -1796,13 +1808,18 @@ struct Reply { enum { k_iCallback = 1001 }; int number; };
     );
 
     let mut original: Config = serde_json::from_value(serde_json::json!({
-        "headers": [], "types": ["Reply"], "steam_callbacks": true
+        "headers": [], "types": ["Reply"], "steam_callbacks": true,
+        "requirements": {"source2rust::sdk_adapters::Reply_Subscribe": ["other_service"]}
     }))?;
     let source = adapters::steam_callbacks(unit.get_entity(), &mut original)?;
 
     assert!(source.contains("CCallbackManual<Reply_SteamProxy, Reply, true>"));
     assert!(source.contains("result.SetGameserverFlag()"));
     assert_eq!(original.subscriptions.len(), 2);
+    assert_eq!(
+        original.requirements["source2rust::sdk_adapters::Reply_Subscribe"],
+        BTreeSet::from(["callbacks".into(), "other_service".into()])
+    );
 
     let changed = parse(&fixture.replace("1001", "1002"))?;
     let mut replacement: Config = serde_json::from_value(serde_json::json!({

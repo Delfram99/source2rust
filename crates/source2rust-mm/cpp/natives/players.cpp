@@ -12,6 +12,7 @@
 #include "inetchannelinfo.h"
 #include "mathlib/vector.h"
 #include <cmath>
+#include <limits>
 
 namespace source2rust
 {
@@ -59,6 +60,27 @@ INetChannelInfo* NetworkInfo(int32_t slot)
     return g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot));
 }
 }  // namespace
+
+bool DisconnectConnection(uint32_t connection, uint32_t reason, const char* detail)
+{
+    if (!connection || !detail || reason > std::numeric_limits<int>::max() || !ENetworkDisconnectionReason_IsValid(static_cast<int>(reason)))
+        return false;
+    auto* server = g_pNetworkServerService->GetIGameServer();
+    if (!server)
+        return false;
+    for (auto* client : server->m_Clients)
+    {
+        if (!client || client->IsFakeClient())
+            continue;
+        auto* channel = client->GetNetChannel();
+        if (channel && channel->GetSteamNetConnection() == connection)
+        {
+            client->Disconnect(static_cast<ENetworkDisconnectionReason>(reason), detail);
+            return true;
+        }
+    }
+    return false;
+}
 
 int32_t GetPlayerControllerHandle(int32_t slot) noexcept
 {

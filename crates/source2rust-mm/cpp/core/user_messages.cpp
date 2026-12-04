@@ -111,7 +111,7 @@ KHook::Return<void> UserMessageManager::Hook_ChannelShutdown(INetChannel* channe
 bool UserMessageManager::ClientFilter::FilterMessage(const CNetMessage* data, INetChannel*)
 {
     auto& manager = g_UserMessages;
-    if (!data || manager.m_Subscriptions[1].empty())
+    if (!g_OnGameThread || !data || manager.m_Subscriptions[1].empty())
         return false;
 
     auto* type = data->GetNetMessage();

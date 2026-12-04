@@ -18,7 +18,7 @@ const FORMATTERS: [&str; 7] = [
 pub(super) fn run(root: &Path) -> TaskResult<()> {
     let mut files = Vec::new();
     collect_cpp_files(&plugin_crate(root).join("cpp"), &mut files)?;
-    collect_cpp_files(&root.join("crates/source2rust-sys/native"), &mut files)?;
+    collect_cpp_files(&root.join("extensions/sdk-cs2/native"), &mut files)?;
 
     for formatter in FORMATTERS {
         match Command::new(formatter).args(["-i", "--style=file"]).args(&files).status() {

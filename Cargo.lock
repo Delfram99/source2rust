@@ -603,6 +603,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "source2rust-extension-sdk-cs2"
+version = "0.0.1"
+dependencies = [
+ "cc",
+ "hex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "source2rust-abi",
+]
+
+[[package]]
 name = "source2rust-host"
 version = "0.0.1"
 dependencies = [
@@ -662,19 +674,8 @@ dependencies = [
 name = "source2rust-sys"
 version = "0.0.1"
 dependencies = [
- "source2rust-host",
-]
-
-[[package]]
-name = "source2rust-sys-extension"
-version = "0.0.1"
-dependencies = [
- "cc",
- "hex",
- "serde",
- "serde_json",
- "sha2",
  "source2rust-abi",
+ "source2rust-host",
 ]
 
 [[package]]

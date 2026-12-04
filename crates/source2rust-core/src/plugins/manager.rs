@@ -6,7 +6,7 @@ use source2rust_abi::RSHostApi;
 
 use super::{dependencies, discovery};
 use binary::LoadedPlugin;
-use shadow::{FileStamp, FileWatch, copy_library};
+use shadow::{FileStamp, FileWatch, ShadowLibrary, copy_library};
 
 mod binary;
 mod listing;
@@ -16,6 +16,7 @@ pub(super) struct PluginManager {
     plugins: Vec<LoadedPlugin>,
     slots: Vec<Slot>,
     directory: PathBuf,
+    game_directory: PathBuf,
     host: RSHostApi,
     next_owner: usize,
     next_poll: Instant,
@@ -61,7 +62,7 @@ fn display_path(path: &Path, directory: &Path) -> String {
 }
 
 impl PluginManager {
-    pub(super) fn load(host: &RSHostApi, directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
+    pub(super) fn load(host: &RSHostApi, directory: &Path, game_directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
         let paths = discovery::discover(directory)?;
         let total = paths.len();
         log::info!("Found {total} plugin(s).");
@@ -70,6 +71,7 @@ impl PluginManager {
             plugins: Vec::new(),
             slots: Vec::new(),
             directory: directory.canonicalize()?,
+            game_directory: game_directory.to_owned(),
             host: *host,
             next_owner: 1,
             next_poll: Instant::now() + Duration::from_secs(1),
@@ -145,17 +147,11 @@ impl PluginManager {
     }
 
     fn open_one(&mut self, slot: usize, path: &Path) -> Result<Option<LoadedPlugin>, String> {
-        let (shadow, stamp) = copy_library(path).map_err(|error| format!("cannot copy library: {error}"))?;
+        let (shadow, stamp) = copy_library(path, &self.game_directory).map_err(|error| format!("cannot copy library: {error}"))?;
         self.open_shadow(slot, path, shadow, stamp)
     }
 
-    fn open_shadow(
-        &mut self,
-        slot: usize,
-        path: &Path,
-        shadow: tempfile::TempPath,
-        stamp: FileStamp,
-    ) -> Result<Option<LoadedPlugin>, String> {
+    fn open_shadow(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<LoadedPlugin>, String> {
         let id = self.next_owner;
         self.next_owner = id.checked_add(1).ok_or("plugin owner IDs exhausted")?;
         LoadedPlugin::open(id, slot, path, shadow, stamp)
@@ -298,14 +294,7 @@ impl PluginManager {
         }
         self.check_candidate(&plugin)?;
 
-        let rollback = current
-            .map(|index| copy_library(&self.plugins[index].shadow).map(|(shadow, _)| shadow))
-            .transpose()
-            .map_err(|error| format!("Cannot preserve the running plugin for rollback: {error}"))?;
-
-        if let Some(index) = current {
-            self.plugins.remove(index).unload(true);
-        }
+        let rollback = current.map(|index| self.plugins.remove(index).unload(true));
 
         self.remember(&plugin);
         if !plugin.load(&self.host, &self.directory, true) {
@@ -354,7 +343,7 @@ impl PluginManager {
         Ok(())
     }
 
-    fn restore(&mut self, slot: usize, path: &Path, shadow: tempfile::TempPath, stamp: FileStamp) -> Result<String, String> {
+    fn restore(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<String, String> {
         let plugin = self
             .open_shadow(slot, path, shadow, stamp)?
             .ok_or("previous library has no Source2Rust entry point")?;

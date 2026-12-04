@@ -55,7 +55,7 @@ void CloseSession(std::filesystem::path& file, const std::string& prefix, std::s
     try
     {
         Append(std::exchange(file, {}), line);
-        output.echo += line;
+        output.closedSessions += line;
     }
     catch (const std::exception& error)
     {
@@ -137,21 +137,17 @@ void LogFiles::Close(const std::tm& time, JournalOutput& output)
     CloseSession(m_ErrorFile, prefix, "Error log file session closed.", output);
 }
 
-void LogFiles::Write(const std::tm& time, Journal journal, std::string_view text, JournalOutput& output)
+std::string LogFiles::Write(const std::tm& time, Journal journal, std::string_view text, JournalOutput& output)
 {
     const auto prefix = Prefix(time);
     Rotate(FormatTime(time, "%Y%m%d"), prefix, false, output);
 
     auto& active = journal == Journal::Error ? m_ErrorFile : m_NormalFile;
-    auto line = prefix + std::string(text) + '\n';
+    const auto line = prefix + std::string(text) + '\n';
     if (!active.empty())
     {
         Append(active, line);
-        if (output.echo.empty())
-            output.echo = std::move(line);
-        else
-            output.echo += line;
-        return;
+        return prefix;
     }
 
     std::filesystem::path path;
@@ -169,7 +165,7 @@ void LogFiles::Write(const std::tm& time, Journal journal, std::string_view text
 
     Append(path, header + line);
     active = std::move(path);
-    output.echo += line;
+    return prefix;
 }
 
 void LogFiles::WriteFatal(const std::tm& time, std::string_view message) const
@@ -199,9 +195,9 @@ std::string LogFiles::WriteNamed(const std::tm& time, std::string_view plugin, s
             throw std::invalid_argument("expected a regular log file or directory");
     }
 
-    auto line = Prefix(time) + std::string(text) + '\n';
-    Append(path, line);
-    return line;
+    const auto prefix = Prefix(time);
+    Append(path, prefix + std::string(text) + '\n');
+    return prefix;
 }
 
 }  // namespace source2rust::logger

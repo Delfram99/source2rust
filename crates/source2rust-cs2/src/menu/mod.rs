@@ -12,7 +12,7 @@
 //! Opening freezes the current pawn; closing restores its previous movement type.
 //! Disconnect, map end, and plugin unload clean up automatically. Replacing a menu
 //! does not invoke `on_close`. Each player has at most one menu across all plugins.
-//! Opening the first menu enables the console API's server-wide HTML HUD fix.
+//! The server administrator can enable the center HTML flicker workaround in `core.jsonc`.
 //! Call from the game thread. Titles and items accept HTML;
 //! escape untrusted text before embedding it. Navigation hints use the player's language.
 //!
@@ -48,7 +48,7 @@ use source2rust_runtime::panic_guard;
 use source2rust_sdk::players::Player;
 
 use crate::schema::{enums::MoveType_t, wrappers::CBasePlayerPawn};
-use crate::{CCSPlayerController, console, expect_api};
+use crate::{CCSPlayerController, expect_api};
 use state::MenuState;
 
 pub use types::{Menu, MenuBackFn, MenuBuilder, MenuCloseFn, MenuItem, MenuSelectFn};
@@ -86,7 +86,6 @@ fn ensure_registered() {
             "menu::register",
         );
         MENUS.with_borrow_mut(|menus| menus.listeners = handles);
-        console::enable_html_hud_fix();
     }
 }
 

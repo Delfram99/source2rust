@@ -88,7 +88,7 @@ navigation. This reference is built from the same checkout as the guides; it doe
 not depend on the crates being published on docs.rs.
 
 `npm run dev` and `npm run build` first run `npm run build:api`. The script runs
-`cargo doc --locked --no-deps` for the seven public SDK crates with warnings denied,
+`cargo doc --locked --no-deps` for the public SDK crates with warnings denied,
 then copies the generated reference to `public/rustdoc/`. It uses
 `../target/docs-api/` for Cargo artifacts and requires no C++ SDK submodules.
 Both generated directories are ignored by Git.

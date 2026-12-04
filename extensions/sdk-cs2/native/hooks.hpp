@@ -3,6 +3,8 @@
 #include "callbacks.hpp"
 #include <khook.hpp>
 #include <algorithm>
+#include <mutex>
+#include <unordered_map>
 #include <vector>
 #include <stdexcept>
 
@@ -21,9 +23,11 @@ inline std::vector<std::shared_ptr<NativeHookRegistration>>& NativeHooks()
     return hooks;
 }
 
-inline void CollectNativeHooks(bool inside_call = false)
+void ScheduleHookCollection() noexcept;
+
+inline void CollectNativeHooks()
 {
-    if (call_depth <= static_cast<unsigned>(inside_call))
+    if (!Dispatching())
         std::erase_if(NativeHooks(),
                       [](const auto& hook)
                       {
@@ -39,6 +43,46 @@ inline void ClearNativeHooks()
     for (const auto& hook : NativeHooks())
         hook->Remove();
     NativeHooks().clear();
+}
+
+inline uint64_t RegisterNativeHook(std::shared_ptr<NativeHookRegistration> hook)
+{
+    auto& hooks = NativeHooks();
+    hooks.push_back(hook);
+    try
+    {
+        const auto token = Subscribe(hook);
+        if (!token)
+            std::erase(hooks, hook);
+        return token;
+    }
+    catch (...)
+    {
+        ScheduleHookCollection();
+        throw;
+    }
+}
+
+inline void RemoveInstalledHooks(std::mutex& mutex, std::unordered_map<KHook::HookID_t, void*>& addresses, std::unordered_map<void*, KHook::HookID_t>& ids) noexcept
+{
+    while (true)
+    {
+        KHook::HookID_t id;
+        void* address;
+        {
+            std::lock_guard lock(mutex);
+            if (addresses.empty())
+                return;
+            id = addresses.begin()->first;
+            address = addresses.begin()->second;
+        }
+
+        KHook::RemoveHook(id, false);
+
+        std::lock_guard lock(mutex);
+        ids.erase(address);
+        addresses.erase(id);
+    }
 }
 
 template <class C, class R, class Method, class... Args>
@@ -63,24 +107,7 @@ class NativeHookImpl final : public NativeHookRegistration
 
         void Remove() noexcept
         {
-            while (true)
-            {
-                KHook::HookID_t id;
-                void* address;
-                {
-                    std::lock_guard lock(this->_hooks_stored);
-                    if (this->_hook_ids_addr.empty())
-                        return;
-                    id = this->_hook_ids_addr.begin()->first;
-                    address = this->_hook_ids_addr.begin()->second;
-                }
-
-                KHook::RemoveHook(id, false);
-
-                std::lock_guard lock(this->_hooks_stored);
-                this->_addr_hook_ids.erase(address);
-                this->_hook_ids_addr.erase(id);
-            }
+            RemoveInstalledHooks(this->_hooks_stored, this->_hook_ids_addr, this->_addr_hook_ids);
         }
 
     private:
@@ -128,6 +155,7 @@ public:
     void Detach() noexcept override
     {
         m_Hook.ClearHooks();
+        ScheduleHookCollection();
     }
 
     void Remove() noexcept override
@@ -197,17 +225,13 @@ uint64_t SubscribeNativeHook(Method method, typename NativeHookTraits<Method>::C
                              typename NativeHookTraits<Method>::Function function, void* data, void (*release)(void*))
 {
     using R = typename NativeHookTraits<Method>::Result;
-    if (!KHook::__exported__khook || !sample || !function || !release)
+    if (!Available("typed_hooks") || !sample || !function || !release)
         return 0;
 
     if constexpr (std::is_void_v<R> ||
                   (std::is_default_constructible_v<R> && std::is_copy_constructible_v<R> && std::is_copy_assignable_v<R> && std::is_nothrow_destructible_v<R>) )
     {
-        CollectNativeHooks(true);
-        auto hook = std::make_shared<NativeHook<Method>>(method, sample, global, post, any_thread, function, data, release);
-        auto& hooks = NativeHooks();
-        hooks.push_back(hook);
-        return Subscribe(std::move(hook));
+        return RegisterNativeHook(std::make_shared<NativeHook<Method>>(method, sample, global, post, any_thread, function, data, release));
     }
     return 0;
 }

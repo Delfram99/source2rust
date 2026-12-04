@@ -5,6 +5,8 @@ namespace source2rust
 {
 const RSNativeEngineApi* NativeEngineApi() noexcept;
 const char* GetCurrentMap();
+uint64_t CurrentMapWorkshopId();
+bool ReloadCurrentMap();
 bool IsMapValid(const char* map);
 float GetGameTime();
 int32_t GetGameTickCount();

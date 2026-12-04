@@ -16,7 +16,7 @@ fn empty_manager(directory: &Path) -> PluginManager {
         get_interface: interface,
         log,
     };
-    PluginManager::load(&host, directory, false).unwrap()
+    PluginManager::load(&host, directory, directory, false).unwrap()
 }
 
 #[test]
@@ -191,7 +191,7 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
         get_interface: interface,
         log: record,
     };
-    let mut manager = PluginManager::load(&host, plugins.path(), false).unwrap();
+    let mut manager = PluginManager::load(&host, plugins.path(), plugins.path(), false).unwrap();
     let initial_owner = manager.plugins[0].id;
 
     std::fs::copy(bad, &installed).unwrap();

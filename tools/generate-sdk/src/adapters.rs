@@ -396,10 +396,7 @@ inline bool {id}_Unsubscribe(uint64_t token)
 
         for suffix in ["Subscribe", "Unsubscribe"] {
             let operation = format!("source2rust::sdk_adapters::{id}_{suffix}");
-            let required = config.requirements.entry(operation.clone()).or_default();
-            if !required.iter().any(|service| service == "callbacks") {
-                required.push("callbacks".into());
-            }
+            config.requirements.entry(operation.clone()).or_default().insert("callbacks".into());
             config.functions.push(operation);
         }
 
@@ -658,7 +655,11 @@ inline uint64_t {id}({owner}* sample, bool whole_vtable, bool post, bool any_thr
         }
         config.adapters.entry(qualified.clone()).or_default().push(operation.clone());
         config.functions.push(operation.clone());
-        config.requirements.insert(operation.clone(), vec!["typed_hooks".into()]);
+        config
+            .requirements
+            .entry(operation.clone())
+            .or_default()
+            .insert("typed_hooks".into());
         config
             .subscriptions
             .insert(operation.clone(), "source2rust::sdk_adapters::NativeHook_Unsubscribe".into());
@@ -790,7 +791,7 @@ inline bool {id}_Unsubscribe(uint64_t token)
         for suffix in ["Subscribe", "CallResult", "Unsubscribe"] {
             let operation = format!("source2rust::sdk_adapters::{id}_{suffix}");
             config.functions.push(operation.clone());
-            config.requirements.insert(operation.clone(), vec!["callbacks".into()]);
+            config.requirements.entry(operation.clone()).or_default().insert("callbacks".into());
             config
                 .generated_adapters
                 .insert(operation.clone(), format!("steam-gameserver-v1:{name}:{callback_id}:{suffix}"));

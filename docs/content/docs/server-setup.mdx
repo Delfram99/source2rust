@@ -127,6 +127,7 @@ if it does not exist. These are the defaults:
   "follow_cs2_server_guidelines": true,
   "unlock_con_commands": true,
   "unlock_con_vars": true,
+  "html_hud_fix": false,
   "plugin_hot_reload": false
 }
 ```
@@ -184,6 +185,12 @@ Set an array to `[]` to disable that trigger. Prefixes only invoke commands
 registered by plugins.
 
 </Accordion>
+<Accordion title="Center HTML messages and menus">
+
+Set `html_hud_fix` to `true` if center HTML messages or menus flicker during live rounds.
+The workaround sets the game restart flag during play. It is off by default and takes effect after a server restart.
+
+</Accordion>
 <Accordion title="Valve guidelines and console flags">
 
 Keep `follow_cs2_server_guidelines` set to `true` to enable the framework's
@@ -225,7 +232,7 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 The CS2 package includes `sdk-cs2`, which provides the native calls used by
 `source2rust-sys`. The core reads `extensions/sdk-cs2.json` at startup. It
 loads the library only when a plugin first requests one of its interfaces.
-If all plugins use only the high-level SDK, the library stays unloaded.
+Steam Workshop uses the same extension and loads it through `Sdk::connect()`.
 
 After adding or replacing an extension, restart the server so the core reads
 its manifest. On first use, the server log reports `Loaded extension 'sdk-cs2'`.
@@ -285,8 +292,9 @@ relative filename and `-` for the version. Use their ID or filename for the firs
 Load dependencies first. Before unloading or reloading a provider, unload its
 dependents, including shared-interface consumers. The error lists them.
 
-Finish copying the new DLL/SO before `reload`. Source2Rust loads a separate copy,
-so the plugin directory must be writable. Reload resets plugin state. An invalid
+Finish copying the new DLL/SO before `reload`. Source2Rust loads a private copy
+in the server process's temporary directory and removes it on unload. On Linux,
+choose an executable filesystem for `TMPDIR`. Reload resets plugin state. An invalid
 library leaves the old instance running. If the new `on_load` fails, Source2Rust
 cleans it up and attempts to load a fresh instance of the previous binary. If that
 also fails, the plugin stays unloaded. Rollback does not undo changes to files,

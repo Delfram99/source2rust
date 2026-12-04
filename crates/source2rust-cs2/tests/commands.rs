@@ -22,7 +22,6 @@ thread_local! {
     static WARNINGS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static OUTPUT: RefCell<Vec<(i32, i32, String)>> = const { RefCell::new(Vec::new()) };
     static HTML: RefCell<Vec<(i32, String, i32)>> = const { RefCell::new(Vec::new()) };
-    static HTML_FIX: Cell<bool> = const { Cell::new(false) };
     static PLAYER_HANDLE: Cell<i32> = const { Cell::new(12345) };
     static CLIENT_COMMANDS: RefCell<Vec<(bool, i32, String)>> = const { RefCell::new(Vec::new()) };
     static LANGUAGE_READS: Cell<usize> = const { Cell::new(0) };
@@ -103,10 +102,6 @@ unsafe extern "C" fn print_center_html_all(message: *const c_char, duration: i32
     unsafe { print_center_html(-1, message, duration) };
 }
 
-unsafe extern "C" fn enable_html_hud_fix() {
-    HTML_FIX.set(true);
-}
-
 unsafe extern "C" fn player_handle(slot: i32) -> i32 {
     if slot == 7 { PLAYER_HANDLE.get() } else { -1 }
 }
@@ -175,7 +170,7 @@ static CONSOLE_API: RSConsoleApi = RSConsoleApi {
     print_to_all_clients: Some(print_to_all_clients),
     print_center_html: Some(print_center_html),
     print_center_html_all: Some(print_center_html_all),
-    enable_html_hud_fix: Some(enable_html_hud_fix),
+    reserved: 0,
 };
 
 unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
@@ -472,9 +467,6 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
             &[(7, "<b>100%</b>".into(), 5), (-1, "<b>Round started</b>".into(), 3)]
         )
     });
-    assert!(!HTML_FIX.get());
-    console::enable_html_hud_fix();
-    assert!(HTML_FIX.get());
 
     commands::client_command(&player, "status");
     commands::fake_client_command(&player, "jointeam 2");

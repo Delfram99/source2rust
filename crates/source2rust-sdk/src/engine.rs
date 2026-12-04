@@ -47,6 +47,19 @@ pub fn get_current_map() -> String {
     expect_api(host::get_current_map(), "engine::get_current_map")
 }
 
+/// Primary Workshop addon of the current map session, when its ID is numeric.
+/// Additional search paths mounted by plugins do not affect this value.
+#[track_caller]
+pub fn current_map_workshop_id() -> Option<std::num::NonZeroU64> {
+    expect_api(host::current_map_workshop_id(), "engine::current_map_workshop_id")
+}
+
+/// Queues a reload of the current stock, official addon or Workshop map on the game thread.
+/// Success means the engine command was queued. The map change completes asynchronously.
+pub fn reload_current_map() -> Result<(), crate::ApiError> {
+    host::reload_current_map()
+}
+
 /// Asks the engine whether this map can be loaded.
 #[track_caller]
 pub fn is_map_valid(map: &str) -> bool {

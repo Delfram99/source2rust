@@ -1,5 +1,5 @@
 [package]
-name = "source2rust-sys-extension"
+name = "source2rust-extension-sdk-cs2"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -105,7 +105,8 @@ bool CoreConfig::Load(const char* gameDirectory, char* error, std::size_t maxlen
     };
 
     if (!readBool("follow_cs2_server_guidelines", config.m_FollowCS2ServerGuidelines) || !readBool("unlock_con_commands", config.m_UnlockConCommands) ||
-        !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("plugin_hot_reload", config.m_PluginHotReload) || !readBool("logging", config.m_LoggingEnabled))
+        !readBool("unlock_con_vars", config.m_UnlockConVars) || !readBool("html_hud_fix", config.m_HtmlHudFix) || !readBool("plugin_hot_reload", config.m_PluginHotReload) ||
+        !readBool("logging", config.m_LoggingEnabled))
         return false;
 
     if (const auto activity = data.find("show_activity"); activity != data.end())
@@ -197,6 +198,11 @@ bool CoreConfig::UnlockConCommands() const
 bool CoreConfig::UnlockConVars() const
 {
     return m_UnlockConVars;
+}
+
+bool CoreConfig::HtmlHudFix() const
+{
+    return m_HtmlHudFix;
 }
 
 bool CoreConfig::PluginHotReload() const

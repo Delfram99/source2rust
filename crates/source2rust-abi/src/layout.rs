@@ -134,6 +134,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_voice_flags,
         get_listen_override,
         set_listen_override,
+        disconnect_connection,
     }),
     abi_struct!(RSListenerApi {
         register_listener_with_priority,
@@ -264,7 +265,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         print_to_all_clients,
         print_center_html,
         print_center_html_all,
-        enable_html_hud_fix,
+        reserved,
     }),
     abi_struct!(RSLogApi { write_file, log_action }),
     abi_struct!(RSTimerApi {
@@ -460,6 +461,8 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         next_world_update,
         clear_plugin_resources,
         run_on_tick,
+        current_map_workshop_id,
+        reload_current_map,
     }),
     abi_struct!(RSKeyValuesApi {
         kv_create,

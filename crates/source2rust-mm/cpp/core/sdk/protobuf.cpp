@@ -1,5 +1,5 @@
 #include "protobuf.hpp"
-#include "../../../../source2rust-sys/native/protobuf_reflection.hpp"
+#include "../../../../../extensions/sdk-cs2/native/protobuf_reflection.hpp"
 
 #include <charconv>
 #include <cstring>

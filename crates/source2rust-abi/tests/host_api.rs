@@ -72,16 +72,18 @@ fn commands_and_access_control_layout() {
 
     assert_eq!(size_of::<RSConsoleApi>(), 48);
     assert_eq!(offset_of!(RSConsoleApi, print_to_client), 8);
-    assert_eq!(offset_of!(RSConsoleApi, enable_html_hud_fix), 40);
+    assert_eq!(offset_of!(RSConsoleApi, reserved), 40);
 
     assert_eq!(size_of::<RSAdminApi>(), 384);
 }
 
 #[test]
 fn engine_scheduling_and_convars_layout() {
-    assert_eq!(size_of::<RSEngineApi>(), 296);
+    assert_eq!(size_of::<RSEngineApi>(), 312);
     assert_eq!(offset_of!(RSEngineApi, clear_plugin_resources), 280);
     assert_eq!(offset_of!(RSEngineApi, run_on_tick), 288);
+    assert_eq!(offset_of!(RSEngineApi, current_map_workshop_id), 296);
+    assert_eq!(offset_of!(RSEngineApi, reload_current_map), 304);
 
     assert_eq!(size_of::<RSTimerApi>(), 32);
     assert_eq!(offset_of!(RSTimerApi, kill_timer), 8);
@@ -115,12 +117,13 @@ fn events_and_listeners_layout() {
 
 #[test]
 fn players_and_entities_layout() {
-    assert_eq!(size_of::<RSPlayerApi>(), 456);
+    assert_eq!(size_of::<RSPlayerApi>(), 464);
     assert_eq!(align_of::<RSPlayerApi>(), 8);
     assert_eq!(offset_of!(RSPlayerApi, get_controller_handle), 0);
     assert_eq!(offset_of!(RSPlayerApi, change_team), 88);
     assert_eq!(offset_of!(RSPlayerApi, get_voice_flags), 424);
     assert_eq!(offset_of!(RSPlayerApi, set_listen_override), 448);
+    assert_eq!(offset_of!(RSPlayerApi, disconnect_connection), 456);
 
     assert_eq!(size_of::<RSEntityApi>(), 392);
     assert_eq!(offset_of!(RSEntityApi, set_model), 0);

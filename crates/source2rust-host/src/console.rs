@@ -68,11 +68,3 @@ pub fn print_center_html_all(message: &str, duration: i32) -> Result<(), ApiErro
         Ok(())
     })
 }
-
-/// Enables the server-wide HTML flicker workaround until framework unload.
-/// It modifies the game restart flag outside warmup and completed rounds.
-pub fn enable_html_hud_fix() -> Result<(), ApiError> {
-    let function = console_api()?.enable_html_hud_fix.ok_or(ApiError::FunctionNotAvailable)?;
-    unsafe { function() };
-    Ok(())
-}

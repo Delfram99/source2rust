@@ -1,3 +1,5 @@
+//! Contain unwinding Rust panics at plugin callback boundaries.
+
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
 /// Logs an unwinding panic at a plugin boundary and returns the default value.
@@ -5,8 +7,8 @@ pub fn catch_or_default<T: Default>(context: &str, operation: impl FnOnce() -> T
     match catch_unwind(AssertUnwindSafe(operation)) {
         Ok(value) => value,
         Err(payload) => {
-            let message = source2rust_host::panic_message(payload.as_ref());
-            let _ = source2rust_host::log(
+            let message = crate::panic_message(payload.as_ref());
+            let _ = crate::log(
                 source2rust_abi::LOG_ERROR,
                 &format!("panic caught at the Rust FFI boundary: {context}: {message}"),
             );

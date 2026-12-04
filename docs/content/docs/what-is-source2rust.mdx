@@ -31,11 +31,16 @@ other plugin languages, embedded virtual machines or scripting runtimes.
 | Native module and Rust core | Engine integration, plugin loading and shared services, built into one server module. |
 | Common SDK | Game-independent lifecycle, commands, configuration, translations and scheduling. |
 | CS2 SDK | Typed schema, events, players and gameplay APIs for Counter-Strike 2. |
-| Sys (optional) | Generated Rust bindings for supported S2SDK interfaces, types and operations. The matching `sdk-cs2` server extension provides the native calls. |
+| Sys (`crates/source2rust-sys/`) | Optional Rust bindings that plugins use to call supported S2SDK operations. |
+| Native SDK extension (`extensions/sdk-cs2/`) | Server library that implements those calls for CS2. The server package includes its manifest and platform binary. |
 
 Plugins for CS2 use `source2rust_cs2::prelude::*`, which also exports the common
 SDK. Building a Rust plugin does not require the C++ SDK submodules.
 To build the server module itself, see [Build Source2Rust](./build.mdx).
+
+For dedicated-server Workshop downloads, `source2rust_sys::steamworks`
+provides a safe API over the bundled extension.
+See [Steam Workshop](./first-plugin.mdx#steam-workshop).
 
 Add `source2rust-sys` when you need a lower-level operation, such as querying
 `EngineServer::is_recording`. Its `api` module provides typed views and `raw`

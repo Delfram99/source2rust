@@ -46,6 +46,8 @@ pub mod native_functions;
 #[allow(unsafe_code)]
 pub mod nav_mesh;
 
+pub mod panic_guard;
+
 #[allow(unsafe_code)]
 pub mod players;
 

@@ -5,7 +5,7 @@ mod emit;
 mod ergonomic;
 #[path = "../../../crates/source2rust-mm/builder/input_hash.rs"]
 mod input_hash;
-#[path = "../../../crates/source2rust-sys-extension/builder/libraries.rs"]
+#[path = "../../../extensions/sdk-cs2/builder/libraries.rs"]
 mod libraries;
 mod model;
 mod provider;
@@ -33,7 +33,7 @@ struct Config {
     #[serde(default)]
     sdk_libraries: libraries::SdkLibraries,
     #[serde(default)]
-    requirements: BTreeMap<String, Vec<String>>,
+    requirements: BTreeMap<String, BTreeSet<String>>,
     #[serde(skip)]
     generated_adapters: BTreeMap<String, String>,
     #[serde(skip)]
@@ -165,6 +165,7 @@ fn run() -> Result<()> {
 
     let root = std::path::absolute(root)?;
     let sys = root.join("crates/source2rust-sys");
+    let native = root.join("extensions/sdk-cs2/native");
     let plugin_root = plugin.as_deref().filter(|dir| dir.join("bindings/bindings.json").is_file());
     let bindings = plugin_root.map(|dir| dir.join("bindings"));
     let project = bindings.as_deref().or(plugin.as_deref()).unwrap_or(&sys);
@@ -194,7 +195,7 @@ fn run() -> Result<()> {
         return Err("SOURCE2RUST_SDK must match the game in bindings.json".into());
     }
 
-    let safety_policy = fs::read(sys.join("native/safety-exclusions.json"))?;
+    let safety_policy = fs::read(native.join("safety-exclusions.json"))?;
     config.safety_exclusions = serde_json::from_slice(&safety_policy)?;
 
     let target = target.unwrap_or_else(|| std::env::consts::OS.to_owned());
@@ -229,7 +230,7 @@ fn run() -> Result<()> {
 
     let directory = if plugin.is_some() { project.join("generated") } else { sys.clone() };
 
-    clang_args.insert(0, format!("-I{}", sys.join("native").display()));
+    clang_args.insert(0, format!("-I{}", native.display()));
     let mut source = config
         .headers
         .iter()
@@ -283,7 +284,7 @@ fn run() -> Result<()> {
 
     let headers = included_headers(&unit);
     let sdk_inputs = input_hashes(&headers, &root.join("external/s2sdk"), "/external/s2sdk/")?;
-    let mut binding_inputs = input_hashes(&headers, &sys.join("native"), "/crates/source2rust-sys/native/")?;
+    let mut binding_inputs = input_hashes(&headers, &native, "/extensions/sdk-cs2/native/")?;
     let protobuf_inputs = protobuf_input_hashes(&headers, &root.join("crates/source2rust-mm/build_config.json"))?;
     binding_inputs.insert("safety-exclusions.json".into(), input_hash::digest(&safety_policy));
 
@@ -354,7 +355,7 @@ fn run() -> Result<()> {
 
     let validation_source = format!(
         "#include \"{}\"\n{cpp}",
-        sys.join("native/bridge.hpp").display().to_string().replace('\\', "/")
+        native.join("bridge.hpp").display().to_string().replace('\\', "/")
     );
     let validation = index
         .parser(&input)
@@ -431,10 +432,8 @@ fn run() -> Result<()> {
         }
     }
 
-    let mut files = vec![
-        (directory.join(format!("native/generated/{target}.inc")), cpp),
-        (report_path, report),
-    ];
+    let native_output = if plugin.is_some() { directory.join("native") } else { native };
+    let mut files = vec![(native_output.join(format!("generated/{target}.inc")), cpp), (report_path, report)];
     files.extend(
         rust.into_iter()
             .map(|(path, contents)| (directory.join("src/generated").join(path), contents)),

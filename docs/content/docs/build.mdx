@@ -58,11 +58,14 @@ cargo xtask build --release
 
 For a debug build, omit `--release`.
 
-The installable package is in **`build/package/cs2/addons/`**. The build places
-the module containing the Rust core in `source2rust/bin/`. It also builds
-`source2rust-sys-extension` and places its `sdk-cs2.json` manifest and
-platform library in `source2rust/extensions/`. The package includes the VDF,
-gamedata, example config and core translations.
+The installable package is in **`build/package/cs2/addons/`**. It contains
+the server module in `source2rust/bin/` alongside the VDF, gamedata, example
+config and core translations.
+
+The bundled native extension is built from `extensions/sdk-cs2/` (Cargo
+package `source2rust-extension-sdk-cs2`). Its manifest is installed at
+`source2rust/extensions/sdk-cs2.json` and its library goes in the matching
+`win64/` or `linuxsteamrt64/` subdirectory.
 
 </Step>
 <Step>
