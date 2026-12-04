@@ -1,5 +1,5 @@
 [alias]
-package-sdk = "package -p source2rust-keyvalues-serde -p source2rust-abi -p source2rust-macros -p source2rust-host -p source2rust-runtime -p source2rust-sdk -p source2rust-cs2 -p source2rust-sys"
+package-sdk = "package -p source2rust-keyvalues-serde -p source2rust-abi -p source2rust-macros -p source2rust-host -p source2rust-runtime -p source2rust-sdk -p source2rust-cs2 -p source2rust-sys -p source2rust-steamworks"
 licenses = "about generate --output-file THIRD_PARTY_NOTICES.md about.hbs"
 xtask = "run --package xtask --"
 fmt-cpp = "run --package xtask -- fmt-cpp"

@@ -33,7 +33,7 @@ pub(super) fn prepare_database(root: &Path, triple: &str, game: &str) -> Result<
             .args([
                 "check",
                 "-p",
-                "source2rust-sys-extension",
+                "source2rust-extension-sdk-cs2",
                 "--no-default-features",
                 "--features",
                 game,
@@ -53,7 +53,7 @@ pub(super) fn prepare_database(root: &Path, triple: &str, game: &str) -> Result<
 pub(super) fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Option<PathBuf>)> {
     let id = Command::new(command.get_program())
         .current_dir(command.get_current_dir().ok_or("missing SDK workspace directory")?)
-        .args(["pkgid", "--locked", "-p", "source2rust-sys-extension"])
+        .args(["pkgid", "--locked", "-p", "source2rust-extension-sdk-cs2"])
         .output()?;
     if !id.status.success() {
         return Err(String::from_utf8_lossy(&id.stderr).into_owned().into());
@@ -89,7 +89,7 @@ pub(super) fn run_extension_cargo(command: &mut Command) -> Result<(PathBuf, Opt
         }
 
         if message["reason"] == "compiler-artifact"
-            && message["target"]["name"] == "source2rust_sys_extension"
+            && message["target"]["kind"] == serde_json::json!(["cdylib"])
             && let Some(files) = message["filenames"].as_array()
         {
             library = files

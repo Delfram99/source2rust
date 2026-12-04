@@ -79,7 +79,7 @@ fn validate_inputs(root: &Path, report: &Value, platform: &str) -> BuildResult<(
         .filter(|inputs| inputs.contains_key("safety-exclusions.json"))
         .ok_or("SDK bindings predate the shared safety exclusions; regenerate them with cargo sdk")?;
 
-    let native = root.join("crates/source2rust-sys/native");
+    let native = root.join("extensions/sdk-cs2/native");
     for (relative, expected) in binding_inputs {
         validate_relative(relative)?;
         let path = native.join(relative);

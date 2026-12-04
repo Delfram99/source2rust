@@ -88,6 +88,8 @@ pub struct RSEngineApi {
     /// map end or plugin unload releases pending callbacks without invoking them.
     pub run_on_tick:
         Option<unsafe extern "C" fn(tick: i32, callback: RSEngineTaskFn, user_data: *mut c_void, drop_callback: RSEngineTaskFn) -> bool>,
+    pub current_map_workshop_id: Option<unsafe extern "C" fn() -> u64>,
+    pub reload_current_map: Option<unsafe extern "C" fn() -> bool>,
 }
 
 pub type RSTimerCallback = unsafe extern "C" fn(timer_id: usize, user_data: *mut c_void) -> bool;

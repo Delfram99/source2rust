@@ -92,6 +92,16 @@ fn check(success: bool) -> Result<(), ApiError> {
     if success { Ok(()) } else { Err(ApiError::EngineOperationFailed) }
 }
 
+pub fn current_map_workshop_id() -> Result<Option<std::num::NonZeroU64>, ApiError> {
+    let function = host::engine_api()?.current_map_workshop_id.ok_or(ApiError::FunctionNotAvailable)?;
+    Ok(std::num::NonZeroU64::new(unsafe { function() }))
+}
+
+pub fn reload_current_map() -> Result<(), ApiError> {
+    let function = host::engine_api()?.reload_current_map.ok_or(ApiError::FunctionNotAvailable)?;
+    check(unsafe { function() })
+}
+
 pub fn get_current_map() -> Result<String, ApiError> {
     let function = host::engine_api()?.get_current_map.ok_or(ApiError::FunctionNotAvailable)?;
     Ok(unsafe { host::string_from_c_ptr(function()) }.into_owned())

@@ -3,7 +3,7 @@ mod bindings;
 #[path = "builder/libraries.rs"]
 mod libraries;
 
-#[path = "../source2rust-mm/builder/mod.rs"]
+#[path = "../../crates/source2rust-mm/builder/mod.rs"]
 mod builder;
 
 use std::env;
@@ -38,7 +38,8 @@ fn run() -> BuildResult<()> {
         target => return Err(format!("unsupported SDK target {target}").into()),
     };
 
-    println!("cargo::rerun-if-changed={}", root.join("crates/source2rust-sys/native").display());
+    let native = crate_dir.join("native");
+    println!("cargo::rerun-if-changed={}", native.display());
     println!("cargo::rerun-if-env-changed=SOURCE2RUST_PLUGIN_BINDINGS");
 
     let plugin = env::var_os("SOURCE2RUST_PLUGIN_BINDINGS").map(PathBuf::from);
@@ -75,12 +76,9 @@ fn run() -> BuildResult<()> {
         unsafe { env::set_var(key, flags) };
     }
 
-    let mut sources = vec![
-        sys.join("native/bridge.cpp"),
-        root.join("external/s2sdk/tier0_perproject/bitbuf.cpp"),
-    ];
+    let mut sources = vec![native.join("bridge.cpp"), root.join("external/s2sdk/tier0_perproject/bitbuf.cpp")];
     if builtin_adapters {
-        sources.push(sys.join("native/network_observer.cpp"));
+        sources.push(native.join("network_observer.cpp"));
     }
 
     let protobuf_inputs = report

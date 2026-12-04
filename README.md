@@ -29,6 +29,17 @@ cargo xtask build --release
 
 For a debug build, run `cargo xtask build` without `--release`.
 
+## Repository layout
+
+- `crates/` contains the server core, Metamod module and Rust libraries used by plugins, including `source2rust-sys` and `source2rust-steamworks`.
+- `extensions/` contains the bundled native extensions. The Rust entry point, C++ implementation and generated native tables for `sdk-cs2` live in `extensions/sdk-cs2/`.
+- `tools/generate-sdk/` generates the Rust bindings in `crates/source2rust-sys/` and the matching C++ tables in `extensions/sdk-cs2/native/generated/`.
+
+For a new bundled extension, add its `cdylib` crate at `extensions/<name>/` to
+the workspace. Under `[package.metadata.source2rust-extension]`, set `manifest`
+to a file in the crate or `generated-manifest` to one produced in `OUT_DIR`.
+The build names the installed JSON file and library after the extension manifest's `name`.
+
 ## Credits
 
 Parts of this project are based on code from [CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Thanks to Source2ZE and its contributors for their work.

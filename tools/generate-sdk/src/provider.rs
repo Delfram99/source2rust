@@ -31,7 +31,7 @@ pub fn shared_id(root: &Path, build_output: &Path, cpp: &str, revision: &str, li
     digest.update(Sha256::digest(cpp.as_bytes()));
 
     // Include the implementation and host ABI as well as the selected operations.
-    let native = root.join("crates/source2rust-sys/native");
+    let native = root.join("extensions/sdk-cs2/native");
     let mut sources = Vec::new();
     collect_native_sources(&native, &native, &mut sources)?;
     sources.sort();
@@ -133,7 +133,7 @@ pub fn package(root: &Path, project: &Path, plugin: Option<&Path>, triple: &str,
                     "--locked",
                     "--release",
                     "-p",
-                    "source2rust-sys-extension",
+                    "source2rust-extension-sdk-cs2",
                     "--no-default-features",
                     "--features",
                     game,

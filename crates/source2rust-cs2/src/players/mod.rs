@@ -64,6 +64,17 @@ use crate::schema::wrappers::CBasePlayerPawn;
 pub use source2rust_sdk::players::{NetworkFlow, Player, ban_identity, count, max_players};
 pub use voice::{ListenOverride, VoiceFlags};
 
+/// Requests a disconnect by Steam network connection handle, including during signon before a controller exists.
+/// Runs at the next world update. A closed or replaced connection is skipped. Use a game-server
+/// connection from a direct message recipient. The engine receives the reason and diagnostic detail.
+pub fn disconnect_connection(
+    connection: std::num::NonZeroU32,
+    reason: crate::schema::enums::ENetworkDisconnectionReason,
+    detail: &str,
+) -> Result<(), crate::ApiError> {
+    host::disconnect_connection(connection, reason.0, detail)
+}
+
 /// Iterates connected players with a controller, including bots, without allocating a list.
 /// Slots are checked as the iterator advances.
 pub fn iter() -> impl Iterator<Item = CCSPlayerController> {

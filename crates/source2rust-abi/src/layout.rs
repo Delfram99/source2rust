@@ -134,6 +134,7 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         set_voice_flags,
         get_listen_override,
         set_listen_override,
+        disconnect_connection,
     }),
     abi_struct!(RSListenerApi {
         register_listener_with_priority,
@@ -460,6 +461,8 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         next_world_update,
         clear_plugin_resources,
         run_on_tick,
+        current_map_workshop_id,
+        reload_current_map,
     }),
     abi_struct!(RSKeyValuesApi {
         kv_create,

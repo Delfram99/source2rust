@@ -10,7 +10,7 @@ const TARGET: &str = if cfg!(windows) {
 fn shared_provider_id_tracks_nested_native_sources() -> Result<()> {
     let workspace = tempfile::tempdir()?;
     let root = workspace.path();
-    let native = root.join("crates/source2rust-sys/native");
+    let native = root.join("extensions/sdk-cs2/native");
     let header = native.join("adapters/fixture.hpp");
     let stock_table = native.join("generated/linux.inc");
     for path in [
@@ -321,7 +321,7 @@ fn native_hooks_preserve_dispatch_and_cleanup() -> Result<()> {
         .host(TARGET)
         .opt_level(0)
         .cargo_metadata(false)
-        .include(root.join("crates/source2rust-sys/native"))
+        .include(root.join("extensions/sdk-cs2/native"))
         .include(root.join("crates/source2rust-mm/cpp/core"))
         .include(root.join("external/metamod-source/third_party/khook/include"))
         .get_compiler();
@@ -830,7 +830,7 @@ fn generated_bridge_round_trip() -> Result<()> {
         "expected the supplied rustfmt configuration"
     );
 
-    let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../crates/source2rust-sys/native/bridge.hpp");
+    let bridge = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../extensions/sdk-cs2/native/bridge.hpp");
     let cpp = format!(
         "#include \"{}\"\n{cpp}\nnamespace source2rust::raw_sdk {{ bool Available(const char*) noexcept {{ return false; }} }}\nint demo::Object::Linked() {{ return 19; }}\n#ifdef _WIN32\n#define EXPORT __declspec(dllexport)\n#else\n#define EXPORT\n#endif\nextern \"C\" EXPORT const void* fixture_interface(const char* name) {{ return source2rust::raw_sdk::GetInterface(name); }}\nextern \"C\" EXPORT bool fixture_dispatching() {{ return source2rust::raw_sdk::Dispatching(); }}\n",
         bridge.display().to_string().replace('\\', "/")

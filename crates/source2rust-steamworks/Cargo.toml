@@ -1,0 +1,24 @@
+[package]
+name = "source2rust-steamworks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = ["crates-io"]
+description = "Steam game-server session and Workshop APIs for Source2Rust plugins"
+readme = "README.md"
+include = ["src/**", "README.md", "LICENSE"]
+
+[dependencies]
+source2rust-runtime.workspace = true
+source2rust-sdk.workspace = true
+source2rust-sys.workspace = true
+
+[lints]
+workspace = true
+
+[package.metadata.docs.rs]
+default-target = "x86_64-unknown-linux-gnu"
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]

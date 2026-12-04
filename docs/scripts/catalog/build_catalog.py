@@ -490,7 +490,7 @@ def build(root, output):
         if input_digest(config.read_bytes()) != report['config_hash']:
             raise ValueError(f'{platform} coverage has a stale bindings.json; regenerate Sys first')
         checksums['bindings.json'] = report['config_hash']
-        for directory, hashes in [(sdk, report['sdk_inputs']), (root / 'crates/source2rust-sys/native', report['binding_inputs'])]:
+        for directory, hashes in [(sdk, report['sdk_inputs']), (root / 'extensions/sdk-cs2/native', report['binding_inputs'])]:
             for relative, expected in hashes.items():
                 path = directory / relative
                 if not path.is_file() or input_digest(path.read_bytes()) != expected:
@@ -583,8 +583,8 @@ def build(root, output):
     result = sorted(rows.values(), key=lambda r: r['name'].casefold())
     status_counts = {p: dict(Counter(r['platforms'][p]['status'] for r in result)) for p in reports}
     metadata = {
-        'schemaVersion': 1, 'generatedAt': git(root, 'log', '-1', '--format=%cI', '--', 'crates/source2rust-sys', 'external/s2sdk'),
-        'sdkRevision': revision, 'projectRevision': git(root, 'log', '-1', '--format=%H', '--', 'crates/source2rust-sys', 'external/s2sdk'),
+        'schemaVersion': 1, 'generatedAt': git(root, 'log', '-1', '--format=%cI', '--', 'crates/source2rust-sys', 'extensions/sdk-cs2', 'external/s2sdk'),
+        'sdkRevision': revision, 'projectRevision': git(root, 'log', '-1', '--format=%H', '--', 'crates/source2rust-sys', 'extensions/sdk-cs2', 'external/s2sdk'),
         'sdkRepository': 'https://github.com/alliedmodders/s2sdk',
         'projectRepository': 'https://github.com/Delfram99/source2rust',
         'files': len(files), 'headerFiles': len(headers), 'protoFiles': len(protos),

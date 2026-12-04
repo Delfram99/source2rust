@@ -116,6 +116,15 @@ pub fn get_count() -> Result<i32, ApiError> {
     Ok(unsafe { function() })
 }
 
+pub fn disconnect_connection(connection: std::num::NonZeroU32, reason: u32, detail: &str) -> Result<(), ApiError> {
+    let function = host::player_api()?.disconnect_connection.ok_or(ApiError::FunctionNotAvailable)?;
+    let detail = std::ffi::CString::new(detail).map_err(|_| ApiError::InvalidString)?;
+    crate::engine::next_world_update(move || {
+        // Resolve the original channel after the current engine callback has returned.
+        unsafe { function(connection.get(), reason, detail.as_ptr()) };
+    })
+}
+
 pub fn kick(slot: i32, reason: &str) -> Result<(), ApiError> {
     let function = host::player_api()?.kick.ok_or(ApiError::FunctionNotAvailable)?;
 

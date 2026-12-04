@@ -22,8 +22,10 @@ cargo test -p generate-sdk -p source2rust-sys
 
 `--check` verifies the generated files without rewriting them. If generation
 reports a breaking change, review the affected declarations before rerunning
-with `--accept-breaking`. Commit the generated Rust, C++ and
-[coverage reports](../../crates/source2rust-sys/coverage) for both platforms.
+with `--accept-breaking`. For both platforms, commit the
+[Rust bindings](../../crates/source2rust-sys/src/generated),
+[native tables](../../extensions/sdk-cs2/native/generated) and
+[coverage reports](../../crates/source2rust-sys/coverage).
 After an SDK update, rebuild and deploy the host and native providers together.
 
 Rust field accessors omit `m_` and recognized type prefixes: `m_flFraction` becomes

@@ -225,7 +225,8 @@ Paths below are relative to `game/csgo/addons/source2rust/`.
 The CS2 package includes `sdk-cs2`, which provides the native calls used by
 `source2rust-sys`. The core reads `extensions/sdk-cs2.json` at startup. It
 loads the library only when a plugin first requests one of its interfaces.
-If all plugins use only the high-level SDK, the library stays unloaded.
+Plugins using the optional `source2rust-steamworks` crate also load this
+extension when they call `Steamworks::connect()`.
 
 After adding or replacing an extension, restart the server so the core reads
 its manifest. On first use, the server log reports `Loaded extension 'sdk-cs2'`.

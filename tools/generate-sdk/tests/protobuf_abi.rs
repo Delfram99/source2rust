@@ -125,13 +125,21 @@ fn provider_rejects_changed_protobuf_enum_without_regeneration() {
     let temp = tempfile::tempdir().unwrap();
     let workspace = temp.path();
 
-    for name in ["Cargo.toml", "Cargo.lock", "rust-toolchain.toml", ".cargo", "tools", "xtask"] {
+    for name in [
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml",
+        ".cargo",
+        "crates",
+        "tools",
+        "xtask",
+    ] {
         symlink(root.join(name), workspace.join(name)).unwrap();
     }
 
     for (dir, skip) in [
-        ("crates", "source2rust-sys-extension"),
-        ("crates/source2rust-sys-extension", ""),
+        ("extensions", "sdk-cs2"),
+        ("extensions/sdk-cs2", ""),
         ("external", "s2sdk"),
         ("external/s2sdk", "common"),
         ("external/s2sdk/common", "networkbasetypes.proto"),
@@ -153,7 +161,7 @@ fn provider_rejects_changed_protobuf_enum_without_regeneration() {
                 "--locked",
                 "--release",
                 "-p",
-                "source2rust-sys-extension",
+                "source2rust-extension-sdk-cs2",
                 "--target-dir",
                 "target",
             ])

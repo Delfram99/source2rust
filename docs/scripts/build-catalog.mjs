@@ -17,7 +17,8 @@ if (gitlink.split(/\s+/)[1] !== meta.sdkRevision) {
   throw new Error('The catalogue and the pinned S2SDK revision differ. Regenerate Sys and refresh the catalogue.');
 }
 for (const [file, expected] of Object.entries(meta.inputs)) {
-  const contents = await readFile(join(docs, '../crates/source2rust-sys', file), 'utf8');
+  const source = file.startsWith('native/') ? '../extensions/sdk-cs2' : '../crates/source2rust-sys';
+  const contents = await readFile(join(docs, source, file), 'utf8');
   if (hash(contents.replaceAll('\r\n', '\n')) !== expected) {
     throw new Error(`Sys catalogue is stale for ${file}. Refresh it with scripts/catalog/build_catalog.py.`);
   }

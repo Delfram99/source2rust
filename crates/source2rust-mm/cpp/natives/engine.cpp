@@ -11,10 +11,13 @@
 #include "../core/sdk/schema_access.hpp"
 #include "../core/sdk/vscript.hpp"
 #include "../core/utils/module.hpp"
+#include <engine2/iengineservicemgr.h>
 #include <entity2/entityinstance.h>
 #include <interfaces/interfaces.h>
 #include <networksystem/inetworksystem.h>
+#include <charconv>
 #include <cstring>
+#include <filesystem/ifilesystem.h>
 #include <filesystem>
 #include <string>
 #include <string_view>
@@ -41,7 +44,7 @@ void* GetGlobal(const char* name)
         static RSNativePluginContextApi api{&rs_plugin_get_active, &rs_plugin_can_register, &InvokePlugin};
         return &api;
     }
-#define RS_GLOBAL(variable)               \
+#define RS_GLOBAL(variable)                \
     if (std::strcmp(name, #variable) == 0) \
     return variable
     RS_GLOBAL(g_pCVar);
@@ -78,6 +81,42 @@ const char* GetCurrentMap()
 {
     auto* globals = g_pEngineServer->GetServerGlobals();
     return globals ? globals->mapname.ToCStr() : "";
+}
+
+uint64_t CurrentMapWorkshopId()
+{
+    // The game loop has mounted its addons before OnMapStart, including on changelevel.
+    // The network server fills its connection reply's addon string later during signon.
+    if (!g_pEngineServiceMgr->GetAddonCount())
+        return 0;
+    const char* primary = g_pEngineServiceMgr->GetAddon(0);
+    if (!primary || !*primary)
+        return 0;
+    const std::string_view addon(primary);
+    uint64_t id = 0;
+    const auto [end, error] = std::from_chars(addon.data(), addon.data() + addon.size(), id);
+    return error == std::errc{} && end == addon.data() + addon.size() ? id : 0;
+}
+
+bool ReloadCurrentMap()
+{
+    auto* map = GetCurrentMap();
+    if (!map || !*map)
+        return false;
+    if (const auto id = CurrentMapWorkshopId())
+    {
+        const auto item = std::to_string(id);
+        if (!g_pFullFileSystem->IsDirectory(item.c_str(), "OFFICIAL_ADDONS"))
+        {
+            ServerCommand(("host_workshop_map " + item).c_str());
+            return true;
+        }
+    }
+    constexpr char allowed[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/_-";
+    if (map[std::strspn(map, allowed)] != '\0')
+        return false;
+    g_pEngineServer->ChangeLevel(map, nullptr);
+    return true;
 }
 
 bool IsMapValid(const char* map)
