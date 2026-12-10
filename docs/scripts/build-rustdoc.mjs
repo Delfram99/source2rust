@@ -9,7 +9,9 @@ const targetDir = resolve(repoRoot, 'target/docs-api');
 const generatedDocs = resolve(targetDir, 'doc');
 const publicDocs = resolve(siteRoot, 'public/rustdoc');
 const headerFile = resolve(targetDir, 'rustdoc-head.html');
-const faviconBase = encodeURI(`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/rs-favicon`).replaceAll('&', '&amp;');
+const pages = process.argv.includes('--pages');
+const basePath = pages ? process.env.PAGES_BASE_PATH : process.env.NEXT_PUBLIC_BASE_PATH;
+const faviconBase = encodeURI(`${basePath ?? ''}/rs-favicon`).replaceAll('&', '&amp;');
 const faviconTag = `<link rel="icon" type="image/png" sizes="32x32" href="${faviconBase}.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="${faviconBase}.svg">`;
 const rustdocFlags = process.env.CARGO_ENCODED_RUSTDOCFLAGS !== undefined
@@ -75,6 +77,13 @@ await writeFile(resolve(generatedDocs, 'index.html'), `<!doctype html>
 </html>
 `);
 
-await rm(publicDocs, { recursive: true, force: true });
-await cp(generatedDocs, publicDocs, { recursive: true });
-console.log('Rust API reference generated in public/rustdoc/.');
+if (pages) {
+  for (const icon of ['rs-favicon.svg', 'rs-favicon.png']) {
+    await cp(resolve(siteRoot, 'public', icon), resolve(generatedDocs, icon));
+  }
+  console.log(`GitHub Pages site generated in ${generatedDocs}`);
+} else {
+  await rm(publicDocs, { recursive: true, force: true });
+  await cp(generatedDocs, publicDocs, { recursive: true });
+  console.log('Rust API reference generated in public/rustdoc/.');
+}
