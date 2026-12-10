@@ -67,20 +67,38 @@ void CommandCallback(const CCommandContext& context, const CCommand& args)
     g_Commands.Execute(context, args);
 }
 
-void PluginCommand(const CCommandContext& context, const CCommand& args)
+void FrameworkCommand(const CCommandContext& context, const CCommand& args)
 {
     if (context.GetPlayerSlot().Get() != -1)
         return;
-    const bool listing = args.ArgC() == 2 || (args.ArgC() == 3 && std::string_view(args[2]) == "list");
-    if (args.ArgC() < 2 || std::string_view(args[1]) != "plugins" || (!listing && args.ArgC() != 4))
+
+    const std::string_view group = args[1];
+    const std::string_view action = args[2];
+    if (group == "ext")
     {
-        ConMsg("[Source2Rust] Usage: rs plugins list | load/unload/reload <ID|name|file>\n");
+        if (args.ArgC() == 3 && action == "list")
+            rs_extension_list();
+        else
+            ConMsg("[Source2Rust] Usage: rs ext list\n");
         return;
     }
-    rs_plugin_command(listing ? "list" : args[2], listing ? "" : args[3]);
+
+    if (group == "plugins")
+    {
+        if (args.ArgC() == 2 || (args.ArgC() == 3 && action == "list"))
+            rs_plugin_command("list", "");
+        else if (args.ArgC() == 4)
+            rs_plugin_command(args[2], args[3]);
+        else
+            ConMsg("[Source2Rust] Usage: rs plugins list | load/unload/reload <ID|name|file>\n");
+        return;
+    }
+
+    ConMsg("[Source2Rust] Usage: rs plugins list | load/unload/reload <ID|name|file>\n"
+           "                    rs ext list\n");
 }
 
-ConCommand rs("rs", PluginCommand, "Source2Rust plugin management (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
+ConCommand rs("rs", FrameworkCommand, "Manage Source2Rust plugins and list extensions (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
 CConVar<int32> rs_show_activity("rs_show_activity", FCVAR_RELEASE | FCVAR_GAMEDLL, "Command activity: 1/2 anonymous/named for players, 4/8 for admins, 16 named for root",
                                 CoreConfig::DefaultShowActivity);
 }  // namespace

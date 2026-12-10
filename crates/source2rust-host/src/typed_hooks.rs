@@ -1,4 +1,4 @@
-//! Checked, game-thread-only subscriptions to the optional typed game hook interface.
+//! Checked, game-thread-only subscriptions to typed game hooks.
 
 use std::{
     borrow::Cow,

@@ -1,3 +1,5 @@
+mod common;
+
 use std::cell::RefCell;
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
@@ -104,7 +106,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             (&*TRACE as *const source2rust_abi::RSTraceApi).cast()
         }
         b"RSCustomHudApi" => empty!(RSCustomHudApi),
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 

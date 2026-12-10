@@ -107,6 +107,7 @@ include = [
     "rs_interface_find",
     "rs_interface_invoke",
     "rs_extension_find",
+    "rs_extension_list",
     "rs_extensions_busy",
     "rs_native_signature_create",
     "rs_native_signature_call",

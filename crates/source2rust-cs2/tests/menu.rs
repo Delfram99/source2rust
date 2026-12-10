@@ -1,3 +1,5 @@
+mod common;
+
 use source2rust_abi::*;
 use source2rust_cs2::prelude::*;
 use std::cell::{Cell, RefCell};
@@ -142,11 +144,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             RSConsoleApi,
             RSConsoleApi {
                 print_center_html: Some(html),
-                print_to_server: None,
-                print_to_client: None,
-                print_to_all_clients: None,
-                print_center_html_all: None,
-                reserved: 0
+                ..Default::default()
             }
         ),
         b"RSTranslationApi" => api!(
@@ -174,7 +172,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"RSCustomHudApi" => api!(RSCustomHudApi, Default::default()),
         b"RSTraceApi" => api!(RSTraceApi, Default::default()),
         b"RSNavMeshApi" => api!(RSNavMeshApi, Default::default()),
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 

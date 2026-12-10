@@ -1,3 +1,5 @@
+mod common;
+
 use std::cell::{Cell, RefCell};
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
@@ -634,7 +636,7 @@ unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_vo
                 std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 mod interaction_tests {

@@ -32,11 +32,11 @@ struct InterfaceTable {
     user_message: RSUserMessageApi,
     engine: RSEngineApi,
     keyvalues: RSKeyValuesApi,
-    custom_hud: RSCustomHudApi,
-    trace: RSTraceApi,
-    nav_mesh: RSNavMeshApi,
+    custom_hud: Option<RSCustomHudApi>,
+    trace: Option<RSTraceApi>,
+    nav_mesh: Option<RSNavMeshApi>,
     translation: RSTranslationApi,
-    menu: RSMenuApi,
+    menu: Option<RSMenuApi>,
     gamedata: RSGameDataApi,
     interface: RSInterfaceApi,
     native_function: RSNativeFunctionApi,
@@ -56,7 +56,7 @@ impl InterfaceTable {
                 event: read_interface(host, IFACE_EVENT)?,
                 command: read_interface(host, IFACE_COMMAND)?,
                 console: read_interface(host, IFACE_CONSOLE)?,
-                log: read_interface(host, IFACE_LOG).unwrap_or_default(),
+                log: read_interface(host, IFACE_LOG)?,
                 timer: read_interface(host, IFACE_TIMER)?,
                 convar: read_interface(host, IFACE_CONVAR)?,
                 entity: read_interface(host, IFACE_ENTITY)?,
@@ -65,17 +65,17 @@ impl InterfaceTable {
                 engine: read_interface(host, IFACE_ENGINE)?,
                 keyvalues: read_interface(host, IFACE_KEYVALUES)?,
 
-                custom_hud: read_interface(host, IFACE_CUSTOM_HUD).unwrap_or_default(),
-                trace: read_interface(host, IFACE_TRACE).unwrap_or_default(),
-                nav_mesh: read_interface(host, IFACE_NAV_MESH).unwrap_or_default(),
+                custom_hud: read_interface(host, IFACE_CUSTOM_HUD),
+                trace: read_interface(host, IFACE_TRACE),
+                nav_mesh: read_interface(host, IFACE_NAV_MESH),
 
                 translation: read_interface(host, IFACE_TRANSLATION)?,
-                menu: read_interface(host, IFACE_MENU).unwrap_or_default(),
-                gamedata: read_interface(host, IFACE_GAMEDATA).unwrap_or_default(),
-                interface: read_interface(host, IFACE_INTERFACE).unwrap_or_default(),
-                admin: read_interface(host, IFACE_ADMIN).unwrap_or_default(),
-                native_function: read_interface(host, IFACE_NATIVE_FUNCTION).unwrap_or_default(),
-                typed_hook: read_interface(host, IFACE_TYPED_HOOK).unwrap_or_default(),
+                menu: read_interface(host, IFACE_MENU),
+                gamedata: read_interface(host, IFACE_GAMEDATA)?,
+                interface: read_interface(host, IFACE_INTERFACE)?,
+                admin: read_interface(host, IFACE_ADMIN)?,
+                native_function: read_interface(host, IFACE_NATIVE_FUNCTION)?,
+                typed_hook: read_interface(host, IFACE_TYPED_HOOK)?,
             })
         }
     }
@@ -275,15 +275,15 @@ pub(crate) fn keyvalues_api() -> Result<RSKeyValuesApi, ApiError> {
 }
 
 pub(crate) fn custom_hud_api() -> Result<RSCustomHudApi, ApiError> {
-    interface(|table| table.custom_hud)
+    interface(|table| table.custom_hud)?.ok_or(ApiError::FunctionNotAvailable)
 }
 
 pub(crate) fn trace_api() -> Result<RSTraceApi, ApiError> {
-    interface(|table| table.trace)
+    interface(|table| table.trace)?.ok_or(ApiError::FunctionNotAvailable)
 }
 
 pub(crate) fn nav_mesh_api() -> Result<RSNavMeshApi, ApiError> {
-    interface(|table| table.nav_mesh)
+    interface(|table| table.nav_mesh)?.ok_or(ApiError::FunctionNotAvailable)
 }
 
 pub(crate) fn translation_api() -> Result<RSTranslationApi, ApiError> {
@@ -291,7 +291,7 @@ pub(crate) fn translation_api() -> Result<RSTranslationApi, ApiError> {
 }
 
 pub(crate) fn menu_api() -> Result<RSMenuApi, ApiError> {
-    interface(|table| table.menu)
+    interface(|table| table.menu)?.ok_or(ApiError::FunctionNotAvailable)
 }
 
 pub(crate) fn gamedata_api() -> Result<RSGameDataApi, ApiError> {

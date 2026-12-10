@@ -42,29 +42,6 @@ fn optional_host_interfaces_obey_thread_and_host_lifetimes() {
 }
 
 #[test]
-fn typed_hooks_are_optional_on_existing_hosts() {
-    use source2rust_host::{
-        native_functions::{HookMode, HookResult},
-        typed_hooks::{self, HookTarget},
-    };
-
-    let _host = HOST_TEST.lock().unwrap();
-    clear_host();
-    assert!(unsafe { init_host(&host()) });
-
-    assert_eq!(
-        typed_hooks::hook(0, HookTarget::All, HookMode::Pre, |_| HookResult::Continue).err(),
-        Some(source2rust_host::ApiError::FunctionNotAvailable)
-    );
-
-    clear_host();
-    assert_eq!(
-        typed_hooks::hook(0, HookTarget::All, HookMode::Pre, |_| HookResult::Continue).err(),
-        Some(source2rust_host::ApiError::NotInitialized)
-    );
-}
-
-#[test]
 fn engine_closures_release_on_rejection_cancellation_and_panic() {
     struct Captured(std::rc::Rc<Cell<usize>>);
 
@@ -158,6 +135,7 @@ fn game_extensions_are_optional_for_shared_plugins() {
         Err(ApiError::FunctionNotAvailable)
     );
     assert_eq!(source2rust_host::nav_mesh::get_all_nav_areas(), Err(ApiError::FunctionNotAvailable));
+    assert_eq!(source2rust_host::menus::release(0, 0), Err(ApiError::FunctionNotAvailable));
     assert!(matches!(
         source2rust_host::trace::trace_shape([0.0; 3], [0.0; 3], None, Default::default()),
         Err(ApiError::FunctionNotAvailable)
@@ -184,6 +162,12 @@ fn lifecycle_and_thread_binding() {
         c"RSEventApi",
         c"RSCommandApi",
         c"RSConsoleApi",
+        c"RSLogApi",
+        c"RSAdminApi",
+        c"RSGameDataApi",
+        c"RSInterfaceApi",
+        c"RSNativeFunctionApi",
+        c"RSTypedHookApi",
         c"RSTimerApi",
         c"RSConVarApi",
         c"RSEntityApi",

@@ -74,6 +74,11 @@ pub unsafe extern "C" fn rs_extension_find(name: *const c_char) -> *const core::
 }
 
 #[unsafe(no_mangle)]
+pub extern "C" fn rs_extension_list() {
+    panic_guard::catch_or_default("extension.list", || crate::console::reply(crate::extensions::list()));
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn rs_extensions_busy() -> bool {
     panic_guard::catch_or_default("extensions.busy", || Some(crate::extensions::busy())).unwrap_or(true)
 }

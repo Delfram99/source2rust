@@ -31,6 +31,7 @@
 #include "interfaces/interfaces.h"
 #include "engine2/ivengineserver2.h"
 #include "networksystem/inetworkmessages.h"
+#include "tier0/dbg.h"
 #include "usermessages.pb.h"
 
 #include <cstring>
@@ -128,8 +129,8 @@ void PrintHtml(int32_t slot, const char* message, int32_t duration)
 
 void PrintToServer(const char* message)
 {
-    if (message)
-        ConMsg("%s", message);
+    if (message && LoggingSystem_IsChannelEnabled(LOG_CONSOLE, LS_MESSAGE))
+        LoggingSystem_LogDirect(LOG_CONSOLE, LS_MESSAGE, message);
 }
 
 void PrintToClient(int32_t slot, int32_t destination, const char* message)

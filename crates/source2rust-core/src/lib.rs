@@ -5,6 +5,7 @@ use source2rust_abi::RSHostApi;
 use std::path::Path;
 
 mod admin;
+mod console;
 mod dispatch;
 #[allow(unsafe_code)]
 mod exports;

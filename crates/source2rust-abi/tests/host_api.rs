@@ -70,9 +70,9 @@ fn commands_and_access_control_layout() {
     assert_eq!(offset_of!(RSCommandApi, clear_plugin_commands), 40);
     assert_eq!(offset_of!(RSCommandApi, remove_command), 48);
 
-    assert_eq!(size_of::<RSConsoleApi>(), 48);
+    assert_eq!(size_of::<RSConsoleApi>(), 40);
     assert_eq!(offset_of!(RSConsoleApi, print_to_client), 8);
-    assert_eq!(offset_of!(RSConsoleApi, reserved), 40);
+    assert_eq!(offset_of!(RSConsoleApi, print_center_html_all), 32);
 
     assert_eq!(size_of::<RSAdminApi>(), 384);
 }

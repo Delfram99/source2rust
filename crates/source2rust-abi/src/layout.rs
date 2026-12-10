@@ -265,7 +265,6 @@ pub const ABI_LAYOUT_REGISTRY: &[AbiStruct] = &[
         print_to_all_clients,
         print_center_html,
         print_center_html_all,
-        reserved,
     }),
     abi_struct!(RSLogApi { write_file, log_action }),
     abi_struct!(RSTimerApi {

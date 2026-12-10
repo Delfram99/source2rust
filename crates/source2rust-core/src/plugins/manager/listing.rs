@@ -1,16 +1,7 @@
-use std::fmt::Write;
-
 use unicode_width::UnicodeWidthStr;
 
 use super::PluginManager;
-
-const RESET: &str = "\x1b[0m";
-const ORANGE: &str = "\x1b[1;38;2;255;165;0m";
-const CYAN: &str = "\x1b[0;38;2;56;189;248m";
-const WHITE: &str = "\x1b[0;38;2;238;238;238m";
-const GRAY: &str = "\x1b[0;38;2;148;163;184m";
-const GREEN: &str = "\x1b[0;38;2;0;190;0m";
-const RED: &str = "\x1b[0;38;2;220;50;47m";
+use crate::console::{ConsoleList, GRAY, LoadState};
 
 impl PluginManager {
     pub(super) fn list(&mut self) -> Result<String, String> {
@@ -36,63 +27,39 @@ impl PluginManager {
             .max(6);
         let version_width = self.slots.iter().map(|slot| slot.info.version.width()).max().unwrap_or(7).max(7);
         let author_width = self.slots.iter().map(|slot| slot.info.author.width()).max().unwrap_or(6).max(6);
-        let id_width = self.slots.len().to_string().len().max(2);
 
-        let divider = format!(
-            "{GRAY}\u{a0}\u{a0}{}-+-{}-+-{}-+-{}-+---------{RESET}\n",
-            "-".repeat(id_width),
-            "-".repeat(name_width),
-            "-".repeat(version_width),
-            "-".repeat(author_width),
-        );
-
-        let mut output = format!(
-            "{ORANGE}Plugins{GRAY} | {GREEN}{} loaded{GRAY} / {WHITE}{} known{RESET}\n",
+        let mut table = ConsoleList::new(
+            "Plugins",
             self.plugins.len(),
             self.slots.len(),
+            &[("Plugin", name_width), ("Version", version_width), ("Author", author_width)],
         );
-        writeln!(
-            output,
-            "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {CYAN}{:\u{a0}<name_width$}{GRAY} | {CYAN}{:\u{a0}<version_width$}{GRAY} | {CYAN}{:\u{a0}<author_width$}{GRAY} | {CYAN}State{RESET}",
-            "ID", "Plugin", "Version", "Author",
-        )
-        .unwrap();
-        output.push_str(&divider);
 
         for (index, (slot, loaded, suffix)) in rows.into_iter().enumerate() {
-            let (state, color) = if loaded {
-                ("loaded", GREEN)
+            let state = if loaded {
+                LoadState::Loaded
             } else if slot.failed {
-                ("failed", RED)
+                LoadState::Failed
             } else {
-                ("unloaded", GRAY)
+                LoadState::Unloaded
             };
 
-            writeln!(
-                output,
-                "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}{GRAY} | {WHITE}{}{GRAY}{suffix}{name_padding} | {}{version_padding} | {}{author_padding} | {color}{state}{RESET}",
+            table.row(
                 index + 1,
-                slot.info.name,
-                slot.info.version,
-                slot.info.author,
-                name_padding = "\u{a0}".repeat(name_width - slot.info.name.width() - suffix.len()),
-                version_padding = "\u{a0}".repeat(version_width - slot.info.version.width()),
-                author_padding = "\u{a0}".repeat(author_width - slot.info.author.width()),
-            )
-            .unwrap();
-
-            if !slot.info.description.is_empty() {
-                writeln!(
-                    output,
-                    "{GRAY}{}{description}{RESET}",
-                    "\u{a0}".repeat(id_width + 5),
-                    description = slot.info.description
-                )
-                .unwrap();
-            }
+                format_args!(
+                    "{}{GRAY}{suffix}{name_padding} | {}{version_padding} | {}{author_padding}",
+                    slot.info.name,
+                    slot.info.version,
+                    slot.info.author,
+                    name_padding = "\u{a0}".repeat(name_width - slot.info.name.width() - suffix.len()),
+                    version_padding = "\u{a0}".repeat(version_width - slot.info.version.width()),
+                    author_padding = "\u{a0}".repeat(author_width - slot.info.author.width()),
+                ),
+                state,
+            );
+            table.description(&slot.info.description);
         }
 
-        output.push_str(&divider);
-        Ok(output)
+        Ok(table.finish())
     }
 }

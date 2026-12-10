@@ -1,3 +1,5 @@
+mod common;
+
 use source2rust_abi::*;
 use source2rust_cs2::{
     listeners::{DamageInfo, DamageResult, ResourceManifest, TransmitInfo, UserCmd},
@@ -154,7 +156,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
                 std::sync::LazyLock::new(source2rust_abi::RSUserMessageApi::default);
             std::ptr::from_ref(&*USER_MESSAGE).cast()
         }
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 

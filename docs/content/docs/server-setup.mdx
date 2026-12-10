@@ -237,6 +237,10 @@ Steam Workshop uses the same extension and loads it through `Sdk::connect()`.
 After adding or replacing an extension, restart the server so the core reads
 its manifest. On first use, the server log reports `Loaded extension 'sdk-cs2'`.
 
+Run `rs ext list` in the server console to see which extensions are loaded.
+The list includes extensions discovered at startup and any shared binding providers
+already loaded by plugins. Viewing it keeps idle extensions unloaded.
+
 ## Plugins
 
 ### Install and verify

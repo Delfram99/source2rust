@@ -7,8 +7,10 @@ use libloading::Library;
 use source2rust_abi::{EXTENSION_ABI_VERSION, RSExtensionApi, RSGetExtensionApi, RSHostApi};
 
 mod catalog;
+mod listing;
 
 use catalog::Catalog;
+pub(crate) use listing::list;
 
 struct Loaded {
     name: String,

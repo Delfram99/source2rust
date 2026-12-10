@@ -1,3 +1,5 @@
+mod common;
+
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::ffi::{CStr, c_char, c_void};
@@ -203,7 +205,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             std::ptr::from_ref(&*ENGINE).cast()
         }
         b"RSUserMessageApi" => std::ptr::from_ref(&*API).cast(),
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 

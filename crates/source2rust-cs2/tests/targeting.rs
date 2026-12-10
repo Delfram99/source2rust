@@ -1,3 +1,5 @@
+mod common;
+
 use std::cell::{Cell, RefCell};
 use std::ffi::{CStr, c_char, c_void};
 use std::sync::LazyLock;
@@ -248,7 +250,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"RSCustomHudApi" => table!(RSCustomHudApi),
         b"RSTraceApi" => table!(RSTraceApi),
         b"RSNavMeshApi" => table!(RSNavMeshApi),
-        _ => std::ptr::null(),
+        name => common::core_service(name),
     }
 }
 

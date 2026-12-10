@@ -3,6 +3,8 @@ use std::path::Path;
 
 use source2rust_abi::RSHostApi;
 
+use crate::console::reply;
+
 mod dependencies;
 mod discovery;
 mod manager;
@@ -54,14 +56,6 @@ pub(crate) fn command(action: &str, selector: &str) {
         COMMANDS.with_borrow_mut(|queue| queue.push((action.to_owned(), selector.to_owned())));
         reply(Ok(format!("Queued {action} '{selector}'; result follows in the server console")));
     }
-}
-
-fn reply(result: Result<String, String>) {
-    let (level, message) = match result {
-        Ok(message) => ("INFO", message),
-        Err(message) => ("ERROR", message),
-    };
-    let _ = source2rust_host::console::print_to_server(&format!("[Source2Rust][{level}] {}\n", message.trim_matches('\n')));
 }
 
 pub(crate) fn process_commands(safe: bool, hot_reload: bool) {

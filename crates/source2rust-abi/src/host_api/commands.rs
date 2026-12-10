@@ -51,8 +51,6 @@ pub struct RSConsoleApi {
     pub print_to_all_clients: Option<unsafe extern "C" fn(destination: i32, message: *const c_char)>,
     pub print_center_html: Option<unsafe extern "C" fn(slot: i32, message: *const c_char, duration: i32)>,
     pub print_center_html_all: Option<unsafe extern "C" fn(message: *const c_char, duration: i32)>,
-    /// Retired slot. Keep zero to preserve the console interface layout.
-    pub reserved: usize,
 }
 
 /// File logging for plugins. Paths are relative to the active plugin's log directory.

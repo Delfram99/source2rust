@@ -229,14 +229,25 @@ static CONSOLE: RSConsoleApi = RSConsoleApi {
     print_to_all_clients: None,
     print_center_html: None,
     print_center_html_all: None,
-    reserved: 0,
 };
 
 pub(super) unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
     static CONVAR: LazyLock<source2rust_abi::RSConVarApi> = LazyLock::new(source2rust_abi::RSConVarApi::default);
     static TIMER: LazyLock<source2rust_abi::RSTimerApi> = LazyLock::new(source2rust_abi::RSTimerApi::default);
     assert_eq!(version, API_VERSION as i32);
+    macro_rules! empty {
+        ($ty:ident) => {{
+            static TABLE: LazyLock<source2rust_abi::$ty> = LazyLock::new(source2rust_abi::$ty::default);
+            std::ptr::from_ref(&*TABLE).cast()
+        }};
+    }
     match unsafe { CStr::from_ptr(name) }.to_bytes() {
+        b"RSLogApi" => empty!(RSLogApi),
+        b"RSAdminApi" => empty!(RSAdminApi),
+        b"RSGameDataApi" => empty!(RSGameDataApi),
+        b"RSInterfaceApi" => empty!(RSInterfaceApi),
+        b"RSNativeFunctionApi" => empty!(RSNativeFunctionApi),
+        b"RSTypedHookApi" => empty!(RSTypedHookApi),
         b"RSPlayerApi" => std::ptr::from_ref(&*PLAYER).cast(),
         b"RSListenerApi" => (&raw const LISTENER).cast(),
         b"RSSchemaApi" => (&raw const SCHEMA).cast(),

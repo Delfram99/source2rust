@@ -1,5 +1,6 @@
 use super::catalog::discover;
 use super::*;
+use crate::console::{GRAY, GREEN, RESET, WHITE};
 use std::ffi::{CStr, c_char};
 
 thread_local! {
@@ -20,6 +21,31 @@ fn host() -> RSHostApi {
         get_interface: query,
         log,
     }
+}
+
+fn assert_listing(expected: &[(&str, bool)]) {
+    let output = list().unwrap();
+    let loaded = expected.iter().filter(|(_, loaded)| *loaded).count();
+    let mut lines = output.lines();
+
+    let title = lines.next().unwrap();
+    assert!(title.contains(&format!("{GREEN}{loaded} loaded")));
+    assert!(title.contains(&format!("{WHITE}{} known", expected.len())));
+    assert!(lines.next().unwrap().contains("Extension"));
+    let divider = lines.next().unwrap();
+
+    for &(name, loaded) in expected {
+        let line = lines.next().unwrap();
+        let (_, columns) = line.split_once(WHITE).unwrap();
+        let (actual_name, status) = columns.split_once(GRAY).unwrap();
+        assert_eq!(actual_name.trim_end(), name);
+
+        let (color, label) = if loaded { (GREEN, "loaded") } else { (GRAY, "unloaded") };
+        assert_eq!(status, format!(" | {color}{label}{RESET}"));
+    }
+
+    assert_eq!(lines.next(), Some(divider));
+    assert_eq!(lines.next(), None);
 }
 
 fn manifest(directory: &Path, name: &str, dependencies: &[&str]) {
@@ -84,6 +110,7 @@ fn lazy_loading_keeps_dependencies_alive_and_rejects_bad_extensions() {
     fixture(&directory, "failed", "test.failed", "", "sizeof(RSExtensionApi)", false);
     EVENTS.with_borrow_mut(Vec::clear);
     initialize(&host(), base.path());
+    assert_listing(&[("bad", false), ("base", false), ("failed", false), ("leaf", false)]);
     assert!(EVENTS.with_borrow(Vec::is_empty));
     assert!(find("test.leaf").is_null());
 
@@ -96,6 +123,7 @@ fn lazy_loading_keeps_dependencies_alive_and_rejects_bad_extensions() {
     EVENTS.with_borrow_mut(Vec::clear);
     let first = find("test.leaf");
     assert!(!first.is_null());
+    assert_listing(&[("bad", false), ("base", true), ("failed", false), ("leaf", true)]);
     assert_eq!(crate::plugins::active_plugin(), 42);
     assert_eq!(find("test.leaf"), first);
     assert!(!busy());
@@ -122,6 +150,7 @@ fn ten_plugins_share_one_binding_library_and_other_contracts_stay_separate() {
     let interface = format!("RS.Bindings.cs2.{id}.Api001");
     let other = format!("RS.Bindings.cs2.{other_id}.Api001");
     initialize(&host(), base.path());
+    assert_listing(&[]);
     let _owner = crate::plugins::ActivePlugin::enter(1);
     assert!(find(&interface).is_null());
 
@@ -148,6 +177,7 @@ fn ten_plugins_share_one_binding_library_and_other_contracts_stay_separate() {
     let second = find(&other);
     assert!(!second.is_null());
     assert_ne!(second, first);
+    assert_listing(&[(&format!("bindings:{id}"), true), (&format!("bindings:{other_id}"), true)]);
     shutdown();
 
     let events = EVENTS.take().into_iter().map(|(name, _)| name).collect::<Vec<_>>();
