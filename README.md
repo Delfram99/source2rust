@@ -187,6 +187,10 @@ For a debug build, run `cargo xtask build` without `--release`.
 
 Both builds write the installable server files to `build/package/cs2/addons/` in the repository.
 
+## Contributing
+
+If you have an idea for making plugins easier to write, I'd love to hear it. Feel free to open an issue, or send a pull request if you have a fix or improvement to share.
+
 ## Credits
 
 Parts of this project are based on code from [CS2Fixes](https://github.com/Source2ZE/CS2Fixes). Thanks to Source2ZE and its contributors for their work.
