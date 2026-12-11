@@ -52,7 +52,7 @@ struct InterfaceEntry
 
 const void* Source2RustPlugin::GetInterface(const char* name, int version) noexcept
 {
-    if (!name || version != static_cast<int>(API_VERSION))
+    if (!name || version < static_cast<int>(MIN_PLUGIN_API_VERSION) || version > static_cast<int>(API_VERSION))
         return nullptr;
 
     static const RSLogApi logApi{&logger::WriteFile, &logger::LogAction};

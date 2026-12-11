@@ -108,7 +108,7 @@ static SCHEMA_METADATA: RwLock<Option<RSSchemaApi>> = RwLock::new(None);
 /// `clear_host` during finalization, before native providers unload. The five
 /// schema layout callbacks must support concurrent calls from background threads.
 pub unsafe fn init_host(host: &RSHostApi) -> bool {
-    if host.version != API_VERSION as i32 || is_initialized() || host_epoch() == u64::MAX {
+    if host.version < API_VERSION as i32 || is_initialized() || host_epoch() == u64::MAX {
         return false;
     }
 

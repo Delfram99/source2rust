@@ -1,4 +1,9 @@
+/// Current revision of the native plugin API. Increment when the ABI changes.
 pub const API_VERSION: u32 = 1;
+/// Oldest plugin revision the host can serve. Set to the new revision on a breaking change.
+pub const MIN_PLUGIN_API_VERSION: u32 = 1;
+const _: () = assert!(0 < MIN_PLUGIN_API_VERSION && MIN_PLUGIN_API_VERSION <= API_VERSION && API_VERSION <= i32::MAX as u32);
+
 pub const ABI_MAGIC: u32 = 0x5332_5255;
 pub const EXTENSION_ABI_VERSION: u32 = 1;
 pub const INVALID_ENTITY_HANDLE: i32 = -1;

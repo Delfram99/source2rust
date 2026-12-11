@@ -197,12 +197,8 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
 
             #[allow(unsafe_code)]
             #[unsafe(no_mangle)]
-            extern "C" fn rs_get_plugin_api(version: u32) -> *const #sdk::__abi::RSPluginApi {
-                if version == #sdk::__abi::API_VERSION {
-                    &API
-                } else {
-                    ::core::ptr::null()
-                }
+            extern "C" fn rs_plugin_entry() -> *const #sdk::__abi::RSPluginApi {
+                &API
             }
 
             #[allow(unsafe_code)]

@@ -13,10 +13,13 @@ using the bundled `cbindgen.toml`, without requiring game SDK submodules.
 These contracts are versioned with Source2Rust. Raw pointers and callback lifetimes
 are governed by the host API; the C layout alone does not make a call safe.
 
-Plugin lifecycle runs `on_load(host, hot_reload)`, then `on_unload(hot_reload)`
-even after a failed load. The host releases owned resources before calling
-`on_finalize` to invalidate the plugin's host tables, then closes the library.
-The `plugin!` macro supplies these ABI callbacks.
+The `plugin!` macro exports `rs_plugin_entry()`, which returns a pointer to the
+plugin's `RSPluginApi` table. The core validates its header before calling
+`on_load(host, hot_reload)`. The host pointer is borrowed for this call only.
+The SDK copies the table so it can use its callbacks until `on_finalize`.
+
+The core calls `on_unload(hot_reload)` even after a failed load. It then releases
+owned resources, calls `on_finalize` and closes the library.
 
 ## Native extensions
 
@@ -64,8 +67,25 @@ built DLL/SO extensions can also be installed with their manifest directly.
 
 ## Compatibility
 
-Experimental; use the same release as your Source2Rust server and SDK.
-Minimum Rust version: 1.100.1. Supported plugin targets: Windows x64 MSVC and Linux x64.
+`RSPluginApi.version` identifies the SDK's API revision. The core accepts revisions
+from `MIN_PLUGIN_API_VERSION` through `API_VERSION`, inclusive. The plugin sees the
+server's actual revision in `RSHostApi.version` and requests each interface using
+its own SDK revision. To support several server releases, build with the oldest
+SDK that provides the functions you need.
+
+| Change to the host | Version to update |
+| --- | --- |
+| Add a function at the end of a service table, preserving all existing slots and their behavior | Increment `API_VERSION`. Older plugins can still use the original prefix. |
+| Remove, reorder or repurpose a slot, change a signature, replace a function with `reserved`, or break its behavior | Increment `API_VERSION` and set `MIN_PLUGIN_API_VERSION` to that revision. The loader rejects older plugins before `on_load`. |
+| Change a Rust helper or an internal implementation while preserving the native ABI and behavior | Keep both numbers. |
+
+Set both version bounds in `src/constants.rs`. The loader requires an exact size
+match for `RSPluginApi`. Keep its `version` and `struct_size` fields first and
+raise the minimum revision if the lifecycle table layout changes.
+
+The native extension lifecycle uses its own `EXTENSION_ABI_VERSION`.
+Supported plugin targets are Windows x64 MSVC and Linux x64.
+Minimum Rust version is 1.100.1.
 
 ## License
 

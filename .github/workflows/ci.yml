@@ -57,3 +57,5 @@ jobs:
         run: >-
           cargo test --locked --workspace --lib --bin '*'
           --exclude source2rust --exclude source2rust-extension-sdk-cs2
+      - name: Check ABI layouts and plugin lifecycle
+        run: cargo test --locked -p source2rust-abi --test host_api -p source2rust-sdk --test tasks

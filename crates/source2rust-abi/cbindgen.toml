@@ -20,6 +20,7 @@ parse_deps = false
 [export]
 include = [
     "API_VERSION",
+    "MIN_PLUGIN_API_VERSION",
     "ABI_MAGIC",
 
     "VOICE_NORMAL",

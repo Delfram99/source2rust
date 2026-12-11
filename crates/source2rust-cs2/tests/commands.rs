@@ -727,10 +727,11 @@ fn long_client_text_is_bounded_before_ffi_after_formatting_and_colors() {
 #[test]
 fn plugin_prefix_is_installed_on_load_for_chat_and_command_replies() {
     unsafe extern "C" {
-        fn rs_get_plugin_api(version: u32) -> *const RSPluginApi;
+        fn rs_plugin_entry() -> *const RSPluginApi;
     }
 
-    let plugin = unsafe { &*rs_get_plugin_api(API_VERSION) };
+    // SAFETY: The local plugin! entry exports a static lifecycle table.
+    let plugin = unsafe { rs_plugin_entry().as_ref() }.expect("missing plugin API");
     let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,

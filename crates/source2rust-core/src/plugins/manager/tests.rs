@@ -164,7 +164,7 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     }
 
     unsafe extern "C" fn record(_: u32, message: *const c_char) {
-        // SAFETY: Both fixture binaries pass static NUL-terminated event names.
+        // SAFETY: The fixture binaries pass static NUL-terminated event names.
         let message = unsafe { CStr::from_ptr(message) }.to_str().unwrap();
         let tag = crate::exports::rs_plugin_log_tag();
         let filename = if tag.is_null() {
@@ -180,6 +180,7 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
     let good = crate::test_library::compile(builds.path(), "good", &source, &[]);
     let bad = crate::test_library::compile(builds.path(), "bad", &source, &["REJECT_LOAD"]);
+    let newer = crate::test_library::compile(builds.path(), "newer", &source, &["NEWER_API"]);
 
     let plugins = tempfile::tempdir().unwrap();
     let relative = format!("vendor/fixture.{}", std::env::consts::DLL_EXTENSION);
@@ -193,6 +194,12 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     };
     let mut manager = PluginManager::load(&host, plugins.path(), plugins.path(), false).unwrap();
     let initial_owner = manager.plugins[0].id;
+
+    // An incompatible replacement must fail before unloading the running plugin.
+    std::fs::copy(newer, &installed).unwrap();
+    let error = manager.command("reload", "#1").unwrap_err();
+    assert!(error.contains("unsupported plugin API"), "{error}");
+    assert_eq!(manager.plugins[0].id, initial_owner);
 
     std::fs::copy(bad, &installed).unwrap();
     let error = manager.command("reload", "#1").unwrap_err();
@@ -238,4 +245,59 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
         [cycles[0][0].0, cycles[2][0].0, cycles[3][0].0],
         [initial_owner, restored_owner, final_owner]
     );
+}
+
+#[test]
+fn older_plugin_uses_the_original_table_prefix_on_load_and_reload() {
+    use source2rust_abi::RSConsoleApi;
+    use std::{cell::Cell, sync::LazyLock};
+
+    #[repr(C)]
+    struct ExtendedConsole {
+        previous: RSConsoleApi,
+        extra: unsafe extern "C" fn(),
+    }
+    thread_local! {
+        static CALLS: Cell<usize> = const { Cell::new(0) };
+    }
+    unsafe extern "C" fn old_slot(message: *const c_char, duration: i32) {
+        // SAFETY: The fixture passes a string literal to the callback.
+        if duration == 17 && unsafe { CStr::from_ptr(message) } == c"old slot" {
+            CALLS.set(CALLS.get() + 1);
+        }
+    }
+    unsafe extern "C" fn extra() {}
+    unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
+        static TABLE: LazyLock<ExtendedConsole> = LazyLock::new(|| ExtendedConsole {
+            previous: RSConsoleApi {
+                print_center_html_all: Some(old_slot),
+                ..Default::default()
+            },
+            extra,
+        });
+        // SAFETY: The fixture provides a NUL-terminated static interface name.
+        if version == API_VERSION as i32 && unsafe { CStr::from_ptr(name) } == c"RSConsoleApi" {
+            std::ptr::from_ref(&*TABLE).cast()
+        } else {
+            std::ptr::null()
+        }
+    }
+
+    let builds = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let fixture = crate::test_library::compile(builds.path(), "previous", &source, &["PROBE_CONSOLE_API"]);
+    let directory = tempfile::tempdir().unwrap();
+    std::fs::copy(&fixture, directory.path().join(fixture.file_name().unwrap())).unwrap();
+
+    // The fixture sees the actual host revision but requests its own SDK revision.
+    let newer = RSHostApi {
+        version: API_VERSION as i32 + 1,
+        get_interface,
+        log,
+    };
+    let mut manager = PluginManager::load(&newer, directory.path(), directory.path(), false).unwrap();
+    assert_eq!(manager.plugins.len(), 1);
+    assert!(manager.command("reload", "#1").is_ok());
+    manager.unload();
+    assert_eq!(CALLS.get(), 2);
 }

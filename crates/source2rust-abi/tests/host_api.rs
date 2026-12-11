@@ -3,18 +3,15 @@
 use core::mem::{align_of, offset_of, size_of};
 
 use source2rust_abi::{
-    API_VERSION, EXTENSION_ABI_VERSION, RSAdminApi, RSColor, RSCommandApi, RSCommandArgs, RSConVarApi, RSConsoleApi, RSCustomHudApi,
-    RSDamageParams, RSEngineApi, RSEntityApi, RSEventApi, RSEventContext, RSExtensionApi, RSGameDataApi, RSHostApi, RSKeyValuesApi,
-    RSListenerApi, RSLogApi, RSMenuApi, RSNativeCall, RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi,
-    RSNativeValue, RSNavArea, RSNavAreaData, RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSSchemaApi, RSSchemaField,
-    RSSchemaObject, RSTimerApi, RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo,
-    RSUserMessageApi,
+    EXTENSION_ABI_VERSION, RSAdminApi, RSColor, RSCommandApi, RSCommandArgs, RSConVarApi, RSConsoleApi, RSCustomHudApi, RSDamageParams,
+    RSEngineApi, RSEntityApi, RSEventApi, RSEventContext, RSExtensionApi, RSGameDataApi, RSHostApi, RSKeyValuesApi, RSListenerApi,
+    RSLogApi, RSMenuApi, RSNativeCall, RSNativeConVarApi, RSNativeEngineApi, RSNativeFunctionApi, RSNativePluginContextApi, RSNativeValue,
+    RSNavArea, RSNavAreaData, RSNavMeshApi, RSPlayerApi, RSPluginApi, RSPluginInfo, RSSchemaApi, RSSchemaField, RSSchemaObject, RSTimerApi,
+    RSTraceApi, RSTraceOptions, RSTraceResult, RSTranslationApi, RSTransmitApi, RSTransmitInfo, RSUserMessageApi,
 };
 
 #[test]
 fn plugin_entry_points_layout() {
-    assert_eq!(API_VERSION, 1);
-
     assert_eq!(size_of::<RSHostApi>(), 24);
     assert_eq!(align_of::<RSHostApi>(), 8);
     assert_eq!(offset_of!(RSHostApi, version), 0);
@@ -27,6 +24,7 @@ fn plugin_entry_points_layout() {
     assert_eq!(size_of::<RSPluginInfo>(), 32);
 
     assert_eq!(size_of::<RSPluginApi>(), 64);
+    assert_eq!(offset_of!(RSPluginApi, version), 0);
     assert_eq!(offset_of!(RSPluginApi, struct_size), 4);
     assert_eq!(offset_of!(RSPluginApi, info), 8);
     assert_eq!(offset_of!(RSPluginApi, on_load), 40);

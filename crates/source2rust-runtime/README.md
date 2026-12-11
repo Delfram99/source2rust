@@ -16,7 +16,7 @@ native engine faults. Keep this crate aligned with the other Source2Rust crates.
 
 ## Compatibility
 
-Experimental; use the same release as your Source2Rust server and SDK.
+Use the version selected by your SDK. The server must support that SDK's plugin API revision.
 Minimum Rust version: 1.100.1. Supported plugin targets: Windows x64 MSVC and Linux x64.
 
 ## License

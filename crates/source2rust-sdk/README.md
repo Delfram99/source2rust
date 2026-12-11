@@ -60,8 +60,7 @@ fn ping(_player: Option<Client>, command: &CommandInfo) {
 Build with `cargo build --release`. For CS2, copy the resulting `.dll` or `.so`
 from `target/release` into `game/csgo/addons/source2rust/plugins/` on the server.
 Run `my_ping` from the server console after startup.
-The server must already have the matching Source2Rust Metamod module installed;
-the Rust crate alone does not install a game server or the native module.
+The server must have the Source2Rust Metamod module installed.
 Building a Rust plugin does not require the C++ SDK submodules.
 
 ## API guide
@@ -89,8 +88,8 @@ Each module contains usage examples and links to its public types and functions.
 
 ## Compatibility and execution
 
-This is an experimental API. Use the SDK and server installation from the same
-Source2Rust release; do not assume compatibility with other releases or game builds.
+An older plugin runs on a newer server as long as the server supports its SDK's
+plugin API revision. Game updates can still affect schema and gamedata.
 Supported targets are `x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`.
 The current minimum supported Rust version is 1.100.1.
 

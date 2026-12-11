@@ -87,7 +87,7 @@ plugin! {
 }
 
 unsafe extern "C" {
-    fn rs_get_plugin_api(version: u32) -> *const RSPluginApi;
+    fn rs_plugin_entry() -> *const RSPluginApi;
 }
 
 unsafe extern "C" fn register(_: i32, _: *const c_void, _: i32) -> bool {
@@ -96,7 +96,13 @@ unsafe extern "C" fn register(_: i32, _: *const c_void, _: i32) -> bool {
 
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
-unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
+unsafe extern "C" fn interface(name: *const c_char, version: i32) -> *const c_void {
+    // The plugin must request its own SDK revision even when the host is newer.
+    if version != API_VERSION as i32 {
+        return std::ptr::null();
+    }
+
+    // SAFETY: The SDK supplies a NUL-terminated interface name for this call.
     let name = unsafe { CStr::from_ptr(name) }.to_bytes();
     if name == b"RSListenerApi" {
         static API: LazyLock<RSListenerApi> = LazyLock::new(|| RSListenerApi {
@@ -152,11 +158,14 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 #[test]
 fn unload_can_signal_blocking_work_and_joins_it_even_after_failed_load_or_panic() {
     let host = RSHostApi {
-        version: API_VERSION as i32,
+        version: API_VERSION as i32 + 1,
         get_interface: interface,
         log,
     };
-    let api = unsafe { &*rs_get_plugin_api(API_VERSION) };
+    // SAFETY: The local plugin! entry exports a static lifecycle table.
+    let api = unsafe { rs_plugin_entry().as_ref() }.expect("missing plugin API");
+    assert_eq!(api.version, API_VERSION);
+    assert_eq!(api.struct_size as usize, size_of::<RSPluginApi>());
 
     // Reuse the same library state, as Linux can do after dlclose.
     for (success, hot_reload) in [(true, false), (false, false), (true, true), (false, true)] {

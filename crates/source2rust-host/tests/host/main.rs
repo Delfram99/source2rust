@@ -151,7 +151,7 @@ fn lifecycle_and_thread_binding() {
     let epoch = source2rust_host::host_epoch();
     assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
 
-    for version in [-1, 0, API_VERSION as i32 + 1] {
+    for version in [-1, API_VERSION as i32 - 1] {
         assert!(!unsafe { init_host(&RSHostApi { version, ..host() }) });
     }
 
@@ -188,7 +188,12 @@ fn lifecycle_and_thread_binding() {
         assert_eq!(schema_get_int(0, "C", "f"), Err(ApiError::NotInitialized));
     }
 
-    assert!(unsafe { init_host(&host()) });
+    // The fixture only serves the SDK's own revision, even on a newer host.
+    let newer_host = RSHostApi {
+        version: API_VERSION as i32 + 1,
+        ..host()
+    };
+    assert!(unsafe { init_host(&newer_host) });
 
     assert_eq!(get_controller_handle(0), Err(ApiError::FunctionNotAvailable));
     assert_eq!(

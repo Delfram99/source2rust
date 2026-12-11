@@ -16,9 +16,11 @@ pub struct RSPluginInfo {
 #[repr(C)]
 #[derive(Clone, Copy)]
 pub struct RSPluginApi {
+    /// The SDK revision used to build the plugin. These first two fields are stable.
     pub version: u32,
     pub struct_size: u32,
     pub info: RSPluginInfo,
+    /// The host pointer is borrowed for this call. Copy the table to retain its callbacks.
     /// Returns false on failure; the host then calls `on_unload` for cleanup.
     /// `hot_reload` is true for individual plugin operations and late host loading.
     pub on_load: Option<unsafe extern "C" fn(host: *const RSHostApi, hot_reload: bool) -> bool>,
@@ -28,7 +30,8 @@ pub struct RSPluginApi {
     pub on_finalize: Option<unsafe extern "C" fn()>,
 }
 
-pub type RSGetPluginApi = unsafe extern "C" fn(version: u32) -> *const RSPluginApi;
+/// Required export, `rs_plugin_entry`. The table belongs to the loaded library.
+pub type RSPluginEntry = unsafe extern "C" fn() -> *const RSPluginApi;
 
 /// Optional export, `rs_get_plugin_dependency`. Returns a required plugin name
 /// for each index, then null. Names remain valid while the library is loaded.

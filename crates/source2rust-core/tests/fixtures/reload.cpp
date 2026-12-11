@@ -1,5 +1,11 @@
 #include "rust_abi.hpp"
 
+#ifdef NEWER_API
+constexpr uint32_t apiVersion = API_VERSION + 1;
+#else
+constexpr uint32_t apiVersion = API_VERSION;
+#endif
+
 #ifdef REJECT_LOAD
 constexpr char version[] = "bad";
 #else
@@ -11,6 +17,16 @@ static RSHostApi host;
 static bool load(const RSHostApi* api, bool hot_reload)
 {
     host = *api;
+#ifdef PROBE_CONSOLE_API
+    if (host.version != static_cast<int>(apiVersion) + 1)
+        return false;
+
+    const auto* console = static_cast<const RSConsoleApi*>(host.get_interface("RSConsoleApi", apiVersion));
+    if (!console || !console->print_center_html_all)
+        return false;
+
+    console->print_center_html_all("old slot", 17);
+#endif
 #ifdef REJECT_LOAD
     host.log(1, "rejected load");
     return false;
@@ -36,8 +52,11 @@ static void finalize()
 #define EXPORT __attribute__((visibility("default")))
 #endif
 
-extern "C" EXPORT const RSPluginApi* rs_get_plugin_api(uint32_t requested_version)
+extern "C" EXPORT const RSPluginApi* rs_plugin_entry()
 {
-    static const RSPluginApi api{API_VERSION, sizeof(RSPluginApi), {"Fixture", version, nullptr, nullptr}, load, unload, finalize};
-    return requested_version == API_VERSION ? &api : nullptr;
+    static const RSPluginApi api{
+        apiVersion, sizeof(RSPluginApi), {"Fixture", version, nullptr, nullptr},
+          load, unload, finalize
+    };
+    return &api;
 }

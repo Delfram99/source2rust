@@ -2,7 +2,7 @@ use std::ffi::CStr;
 use std::path::{Path, PathBuf};
 
 use libloading::Library;
-use source2rust_abi::{API_VERSION, RSGetPluginApi, RSGetPluginDependency, RSHostApi, RSPluginApi, RSPluginInfo};
+use source2rust_abi::{API_VERSION, MIN_PLUGIN_API_VERSION, RSGetPluginDependency, RSHostApi, RSPluginApi, RSPluginEntry, RSPluginInfo};
 
 use super::PluginInfo;
 use super::shadow::{FileStamp, FileWatch, ShadowLibrary};
@@ -27,29 +27,17 @@ impl LoadedPlugin {
         // SAFETY: The installed plugin and its native dependencies are trusted to run in the host.
         let library = unsafe { crate::library::open(shadow.path()) }.map_err(|error| error.to_string())?;
 
-        // SAFETY: This reserved symbol has the RSGetPluginApi signature in the plugin ABI.
-        let entry = match unsafe { library.get::<RSGetPluginApi>(b"rs_get_plugin_api\0") } {
+        // SAFETY: The plugin ABI defines this symbol with the RSPluginEntry signature.
+        let entry = match unsafe { library.get::<RSPluginEntry>(b"rs_plugin_entry\0") } {
             Ok(entry) => entry,
             Err(_) => {
-                log::warn!("Skipping '{}': no rs_get_plugin_api entry point", path.display());
+                log::warn!("Skipping '{}': no rs_plugin_entry entry point", path.display());
                 return Ok(None);
             }
         };
 
-        // SAFETY: The entry point belongs to the open library and accepts ABI version probes.
-        let pointer = unsafe { entry(API_VERSION) };
-        if pointer.is_null() {
-            return Err(format!("plugin does not support API version {API_VERSION}"));
-        }
-
-        // SAFETY: A non-null result guarantees the two header fields even for an incompatible table.
-        let (version, size) = unsafe { ((&raw const (*pointer).version).read(), (&raw const (*pointer).struct_size).read()) };
-        if version != API_VERSION || size as usize != size_of::<RSPluginApi>() {
-            return Err(format!("incompatible plugin API (version {version}, size {size})"));
-        }
-
-        // SAFETY: The version and size match, and the owning library is still open.
-        let api = unsafe { pointer.read() };
+        // SAFETY: The entry belongs to the open library and follows the plugin ABI.
+        let api = unsafe { read_plugin_api(entry(), MIN_PLUGIN_API_VERSION..=API_VERSION) }?;
         api.on_load.ok_or("missing on_load callback")?;
         api.on_unload.ok_or("missing on_unload callback")?;
         api.on_finalize.ok_or("missing on_finalize callback")?;
@@ -57,7 +45,7 @@ impl LoadedPlugin {
         // SAFETY: The ABI lends metadata strings until the library closes. Copy them now.
         let info = unsafe { PluginInfo::from_abi(api.info) }?;
 
-        // SAFETY: Optional exports in an installed plugin follow its negotiated ABI.
+        // SAFETY: The plugin ABI has been validated before reading optional exports.
         let dependencies = unsafe { read_dependencies(&library) }?;
 
         Ok(Some(Self {
@@ -121,6 +109,27 @@ impl LoadedPlugin {
         crate::interfaces::finish_unload(self.id);
         self.shadow
     }
+}
+
+/// # Safety
+/// The pointer must be null or point to a readable ABI header. A matching header promises
+/// a complete lifecycle table valid while the plugin library is open.
+unsafe fn read_plugin_api(pointer: *const RSPluginApi, supported: std::ops::RangeInclusive<u32>) -> Result<RSPluginApi, String> {
+    if pointer.is_null() {
+        return Err("rs_plugin_entry returned null".into());
+    }
+
+    // SAFETY: Only the first two fields are guaranteed until the header is validated.
+    let (version, size) = unsafe { ((&raw const (*pointer).version).read(), (&raw const (*pointer).struct_size).read()) };
+    if !supported.contains(&version) {
+        return Err(format!("unsupported plugin API {version} (host supports {supported:?})"));
+    }
+    if size as usize != size_of::<RSPluginApi>() {
+        return Err(format!("invalid RSPluginApi size {size} (expected {})", size_of::<RSPluginApi>()));
+    }
+
+    // SAFETY: Both fields match the full lifecycle contract.
+    Ok(unsafe { pointer.read() })
 }
 
 impl PluginInfo {
@@ -215,6 +224,38 @@ unsafe fn metadata_text(pointer: *const core::ffi::c_char, limit: usize, fallbac
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_breaking_revision_excludes_the_previous_plugin_binary() {
+        let directory = tempfile::tempdir().unwrap();
+        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+        let path = crate::test_library::compile(directory.path(), "previous", &source, &[]);
+        let previous = API_VERSION;
+        let next = previous + 1;
+
+        // SAFETY: The fixture implements RSPluginEntry and its table lives until the library closes.
+        unsafe {
+            let library = crate::library::open(&path).unwrap();
+            let entry = library.get::<RSPluginEntry>(b"rs_plugin_entry\0").unwrap();
+            let table = entry();
+            assert_eq!(read_plugin_api(table, previous..=next).unwrap().version, previous);
+            assert!(read_plugin_api(table, next..=next).is_err());
+        }
+    }
+
+    #[test]
+    fn refuses_null_and_truncated_lifecycle_tables() {
+        // A rejected table must never be read beyond these two fields.
+        #[repr(C, align(8))]
+        struct Header(u32, u32);
+        let short = Header(2, size_of::<Header>() as u32);
+
+        // SAFETY: Both inputs are null or a readable header with an incompatible size.
+        unsafe {
+            assert!(read_plugin_api(std::ptr::null(), 1..=2).is_err());
+            assert!(read_plugin_api(std::ptr::from_ref(&short).cast(), 1..=2).is_err());
+        }
+    }
 
     #[test]
     fn optional_metadata_is_bounded_and_safe_for_console_lines() {
