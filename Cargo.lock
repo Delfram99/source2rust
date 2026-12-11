@@ -346,6 +346,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "multi-addon-manager"
+version = "0.1.0"
+dependencies = [
+ "jsonc-parser",
+ "serde_json",
+ "source2rust-cs2",
+ "source2rust-sys",
+ "tempfile",
+]
+
+[[package]]
 name = "object"
 version = "0.39.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -458,6 +469,13 @@ name = "rustversion"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "schema-example"
+version = "0.1.0"
+dependencies = [
+ "source2rust-cs2",
+]
 
 [[package]]
 name = "serde"

@@ -28,7 +28,12 @@ pub mod targeting;
 
 use crate::CCSPlayerController;
 
-pub use source2rust_sdk::commands::*;
+// CommandInfo and reply_to_command are specialized for CS2 below.
+pub use source2rust_sdk::commands::{
+    Action, CommandArgs, CommandCallback, CommandCallingContext, CommandHook, CommandListenerCallback, CommandUsage, HookMode, IntoAction,
+    TypedCommandInfo, add_listener, add_listener_with_mode, client_command, fake_client_command, register_admin_command, register_command,
+    remove_command, remove_listener, remove_listener_with_mode,
+};
 pub use targeting::{TargetError, TargetFlags, Targets};
 
 /// CS2 command context with typed player selection and chat colors.
