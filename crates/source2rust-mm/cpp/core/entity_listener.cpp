@@ -38,7 +38,7 @@ void CEntityListener::OnEntityParentChanged(CEntityInstance* pEntity, CEntityIns
         return;
 
     RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_ENTITY_PARENT_CHANGED, pEntity->GetRefEHandle().ToInt(),
-                                                     pNewParent ? pNewParent->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX);
+                                                    pNewParent ? pNewParent->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX);
 }
 
 }  // namespace source2rust

@@ -131,7 +131,7 @@ inline void ProtobufMessage_ClearField(google::protobuf::Message* message, const
     mutation.Commit();
 }
 
-#define RS_PROTOBUF_VALUE(Name, Type, Kind)                                                                                                         \
+#define RS_PROTOBUF_VALUE(Name, Type, Kind)                                                                                                          \
     inline Type ProtobufMessage_Get##Name(const google::protobuf::Message* message, const google::protobuf::FieldDescriptor* field, int index)       \
     {                                                                                                                                                \
         protobuf_detail::CheckValue(message, field, google::protobuf::FieldDescriptor::CPPTYPE_##Kind, index, false);                                \

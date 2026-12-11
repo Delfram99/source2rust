@@ -28,11 +28,13 @@ fn run() -> TaskResult<()> {
     match command.as_str() {
         "build" => build_command::run(root, arguments),
         "fmt-cpp" => {
-            if let Some(argument) = arguments.next() {
-                return Err(format!("unexpected argument for fmt-cpp: {argument}").into());
-            }
+            let check = match arguments.next().as_deref() {
+                None => false,
+                Some("--check") if arguments.next().is_none() => true,
+                _ => return Err("usage: cargo fmt-cpp [--check]".into()),
+            };
 
-            format_cpp::run(root)
+            format_cpp::run(root, check)
         }
         _ => Err(format!("unknown command {command}; expected build or fmt-cpp").into()),
     }

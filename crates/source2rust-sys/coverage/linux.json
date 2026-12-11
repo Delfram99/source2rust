@@ -2,7 +2,7 @@
   "binding_inputs": {
     "adapters.hpp": "61c624161be6b0e3cb36e4eb2063bca317b22483865612239280ab8a45a91527",
     "adapters/convar.hpp": "4cd0a84bc9aab03f6b2d056e80419cf8b39c5752476d5608d1556e5068e63688",
-    "adapters/protobuf.hpp": "ae50982cf34b6c80a9a7daa4dd9ab56255709aa7a0c509fb47b17705b35f3fcf",
+    "adapters/protobuf.hpp": "20480f09de679ae93fa9481366f60a6889934061e3659541441c1519585dc7ca",
     "adapters/schema.hpp": "4fd196ceb80d4faf0a0d7e7a4243d7ec22f4505544bda4d5eb8ec05730b801b8",
     "adapters/vector.hpp": "49eb8034db1ee1eb8df989e0d1d94b427b5238c1613a765163ccf8e4966bde92",
     "bridge.hpp": "a2987f411c9a5c42004bcb9a557365e1348f4e8f3e9e256e5b931bcb2a92e400",
@@ -12,7 +12,7 @@
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
   "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
-  "contract": "f5d247317064a50ee00d646e65896c367f6fc7541861ddec7b813f0675671927",
+  "contract": "faccea1e624b45421d2e9784e936aa5045bc5d894f37aa78dc3e8843af748087",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",

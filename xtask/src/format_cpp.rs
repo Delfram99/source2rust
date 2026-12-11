@@ -15,13 +15,14 @@ const FORMATTERS: [&str; 7] = [
     "clang-format-14",
 ];
 
-pub(super) fn run(root: &Path) -> TaskResult<()> {
+pub(super) fn run(root: &Path, check: bool) -> TaskResult<()> {
     let mut files = Vec::new();
     collect_cpp_files(&plugin_crate(root).join("cpp"), &mut files)?;
     collect_cpp_files(&root.join("extensions/sdk-cs2/native"), &mut files)?;
 
+    let flags: &[&str] = if check { &["--dry-run", "--Werror"] } else { &["-i"] };
     for formatter in FORMATTERS {
-        match Command::new(formatter).args(["-i", "--style=file"]).args(&files).status() {
+        match Command::new(formatter).arg("--style=file").args(flags).args(&files).status() {
             Ok(status) if status.success() => return Ok(()),
             Ok(status) => return Err(format!("{formatter} failed with status {status}").into()),
             Err(error) if error.kind() == ErrorKind::NotFound => continue,

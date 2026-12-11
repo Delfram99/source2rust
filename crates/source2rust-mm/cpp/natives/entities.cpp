@@ -250,8 +250,7 @@ bool RemoveEntity(const RSSchemaObject* object) noexcept
     return entity && entities::Remove(entity);
 }
 
-bool AcceptEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject,
-                       const char* value) noexcept
+bool AcceptEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject, const char* value) noexcept
 {
     auto* entity = Instance(object);
     if (!entity || !inputName || !*inputName || !value)

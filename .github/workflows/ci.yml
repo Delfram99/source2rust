@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  formatting:
+    name: Formatting
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+      - name: Install clang-format
+        run: |
+          pipx install clang-format==22.1.2
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Check C++ formatting
+        run: cargo fmt-cpp --check
+
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2
+        with:
+          tool: cargo-deny@0.19.0
+      - run: cargo deny --locked check
+
+  unit-tests:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install dependencies for generator tests
+        run: |
+          git submodule update --init external/metamod-source
+          git -C external/metamod-source submodule update --init third_party/khook
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libclang-dev
+      - name: Run Rust unit tests
+        run: >-
+          cargo test --locked --workspace --lib --bin '*'
+          --exclude source2rust --exclude source2rust-extension-sdk-cs2

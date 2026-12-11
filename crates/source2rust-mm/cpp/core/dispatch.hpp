@@ -21,10 +21,7 @@ struct ListenerCollector
     const std::uintptr_t* owners;
     std::size_t total;
 
-    explicit ListenerCollector(int32_t listenerId)
-        : callbacks(callbacksStack),
-          owners(ownersStack),
-          total(rs_listener_collect(listenerId, callbacksStack, ownersStack, kStackSize))
+    explicit ListenerCollector(int32_t listenerId) : callbacks(callbacksStack), owners(ownersStack), total(rs_listener_collect(listenerId, callbacksStack, ownersStack, kStackSize))
     {
         if (total > kStackSize)
         {

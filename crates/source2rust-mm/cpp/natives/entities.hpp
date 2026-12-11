@@ -27,8 +27,7 @@ int32_t CreateEntityByName(const char* classname) noexcept;
 int32_t SpawnEntityByClassname(const char* classname, uint64_t keyValues) noexcept;
 bool DispatchEntitySpawn(const RSSchemaObject* object, uint64_t keyValues) noexcept;
 bool RemoveEntity(const RSSchemaObject* object) noexcept;
-bool AcceptEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject,
-                       const char* value) noexcept;
+bool AcceptEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject, const char* value) noexcept;
 bool QueueEntityInput(const RSSchemaObject* object, const char* inputName, const RSSchemaObject* activatorObject, const RSSchemaObject* callerObject, const char* value,
                       float delay) noexcept;
 bool SetEntityOwner(const RSSchemaObject* object, const RSSchemaObject* ownerObject) noexcept;
