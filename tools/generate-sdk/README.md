@@ -5,7 +5,7 @@
 The native provider uses the matching Cargo feature; conflicting native compiler
 settings are rejected. Provider interfaces and native ABI checks are game-specific.
 Run it from the Source2Rust checkout with submodules initialized, the pinned Rust
-toolchain (including `rustfmt`), libclang and a C++20 compiler (GCC 12+, Clang or MSVC). Set `LIBCLANG_PATH`
+toolchain (including `rustfmt`), libclang 23 and a C++20 compiler (GCC 12+, Clang or MSVC). Set `LIBCLANG_PATH`
 if libclang is outside its default search path. When running the generator binary
 from another directory, `--root <checkout>` selects the workspace and its `rustfmt.toml`.
 

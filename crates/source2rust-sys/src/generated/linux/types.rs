@@ -1408,9 +1408,9 @@ pub struct CStrongHandleVoid {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CTSQueue<CDelayedCallBase<CServerSideClientBase> *, false>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CTSQueue<CDelayedCallBase<CServerSideClientBase> *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(16))]
-pub struct CTSQueue_CDelayedCallBase_CServerSideClientBase_false_9736ab36 {
+pub struct CTSQueue_CDelayedCallBase_CServerSideClientBase_cd18da72 {
     _storage: [core::mem::MaybeUninit<u8>; 64],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -1440,9 +1440,9 @@ pub struct CThreadedJobWithDependencies {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CTier4AppSystem<IHostStateMgr, 0>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CTier4AppSystem<IHostStateMgr>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CTier4AppSystem_IHostStateMgr_0_7ef7a66a {
+pub struct CTier4AppSystem_IHostStateMgr_77b22cf8 {
     _storage: [core::mem::MaybeUninit<u8>; 40],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -1536,33 +1536,33 @@ pub struct CUtlDelegate_void_int_const_EntitySpawnInfo_t_1564bc4a {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlDict<CNetworkSerializerCodeGenDatabase::EnumInfo_t, int, 2>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlDict<CNetworkSerializerCodeGenDatabase::EnumInfo_t>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlDict_CNetworkSerializerCodeGenDatabase_EnumInfo_t_int_2_95d347f7 {
+pub struct CUtlDict_CNetworkSerializerCodeGenDatabase_EnumInfo_t_166d95eb {
     _storage: [core::mem::MaybeUninit<u8>; 40],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlDict<CUtlString, int, 2>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlDict<CUtlString>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlDict_CUtlString_int_2_c1c260da {
+pub struct CUtlDict_CUtlString_246215f5 {
     _storage: [core::mem::MaybeUninit<u8>; 40],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlDict<empty_t, int, 2>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlDict<empty_t>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlDict_empty_t_int_2_96e5837a {
+pub struct CUtlDict_empty_t_0351906b {
     _storage: [core::mem::MaybeUninit<u8>; 40],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlDict<unsigned short, int, 2>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlDict<unsigned short>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlDict_unsigned_short_int_2_7b1b10ce {
+pub struct CUtlDict_unsigned_short_81e7a258 {
     _storage: [core::mem::MaybeUninit<u8>; 40],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -1584,25 +1584,25 @@ pub struct CUtlHash_SerializerFieldLookup_t_0d5a5cef {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlHashtable<CUtlString, void *, DefaultHashFunctor<CUtlString>, DefaultEqualFunctor<CUtlString>, CUtlLeanVector<CUtlHashtableEntry<CUtlString, void *>>, true>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlHashtable<CUtlString, void *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlHashtable_CUtlString_void_DefaultHashFunctor_CUtlString_DefaultEqualFunctor_CUtlString_CUtlLeanVector_CUtlHa_abb3a4e0 {
+pub struct CUtlHashtable_CUtlString_void_b4afc6e8 {
     _storage: [core::mem::MaybeUninit<u8>; 32],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor, DefaultEqualFunctor<ServerClass *>, CUtlLeanVector<CUtlHashtableEntry<ServerClass *, CounterInstanceBaselines_t *>>, true>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlHashtable<ServerClass *, CounterInstanceBaselines_t *, PointerHashFunctor>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlHashtable_ServerClass_CounterInstanceBaselines_t_PointerHashFunctor_DefaultEqualFunctor_ServerClass_CUtlLean_62c36675 {
+pub struct CUtlHashtable_ServerClass_CounterInstanceBaselines_t_PointerHashFunctor_f4ea1cdb {
     _storage: [core::mem::MaybeUninit<u8>; 32],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlLeanVectorFixedGrowable<unsigned int, 3>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlLeanVectorFixedGrowable<unsigned int>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlLeanVectorFixedGrowable_unsigned_int_3_84a90ea3 {
+pub struct CUtlLeanVectorFixedGrowable_unsigned_int_e9813322 {
     _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -1616,9 +1616,9 @@ pub struct CUtlLeanVector_unsigned_char_8ffc270e {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlLinkedList<CNetworkServerSpawnGroupCreatePrerequisites *, unsigned short, false>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlLinkedList<CNetworkServerSpawnGroupCreatePrerequisites *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
-pub struct CUtlLinkedList_CNetworkServerSpawnGroupCreatePrerequisites_unsigned_short_false_bdd472a0 {
+pub struct CUtlLinkedList_CNetworkServerSpawnGroupCreatePrerequisites_f0919ea3 {
     _storage: [core::mem::MaybeUninit<u8>; 24],
     _pin: core::marker::PhantomPinned,
     _thread: core::marker::PhantomData<*mut ()>,
@@ -4640,7 +4640,7 @@ pub struct SendProxyRecipientsDelta_t {
     _thread: core::marker::PhantomData<*mut ()>,
 }
 
-/// C++: `CUtlDict<CNetworkSerializerClassInfo *, int, 2>`. Opaque storage; initialize and destroy through native operations.
+/// C++: `CUtlDict<CNetworkSerializerClassInfo *>`. Opaque storage; initialize and destroy through native operations.
 #[repr(C, align(8))]
 pub struct SerializerClassDict {
     _storage: [core::mem::MaybeUninit<u8>; 40],
@@ -5461,8 +5461,8 @@ pub const CUtlBuffer_BufferFlags_t_TEXT_BUFFER: u32 = 1;
 pub const CUtlBuffer_SeekType_t_SEEK_CURRENT: u32 = 1;
 pub const CUtlBuffer_SeekType_t_SEEK_HEAD: u32 = 0;
 pub const CUtlBuffer_SeekType_t_SEEK_TAIL: u32 = 2;
-pub const CUtlString_PATTERN_DIRECTORY: u32 = 1;
-pub const CUtlString_PATTERN_NONE: u32 = 0;
+pub const CUtlString_TUtlStringPattern_PATTERN_DIRECTORY: u32 = 1;
+pub const CUtlString_TUtlStringPattern_PATTERN_NONE: u32 = 0;
 pub const ChallengeType_t_PROTOCOL_HASHEDCDKEY: i32 = 2;
 pub const ChallengeType_t_PROTOCOL_STEAM: i32 = 3;
 pub const CheckFileSignature_t_k_iCallback: u32 = 705;
@@ -7241,10 +7241,10 @@ pub const SteamUGCQueryCompleted_t_k_iCallback: u32 = 3401;
 pub const SteamUGCRequestUGCDetailsResult_t_k_iCallback: u32 = 3402;
 pub const StopPlaytimeTrackingResult_t_k_iCallback: u32 = 3411;
 pub const SubmitItemUpdateResult_t_k_iCallback: u32 = 3404;
-pub const USE_OFF: u32 = 0;
-pub const USE_ON: u32 = 1;
-pub const USE_SET: u32 = 2;
-pub const USE_TOGGLE: u32 = 3;
+pub const USE_TYPE_USE_OFF: u32 = 0;
+pub const USE_TYPE_USE_ON: u32 = 1;
+pub const USE_TYPE_USE_SET: u32 = 2;
+pub const USE_TYPE_USE_TOGGLE: u32 = 3;
 pub const UTL_INVAL_SYMBOL_LARGE: u32 = 4294967295;
 pub const UserFavoriteItemsListChanged_t_k_iCallback: u32 = 3407;
 pub const UserSubscribedItemsListChanged_t_k_iCallback: u32 = 3418;

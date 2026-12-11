@@ -72353,7 +72353,7 @@ impl<'sdk> crate::Object<'sdk, types::IConVarListener> {
 
     /// SDK: `source2rust::sdk_adapters::IConVarListener_Subscribe`.
     #[doc(alias = "IConVarListener_Subscribe")]
-    /// C++: `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, IConVarListener_Callback0, IConVarListener_Callback1, void (*)(void *))`.
+    /// C++: `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -127130,7 +127130,7 @@ impl<'sdk> crate::Object<'sdk, types::ILoggingListener> {
     #[doc(alias = "ILoggingListener_Subscribe")]
     /// Callbacks may run on worker threads. Synchronize userdata and never call
     /// game-thread APIs or wait for the game thread; cancellation waits for workers.
-    /// C++: `::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, ILoggingListener_Callback0, ILoggingListener_Callback1, ILoggingListener_Callback2, ILoggingListener_Callback3, ILoggingListener_Callback4, void (*)(void *))`.
+    /// C++: `::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, source2rust::sdk_adapters::ILoggingListener_Callback0, source2rust::sdk_adapters::ILoggingListener_Callback1, source2rust::sdk_adapters::ILoggingListener_Callback2, source2rust::sdk_adapters::ILoggingListener_Callback3, source2rust::sdk_adapters::ILoggingListener_Callback4, void (*)(void *))`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the
@@ -140937,7 +140937,7 @@ impl<'sdk> crate::Object<'sdk, types::INetworkMessageProcessingPreFilter> {
 
     /// SDK: `source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe`.
     #[doc(alias = "INetworkMessageProcessingPreFilter_Subscribe")]
-    /// C++: `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`.
+    /// C++: `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`.
     ///
     /// # Safety
     /// Keep the host and all native objects alive on the game thread. Follow the

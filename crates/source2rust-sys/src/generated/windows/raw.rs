@@ -19691,7 +19691,7 @@ pub mod con_var_listener {
         }
     }
 
-    /// `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, IConVarListener_Callback0, IConVarListener_Callback1, void (*)(void *))`
+    /// `::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -115260,7 +115260,7 @@ pub mod logging_listener {
         }
     }
 
-    /// `::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, ILoggingListener_Callback0, ILoggingListener_Callback1, ILoggingListener_Callback2, ILoggingListener_Callback3, ILoggingListener_Callback4, void (*)(void *))`
+    /// `::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, source2rust::sdk_adapters::ILoggingListener_Callback0, source2rust::sdk_adapters::ILoggingListener_Callback1, source2rust::sdk_adapters::ILoggingListener_Callback2, source2rust::sdk_adapters::ILoggingListener_Callback3, source2rust::sdk_adapters::ILoggingListener_Callback4, void (*)(void *))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original
@@ -136446,7 +136446,7 @@ pub mod network_message_processing_pre_filter {
         }
     }
 
-    /// `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`
+    /// `::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))`
     ///
     /// # Safety
     /// The host and pointers must be live on the game thread. Obey the original

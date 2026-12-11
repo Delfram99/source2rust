@@ -314,7 +314,9 @@ pub fn callbacks(root: Entity<'_>, config: &mut Config) -> Result<String> {
             } else {
                 name.clone()
             };
-            parameters.push(format!("{alias} {parameter}"));
+            // This signature is part of the operation key. Spell the alias the same
+            // way inside and outside the adapter namespace.
+            parameters.push(format!("source2rust::sdk_adapters::{alias} {parameter}"));
             initializers.push(format!("callback{i}({parameter})"));
             callback_names.push(parameter);
             writeln!(fields, "    {alias} callback{i};")?;
@@ -407,7 +409,12 @@ inline bool {id}_Unsubscribe(uint64_t token)
             &callback.unregister,
             methods
                 .iter()
-                .map(|method| (method.get_name(), method.get_type().map(|t| t.get_display_name())))
+                .map(|method| {
+                    (
+                        method.get_name(),
+                        method.get_type().map(|t| t.get_canonical_type().get_display_name()),
+                    )
+                })
                 .collect::<Vec<_>>(),
         ))?;
         if callback.any_thread {
@@ -433,7 +440,7 @@ fn hook_methods<'tu>(root: Entity<'tu>, config: &Config) -> BTreeMap<String, Ent
 
         for child in entity.get_children() {
             if child.get_kind() == EntityKind::BaseSpecifier {
-                if let Some(base) = child.get_type().and_then(|ty| ty.get_declaration()) {
+                if let Some(base) = child.get_type().and_then(model::type_declaration) {
                     visit(base, methods, seen);
                 }
             } else if child.get_kind() == EntityKind::Method
@@ -817,7 +824,7 @@ fn virtual_methods(entity: Entity<'_>) -> Result<Vec<Entity<'_>>> {
         {
             let base = base
                 .get_type()
-                .and_then(|t| t.get_declaration())
+                .and_then(model::type_declaration)
                 .ok_or("incomplete callback base")?;
             visit(base, found, visited)?;
         }

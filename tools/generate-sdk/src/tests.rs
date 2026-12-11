@@ -1359,6 +1359,7 @@ fn general_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
 struct Value { int number; };
 class Hidden { struct Private {}; public: struct Public { int field; }; };
 struct AnonymousMembers { union { int number; float fraction; }; struct { int number; } nested; };
+struct ListenerBase;
 struct ListenerBase { virtual void Changed(const Value&, int&) = 0; };
 struct Listener : ListenerBase { virtual bool Filter(Value) const = 0; };
 enum class Width : unsigned char { First, Second };
@@ -1418,6 +1419,12 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     }))?;
     let unit = parse(fixture)?;
     check_diagnostics(&unit)?;
+    let derived_only: Config = serde_json::from_value(serde_json::json!({
+        "headers": [], "types": ["Listener"], "virtual_hooks": true
+    }))?;
+    let inherited = model::extract(unit.get_entity(), &derived_only)?;
+    assert!(inherited.virtual_hooks.contains_key("ListenerBase_Changed"));
+
     model::discover_types(unit.get_entity(), &mut config)?;
 
     assert!(config.types.contains(&"Hidden::Public".into()));
@@ -1466,6 +1473,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let subscribe = model.functions.iter().find(|f| f.name.ends_with("Listener_Subscribe")).unwrap();
     assert!(subscribe.parameters[2].1.rust.contains("*const types::Value, *mut i32"));
     assert!(subscribe.parameters[3].1.rust.contains("*const types::Value"));
+    assert!(subscribe.declaration.contains("source2rust::sdk_adapters::Listener_Callback0"));
 
     let old_contracts = emit::contracts(&model, TARGET)?;
     let widened = parse(&combined.replace("Width : unsigned char", "Width : unsigned long long"))?;

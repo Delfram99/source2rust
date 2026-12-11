@@ -40,14 +40,19 @@ jobs:
   unit-tests:
     name: Unit tests
     runs-on: ubuntu-24.04
+    env:
+      LLVM_MAJOR: "23"
     steps:
       - uses: actions/checkout@v6
       - name: Install dependencies for generator tests
         run: |
           git submodule update --init external/metamod-source
           git -C external/metamod-source submodule update --init third_party/khook
+          curl -fsSL --retry 3 https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /usr/share/keyrings/llvm.asc > /dev/null
+          echo "deb [signed-by=/usr/share/keyrings/llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-${LLVM_MAJOR} main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends libclang-dev
+          sudo apt-get install -y --no-install-recommends "libclang-${LLVM_MAJOR}-dev"
+          echo "LIBCLANG_PATH=/usr/lib/llvm-${LLVM_MAJOR}/lib" >> "$GITHUB_ENV"
       - name: Run Rust unit tests
         run: >-
           cargo test --locked --workspace --lib --bin '*'

@@ -12,7 +12,7 @@
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
   "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
-  "contract": "f2a2d36b7b0a02ccd1a27a75953e2cfbd8d5f840f41c94733bbcdbafa8c20d23",
+  "contract": "f37775d03070d9272550d528232d45c37339e8c3ee97d185dd139b55ed683cec",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",
@@ -2495,7 +2495,7 @@
       "status": "generated"
     },
     {
-      "declaration": "::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, IConVarListener_Callback0, IConVarListener_Callback1, void (*)(void *))",
+      "declaration": "::source2rust::sdk_adapters::IConVarListener_Subscribe uint64_t (ICvar *, void *, source2rust::sdk_adapters::IConVarListener_Callback0, source2rust::sdk_adapters::IConVarListener_Callback1, void (*)(void *))",
       "reason": "source2rust::sdk_adapters::IConVarListener_Subscribe",
       "status": "generated"
     },
@@ -5575,7 +5575,7 @@
       "status": "generated"
     },
     {
-      "declaration": "::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, ILoggingListener_Callback0, ILoggingListener_Callback1, ILoggingListener_Callback2, ILoggingListener_Callback3, ILoggingListener_Callback4, void (*)(void *))",
+      "declaration": "::source2rust::sdk_adapters::ILoggingListener_Subscribe uint64_t (source2rust::sdk_adapters::LoggingRegistry *, void *, source2rust::sdk_adapters::ILoggingListener_Callback0, source2rust::sdk_adapters::ILoggingListener_Callback1, source2rust::sdk_adapters::ILoggingListener_Callback2, source2rust::sdk_adapters::ILoggingListener_Callback3, source2rust::sdk_adapters::ILoggingListener_Callback4, void (*)(void *))",
       "reason": "source2rust::sdk_adapters::ILoggingListener_Subscribe",
       "status": "generated"
     },
@@ -6315,7 +6315,7 @@
       "status": "generated"
     },
     {
-      "declaration": "::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))",
+      "declaration": "::source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe uint64_t (INetChannel *, void *, source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Callback0, void (*)(void *))",
       "reason": "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe",
       "status": "generated"
     },
@@ -59027,7 +59027,7 @@
     "source2rust::sdk_adapters::IComputeWorldOriginCallback_HookComputeWorldOrigin_0c30ac93": "92334c1e4c913cd1b21b97d233c4f08b822bbc50fa07ccc930e8f1f9ba94dc2f",
     "source2rust::sdk_adapters::IConVarListener_HookOnConCommandCreated_5b2543d3": "0b76e3dbf3f31efcfe2cc8e961a77810f47f5157eadb4cb2e9e4a199a4e55324",
     "source2rust::sdk_adapters::IConVarListener_HookOnConVarCreated_ae9b4321": "8d5ec77338f8941e7545e66ee6a726bb1ed5439e3288e8cd8f2e56accf2c97b8",
-    "source2rust::sdk_adapters::IConVarListener_Subscribe": "0d82117dab3833143e8ea903db41b882385631f0fd083be69478370ee2d795ce",
+    "source2rust::sdk_adapters::IConVarListener_Subscribe": "73910c6c6378adeaefe138510edc5b190db878eea4ce1843fc6ece940f98c9f9",
     "source2rust::sdk_adapters::IConVarListener_Unsubscribe": "0cbeb5257eb02c2242bf670d5e886c15dd093eebd3ff2980b39921a378f8bcdb",
     "source2rust::sdk_adapters::IConnectionlessPacketHandler_HookProcessConnectionlessPacket_4b512269": "ea6157beda0cb381500a349e613b8fabdc9326e21604a8a412b0c0fff4b728fd",
     "source2rust::sdk_adapters::ICvar_HookCallChangeCallback_83a067d3": "695d084a4e5b45d534f0cdbbabe60979b503ad0c9518f36ef7b43f76782d7ab3",
@@ -59643,7 +59643,7 @@
     "source2rust::sdk_adapters::ILoggingListener_HookOnChannelRegistered_961d1fa6": "83e0ef391300b1478e5354ea45f692fd6c0816e979c185a5161b8ea0ac5dfa0e",
     "source2rust::sdk_adapters::ILoggingListener_HookOnChannelVerbosityChanged_8ad38ec9": "6f7c6f2a757cf11b60ec2c436d299c98399813040a2e5ab7e2179689c9cf0e78",
     "source2rust::sdk_adapters::ILoggingListener_HookOnFlush_7f336aec": "b93efb3cffd9edcf892e865bfa618c02b3ef4d9c27a1488515b18aee7398c153",
-    "source2rust::sdk_adapters::ILoggingListener_Subscribe": "3d3dcf6896f3bba67b7ea2303f22b7103378ec2357d69d4a8cb378ac9463b7cd",
+    "source2rust::sdk_adapters::ILoggingListener_Subscribe": "deb19cf87a70bcb392c12fab94742371d1a87a7fed7b726745d1969e53735e3b",
     "source2rust::sdk_adapters::ILoggingListener_Unsubscribe": "b14c6e7da9896d0743180df936fcedb2cb311efdca8cffc3d0cb958bc5fd1b5e",
     "source2rust::sdk_adapters::IMemoryMappedFile_HookWriteToContents_211afa9d": "517c30d6daa17c55c8d4e719a4fb3f428e19e07fd3e180339d31b15f1e6f1c62",
     "source2rust::sdk_adapters::INetChannelInfo_HookGetAddress_c033c07b": "80ba722a51b1669172cd46454e8c5f0db852baa17708f53d9a4d8fb76733c62a",
@@ -59791,7 +59791,7 @@
     "source2rust::sdk_adapters::INetworkGameServer_HookStartChangeLevel_547a1948": "a192a88082b3017ea89470b1bb67d3e869c0ea904f9513f47faaf9413d690729",
     "source2rust::sdk_adapters::INetworkGameServer_HookSynchronouslySpawnGroup_78675c0f": "81f80d0e843d628184982912943844bdf8157768ca6df70e13e7d6444cc4fc15",
     "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_HookFilterMessage_a8f4db0a": "620e59b73d7187c514b5b932a0379e39a9c35b3852dddcce6f11f7d1cbdc4950",
-    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe": "030d3ee8489507182e79b01702877da934b5ca0410d43d7be5da5c01bbfc28b9",
+    "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Subscribe": "75d93c38b99959180c019e86d0645b81a36a48c1809c73b237545a9ec4d1155a",
     "source2rust::sdk_adapters::INetworkMessageProcessingPreFilter_Unsubscribe": "3088db30674c146b1be3e44eeead0045f5f5b242cf92dc947c43e287e8b0eee8",
     "source2rust::sdk_adapters::INetworkMessages_HookAllowAdditionalMessageRegistration_6a23cc77": "cd7dbc586b5ae8254a15414d4131ada847311ae74fd897a804a22fa39fafffb0",
     "source2rust::sdk_adapters::INetworkMessages_HookAssociateNetMessageGroupIdWithChannelCategory_eb97b903": "acd063c9839c958fd87c9c041e73bc1d3252927353843899a31ba1c5e86d2518",

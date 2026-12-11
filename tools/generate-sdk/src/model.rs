@@ -164,12 +164,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             model.aliases.insert(name.clone(), wire.rust.trim_start_matches("types::").into());
         }
 
-        let definition = probe(&declarations, name).unwrap_or_else(|| {
-            ty.get_declaration()
-                .and_then(|e| e.get_definition())
-                .or_else(|| ty.get_declaration())
-                .unwrap_or(*entity)
-        });
+        let definition = probe(&declarations, name).unwrap_or_else(|| type_declaration(ty).unwrap_or(*entity));
         model
             .class(definition, ty, config, &mut visited, &probes)
             .map_err(|e| format!("type {name}: {e}"))?;
@@ -226,7 +221,7 @@ pub fn extract(root: Entity<'_>, config: &Config) -> Result<Model> {
             .or_else(|| entity.get_type())
             .ok_or("type has no definition")?
             .get_canonical_type();
-        let declaration = ty.get_declaration().ok_or("record has no declaration")?;
+        let declaration = type_declaration(ty).ok_or("record has no declaration")?;
         let declaration = declaration.get_template().unwrap_or(declaration);
         if declaration.get_children().iter().any(|e| e.get_kind() == EntityKind::Destructor) {
             continue;
@@ -770,7 +765,7 @@ impl Model {
                 });
             }
             TypeKind::Enum => {
-                let entity = ty.get_declaration().ok_or("enum without declaration")?;
+                let entity = type_declaration(ty).ok_or("enum without declaration")?;
                 let underlying = self.wire(entity.get_enum_underlying_type().ok_or("enum without underlying type")?)?;
 
                 for constant in entity.get_children() {
@@ -926,7 +921,7 @@ impl Model {
                         });
                     }
 
-                    if let Some(declaration) = base.get_declaration() {
+                    if let Some(declaration) = type_declaration(base) {
                         self.class(declaration, base, config, visited, probes)?;
                     }
                 }
@@ -1073,7 +1068,7 @@ impl Model {
 
         let kind = entity.get_kind();
         let cpp_name = entity.get_name().ok_or("unnamed function")?;
-        if kind == EntityKind::Constructor && owner.and_then(|t| t.get_declaration()).is_some_and(|e| e.is_abstract_record()) {
+        if kind == EntityKind::Constructor && owner.and_then(type_declaration).is_some_and(|e| e.is_abstract_record()) {
             return Err("abstract class cannot be constructed".into());
         }
 
@@ -1532,6 +1527,11 @@ fn operation_symbol(entity: Entity<'_>, owner: Option<Type<'_>>) -> (String, Str
     }
 }
 
+pub(super) fn type_declaration(ty: Type<'_>) -> Option<Entity<'_>> {
+    let declaration = ty.get_declaration()?;
+    Some(declaration.get_definition().unwrap_or(declaration))
+}
+
 pub(crate) fn parameter_type<'tu>(function: Entity<'tu>, index: usize, argument: Entity<'tu>) -> Result<Type<'tu>> {
     let ty = argument.get_type().ok_or("argument has no type")?.get_canonical_type();
     if matches!(
@@ -1619,7 +1619,7 @@ fn type_abi(ty: Type<'_>) -> Result<String> {
             )
         }
         TypeKind::Enum => {
-            let entity = ty.get_declaration().ok_or("missing enum declaration")?;
+            let entity = type_declaration(ty).ok_or("missing enum declaration")?;
             let values = entity
                 .get_children()
                 .into_iter()
