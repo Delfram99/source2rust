@@ -1,0 +1,28 @@
+{
+  // Workshop items to mount on the server and offer to players. Later items have higher mount priority.
+  "extra_addons": [],
+
+  // Additional Workshop items offered only to clients, after the server items.
+  "client_extra_addons": [],
+
+  // Check Steam for updates each time configured server items are mounted.
+  "addon_mount_download": false,
+
+  // Seconds to recognize a returning client after a Workshop offer.
+  "extra_addons_timeout": 10.0,
+
+  // Seconds to wait for the first required Workshop download. Set to 0 to disable this timeout.
+  "addon_connection_timeout": 30.0,
+
+  // Remember completed addon reconnects by Steam ID across visits.
+  "cache_clients_with_addons": false,
+
+  // Seconds to retain a disconnected player's cached addons. Set to 0 to keep them until plugin unload.
+  "cache_clients_duration": 0.0,
+
+  // Suppress disconnect broadcasts when the game loop shuts down.
+  "block_disconnect_messages": false,
+
+  // Log each Workshop offer sent to a client.
+  "addon_debug": false
+}
