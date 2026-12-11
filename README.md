@@ -1,6 +1,6 @@
 # Source2Rust
 
-Source2Rust is an experimental [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins in Rust.
+Source2Rust is an experimental [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
 
 The plugin API was designed exclusively for Rust. Plugins compile to native libraries and run directly in the server process without an embedded virtual machine or garbage collector.
 
@@ -163,6 +163,11 @@ fn current_map(_player: Option<CCSPlayerController>, command: &CommandInfo) {
 ```
 
 Run `cargo build --release` in `map-info/` on the server's target platform. Copy `libmap_info.so` (Linux) or `map_info.dll` (Windows) from `target/release/` to `game/csgo/addons/source2rust/plugins/`. Once the plugin is loaded, running `my_map` in the server console on `de_dust2` prints `de_dust2`.
+
+Two buildable plugins in this repository demonstrate the SDK in use.
+
+- [Schema Example](example/schema-example/) greets players in chat and uses a typed schema setter to change the caller's health with `!sethealth <hp>`.
+- [Multi Addon Manager](example/multi-addon-manager/) combines the CS2 SDK with Sys to download and mount Workshop addons.
 
 ## Building
 
