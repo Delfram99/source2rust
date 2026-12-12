@@ -8,23 +8,24 @@ import { BotMemory, FirstSysMemory } from '@/components/benchmark-memory';
 
 | Test server | Timing session |
 | --- | --- |
-| CS2 dedicated 1.42.0.1 (2000950), Linux x64 | Dust II with 31 stress bots and one human player |
-| AMD Ryzen 9 9950X3D, four logical CPUs, 12 GiB RAM | Five runs per suite on 1 December 2026, one fresh map per measured pair |
+| CS2 dedicated 1.42.0.1 (2000951), Linux x64 | Dust II with 31 stress bots and one human player |
+| AMD Ryzen 9 9950X3D, four logical CPUs, 12 GiB RAM | Five runs per suite on 12 December 2026, one fresh map per measured pair |
+| Source2Rust `66ae88a0`, Rust 1.100.1, release builds | Sys ran first, followed by a 30-second SDK workload on the same map |
 
 ## SDK reference workloads
 
-Across the five 30-second runs, the profiler recorded 44.2–46.7 simulation ticks per second under load. Times cover a full batch on the game thread. The median and range summarize the five runs' mean batch times.
+Across the five 30-second runs, the profiler recorded 43.8 to 45.2 simulation ticks per second under load. Times cover a full batch on the game thread. The median and range summarize the five runs' mean batch times.
 
 ### Entity lifecycle
 
 | Workload | Ops/batch | Batches | Median batch time | Range of run means |
 | --- | ---: | ---: | ---: | ---: |
-| Create and cast text entities | 1,024 | 5 | 3.94 ms | 3.53 ms - 4.27 ms |
-| Dispatch spawn | 1,024 | 5 | 3.66 ms | 2.59 ms - 4.14 ms |
-| Generate and write text and color | 1,024 | 5 | 336 µs | 243 µs - 437 µs |
-| Read text, enabled state and color components | 1,024 | 5 | 369 µs | 333 µs - 523 µs |
-| Teleport text entities | 1,024 | 5 | 257 µs | 218 µs - 455 µs |
-| Request entity removal | 1 | 5,147 | 454 ns | 409 ns - 522 ns |
+| Create 1024 entities | 1,024 | 5 | 3.62 ms | 2.84 ms - 4.43 ms |
+| Spawn 1024 entities | 1,024 | 5 | 3.15 ms | 2.51 ms - 3.64 ms |
+| Schema Write + Update (1024 entities) | 1,024 | 5 | 316 µs | 258 µs - 361 µs |
+| Schema Read (1024 entities) | 1,024 | 5 | 363 µs | 342 µs - 528 µs |
+| Virtual Calls (teleport 1024 entities) | 1,024 | 5 | 290 µs | 217 µs - 373 µs |
+| Despawn entity (1 entity) | 1 | 5,349 | 484 ns | 452 ns - 610 ns |
 
 Each run created 1,024 `point_worldtext` entities. Writes include text formatting and two networked schema updates. Reads include repeated color lookups and component arithmetic. Removal timing ends when the engine accepts the request.
 
@@ -32,16 +33,16 @@ Each run created 1,024 `point_worldtext` entities. Writes include text formattin
 
 | Workload | Ops/batch | Batches | Median batch time | Range of run means |
 | --- | ---: | ---: | ---: | ---: |
-| Look up game rules | 1 | 6,877 | 5.36 µs | 5.03 µs - 5.7 µs |
-| Teleport map entities | 505 - 515 | 6,877 | 638 µs | 618 µs - 661 µs |
-| Find the engine ConVar | 1 | 6,877 | 3.27 µs | 3.24 µs - 3.49 µs |
-| Read the float ConVar | 1,024 | 6,877 | 5.37 µs | 5.29 µs - 5.41 µs |
-| Write the float ConVar | 1,024 | 6,877 | 166 µs | 163 µs - 168 µs |
-| Apply ConVar overrides for one player | 1,024 | 220,064 | 440 µs | 433 µs - 446 µs |
-| Fire the game event to the test player | 1 | 6,877 | 23.3 µs | 22.8 µs - 25 µs |
-| Send a Shake message to all players | 1 | 6,877 | 30.3 µs | 29.7 µs - 33.1 µs |
-| Add recipients inside a sound callback | 1,024 | 4,150 | 4.59 µs | 4.46 µs - 4.84 µs |
-| Read and hex-encode movement data | 1,024 | 9,335 | 500 µs | 482 µs - 587 µs |
+| Get Game Rules | 1 | 6,700 | 5.54 µs | 5.52 µs - 5.82 µs |
+| Teleport All Game Entities | 502 - 513 | 6,700 | 663 µs | 660 µs - 700 µs |
+| Find ConVar | 1 | 6,700 | 3.87 µs | 3.75 µs - 4.09 µs |
+| Read ConVar (1024 times) | 1,024 | 6,700 | 5.23 µs | 5.17 µs - 5.31 µs |
+| Write ConVar (1024 times) | 1,024 | 6,700 | 180 µs | 179 µs - 182 µs |
+| Replicate ConVar to Client (1024 times) | 1,024 | 214,400 | 439 µs | 433 µs - 441 µs |
+| Fire Game Event to Players | 1 | 6,700 | 27.5 µs | 25.7 µs - 29.1 µs |
+| Send NetMessage to All Players | 1 | 6,700 | 34 µs | 32.5 µs - 35.8 µs |
+| CMsgSosStartSoundEvent Add All Recipients (Server sends NetMessage, 1024 times) | 1,024 | 2,955 | 4.82 µs | 4.66 µs - 4.89 µs |
+| CCLCMsg_Move Simulate Data (Server receives NetMessage, 1024 times) | 1,024 | 9,315 | 620 µs | 603 µs - 628 µs |
 
 Map teleport timing starts after the entity snapshot and conversion. It includes filtering out player controllers and generating a destination for each teleport. Network timings end at server dispatch. The game event targeted the connected human.
 
@@ -51,18 +52,18 @@ Each operation had 155 measured batches across five runs, after five warm-up rou
 
 | Operation | Ops/batch | Median/op | p95/op |
 | --- | ---: | ---: | ---: |
-| Connect and drop an SDK handle | 64 | 258 ns | 410 ns |
-| First `EngineServer::is_recording` call on a fresh handle | 64 | 326 ns | 457 ns |
-| Check a cached operation by name | 1,024 | 89.2 ns | 112 ns |
-| Get the engine-server interface | 1,024 | 5.17 ns | 6.15 ns |
-| Cached `EngineServer::is_recording` | 1,024 | 8.28 ns | 12.2 ns |
-| Cached `raw::engine_server::is_recording` | 1,024 | 8.42 ns | 12.5 ns |
-| Resolve an active entity handle | 1,024 | 5.72 ns | 8.29 ns |
-| Read `Vector::x` | 1,024 | 5.47 ns | 6.42 ns |
-| Write `Vector::set_x` | 1,024 | 5.2 ns | 6.04 ns |
-| Construct an inline 3D vector | 1,024 | 5.1 ns | 5.96 ns |
-| Construct and drop a native string | 256 | 35.7 ns | 57.8 ns |
-| Measurement loop control | 1,024 | 0.604 ns | 0.812 ns |
+| Connect and drop an SDK handle | 64 | 251 ns | 378 ns |
+| First `EngineServer::is_recording` call on a fresh handle | 64 | 302 ns | 418 ns |
+| Check a cached operation by name | 1,024 | 83.7 ns | 106 ns |
+| Get the engine-server interface | 1,024 | 4.98 ns | 5.75 ns |
+| Cached `EngineServer::is_recording` | 1,024 | 7.96 ns | 12.1 ns |
+| Cached `raw::engine_server::is_recording` | 1,024 | 8.06 ns | 12.4 ns |
+| Resolve an active entity handle | 1,024 | 5.79 ns | 8.38 ns |
+| Read `Vector::x` | 1,024 | 5.15 ns | 6 ns |
+| Write `Vector::set_x` | 1,024 | 5.17 ns | 5.88 ns |
+| Construct an inline 3D vector | 1,024 | 4.99 ns | 6.24 ns |
+| Construct and drop a native string | 256 | 32.3 ns | 51.3 ns |
+| Measurement loop control | 1,024 | 0.508 ns | 0.879 ns |
 
 First-call timing starts with an existing handle and includes cache allocation, resolution and the native call. The loop control measures the timer and compiler-barrier overhead.
 
@@ -70,24 +71,37 @@ First-call timing starts with an existing handle and includes cache allocation, 
 
 RSS is resident memory for the **whole server process**, in MiB. Metamod loads the SDK core. The first Sys connection loads the optional `sdk-cs2.so` extension.
 
-Each configuration used four fresh Dust II servers, sampled once per second. Steady readings are the median of four run medians. Peaks use each run's highest sample. Recovery uses the median of three samples starting at 5 or 30 seconds.
+Each configuration used four fresh Dust II servers, sampled once per second. The tables show the median of four run medians. For peaks, we took the median of the four per-run maxima. Each recovery window covers three samples starting at 5 or 30 seconds.
 
 ### Empty server and bot load
 
 <BotMemory />
 
-| Server | Empty | 30 bots | Peak with bots | 5 s after kick | 30 s after kick |
+| Configuration | Empty | 30 stress bots | Median peak with bots | 5 s after kick | 30 s after kick |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Clean CS2 | 875.6 | 1,073.3 | 1,128.0 | 1,067.2 | 1,068.5 |
-| Metamod only | 873.9 | 1,075.8 | 1,124.1 | 1,060.0 | 1,060.8 |
-| Metamod + SDK core | 875.3 | 1,085.5 | 1,118.8 | 1,082.7 | 1,072.9 |
-| SDK core + Sys installed (unused) | 880.4 | 1,084.9 | 1,135.8 | 1,082.2 | 1,042.3 |
+| CS2 only | 874.6 | 1,083.9 | 1,116.9 | 1,057.2 | 1,025.8 |
+| CS2 + Metamod | 871.2 | 1,086.8 | 1,126.5 | 1,073.7 | 1,073.8 |
+| CS2 + Metamod + Source2Rust | 878.1 | 1,065.3 | 1,128.7 | 1,036.9 | 1,039.8 |
+| CS2 + Metamod + Source2Rust (Sys installed, unused) | 881.4 | 1,084.7 | 1,135.8 | 1,083.8 | 1,078.5 |
 
-Servers started without players or gameplay plugins. After 30 stress bots joined, we allowed 15 seconds to settle and measured the next 15 seconds. The peak covers both intervals. Recovery starts when the last bot leaves.
+Servers started without players or gameplay plugins. Each of the four blocks ran all configurations in a different order. After 30 stress bots joined, we allowed 15 seconds to settle and measured the next 15 seconds. The peak covers both intervals. In all 16 runs, the first sample after all bots joined was the highest. Recovery starts when the last bot leaves.
 
-On empty servers, median paired RSS differences were **+1.9 MiB** for SDK core versus Metamod alone (range -6.4 to +2.4) and **+2.5 MiB** for installing Sys alongside the core while leaving it unloaded (range -3.4 to +12.2).
+### Comparing Metamod and Source2Rust
 
-On clean CS2, RSS was still **192.0 MiB** above its own empty baseline 30 seconds after the bots left (median across runs).
+Each row compares the median RSS of two separate CS2 processes with 30 stress bots in the same block.
+
+| Block | CS2 + Metamod (MiB) | CS2 + Metamod + Source2Rust (MiB) | Difference (MiB) |
+| --- | ---: | ---: | ---: |
+| 1 | 1,101.7 | 1,066.2 | -35.5 |
+| 2 | 1,082.2 | 1,079.4 | -2.8 |
+| 3 | 1,091.5 | 1,064.4 | -27.1 |
+| 4 | 1,050.6 | 1,058.5 | +7.9 |
+
+In every pair, the gap between the initial peak and the 30-bot median was larger with Source2Rust. The median of those gaps was **63.3 MiB** with Source2Rust and **43.1 MiB** with Metamod alone. These whole-process measurements cannot isolate the core's memory cost or explain which allocations changed.
+
+On empty servers, the median paired RSS difference was **+4.7 MiB** for the SDK core versus Metamod alone (range -7.7 to +14.2) and **+6.7 MiB** for the core with Sys installed versus the core alone (range +1.2 to +8.5). These differences include variation between server processes. In all four runs with Sys installed, `sdk-cs2.so` remained unloaded.
+
+On clean CS2, RSS was still **154.7 MiB** above its own empty baseline 30 seconds after the bots left (median across runs).
 
 ### First Sys connection on an empty server
 
@@ -95,19 +109,21 @@ On clean CS2, RSS was still **192.0 MiB** above its own empty baseline 30 second
 
 | Empty server with profiler | Before | 5 s later | 30 s later |
 | --- | ---: | ---: | ---: |
-| SDK core, idle control | 878.5 | 878.5 | 880.1 |
-| SDK core + first Sys connection | 882.3 | 886.5 | 886.5 |
+| SDK core, idle control | 885.5 | 884.0 | 884.0 |
+| SDK core + first Sys connection | 889.0 | 893.1 | 887.6 |
 
-Both servers loaded the same profiler. The median change from each server's own baseline after 30 seconds was **+4.1 MiB** with a Sys connection and **+0.0 MiB** for the idle control. The extension stayed mapped after the handle was dropped. Pages mapped from `sdk-cs2.so` accounted for **4.1 MiB** immediately after connection and **4.3 MiB** after the Sys workload and recovery (medians).
+Both configurations loaded the same profiler. After 30 seconds, the median change from each run's own baseline was **+4.16 MiB** with Sys and **+0.03 MiB** for the idle control. In the fourth Sys run, whole-process RSS fell **15.8 MiB** below baseline. The table takes the median of each column independently, so subtracting the columns gives a different result.
+
+The extension stayed mapped after the handle was dropped. In four separate runs, the median RSS of `sdk-cs2.so` itself was **4.0 MiB** immediately after connection and **4.2 MiB** after the Sys workload and recovery.
 
 ### While a plugin calls SDK and Sys
 
 | Server and workload | Before | During | Sampled peak | 5 s after | 30 s after |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| SDK core, SDK workload | 1,092.8 | 1,090.1 | 1,099.9 | 1,087.1 | 1,079.9 |
-| SDK core + Sys, SDK workload | 1,083.8 | 1,091.3 | 1,092.1 | 1,093.2 | 1,086.6 |
-| SDK core + Sys, Sys workload on a fresh server | 1,069.0 | 1,069.5 | 1,069.5 | 1,069.6 | 1,065.1 |
-| SDK core + Sys, Sys workload after SDK | 1,087.9 | 1,089.2 | 1,089.2 | 1,090.1 | 1,090.5 |
+| SDK core, SDK workload | 1,088.3 | 1,083.8 | 1,096.7 | 1,085.6 | 1,076.9 |
+| SDK core + Sys, SDK workload | 1,106.2 | 1,099.3 | 1,112.0 | 1,095.3 | 1,083.9 |
+| SDK core + Sys, Sys workload on a fresh server | 1,078.6 | 1,076.5 | 1,077.5 | 1,074.8 | 1,075.4 |
+| SDK core + Sys, Sys workload after SDK | 1,084.4 | 1,086.3 | 1,086.4 | 1,087.3 | 1,089.0 |
 
 All 30 bots stayed connected through recovery. Both SDK rows used the same 30-second workload, including 1,024 ConVar overrides per bot per tick. Incoming player movement was measured only in the human session. Each Sys row covers all 12 operations and uses its own baseline.
 
@@ -117,9 +133,9 @@ This session used 31 stress bots and one human. Each row summarizes the five SDK
 
 | Measurement | Median RSS (MiB) | Min (MiB) | Max (MiB) |
 | --- | ---: | ---: | ---: |
-| Before setup | 1,108.0 | 1,095.7 | 1,134.2 |
-| Highest sampled during recording | 1,112.2 | 1,107.8 | 1,137.2 |
-| End of recording | 1,107.9 | 1,097.3 | 1,115.9 |
-| Immediately after cleanup | 1,107.9 | 1,097.3 | 1,115.9 |
-| Five seconds after cleanup | 1,107.0 | 1,092.6 | 1,115.6 |
+| Before setup | 1,137.7 | 1,106.3 | 1,167.8 |
+| Highest sampled during recording | 1,142.1 | 1,115.9 | 1,172.2 |
+| End of recording | 1,113.8 | 1,100.8 | 1,139.8 |
+| Immediately after cleanup | 1,113.8 | 1,100.8 | 1,139.8 |
+| Five seconds after cleanup | 1,113.2 | 1,099.0 | 1,137.3 |
 

@@ -25,8 +25,8 @@ export function BotMemoryChart({ series }: { series: BotSeries[] }) {
   return (
     <figure className={`not-prose ${styles.figure}`} aria-labelledby={titleId}>
       <figcaption className={styles.figureHeader}>
-        <span className={styles.title} id={titleId}>Server memory before and after 30 bots</span>
-        <p className={styles.subtitle}>Points show median RSS in MiB. Select a point to read the shaded four-run range.</p>
+        <span className={styles.title} id={titleId}>Server memory before, during and after a 30-bot session</span>
+        <p className={styles.subtitle}>Points show median process RSS in MiB. Select a point to see the lowest and highest run medians.</p>
       </figcaption>
       <div className={styles.panels}>
         {series.map(({ label, readings }) => {

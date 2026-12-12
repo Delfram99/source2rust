@@ -2,7 +2,9 @@
 
 Source2Rust is an experimental [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
 
-The plugin API was designed exclusively for Rust. Plugins compile to native libraries and run directly in the server process without an embedded virtual machine or garbage collector.
+The plugin API was designed exclusively for Rust, with a focus on ease of use. You can turn a function into a command or event handler with a single attribute, access entity properties through typed methods, and reload plugins without restarting the server.
+
+Plugins compile to native libraries and run directly in the server process without an embedded virtual machine or garbage collector.
 
 LLM tools were used during development. The plugin went through several rounds of smoke testing on a CS2 server, but bugs may remain.
 
@@ -30,7 +32,7 @@ For example, when a plugin calls `engine::get_current_map()`, C++ returns a poin
 
 ## Features
 
-[Rust API reference](https://delfram99.github.io/source2rust/) - [Example plugin](#example-plugin)
+[Rust API reference](https://delfram99.github.io/source2rust/) - [Example plugin](#example-plugin) - [Benchmarks](BENCHMARKS.md)
 
 ### Commands, permissions and ConVars
 

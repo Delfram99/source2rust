@@ -1,19 +1,16 @@
-import { cache } from 'react';
 import { ChevronRight } from 'lucide-react';
-import { readMemoryMeasurements } from '@/lib/benchmark-memory';
+import { botSeries, firstSysPairs } from '@/lib/benchmark-memory';
 import { BotMemoryChart } from './benchmark-bots';
 import styles from './benchmark-memory.module.css';
 
-const measurements = cache(readMemoryMeasurements);
 const signed = new Intl.NumberFormat('en-US', { signDisplay: 'exceptZero', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export function BotMemory() {
-  return <BotMemoryChart series={measurements().bots} />;
+  return <BotMemoryChart series={botSeries} />;
 }
 
 export function FirstSysMemory() {
-  const { pairs } = measurements();
-  const limit = Math.max(2, 2 * Math.ceil(Math.max(...pairs.map(({ difference }) => Math.abs(difference))) / 2));
+  const limit = Math.max(2, 2 * Math.ceil(Math.max(...firstSysPairs.map(({ difference }) => Math.abs(difference))) / 2));
   const ticks = [-limit, -limit / 2, 0, limit / 2, limit];
 
   return (
@@ -32,7 +29,7 @@ export function FirstSysMemory() {
           <div className={styles.guides} aria-hidden="true">
             {ticks.map((tick, i) => <i key={tick} data-zero={tick === 0} style={{ left: `${i * 25}%` }} />)}
           </div>
-          {pairs.map(({ run, difference }) => (
+          {firstSysPairs.map(({ run, difference }) => (
             <div className={styles.runRow} key={run} role="img"
               aria-label={`Run ${run}: ${signed.format(difference)} MiB relative to idle.`}>
               <span>Run {run}</span>
@@ -53,7 +50,7 @@ export function FirstSysMemory() {
         <table>
           <caption className="sr-only">RSS change after 30 seconds, in MiB</caption>
           <thead><tr><th scope="col">Pair</th><th scope="col">Idle (MiB)</th><th scope="col">Sys (MiB)</th><th scope="col">Diff. (MiB)</th></tr></thead>
-          <tbody>{pairs.map(({ run, idle, connected, difference }) => (
+          <tbody>{firstSysPairs.map(({ run, idle, connected, difference }) => (
             <tr key={run}><th scope="row">Run {run}</th><td>{signed.format(idle)}</td><td>{signed.format(connected)}</td><td>{signed.format(difference)}</td></tr>
           ))}</tbody>
         </table>
