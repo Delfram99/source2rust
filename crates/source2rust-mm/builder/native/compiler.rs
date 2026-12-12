@@ -26,7 +26,7 @@ pub(super) fn collect_includes(
     sdk: &SdkManifest,
     extension_sources: Option<&[PathBuf]>,
 ) -> BuildResult<IncludePaths> {
-    let mut project = vec![paths.cpp_dir.clone(), paths.generated.clone(), paths.protobuf.clone()];
+    let mut project = vec![paths.generated.clone(), paths.protobuf.clone()];
     let mut external = vec![paths.metamod.join("core"), paths.khook_include.clone()];
     external.extend(sdk.include_paths.iter().map(|include| paths.sdk.join(include)));
 
@@ -44,6 +44,9 @@ pub(super) fn collect_includes(
             project.push(directory.to_path_buf());
             println!("cargo::rerun-if-changed={}", directory.display());
         }
+    } else {
+        project.insert(0, paths.cpp_dir.clone());
+        println!("cargo::rerun-if-changed={}", paths.cpp_dir.display());
     }
 
     Ok(IncludePaths { project, external })

@@ -106,6 +106,11 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
         .args(["build", "--package", "source2rust", "--message-format=json-render-diagnostics"])
         .stdout(Stdio::piped());
 
+    // Recompute on every xtask invocation, including builds after a Git-only change.
+    if let Some(number) = build_number(root)? {
+        command.env("SOURCE2RUST_BUILD_NUMBER", number.to_string());
+    }
+
     for extension in &extensions {
         command.args(["--package", &extension.name]);
     }
@@ -127,6 +132,22 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
         core_out: core_out.ok_or("Cargo did not report the source2rust build output directory")?,
         extensions,
     })
+}
+
+fn build_number(root: &Path) -> TaskResult<Option<u64>> {
+    let git = |args: &[&str]| -> TaskResult<String> {
+        let output = Command::new("git").current_dir(root).args(args).output()?;
+        if !output.status.success() {
+            return Err(format!("git {} failed: {}", args.join(" "), String::from_utf8_lossy(&output.stderr)).into());
+        }
+        Ok(String::from_utf8(output.stdout)?.trim().to_owned())
+    };
+
+    // A partial history would give a misleading build number.
+    if !root.join(".git").exists() || git(&["rev-parse", "--is-shallow-repository"])? == "true" {
+        return Ok(None);
+    }
+    Ok(Some(git(&["rev-list", "--count", "HEAD"])?.parse()?))
 }
 
 fn workspace_packages(root: &Path, cargo: &OsStr) -> TaskResult<(String, Vec<ExtensionPackage>)> {

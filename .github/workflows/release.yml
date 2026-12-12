@@ -30,9 +30,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
-          tag="v$version"
+          revision=$(git rev-list --count "$GITHUB_SHA")
+          tag="$version.$revision"
           if git show-ref --verify --quiet "refs/tags/$tag"; then
-            echo "::error::Tag $tag already exists. Update the workspace version before releasing."
+            echo "::error::Tag $tag already exists. Run Release on a newer commit."
             exit 1
           fi
 
@@ -44,6 +45,7 @@ jobs:
           fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "package=source2rust-$version-git$revision" >> "$GITHUB_OUTPUT"
 
       - uses: actions/download-artifact@v8
         with:
@@ -55,6 +57,7 @@ jobs:
       - name: Package Linux and Windows builds
         env:
           TAG: ${{ steps.build.outputs.tag }}
+          PACKAGE: ${{ steps.build.outputs.package }}
         run: |
           prepare_package() {
             local addons="$1/addons" platform="$2" ext="$3" file
@@ -70,60 +73,41 @@ jobs:
               echo "::error::Incorrect Metamod module path for $platform"
               exit 1
             fi
+            if ! LC_ALL=C grep -zFxq "$TAG" "$addons/source2rust/bin/$platform/source2rust.$ext"; then
+              echo "::error::The $platform module does not contain version $TAG."
+              exit 1
+            fi
             mkdir -p "$addons/source2rust"/{logs,plugins}
           }
 
           linux=packages/source2rust-cs2-Linux-x64
           windows=packages/source2rust-cs2-Windows-x64
+          if [[ ! -d "$linux" || ! -d "$windows" ]]; then
+            echo "::error::Release requires both CI builds for $GITHUB_SHA. Documentation-only runs do not produce packages."
+            exit 1
+          fi
           prepare_package "$linux" linuxsteamrt64 so
           prepare_package "$windows" win64 dll
 
           mkdir dist
-          name="source2rust-$TAG-cs2"
-          tar -czf "dist/$name-linux-x64.tar.gz" --owner=0 --group=0 --numeric-owner \
+          tar -czf "dist/$PACKAGE-linux.tar.gz" --owner=0 --group=0 --numeric-owner \
             --exclude='addons/.source2rust-managed.json' -C "$linux" addons
-          (cd "$windows" && zip -qr "$GITHUB_WORKSPACE/dist/$name-windows-x64.zip" addons \
+          (cd "$windows" && zip -qr "$GITHUB_WORKSPACE/dist/$PACKAGE-windows.zip" addons \
             -x 'addons/.source2rust-managed.json' '*.pdb')
-          tar -tzf "dist/$name-linux-x64.tar.gz" > /dev/null
-          unzip -tq "dist/$name-windows-x64.zip"
+          tar -tzf "dist/$PACKAGE-linux.tar.gz" > /dev/null
+          unzip -tq "dist/$PACKAGE-windows.zip"
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.build.outputs.tag }}
-          RUN_ID: ${{ steps.build.outputs.run_id }}
         run: |
           previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
-          range="$GITHUB_SHA"
           options=()
           if [[ -n "$previous" ]]; then
             git merge-base --is-ancestor "refs/tags/$previous" "$GITHUB_SHA"
-            range="$previous..$GITHUB_SHA"
             options+=(--notes-start-tag "$previous")
           fi
 
-          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          {
-            echo "Built from [${GITHUB_SHA:0:8}]($repo/commit/$GITHUB_SHA) | [CI run]($repo/actions/runs/$RUN_ID)"
-            echo
-            echo 'Download the Linux x64 (`.tar.gz`) or Windows x64 (`.zip`) package and extract it into `game/csgo/` on a server running Metamod:Source.'
-            echo "Back up your configuration before updating. [Installation guide]($repo/blob/$TAG/docs/content/docs/server-setup.mdx)"
-            echo
-            echo '#### SHA-256'
-            echo
-            echo '```text'
-            (cd dist && sha256sum *.tar.gz *.zip)
-            echo '```'
-            echo
-            # GitHub generates notes for merged pull requests. Include direct commits too.
-            if [[ -n $(git log -1 --first-parent --no-merges --format=%H "$range") ]]; then
-              echo '<details><summary>Commits on main</summary>'
-              echo
-              git log --first-parent --no-merges --format="- [%h]($repo/commit/%H) %s by %aN" "$range"
-              echo
-              echo '</details>'
-            fi
-          } > notes.md
-
-          gh release create "$TAG" dist/*.tar.gz dist/*.zip --target "$GITHUB_SHA" --title "${TAG#v}" \
-            --generate-notes "${options[@]}" --notes-file notes.md
+          gh release create "$TAG" dist/*.tar.gz dist/*.zip --target "$GITHUB_SHA" \
+            --title "$TAG" --latest --generate-notes "${options[@]}"

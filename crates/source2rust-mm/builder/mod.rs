@@ -61,6 +61,7 @@ pub fn run(
 }
 
 fn prepare_plugin_headers(paths: &ProjectPaths) -> BuildResult<PathBuf> {
+    println!("cargo::rerun-if-changed={}", paths.plugin_metadata.display());
     let metadata: PluginMetadata = load_json(&paths.plugin_metadata)?;
     metadata.validate()?;
 
@@ -69,7 +70,13 @@ fn prepare_plugin_headers(paths: &ProjectPaths) -> BuildResult<PathBuf> {
         return Err(format!("Cargo package name {package_name} does not match plugin alias {}", metadata.alias).into());
     }
 
-    headers::generate_version_header(&paths.generated.join("version_gen.hpp"), &metadata, &env::var("CARGO_PKG_VERSION")?)?;
+    println!("cargo::rerun-if-env-changed=SOURCE2RUST_BUILD_NUMBER");
+    let mut version = env::var("CARGO_PKG_VERSION")?;
+    if let Some(number) = env::var_os("SOURCE2RUST_BUILD_NUMBER") {
+        let number = number.to_str().ok_or("invalid build number")?.parse::<u64>()?;
+        version = format!("{version}.{number}");
+    }
+    headers::generate_version_header(&paths.generated.join("version_gen.hpp"), &metadata, &version)?;
 
     let ffi_header = dependency_header("DEP_SOURCE2RUST_CORE_FFI_HEADER")?;
     headers::install_generated_header(&ffi_header, &paths.generated.join("source2rust_ffi.hpp"))?;
