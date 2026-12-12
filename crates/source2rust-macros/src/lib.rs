@@ -41,9 +41,9 @@ mod user_message_gen;
 /// `hot_reload` is true for individual load/unload/reload operations (manual or automatic)
 /// and late host loading, false for normal startup and full host shutdown. Failed-load
 /// cleanup receives the same flag as `on_load`.
-/// Do not also register the same work
-/// through listener attributes. See the SDK crate's introduction for a complete
-/// plugin example, and its `listeners` module for the full lifecycle catalog.
+/// Avoid registering the same callback through both `plugin!` and a listener attribute.
+/// See the [CS2 plugin guide](https://docs.rs/source2rust-cs2) for a complete example
+/// and the CS2 SDK's `listeners` module for the full lifecycle catalog.
 /// Keep `panic = "unwind"` enabled so generated FFI boundaries can catch Rust panics.
 #[proc_macro]
 pub fn plugin(input: TokenStream) -> TokenStream {

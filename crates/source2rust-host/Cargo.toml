@@ -10,8 +10,8 @@ publish = ["crates-io"]
 description = "Rust bindings to the Source2Rust host interfaces"
 readme = "README.md"
 documentation = "https://docs.rs/source2rust-host"
-keywords = ["source2", "metamod", "plugins", "gamedev"]
-categories = ["game-development"]
+keywords = ["source2", "metamod", "plugins", "cs2", "ffi"]
+categories = ["game-development", "external-ffi-bindings"]
 include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**"]
 
 [dependencies]

@@ -11,7 +11,7 @@ repository = "https://github.com/Delfram99/source2rust"
 publish = ["crates-io"]
 readme = "README.md"
 documentation = "https://docs.rs/source2rust-keyvalues-serde"
-keywords = ["keyvalues", "vdf", "serde", "source2"]
+keywords = ["keyvalues", "vdf", "serde", "valve", "source2"]
 categories = ["encoding", "parser-implementations"]
 include = ["src/**", "tests/**", "README.md", "SOURCE2RUST.md", "LICENSE-MIT", "LICENSE-APACHE"]
 

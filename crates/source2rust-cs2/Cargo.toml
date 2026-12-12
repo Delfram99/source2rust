@@ -7,10 +7,10 @@ authors.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = ["crates-io"]
-description = "Counter-Strike 2 plugin SDK for Source2Rust"
+description = "Rust SDK for Counter-Strike 2 server plugins with Source2Rust and Metamod:Source"
 readme = "README.md"
 documentation = "https://docs.rs/source2rust-cs2"
-keywords = ["source2", "metamod", "plugins", "gamedev"]
+keywords = ["cs2", "counter-strike", "source2", "metamod", "plugins"]
 categories = ["game-development"]
 include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**"]
 

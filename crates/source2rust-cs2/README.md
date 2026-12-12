@@ -1,114 +1,138 @@
 # source2rust-cs2
 
-Counter-Strike 2 SDK for [Source2Rust](https://github.com/Delfram99/source2rust).
+Write Counter-Strike 2 server plugins in Rust with typed game events, players, entities and schema access.
+Install [Source2Rust](https://github.com/Delfram99/source2rust/releases) on the **server** and add
+[`source2rust-cs2`](https://crates.io/crates/source2rust-cs2) to your **plugin**.
+This crate includes the shared SDK, macros and generated CS2 bindings.
 
-Write native CS2 plugins with typed schema and event bindings, entity and player
-APIs, commands, listeners, configuration, menus and shared plugin services.
-This crate re-exports the common SDK, so one direct dependency is sufficient.
+## 1. Install Source2Rust on the server
 
-For native SDK operations outside the safe API, add the optional
-[`source2rust-sys`](https://crates.io/crates/source2rust-sys) dependency. Its unsafe
-bindings can be used alongside `prelude::*`.
+Start with a CS2 dedicated server on Linux x64 or Windows x64. Stop it before changing the server files.
 
-## Create a plugin
+1. If needed, download [Metamod:Source 2.0](https://github.com/alliedmodders/metamod-source/releases)
+   (build 2.0.0.1481 or newer) for the server platform. Extract its `addons` folder into `game/csgo/`.
+2. In `game/csgo/gameinfo.gi`, put `Game csgo/addons/metamod` first under
+   `FileSystem` > `SearchPaths` if it is missing. Keep the existing entries below it.
+   [Metamod installation guide](https://wiki.alliedmods.net/Installing_Metamod:Source#Source_2)
+3. Open [Source2Rust releases](https://github.com/Delfram99/source2rust/releases) and download the
+   matching archive under **Assets**. The GitHub source archives do not contain server binaries.
 
-Create a library crate and use this manifest:
+   | Server | Release asset |
+   | --- | --- |
+   | Linux x64 | `source2rust-<version>-git<build>-linux.tar.gz` |
+   | Windows x64 | `source2rust-<version>-git<build>-windows.zip` |
+
+4. Extract the entire archive into `game/csgo/`, merging the `addons` folders.
+   Check for `game/csgo/addons/metamod/source2rust.vdf` and `game/csgo/addons/source2rust/`.
+5. Start the server, run `meta list` in the **server console** and check that Source2Rust is loaded.
+
+The first start creates `game/csgo/addons/source2rust/configs/core.jsonc` with the default settings.
+
+## 2. Create a plugin
+
+[Schema Example](https://github.com/Delfram99/source2rust/tree/main/example/schema-example)
+greets players when they connect and adds a `!sethealth <hp>` chat command.
+The command uses the generated `set_health` setter to change the caller's health.
+
+On your development machine, install [Rust](https://rustup.rs/) 1.100.1 or newer
+and a linker for your platform (GCC on Linux or MSVC Build Tools on Windows).
+Cargo downloads the SDK and generated bindings.
+
+```sh
+cargo new --lib schema-example
+cd schema-example
+```
+
+Replace `Cargo.toml` with the following manifest. For a server build such as `0.1.0.134`,
+use SDK version `0.1.0`. The fourth number identifies the server build.
 
 ```toml
 [package]
-name = "my-plugin"
+name = "schema-example"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.100.1"
+authors = ["Your Name"]
+description = "A CS2 plugin example using typed player schema fields"
+publish = false
 
 [lib]
 crate-type = ["cdylib"]
 
 [dependencies]
 source2rust-cs2 = "=0.1.0"
-
-[profile.dev]
-panic = "unwind"
-
-[profile.release]
-codegen-units = 1
-lto = "thin"
-panic = "unwind"
-strip = "symbols"
 ```
 
-In `src/lib.rs`:
+Replace `src/lib.rs` with the following code.
 
 ```rust no_run
 use source2rust_cs2::prelude::*;
 
 plugin! {
-    name: "My Plugin",
+    name: "Schema Example",
     version: env!("CARGO_PKG_VERSION"),
-    author: "Plugin Author",
-    description: "A minimal native plugin.",
-
-    fn on_load(_hot_reload: bool) -> bool {
-        info!("My Plugin loaded");
-        true
-    }
-
-    fn on_unload(_hot_reload: bool) {}
+    author: env!("CARGO_PKG_AUTHORS"),
+    description: env!("CARGO_PKG_DESCRIPTION"),
 }
 
-#[console_command("my_ping", "Check that the plugin is running")]
-fn ping(_player: Option<CCSPlayerController>, command: &CommandInfo) {
-    command.reply("Pong!");
+#[game_event_handler]
+fn on_player_connect_full(event: PlayerConnectFullEvent) {
+    if let Some(player) = event.userid {
+        console::print_to_chat(&player, "{green}Welcome to the server!{default}");
+    }
+}
+
+#[console_command("rs_sethealth", "Set your current health")]
+fn set_health(player: CCSPlayerController, command: &CommandInfo) {
+    let args = command.arguments();
+    if args.count() != 1 {
+        return command.reply("Usage: !sethealth <hp>");
+    }
+
+    let Some(health) = args.get_i32(0).filter(|&hp| hp > 0) else {
+        return command.reply("Enter a positive whole number of HP.");
+    };
+
+    let pawn = player.player_pawn();
+    if !player.pawn_is_alive() || !pawn.is_valid() {
+        return command.reply("Spawn before using this command.");
+    }
+
+    pawn.set_health(health);
+    command.reply(format!("Health set to {health} HP."));
 }
 ```
 
-Build with `cargo build --release`. For CS2, copy the resulting `.dll` or `.so`
-from `target/release` into `game/csgo/addons/source2rust/plugins/` on the server.
-Run `my_ping` from the server console after startup.
-The server must have the Source2Rust Metamod module installed.
-Building a Rust plugin does not require the C++ SDK submodules.
+## 3. Build, load and test
 
-## API guide
+Run `cargo build --release` in `schema-example/` on the same platform as the server.
+If `rustc --version` shows an older toolchain, run `rustup toolchain install 1.100.1`
+and use `cargo +1.100.1 build --release` for this plugin.
 
-| Task | Modules |
-| --- | --- |
-| Browse classes and read or write typed entity fields | [`schema::wrappers`], [`schema`], [`players`] |
-| Browse engine enums and their named values | [`schema::enums`] |
-| Handle game events and engine lifecycle callbacks | `events`, `listeners` |
-| Register commands, parse targets and check permissions | `commands`, `commands::targeting`, `admin` |
-| Create entities and apply engine operations | `entities`, `builders`, `entity_keyvalues` |
-| Handle entity outputs or protobuf messages | `entity_outputs`, `user_messages` |
-| Hook entity inputs and weapon operations by entity or class | [`hooks`] |
-| Work with geometry, collision and navigation | `math`, `trace`, `nav_mesh` |
-| Send text and build player interfaces | `console`, `translations`, `menu`, `custom_hud` |
-| Load settings and engine metadata | `configs`, `gamedata`, `convars`, `keyvalues` |
-| Schedule work or return from a background task | `timers`, `tasks`, `engine` |
-| Share a service between plugins | `interfaces` |
-| Import the usual plugin types and macros | `prelude` |
+Copy the library below into `game/csgo/addons/source2rust/plugins/` on the server.
 
-Each module contains further API documentation and examples. Generated schema is
-included in the package; users do not run the schema generator to build plugins.
-Schema and events reflect a particular game snapshot, recorded in the generated
-modules. A game update may require new bindings and server gamedata.
+| Build platform | Library | Server console command |
+| --- | --- | --- |
+| Linux x64 (GNU) | `target/release/libschema_example.so` | `rs plugins load libschema_example.so` |
+| Windows x64 (MSVC) | `target/release/schema_example.dll` | `rs plugins load schema_example.dll` |
 
-## Compatibility and execution
+Run the matching load command on a running server. Plugins also load automatically at startup.
+Once the load completes, run `rs plugins list` and check that **Schema Example** is marked `loaded`.
 
-An older plugin runs on a newer server as long as the server supports its SDK's
-plugin API revision. Game updates can still affect schema and gamedata.
-Supported targets are `x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`.
-The current minimum supported Rust version is 1.100.1.
+1. Join the server. You should see **Welcome to the server!** in green in chat.
+2. After spawning, type `!sethealth 10` in chat or `rs_sethealth 10` in the **client console**.
+3. Check that your HUD shows 10 HP and the command replies **Health set to 10 HP.**
 
-Host operations belong on the game thread, in plugin callbacks. Use `tasks::run`
-for background I/O. Inside those tasks, await `engine::next_frame_async` or
-`engine::next_world_update_async` to run a closure on the game thread. The task
-then resumes on its background executor. Do not keep raw engine pointers
-across frames or map changes.
+After rebuilding, replace the library and run `rs plugins reload <ID>` in the server console
+using the ID from `rs plugins list`.
 
-SDK operations generally return values directly. An API failure can panic;
-generated callback boundaries catch unwinding panics and log them. This does not
-recover from native crashes or undo side effects. Keep `panic = "unwind"` in your
-plugin profiles. Plugin code can be mostly safe Rust, but the host and engine use
-unsafe code internally.
+## Next steps
 
-## License
-
-GPL-3.0-only. See `LICENSE` in this package. Upstream notices remain in the sources.
+- Browse the [CS2 API](https://docs.rs/source2rust-cs2) or see the [example plugins](https://github.com/Delfram99/source2rust/tree/main/example).
+- Use `tasks::run` for background work and `engine::next_frame_async` to access the engine on the game thread.
+  Keep Cargo's default `panic = "unwind"` so the SDK can catch panics in callbacks.
+- For lower-level engine calls, add [`source2rust-sys`](https://crates.io/crates/source2rust-sys).
+  The release includes the `sdk-cs2` extension. It loads on the first interface request.
+- To support older servers, choose the oldest SDK with the APIs you need.
+  Check [plugin compatibility](https://github.com/Delfram99/source2rust/blob/main/crates/source2rust-abi/README.md#compatibility)
+  and keep the server binaries and gamedata from the same release.

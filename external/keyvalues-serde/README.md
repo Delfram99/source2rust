@@ -1,167 +1,48 @@
 # source2rust-keyvalues-serde
 
-A maintained-for-Source2Rust fork of `keyvalues-serde` 0.2.4 by the vdf-rs authors.
-This is not an official upstream release. It preserves finite `f64` values without
-converting them through `f32`. See [SOURCE2RUST.md](https://github.com/Delfram99/source2rust/blob/main/external/keyvalues-serde/SOURCE2RUST.md)
-for the patch history. Original source: <https://codeberg.org/CosmicHarper/vdf-rs>.
-The original MIT OR Apache-2.0 license and copyright notices are retained.
+Read and write Valve KeyValues (VDF text v1) with Serde.
+This Source2Rust fork of [`keyvalues-serde` 0.2.4](https://codeberg.org/CosmicHarper/vdf-rs)
+preserves finite `f64` values during configuration round trips.
+Native engine getters are unchanged. [Changes and provenance](https://github.com/Delfram99/source2rust/blob/main/external/keyvalues-serde/SOURCE2RUST.md)
 
-The library import name remains `keyvalues_serde`.
-This fork supports Rust 1.100.1 and later, matching the tested Source2Rust toolchain.
+For plugin settings, [`source2rust-cs2`](https://crates.io/crates/source2rust-cs2)
+already provides KV1 support through `configs`. For standalone use, add
+[`source2rust-keyvalues-serde`](https://crates.io/crates/source2rust-keyvalues-serde)
+under its original import name.
 
-Upstream deliberately converts floats through `f32` to reflect Steam's behavior.
-This fork instead preserves `f64` for Rust configuration files read and written by
-Serde. It does not add double-precision support to native engine KeyValues getters.
-
-`keyvalues-serde` is a (de)serialization library for
-[VDF text v1](https://developer.valvesoftware.com/wiki/KeyValues)
-built on the [`serde`](https://lib.rs/crates/serde) framework. This library
-leverages `keyvalues-parser` for parsing and rendering the keyvalues text. This
-makes it easy to deal with VDF text files using strongly typed Rust structures.
-
-## Installation
-
-Just add the library to your `Cargo.toml`
-
-```console
-$ cargo add source2rust-keyvalues-serde --rename keyvalues-serde
-```
-
-## Quickstart
-
-```console
-$ cargo add source2rust-keyvalues-serde --rename keyvalues-serde
-$ cargo add serde --features derive
+```toml
+[dependencies]
+keyvalues-serde = { package = "source2rust-keyvalues-serde", version = "0.0.1" }
+serde = { version = "1", features = ["derive"] }
 ```
 
 ```rust
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
-// Contents take from my ~/.data/Steam/steam/games/PlatformMenu.vdf
-const VDF_TEXT: &str = r##"
-// this file defines the contents of the platform menu
-"Platform"
-{
-    "Menu"
-    {
-        "Games"
-        {
-            "dll"       "steamui"
-            "interface" "SteamUIGames001"
-            "MenuName"  "#Steam_Games"
-            "SteamApp"  "1"
-        }
-        "Friends"
-        {
-            "dll"       "bin/friendsui"
-            "interface" "VGuiModuleTracker001"
-            "MenuName"  "#App_Friends"
-        }
-        "Servers"
-        {
-            "dll"       "bin/serverbrowser"
-            "interface" "VGuiModuleServerBrowser001"
-            "MenuName"  "#App_Servers"
-        }
-        "Settings"
-        {
-            "dll"       "steamui"
-            "interface" "VGuiModuleSettings001"
-            "MenuName"  "#App_Settings"
-            "SteamApp"  "1"
-        }
-    }
-}
-"##;
-
-#[derive(Deserialize, Debug)]
-struct Platform {
-    #[serde(rename = "Menu")]
-    menu: Menu,
-}
-
-#[derive(Deserialize, Debug)]
-#[serde(rename_all = "PascalCase")]
-struct Menu {
-    games: MenuModule,
-    friends: MenuModule,
-    servers: MenuModule,
-    settings: MenuModule,
-}
-
-#[derive(Deserialize, Debug)]
-struct MenuModule {
-    dll: String,
-    interface: String,
-    #[serde(rename = "MenuName")]
-    menu_name: String,
-    #[serde(rename = "SteamApp")]
-    steam_app: Option<bool>,
+#[derive(Deserialize, Serialize)]
+struct Settings {
+    scale: f64,
 }
 
 fn main() -> keyvalues_serde::Result<()> {
-    let platform: Platform = keyvalues_serde::from_str(VDF_TEXT)?;
-    println!("{:#?}", platform);
-
+    let settings = Settings { scale: 1.2345678901234567 };
+    let text = keyvalues_serde::to_string_with_key(&settings, "Settings")?;
+    let loaded: Settings = keyvalues_serde::from_str(&text)?;
+    assert_eq!(loaded.scale, settings.scale);
     Ok(())
 }
 ```
 
-## Datatypes
-
-### Supported
-
-- Primitive Types
-    - `bool`
-    - `i8`, `i16`, `i32`, `i64`, `i128`
-    - `u8`, `u16`, `u32`, `u64`, `u128`
-    - `f32`, `f64`
-    - `char`
-- `String`
-- `Option`
-    - VDF doesn't have the concept of a `null` type, so an optional value is considered `Some` if present and `None` if missing
-- Unit Variant Enum
-    - Represented as text matching the variant name
-- Newtype Struct
-    - Considered just a wrapper over the contained data type
-- Homogeneous Sequences (`Vec`-like types)
-    - Represented as several pairs with the same key
-- Heterogeneous Sequences (`tuple`-like types)
-    - Represented as several pairs with the same key
-- TupleStruct
-    - Considered a wrapper over the contained tuple
-- Map (`HashMap`-like types)
-    - Represented by a list of pairs contained within curly-braces `{}`
-- Struct
-    - The same as Map. The name of the struct is ignored unless it's the used for the top-level key
-
-### Unsupported
-
-| Type | Reasoning |
-| :---: | :--- |
-| Byte Array | No clear VDF representation |
-| Unit | No clear VDF representation |
-| Unit Struct | No clear VDF representation |
-| Enum-containers (newtype, tuple, and struct variants) | The only clear usage would be the untagged representation in which case the ambiguity of types (everything is essentially just strings or objects) allows for too many footguns for me to be comfortable supporting |
-
-## Potential Pitfalls
-
-- Any sequence types containing `Option`s may lead to unexpected ordering issues since a `None` is just omitted
-    - For instance a tuple containing an `Option` in the middle will be very problematic
-- Empty `Vec`s and `Option`s with `None` are both omitted when serializing.
-- Nested sequences are impossible to represent due to the limited nature of sequences in VDF (AFAIK)
+VDF represents sequences as repeated keys. Serialization omits `None` and empty
+sequences, so optional elements can lose their position. Nested sequences,
+byte buffers, unit types and enum variants with data are unsupported.
 
 ## License
 
-Licensed under either of
-
-<!-- TODO: symlink the license files and publish them in the crate -->
- - Apache License, Version 2.0, ([LICENSE-APACHE](LICENSE-APACHE) or <http://www.apache.org/licenses/LICENSE-2.0>)
- - MIT license ([LICENSE-MIT](LICENSE-MIT) or <http://opensource.org/licenses/MIT>)
-
-at your option.
-
-### Contribution
+The original vdf-rs authors' work and this fork are available under either the
+[MIT license](https://github.com/Delfram99/source2rust/blob/main/external/keyvalues-serde/LICENSE-MIT)
+or the [Apache License 2.0](https://github.com/Delfram99/source2rust/blob/main/external/keyvalues-serde/LICENSE-APACHE)
+at your option. Both license files are included in the crate.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted
 for inclusion in the work by you, as defined in the Apache-2.0 license, shall

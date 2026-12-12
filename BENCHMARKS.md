@@ -54,7 +54,7 @@ Whole-process RSS in MiB, sampled once per second. Values are medians across fou
 | CS2 + Metamod + Source2Rust | 878.1 | 1,065.3 | 1,058.5 - 1,079.4 | 1,128.7 |
 | CS2 + Metamod + Source2Rust (Sys installed, unused) | 881.4 | 1,084.7 | 1,066.2 - 1,111.9 | 1,135.8 |
 
-With 30 bots, RSS was lower with Source2Rust in three of four [paired runs](docs/content/docs/benchmarks.mdx#comparing-metamod-and-source2rust) and higher in one. The difference between the two medians does not establish a memory saving.
+With 30 bots, RSS was lower with Source2Rust in three of four paired runs and higher in one. The difference between the two medians does not establish a memory saving.
 
 `sdk-cs2.so` remained unloaded in all four runs with Sys installed but unused. In four separate runs, its median RSS was **4.0 MiB** at first connection and **4.2 MiB** after the Sys workload and recovery.
 

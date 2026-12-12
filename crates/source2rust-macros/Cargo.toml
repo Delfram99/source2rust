@@ -10,7 +10,7 @@ publish = ["crates-io"]
 description = "Procedural macros for Source2Rust plugins"
 readme = "README.md"
 documentation = "https://docs.rs/source2rust-macros"
-keywords = ["source2", "metamod", "plugins", "gamedev"]
+keywords = ["source2", "metamod", "plugins", "cs2", "proc-macro"]
 categories = ["game-development"]
 include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**"]
 

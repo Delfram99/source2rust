@@ -30,7 +30,7 @@ jobs:
           docs_only=false
           if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
             # Compare the proposed merge with the base branch, regardless of the PR title.
-            if git diff --quiet HEAD^1 HEAD -- . ':(exclude)docs/' ':(exclude)*.md' ':(exclude)*.mdx'; then
+            if git diff --quiet HEAD^1 HEAD -- . ':(exclude)*.md'; then
               docs_only=true
             fi
           else
@@ -156,14 +156,3 @@ jobs:
       - name: Run workspace tests including native SDK integration tests
         env: *compiler-env
         run: cargo test --locked --workspace --no-fail-fast -- --include-ignored
-
-  catalog-tests:
-    name: Documentation catalog tests
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -r docs/scripts/catalog/requirements.txt
-      - run: python -m unittest discover -s docs/scripts/catalog

@@ -7,8 +7,11 @@ authors.workspace = true
 license.workspace = true
 repository.workspace = true
 publish = ["crates-io"]
-description = "Game-specific S2SDK bindings and Steamworks APIs for Source2Rust plugins"
+description = "Native S2SDK and Steamworks bindings for Source2Rust plugins"
 readme = "README.md"
+documentation = "https://docs.rs/source2rust-sys"
+keywords = ["cs2", "source2", "s2sdk", "steamworks", "ffi"]
+categories = ["game-development", "external-ffi-bindings"]
 include = ["src/**", "README.md", "LICENSE"]
 
 [features]
@@ -18,6 +21,9 @@ cs2 = []
 [dependencies]
 source2rust-abi.workspace = true
 source2rust-host.workspace = true
+
+[dev-dependencies]
+source2rust-cs2.workspace = true
 
 [lints]
 workspace = true

@@ -2,7 +2,7 @@
 
 A CS2 plugin that mounts Steam Workshop addons on the server and offers them to connecting clients. Based on [Source2ZE's MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager).
 
-The plugin uses `source2rust-cs2` for commands and events, and `source2rust-sys` with the bundled `sdk-cs2` extension for Workshop access, filesystem search paths and native connection data.
+It uses [`source2rust-cs2`](https://crates.io/crates/source2rust-cs2) for commands and events, and [`source2rust-sys`](https://crates.io/crates/source2rust-sys) for Workshop downloads, search paths and client connections. The [server package](https://github.com/Delfram99/source2rust/releases) includes the required `sdk-cs2` extension.
 
 ## Server console commands
 

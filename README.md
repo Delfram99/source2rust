@@ -8,15 +8,17 @@ Plugins compile to native libraries and run directly in the server process witho
 
 LLM tools were used during development. The plugin went through several rounds of smoke testing on a CS2 server, but bugs may remain.
 
-**Currently supported games**
+Currently supports **Counter-Strike 2** on Linux x64 and Windows x64.
 
-- Counter-Strike 2 (Linux x64 and Windows x64)
+[Download the server package](https://github.com/Delfram99/source2rust/releases) - [Install and write your first plugin](crates/source2rust-cs2/README.md) - [CS2 SDK on crates.io](https://crates.io/crates/source2rust-cs2)
 
-## Why I built this
+## Why (A)I built this
 
-I just wanted to play around with Rust and Source 2 (yes, I know about Plugify). I kept working on it with a CS2 project of my own in mind, but that project never got off the ground.
+I first thought about writing server plugins in Rust back in the CS:GO days, but getting it all working would have taken more time than I could spare. With today's tools and resources, it finally felt practical to give it a try.
 
-I'm sharing the source in case someone else finds it useful. It's a hobby project, so there's no set schedule for updates or fixes.
+I originally built this for a CS2 project of my own. There are already plenty of good frameworks out there, and I never set out to replace any of them. I just wanted a simple way to write native plugins with Cargo and the Rust crates I already use.
+
+It turned out better than I expected, so I figured I'd share it in case someone else finds it useful. This is something I work on in my spare time, so updates and fixes may take a while.
 
 ## Architecture
 
@@ -28,7 +30,13 @@ For example, when a plugin calls `engine::get_current_map()`, C++ returns a poin
 
 ### CS2 SDK and native bindings
 
-`source2rust-cs2` provides a high-level Rust API for commands, game events, player management, and other CS2 features. When you need lower-level engine access, you can use `source2rust-sys` in the same plugin to call the native S2SDK interfaces exposed by the `sdk-cs2` extension. The core loads the extension only when a plugin first requests one of its interfaces.
+For CS2 plugins, add [`source2rust-cs2`](https://crates.io/crates/source2rust-cs2). It includes the shared SDK, macros and typed CS2 bindings.
+
+For lower-level access, add [`source2rust-sys`](https://crates.io/crates/source2rust-sys) alongside it. Its bindings cover a subset of S2SDK, including the entity system, schema, networking and filesystem interfaces. It also exposes selected Steamworks APIs for game servers and Steam Workshop.
+
+The core loads the bundled `sdk-cs2` extension only when a plugin first requests one of its interfaces.
+
+I haven't settled on a final design for the native bindings yet. I'm wondering whether it would make sense to split `sdk-cs2` into smaller extensions so the server could load just the ones its plugins need.
 
 ## Features
 
@@ -40,7 +48,7 @@ For example, when a plugin calls `engine::get_current_map()`, C++ returns a poin
 - [x] **Chat commands** - configure visible and silent prefixes. With the defaults, `!map` and `/map` invoke a registered `rs_map` command.
 - [x] **Command hooks** - intercept a command before execution to allow or block it, or observe it after execution. Register and remove handlers at runtime.
 - [x] **Player targeting** - select by partial name, exact name, user ID, Steam ID, or selectors such as `@me`, `@aim`, `@ct`, `@alive`, and `@bots`. Check immunity and report ambiguous matches.
-- [x] **Admin permissions** - bind identities to admin records, assign flags, inherit group permissions, override individual commands, and apply group or player immunity.
+- [x] **Admin permissions** - based on [SourceMod's admin system](https://github.com/alliedmodders/sourcemod). Bind identities to admin records, assign flags, inherit group permissions, override access to individual commands, and set immunity for groups or players.
 - [x] **Admin activity** - kick or ban players, report admin actions, and control which recipients can see the acting admin's name.
 - [x] **Server ConVars** - create, find, read, and set boolean, integer, float, string, and vector variables. Set numeric bounds and flags, and subscribe to value changes.
 - [x] **Client ConVars** - query a client's setting or send one or more replicated values to a specific client.
@@ -117,7 +125,7 @@ For example, when a plugin calls `engine::get_current_map()`, C++ returns a poin
 
 ## Example plugin
 
-This plugin logs the map name when a map starts and adds a `my_map` console command to print the current map. The example assumes `map-info/` and the `source2rust/` checkout are sibling directories. Build against the oldest SDK revision you want to support. [Plugin ABI compatibility](crates/source2rust-abi/README.md#compatibility)
+This plugin logs each map change and adds a `my_map` command. Run `cargo new --lib map-info` and replace the two files below. [Server setup and plugin installation](crates/source2rust-cs2/README.md)
 
 **Cargo.toml**
 
@@ -132,7 +140,7 @@ rust-version = "1.100.1"
 crate-type = ["cdylib"]
 
 [dependencies]
-source2rust-cs2 = { path = "../source2rust/crates/source2rust-cs2" }
+source2rust-cs2 = "=0.1.0"
 
 [profile.release]
 codegen-units = 1
@@ -166,7 +174,7 @@ fn current_map(_player: Option<CCSPlayerController>, command: &CommandInfo) {
 
 Run `cargo build --release` in `map-info/` on the server's target platform. Copy `libmap_info.so` (Linux) or `map_info.dll` (Windows) from `target/release/` to `game/csgo/addons/source2rust/plugins/`. Once the plugin is loaded, running `my_map` in the server console on `de_dust2` prints `de_dust2`.
 
-Two buildable plugins in this repository demonstrate the SDK in use.
+### More examples
 
 - [Schema Example](example/schema-example/) greets players in chat and uses a typed schema setter to change the caller's health with `!sethealth <hp>`.
 - [Multi Addon Manager](example/multi-addon-manager/) combines the CS2 SDK with Sys to download and mount Workshop addons.
@@ -188,6 +196,8 @@ cargo xtask build --release
 For a debug build, run `cargo xtask build` without `--release`.
 
 Both builds write the installable server files to `build/package/cs2/addons/` in the repository.
+
+To build the Rust API reference locally, run `cargo doc-sdk` and open `target/docs-api/doc/source2rust_cs2/index.html`.
 
 ## Contributing
 

@@ -10,7 +10,7 @@ publish = ["crates-io"]
 description = "Task scheduling and panic boundaries for Source2Rust plugins"
 readme = "README.md"
 documentation = "https://docs.rs/source2rust-runtime"
-keywords = ["source2", "metamod", "plugins", "gamedev"]
+keywords = ["source2", "metamod", "plugins", "tokio", "async"]
 categories = ["game-development"]
 include = ["src/**", "tests/**", "README.md", "LICENSE", "NOTICE.md", "licenses/**"]
 

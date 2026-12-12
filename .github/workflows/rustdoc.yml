@@ -19,12 +19,22 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Configure GitHub Pages
-        id: pages
         uses: actions/configure-pages@v5
       - name: Build the Rust API reference
-        run: node docs/scripts/build-rustdoc.mjs --pages
+        run: cargo doc-sdk
         env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          RUSTDOCFLAGS: -D warnings
+      - name: Prepare the Pages entry point
+        run: |
+          cat > target/docs-api/doc/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <meta http-equiv="refresh" content="0; url=source2rust_cs2/index.html">
+          <title>Source2Rust API</title>
+          <a href="source2rust_cs2/index.html">Open the Source2Rust CS2 API reference</a>
+          </html>
+          HTML
       - uses: actions/upload-pages-artifact@v4
         with:
           path: target/docs-api/doc
