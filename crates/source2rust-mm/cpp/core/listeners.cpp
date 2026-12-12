@@ -378,7 +378,7 @@ KHook::Return<void> ListenerHooks::CheckTransmit(ISource2GameEntities*, CCheckTr
         for (std::size_t j = 0; j < listeners.total; ++j)
         {
             ActivePluginScope scope(listeners.owners[j]);
-            reinterpret_cast<void (*)(int32_t, RSTransmitInfo*)>(listeners.callbacks[j])(info->m_nPlayerSlot.Get(), &data);
+            listeners.Callback<void (*)(int32_t, RSTransmitInfo*)>(j)(info->m_nPlayerSlot.Get(), &data);
         }
     }
     return {KHook::Action::Ignore};

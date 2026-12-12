@@ -195,7 +195,8 @@ struct Target
         assert(input == expected_input);
         assert(source2rust::raw_sdk::call_depth != 0);
         ++calls;
-        return R{};
+        if constexpr (!std::is_void_v<R>)
+            return R{};
     }
 };
 

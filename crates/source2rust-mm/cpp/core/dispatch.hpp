@@ -2,6 +2,7 @@
 
 #include "source2rust_ffi.hpp"
 
+#include <bit>
 #include <cstddef>
 #include <cstdint>
 #include <vector>
@@ -35,6 +36,12 @@ struct ListenerCollector
             owners = ownersHeap.data();
         }
     }
+
+    template <typename Fn>
+    Fn Callback(std::size_t index) const
+    {
+        return std::bit_cast<Fn>(callbacks[index]);
+    }
 };
 
 class ActivePluginScope
@@ -67,7 +74,7 @@ inline void RSDispatchListeners(int32_t listenerId, Args... args)
     for (std::size_t index = 0; index < listeners.total; ++index)
     {
         ActivePluginScope scope(listeners.owners[index]);
-        reinterpret_cast<Fn>(listeners.callbacks[index])(args...);
+        listeners.Callback<Fn>(index)(args...);
     }
 }
 
@@ -82,7 +89,7 @@ inline int32_t RSDispatchHook(int32_t listenerId, Args... args)
     for (std::size_t index = 0; index < listeners.total; ++index)
     {
         ActivePluginScope scope(listeners.owners[index]);
-        const int32_t action = reinterpret_cast<Fn>(listeners.callbacks[index])(args...);
+        const int32_t action = listeners.Callback<Fn>(index)(args...);
         if (action > result)
             result = action;
         if (action == HOOK_STOP)

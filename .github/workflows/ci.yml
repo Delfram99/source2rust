@@ -82,15 +82,15 @@ jobs:
           # The Metamod build number counts all commits reachable from HEAD.
           fetch-depth: 0
           submodules: recursive
-      # Compiling the generated SDK bridge can exceed the 8 GiB on private runners.
+      # Leave headroom for the SDK bridge and the core compiling concurrently.
       - &sdk-swap
-        name: Add swap for the native SDK build
+        name: Reserve swap for the native SDK build
         if: runner.os == 'Linux' && github.event.repository.private
         run: |
           swap="$RUNNER_TEMP/sdk.swap"
-          umask 077
-          fallocate -l 8G "$swap"
-          mkswap "$swap"
+          sudo fallocate -l 4G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
           sudo swapon "$swap"
       - &compiler-cache
         name: Set up Rust and C++ compiler cache
@@ -101,6 +101,8 @@ jobs:
           version: v0.21.0
       - name: Build and package Source2Rust
         env: &compiler-env
+          # GCC alone can use over 13 GiB on the generated SDK bridge.
+          CXX_x86_64_unknown_linux_gnu: clang++-18
           CARGO_INCREMENTAL: "0"
           RUSTC_WRAPPER: ${{ steps.sccache.outcome == 'success' && 'sccache' || '' }}
           SCCACHE_GHA_ENABLED: "true"
@@ -121,6 +123,10 @@ jobs:
     strategy: *native-platforms
     env:
       CARGO_PROFILE_TEST_DEBUG: "0"
+      # Integration tests build temporary plugins and providers with --release.
+      # Only the separate release job needs optimized binaries.
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "0"
+      CARGO_PROFILE_RELEASE_LTO: "off"
     steps:
       - uses: actions/checkout@v6
         with:

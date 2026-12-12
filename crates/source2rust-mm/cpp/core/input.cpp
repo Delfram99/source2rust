@@ -50,7 +50,7 @@ KHook::Return<void*> ListenerHooks::ProcessUsercmds(CEntityInstance* controller,
         for (std::size_t j = 0; j < listeners.total; ++j)
         {
             ActivePluginScope scope(listeners.owners[j]);
-            reinterpret_cast<void (*)(int32_t, RSUserCmd*, bool, float)>(listeners.callbacks[j])(slot, &data, paused, margin);
+            listeners.Callback<void (*)(int32_t, RSUserCmd*, bool, float)>(j)(slot, &data, paused, margin);
         }
 
         if (data.command_number != original.command_number)

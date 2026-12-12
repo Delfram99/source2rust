@@ -152,13 +152,15 @@ message Implicit {
                 "-std=c++20",
                 "-pthread",
                 "-fPIC",
-                "-fno-gnu-unique",
                 "-D_GLIBCXX_USE_CXX11_ABI=0",
                 "-DPOSIX",
                 "-DLINUX",
                 "-DCOMPILER_GCC",
                 "-DPLATFORM_64BITS",
             ]);
+            if compiler.is_like_gnu() {
+                command.arg("-fno-gnu-unique");
+            }
             if let Some(define) = define {
                 command.arg("-shared").arg(format!("-D{define}"));
                 command.args(["-static-libstdc++", "-static-libgcc"]);

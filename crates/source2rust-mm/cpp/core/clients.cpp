@@ -87,7 +87,7 @@ KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, C
     for (std::size_t i = 0; i < listeners.total; ++i)
     {
         ActivePluginScope scope(listeners.owners[i]);
-        if (!reinterpret_cast<bool (*)(int32_t, const char*, uint64_t, const char*)>(listeners.callbacks[i])(slot.Get(), name, xuid, networkId))
+        if (!listeners.Callback<bool (*)(int32_t, const char*, uint64_t, const char*)>(i)(slot.Get(), name, xuid, networkId))
         {
             rejectReason->Clear();
             const auto* reason = FindTranslation("core", nullptr, "connection.rejected");
