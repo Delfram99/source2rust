@@ -16,3 +16,10 @@ It uses [`source2rust-cs2`](https://crates.io/crates/source2rust-cs2) for comman
 | `rs_print_searchpaths` | Print the server's filesystem search paths. |
 
 List changes made in the console apply to the current session. To keep them across restarts, edit `addons/source2rust/configs/multiaddonmanager/config.jsonc`. [Config example](configs/multiaddonmanager/config.jsonc.example)
+
+## License
+
+Licensed under [GPL-3.0-only](LICENSE).
+
+- Original [MultiAddonManager](https://github.com/Source2ZE/MultiAddonManager) copyright (C) 2024-2026 xen.
+- Rust port copyright (C) 2026 Delfram99.

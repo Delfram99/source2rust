@@ -11,3 +11,7 @@ cargo build --locked --release -p schema-example
 ```
 
 Copy `target/release/libschema_example.so` (Linux) or `target/release/schema_example.dll` (Windows) into `game/csgo/addons/source2rust/plugins/`. Load the plugin before joining. After spawning, type `!sethealth 10` in chat or `rs_sethealth 10` in the client console to set your health to 10 HP.
+
+## License
+
+Copyright (C) 2026 Delfram99. Licensed under [GPL-3.0-only](LICENSE).
