@@ -16,7 +16,8 @@ fn empty_manager(directory: &Path) -> PluginManager {
         get_interface: interface,
         log,
     };
-    PluginManager::load(&host, directory, directory, false).unwrap()
+
+    Startup::discover(&host, directory, directory, false).unwrap().load()
 }
 
 #[test]
@@ -187,12 +188,14 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     let installed = plugins.path().join(&relative);
     std::fs::create_dir(installed.parent().unwrap()).unwrap();
     std::fs::copy(&good, &installed).unwrap();
+
     let host = RSHostApi {
         version: API_VERSION as i32,
         get_interface: interface,
         log: record,
     };
-    let mut manager = PluginManager::load(&host, plugins.path(), plugins.path(), false).unwrap();
+
+    let mut manager = Startup::discover(&host, plugins.path(), plugins.path(), false).unwrap().load();
     let initial_owner = manager.plugins[0].id;
 
     // An incompatible replacement must fail before unloading the running plugin.
@@ -224,6 +227,7 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
         ["hot load", "hot unload", "finalize"],
         ["hot load", "shutdown", "finalize"],
     ];
+
     let (cycles, remainder) = events.as_chunks::<3>();
     assert!(remainder.is_empty());
     assert_eq!(cycles.len(), expected.len());
@@ -238,9 +242,11 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
             assert_eq!(event, expected_event);
             assert_eq!(filename, &relative);
         }
+
         let _active = crate::plugins::ActivePlugin::enter(owner);
         assert!(crate::exports::rs_plugin_log_tag().is_null());
     }
+
     assert_eq!(
         [cycles[0][0].0, cycles[2][0].0, cycles[3][0].0],
         [initial_owner, restored_owner, final_owner]
@@ -257,16 +263,20 @@ fn older_plugin_uses_the_original_table_prefix_on_load_and_reload() {
         previous: RSConsoleApi,
         extra: unsafe extern "C" fn(),
     }
+
     thread_local! {
         static CALLS: Cell<usize> = const { Cell::new(0) };
     }
+
     unsafe extern "C" fn old_slot(message: *const c_char, duration: i32) {
         // SAFETY: The fixture passes a string literal to the callback.
         if duration == 17 && unsafe { CStr::from_ptr(message) } == c"old slot" {
             CALLS.set(CALLS.get() + 1);
         }
     }
+
     unsafe extern "C" fn extra() {}
+
     unsafe extern "C" fn get_interface(name: *const c_char, version: i32) -> *const c_void {
         static TABLE: LazyLock<ExtendedConsole> = LazyLock::new(|| ExtendedConsole {
             previous: RSConsoleApi {
@@ -275,6 +285,7 @@ fn older_plugin_uses_the_original_table_prefix_on_load_and_reload() {
             },
             extra,
         });
+
         // SAFETY: The fixture provides a NUL-terminated static interface name.
         if version == API_VERSION as i32 && unsafe { CStr::from_ptr(name) } == c"RSConsoleApi" {
             std::ptr::from_ref(&*TABLE).cast()
@@ -286,6 +297,7 @@ fn older_plugin_uses_the_original_table_prefix_on_load_and_reload() {
     let builds = tempfile::tempdir().unwrap();
     let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
     let fixture = crate::test_library::compile(builds.path(), "previous", &source, &["PROBE_CONSOLE_API"]);
+
     let directory = tempfile::tempdir().unwrap();
     std::fs::copy(&fixture, directory.path().join(fixture.file_name().unwrap())).unwrap();
 
@@ -295,9 +307,11 @@ fn older_plugin_uses_the_original_table_prefix_on_load_and_reload() {
         get_interface,
         log,
     };
-    let mut manager = PluginManager::load(&newer, directory.path(), directory.path(), false).unwrap();
+
+    let mut manager = Startup::discover(&newer, directory.path(), directory.path(), false).unwrap().load();
     assert_eq!(manager.plugins.len(), 1);
     assert!(manager.command("reload", "#1").is_ok());
+
     manager.unload();
     assert_eq!(CALLS.get(), 2);
 }

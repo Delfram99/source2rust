@@ -174,7 +174,9 @@
 //!
 //! Observes completed calls to `IGameEventManager2::LoadEventsFromFile`, including calls made by plugins.
 //! The arguments identify the requested file and whether the engine searched all mounted paths.
-//! Register before the file is loaded to receive the notification. Loading the same file inside this callback re-enters it.
+//! On a cold start, the core delivers the initial file notifications in order after the plugins' `on_load` callbacks
+//! and before `OnAllPluginsLoaded`. Later loads notify registered listeners immediately.
+//! Loading the same file inside this callback re-enters it.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -259,7 +261,8 @@
 //!
 //! ## OnAllPluginsLoaded
 //!
-//! Runs from Metamod's `AllPluginsLoaded` callback. Rust plugins have already loaded by then. It is not a notification for every later Rust plugin load or reload; use the plugin lifecycle and shared interface APIs for dependencies that can appear later.
+//! Runs once after the initial Rust plugins have loaded and the core has delivered any startup event file notifications.
+//! Loading or reloading an individual plugin does not repeat this notification.
 //!
 //! No arguments.
 //!

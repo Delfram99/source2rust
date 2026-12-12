@@ -30,7 +30,7 @@ mod user_message_gen;
 ///
 /// | Optional callback | Signature | Behavior |
 /// | --- | --- | --- |
-/// | `on_load` | `fn(hot_reload: bool) -> bool` | Runs after host initialization and attributed registrations; `false` rejects loading |
+/// | `on_load` | `fn(hot_reload: bool) -> bool` | Runs after the host initializes and registers attributed handlers. CS2 game events are available here. Return `false` to reject loading. |
 /// | `on_unload` | `fn(hot_reload: bool)` | Release plugin state and signal blocking jobs to finish before runtime shutdown |
 /// | `on_map_start` | `fn(map_name: &str)` | Shorthand for an `OnMapStart` listener |
 /// | `on_tick` | `fn()` | Shorthand for `OnGameFrame`, only when `simulating` is true |

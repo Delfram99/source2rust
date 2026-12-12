@@ -98,9 +98,6 @@ void FrameworkCommand(const CCommandContext& context, const CCommand& args)
            "                    rs ext list\n");
 }
 
-ConCommand rs("rs", FrameworkCommand, "Manage Source2Rust plugins and list extensions (server console only)", FCVAR_RELEASE | FCVAR_GAMEDLL);
-CConVar<int32> rs_show_activity("rs_show_activity", FCVAR_RELEASE | FCVAR_GAMEDLL, "Command activity: 1/2 anonymous/named for players, 4/8 for admins, 16 named for root",
-                                CoreConfig::DefaultShowActivity);
 }  // namespace
 
 CommandManager g_Commands;
@@ -113,8 +110,12 @@ CommandManager::CommandManager()
 
 void CommandManager::Initialize()
 {
-    ConVar_Register(FCVAR_RELEASE | FCVAR_GAMEDLL);
-    rs_show_activity.Set(g_CoreConfig.ShowActivity());
+    constexpr auto flags = FCVAR_RELEASE | FCVAR_GAMEDLL;
+    ConVar_Register(flags);
+    // The SDK clears its static registration list on unload, even if the library stays mapped.
+    m_FrameworkCommand.emplace("rs", FrameworkCommand, "Manage Source2Rust plugins and list extensions (server console only)", flags);
+    m_ShowActivity.emplace("rs_show_activity", flags, "Command activity: 1/2 anonymous/named for players, 4/8 for admins, 16 named for root", CoreConfig::DefaultShowActivity);
+    m_ShowActivity->Set(g_CoreConfig.ShowActivity());
     m_DispatchHook.Add(g_pCVar);
     m_ClientHook.Add(g_pSource2GameClients);
 }
@@ -126,6 +127,8 @@ void CommandManager::Shutdown()
     m_Listeners.clear();
     m_Commands.clear();
     m_Frames.clear();
+    m_ShowActivity.reset();
+    m_FrameworkCommand.reset();
     ConVar_Unregister();
 }
 

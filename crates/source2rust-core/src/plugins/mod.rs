@@ -13,19 +13,20 @@ pub(crate) use manager::shadow::{ShadowLibrary, copy_library};
 
 pub(crate) const BINDINGS_DIRECTORY: &str = "_bindings";
 
-thread_local! {
-    static MANAGER: RefCell<Option<manager::PluginManager>> = const { RefCell::new(None) };
-    static ACTIVE_PLUGIN: Cell<usize> = const { Cell::new(0) };
-    static COMMANDS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
-    static MANAGING: Cell<bool> = const { Cell::new(false) };
+#[derive(Default)]
+enum State {
+    #[default]
+    Stopped,
+    Pending(manager::Startup),
+    Running(manager::PluginManager),
 }
 
-struct Managing;
-
-impl Drop for Managing {
-    fn drop(&mut self) {
-        MANAGING.set(false);
-    }
+thread_local! {
+    // Keep the exclusive borrow across plugin callbacks. Nested management requests
+    // must fail or wait for the next frame, including while loading and unloading.
+    static MANAGER: RefCell<State> = const { RefCell::new(State::Stopped) };
+    static ACTIVE_PLUGIN: Cell<usize> = const { Cell::new(0) };
+    static COMMANDS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
 }
 
 pub(crate) fn can_register(owner: usize) -> bool {
@@ -33,51 +34,54 @@ pub(crate) fn can_register(owner: usize) -> bool {
 }
 
 pub(crate) fn command(action: &str, selector: &str) {
-    let error = if !matches!(action, "list" | "load" | "unload" | "reload") || ((action == "list") != selector.is_empty()) {
-        Some("Usage: rs plugins list | load/unload/reload <ID|name|file>")
-    } else if MANAGING.get() {
-        Some("Plugin management is already in progress")
-    } else if !MANAGER.with_borrow(|manager| manager.is_some()) {
-        Some("Plugin manager is not running")
-    } else if action != "list" && COMMANDS.with_borrow(|queue| queue.len() >= 64) {
-        Some("Plugin command queue is full; retry after the next frame")
-    } else {
-        None
-    };
+    let result = MANAGER.with(|state| {
+        if !matches!(action, "list" | "load" | "unload" | "reload") || ((action == "list") != selector.is_empty()) {
+            return Err("Usage: rs plugins list | load/unload/reload <ID|name|file>".into());
+        }
 
-    if let Some(error) = error {
-        reply(Err(error.into()));
-    } else if action == "list" {
-        MANAGING.set(true);
-        let _managing = Managing;
-        let result = MANAGER.with_borrow_mut(|manager| manager.as_mut().unwrap().command(action, selector));
-        reply(result);
-    } else {
-        COMMANDS.with_borrow_mut(|queue| queue.push((action.to_owned(), selector.to_owned())));
-        reply(Ok(format!("Queued {action} '{selector}'; result follows in the server console")));
-    }
+        let mut state = state.try_borrow_mut().map_err(|_| "Plugin management is already in progress")?;
+        let State::Running(manager) = &mut *state else {
+            return Err("Plugin manager is not running".into());
+        };
+
+        if action == "list" {
+            return manager.command(action, selector);
+        }
+
+        COMMANDS.with_borrow_mut(|queue| {
+            if queue.len() >= 64 {
+                return Err("Plugin command queue is full; retry after the next frame".into());
+            }
+
+            queue.push((action.to_owned(), selector.to_owned()));
+            Ok(format!("Queued {action} '{selector}'; result follows in the server console"))
+        })
+    });
+
+    reply(result);
 }
 
 pub(crate) fn process_commands(safe: bool, hot_reload: bool) {
-    if active_plugin() != 0 || MANAGING.get() || (!hot_reload && COMMANDS.with_borrow(Vec::is_empty)) {
+    if active_plugin() != 0 || (!hot_reload && COMMANDS.with_borrow(Vec::is_empty)) {
         return;
     }
 
-    MANAGING.set(true);
-    let _managing = Managing;
-    let commands = COMMANDS.take();
+    MANAGER.with(|state| {
+        let Ok(mut state) = state.try_borrow_mut() else { return };
+        let commands = COMMANDS.take();
 
-    if !safe {
-        for (action, selector) in commands {
-            reply(Err(format!(
-                "Cannot {action} '{selector}' while a native hook encloses GameFrame; remove that hook and retry"
-            )));
+        if !safe {
+            for (action, selector) in commands {
+                reply(Err(format!(
+                    "Cannot {action} '{selector}' while a native hook encloses GameFrame; remove that hook and retry"
+                )));
+            }
+
+            return;
         }
-        return;
-    }
 
-    MANAGER.with_borrow_mut(|manager| {
-        let Some(manager) = manager else { return };
+        let State::Running(manager) = &mut *state else { return };
+
         for (action, selector) in commands {
             reply(manager.command(&action, &selector));
         }
@@ -110,35 +114,124 @@ impl Drop for ActivePlugin {
     }
 }
 
-pub(crate) fn load(host: &RSHostApi, base_dir: &Path, late: bool) -> std::io::Result<()> {
-    if MANAGER.with(|state| state.borrow().is_some()) {
-        return Err(std::io::Error::new(std::io::ErrorKind::AlreadyExists, "plugins are already loaded"));
-    }
+pub(crate) fn prepare(host: &RSHostApi, base_dir: &Path, late: bool) -> std::io::Result<()> {
+    MANAGER.with(|state| {
+        let mut state = state.try_borrow_mut().map_err(std::io::Error::other)?;
+        if !matches!(*state, State::Stopped) {
+            return Err(std::io::Error::new(
+                std::io::ErrorKind::AlreadyExists,
+                "plugin manager already initialized",
+            ));
+        }
 
-    MANAGING.set(true);
-    let _managing = Managing;
+        let directory = base_dir.join("addons/source2rust/plugins");
+        *state = State::Pending(manager::Startup::discover(host, &directory, base_dir, late)?);
 
-    let directory = base_dir.join("addons/source2rust/plugins");
-    let manager = manager::PluginManager::load(host, &directory, base_dir, late)?;
-    MANAGER.with(|state| *state.borrow_mut() = Some(manager));
-    Ok(())
+        Ok(())
+    })
 }
 
-pub(crate) fn unload() {
-    MANAGING.set(true);
-    let _managing = Managing;
-    COMMANDS.with_borrow_mut(Vec::clear);
-    if let Some(mut manager) = MANAGER.with(|state| state.take()) {
-        manager.unload();
-    }
+pub(crate) fn activate() -> bool {
+    MANAGER.with(|state| {
+        let Ok(mut state) = state.try_borrow_mut() else { return false };
+
+        let current = std::mem::take(&mut *state);
+        let State::Pending(startup) = current else {
+            *state = current;
+            return false;
+        };
+
+        *state = State::Running(startup.load());
+        true
+    })
+}
+
+pub(crate) fn try_unload() -> bool {
+    MANAGER.with(|state| {
+        let Ok(mut state) = state.try_borrow_mut() else { return false };
+
+        COMMANDS.with_borrow_mut(Vec::clear);
+
+        if let State::Running(mut manager) = std::mem::take(&mut *state) {
+            manager.unload();
+        }
+
+        true
+    })
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::ffi::c_void;
+    use std::ffi::{CStr, c_char, c_void};
+
+    #[test]
+    fn startup_can_be_cancelled_and_passes_the_load_mode_exactly_once() {
+        thread_local! {
+            static EVENTS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+        }
+
+        unsafe extern "C" fn interface(_: *const c_char, _: i32) -> *const c_void {
+            std::ptr::null()
+        }
+
+        unsafe extern "C" fn log(_: u32, message: *const c_char) {
+            // SAFETY: The fixture passes static NUL-terminated event names.
+            let message = unsafe { CStr::from_ptr(message) };
+            EVENTS.with_borrow_mut(|events| events.push(message.to_string_lossy().into_owned()));
+        }
+
+        let host = RSHostApi {
+            version: source2rust_abi::API_VERSION as i32,
+            get_interface: interface,
+            log,
+        };
+
+        let directory = tempfile::tempdir().unwrap();
+        let plugins = directory.path().join("addons/source2rust/plugins");
+        std::fs::create_dir_all(&plugins).unwrap();
+
+        let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+        crate::test_library::compile(&plugins, "fixture", &source, &[]);
+
+        assert!(!activate());
+
+        prepare(&host, directory.path(), false).unwrap();
+        assert!(try_unload());
+        assert!(!activate());
+        assert!(EVENTS.with_borrow(Vec::is_empty));
+
+        for (late, expected) in [(false, "cold load"), (true, "hot load")] {
+            prepare(&host, directory.path(), late).unwrap();
+            assert!(EVENTS.with_borrow(Vec::is_empty));
+
+            assert!(activate());
+            assert!(!activate());
+            assert_eq!(EVENTS.take(), [expected]);
+
+            assert!(try_unload());
+            assert_eq!(EVENTS.take(), ["shutdown", "finalize"]);
+        }
+    }
+
+    #[test]
+    fn reentrant_shutdown_and_frames_leave_pending_commands_intact() {
+        COMMANDS.with_borrow_mut(|queue| queue.push(("reload".into(), "1".into())));
+
+        MANAGER.with_borrow_mut(|_| {
+            assert!(!crate::stop());
+            assert!(!activate());
+            process_commands(true, false);
+        });
+
+        assert_eq!(COMMANDS.with_borrow(Vec::len), 1);
+
+        assert!(try_unload());
+        assert!(COMMANDS.with_borrow(Vec::is_empty));
+    }
 
     unsafe extern "C" fn callback(_: *mut c_void) {}
+
     unsafe extern "C" fn timer(_: usize, _: *mut c_void) -> bool {
         false
     }
@@ -149,6 +242,7 @@ mod tests {
     fn unloading_blocks_new_registrations_across_subsystems() {
         let _active = ActivePlugin::enter(999);
         crate::interfaces::begin_unload(999);
+
         assert!(!can_register(999));
         assert!(!crate::tasks::add(false, callback, std::ptr::null_mut(), callback));
         assert!(!crate::tasks::add_on_tick(10, callback, std::ptr::null_mut(), callback));
@@ -159,6 +253,7 @@ mod tests {
             callback as *const c_void,
             0
         ));
+
         crate::interfaces::finish_unload(999);
         assert!(can_register(999));
     }
@@ -168,19 +263,19 @@ mod tests {
         COMMANDS.with_borrow_mut(|queue| queue.push(("unload".into(), "1".into())));
         process_commands(false, true);
         assert!(COMMANDS.with_borrow(Vec::is_empty));
-        assert!(!MANAGING.get());
     }
 
     #[test]
     fn reentrant_frame_keeps_requests_until_callback_returns() {
         COMMANDS.with_borrow_mut(|queue| queue.push(("reload".into(), "1".into())));
+
         {
             let _active = ActivePlugin::enter(999);
             process_commands(false, true);
             assert_eq!(COMMANDS.with_borrow(Vec::len), 1);
         }
+
         process_commands(true, false);
         assert!(COMMANDS.with_borrow(Vec::is_empty));
-        assert!(!MANAGING.get());
     }
 }

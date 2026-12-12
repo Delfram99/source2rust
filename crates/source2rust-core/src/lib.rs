@@ -36,13 +36,12 @@ pub(crate) fn start(host: &RSHostApi, base_dir: &Path, late: bool) -> bool {
     admin::initialize();
     extensions::initialize(host, base_dir);
 
-    if let Err(error) = plugins::load(host, base_dir, late) {
-        log::error!("Cannot load Rust plugins: {error}");
+    if let Err(error) = plugins::prepare(host, base_dir, late) {
+        log::error!("Cannot discover Rust plugins: {error}");
         extensions::shutdown();
         return false;
     }
 
-    exports::admin::rebuild_all();
     true
 }
 
@@ -51,7 +50,10 @@ pub(crate) fn stop() -> bool {
         return false;
     }
 
-    plugins::unload();
+    if !plugins::try_unload() {
+        return false;
+    }
+
     extensions::shutdown();
     admin::shutdown();
     interfaces::finish_shutdown();

@@ -61,13 +61,17 @@ fn display_path(path: &Path, directory: &Path) -> String {
         .replace(char::is_control, "\u{fffd}")
 }
 
-impl PluginManager {
-    pub(super) fn load(host: &RSHostApi, directory: &Path, game_directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
-        let paths = discovery::discover(directory)?;
-        let total = paths.len();
-        log::info!("Found {total} plugin(s).");
+pub(super) struct Startup {
+    manager: PluginManager,
+    paths: Vec<PathBuf>,
+    hot_reload: bool,
+}
 
-        let mut manager = Self {
+impl Startup {
+    pub(super) fn discover(host: &RSHostApi, directory: &Path, game_directory: &Path, hot_reload: bool) -> std::io::Result<Self> {
+        let paths = discovery::discover(directory)?;
+
+        let manager = PluginManager {
             plugins: Vec::new(),
             slots: Vec::new(),
             directory: directory.canonicalize()?,
@@ -76,6 +80,23 @@ impl PluginManager {
             next_owner: 1,
             next_poll: Instant::now() + Duration::from_secs(1),
         };
+
+        Ok(Self {
+            manager,
+            paths,
+            hot_reload,
+        })
+    }
+
+    pub(super) fn load(self) -> PluginManager {
+        let Self {
+            mut manager,
+            paths,
+            hot_reload,
+        } = self;
+
+        let total = paths.len();
+        log::info!("Found {total} plugin(s).");
 
         let mut candidates = Vec::new();
         let mut names = HashSet::new();
@@ -87,6 +108,7 @@ impl PluginManager {
             match manager.open_one(slot, &path) {
                 Ok(Some(plugin)) => {
                     manager.remember(&plugin);
+
                     if names.insert(plugin.info.name.clone()) {
                         candidates.push(Some(plugin));
                     } else {
@@ -110,6 +132,7 @@ impl PluginManager {
             })
             .collect();
         let (order, failures) = dependencies::load_order(&descriptors);
+
         for (id, error) in failures {
             let plugin = candidates[id].as_ref().unwrap();
             log::error!("Cannot load plugin '{}': {error}", plugin.path.display());
@@ -119,6 +142,7 @@ impl PluginManager {
         let mut loaded_names = HashSet::new();
         for id in order {
             let plugin = candidates[id].take().unwrap();
+
             if let Some(dependency) = plugin.dependencies.iter().find(|name| !loaded_names.contains(name.as_str())) {
                 log::error!(
                     "Cannot load plugin '{}': required plugin '{dependency}' failed to load",
@@ -129,7 +153,7 @@ impl PluginManager {
             }
 
             log::info!("Loading plugin '{}'.", plugin.info.name);
-            if !plugin.load(host, &manager.directory, hot_reload) {
+            if !plugin.load(&manager.host, &manager.directory, hot_reload) {
                 log::error!("Cannot load plugin '{}': on_load failed", plugin.path.display());
                 manager.slots[plugin.slot - 1].failed = true;
                 plugin.unload(hot_reload);
@@ -143,9 +167,12 @@ impl PluginManager {
 
         let loaded = manager.plugins.len();
         log::info!("Loaded {loaded}/{total} plugin(s).");
-        Ok(manager)
-    }
 
+        manager
+    }
+}
+
+impl PluginManager {
     fn open_one(&mut self, slot: usize, path: &Path) -> Result<Option<LoadedPlugin>, String> {
         let (shadow, stamp) = copy_library(path, &self.game_directory).map_err(|error| format!("cannot copy library: {error}"))?;
         self.open_shadow(slot, path, shadow, stamp)
@@ -172,8 +199,10 @@ impl PluginManager {
             if self.slots.iter().any(|slot| slot.path == path) {
                 continue;
             }
+
             self.slots.push(Slot::discovered(path, &self.directory));
         }
+
         Ok(())
     }
 
@@ -239,23 +268,28 @@ impl PluginManager {
         if action == "list" {
             return self.list();
         }
+
         if action == "load" {
             self.refresh()?;
         }
 
         let slot = self.select(selector)?;
         let result = self.execute(action, slot, None);
+
         if action == "load" && result.is_err() && !self.plugins.iter().any(|plugin| plugin.slot == slot) {
             self.slots[slot - 1].failed = true;
         }
+
         result
     }
 
     fn execute(&mut self, action: &str, slot: usize, expected: Option<FileStamp>) -> Result<String, String> {
         let current = self.plugins.iter().position(|plugin| plugin.slot == slot);
+
         if action == "load" && current.is_some() {
             return Err(format!("Plugin #{slot} is already loaded; use reload"));
         }
+
         if action != "load" && current.is_none() {
             return Err(format!("Plugin #{slot} is not loaded; use load"));
         }
@@ -269,10 +303,12 @@ impl PluginManager {
             self.slots[slot - 1].last_used_sys = crate::extensions::uses_sys(plugin.id);
             plugin.unload(true);
             self.slots[slot - 1].failed = false;
+
             return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].info.name));
         }
 
         let path = self.slots[slot - 1].path.clone();
+
         // Only files still discoverable under the plugin directory may be loaded.
         if !discovery::discover(&self.directory)
             .map_err(|error| error.to_string())?
@@ -282,9 +318,11 @@ impl PluginManager {
         }
 
         let plugin = self.open_one(slot, &path)?.ok_or("library has no Source2Rust plugin entry point")?;
+
         if expected.is_some_and(|stamp| stamp != plugin.watch.current) {
             return Err("Plugin changed before reload; waiting for the file to settle".into());
         }
+
         if action == "reload" && plugin.info.name != self.slots[slot - 1].info.name {
             return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
         }
@@ -292,6 +330,7 @@ impl PluginManager {
         if current.is_none() {
             self.remember(&plugin);
         }
+
         self.check_candidate(&plugin)?;
 
         let rollback = current.map(|index| self.plugins.remove(index).unload(true));
@@ -301,12 +340,14 @@ impl PluginManager {
             let stamp = plugin.watch.current;
             self.slots[slot - 1].failed = true;
             plugin.unload(true);
+
             if let Some(shadow) = rollback {
                 return Err(match self.restore(slot, &path, shadow, stamp) {
                     Ok(version) => format!("Plugin #{slot} failed in on_load; restored previous version ({version})"),
                     Err(error) => format!("Plugin #{slot} failed in on_load; rollback failed: {error}; plugin is now unloaded"),
                 });
             }
+
             return Err(format!("Plugin #{slot} failed in on_load and is now unloaded; see the plugin log"));
         }
 
@@ -340,6 +381,7 @@ impl PluginManager {
                 return Err(format!("Required plugin '{dependency}' is not loaded"));
             }
         }
+
         Ok(())
     }
 
@@ -348,6 +390,7 @@ impl PluginManager {
             .open_shadow(slot, path, shadow, stamp)?
             .ok_or("previous library has no Source2Rust entry point")?;
         self.check_candidate(&plugin)?;
+
         if !plugin.load(&self.host, &self.directory, true) {
             plugin.unload(true);
             return Err("previous version's on_load failed".into());
@@ -365,6 +408,7 @@ impl PluginManager {
                 .rev()
                 .find(|&index| self.check_dependents(index).is_ok())
                 .unwrap_or(self.plugins.len() - 1);
+
             self.plugins.remove(index).unload(false);
         }
     }
@@ -374,6 +418,7 @@ impl PluginManager {
         if now < self.next_poll {
             return;
         }
+
         self.next_poll = now + Duration::from_secs(1);
 
         let mut ready = Vec::new();
@@ -381,6 +426,7 @@ impl PluginManager {
             let stamp = std::fs::symlink_metadata(&plugin.path)
                 .and_then(|metadata| FileStamp::read(&metadata))
                 .ok();
+
             if plugin.watch.observe(stamp) {
                 ready.push((plugin.slot, stamp.unwrap()));
             }
@@ -390,6 +436,7 @@ impl PluginManager {
             let Some(index) = self.plugins.iter().position(|plugin| plugin.slot == slot) else {
                 continue;
             };
+
             if let Err(error) = self.check_dependents(index) {
                 let plugin = &mut self.plugins[index];
                 if plugin.watch.blocked.as_ref() != Some(&error) {

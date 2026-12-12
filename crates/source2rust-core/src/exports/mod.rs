@@ -28,6 +28,7 @@ pub unsafe extern "C" fn rs_core_start(host: *const RSHostApi, base_dir: *const 
         let Some(host) = (unsafe { host.as_ref() }) else {
             return false;
         };
+
         if host.version != API_VERSION as i32 || base_dir.is_null() {
             return false;
         }
@@ -49,6 +50,19 @@ pub unsafe extern "C" fn rs_core_start(host: *const RSHostApi, base_dir: *const 
             return false;
         }
 
+        true
+    })
+}
+
+#[unsafe(no_mangle)]
+/// Activates the discovered plugins once the engine has loaded its event definitions.
+pub extern "C" fn rs_core_activate_plugins() -> bool {
+    panic_guard::catch_or_default("core_activate_plugins", || {
+        if !crate::plugins::activate() {
+            return false;
+        }
+
+        admin::rebuild_all();
         true
     })
 }

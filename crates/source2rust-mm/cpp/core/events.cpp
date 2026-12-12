@@ -40,11 +40,50 @@
 #include "../natives/console.hpp"
 
 #include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstring>
 
 namespace source2rust
 {
 
 EventManager g_Events;
+
+namespace
+{
+IGameEventManager2* ActiveManager(const void* reference, const void* init)
+{
+    // Both signatures start with a 7-byte RIP-relative load of the manager slot.
+    // Linux additionally loads the pointer from the slot before calling Init.
+    constexpr std::size_t slotInstructionSize = 7;
+#ifdef _WIN32
+    constexpr std::size_t callOffset = slotInstructionSize;
+#else
+    constexpr std::size_t callOffset = slotInstructionSize + 3;
+#endif
+    std::array<std::uint8_t, callOffset + 5> code{};
+    if (!utils::CModule::TryRead(reference, code.data(), code.size()) || code[callOffset] != 0xe8)
+        return nullptr;
+
+    const auto relativeTarget = [&](std::size_t end)
+    {
+        std::int32_t displacement{};
+        std::memcpy(&displacement, code.data() + end - sizeof(displacement), sizeof(displacement));
+        return reinterpret_cast<const void*>(reinterpret_cast<std::uintptr_t>(reference) + end + displacement);
+    };
+    if (relativeTarget(code.size()) != init)
+        return nullptr;
+
+    IGameEventManager2* manager = nullptr;
+    if (!utils::CModule::TryRead(relativeTarget(slotInstructionSize), &manager, sizeof(manager)) || !manager)
+        return nullptr;
+
+    void* table = nullptr;
+    if (!utils::CModule::TryRead(manager, &table, sizeof(table)) || !table || table != utils::CModule::FindVirtualTable(init, "CGameEventManager"))
+        return nullptr;
+    return manager;
+}
+}  // namespace
 
 EventManager::EventManager()
     : m_FireHook(&IGameEventManager2::FireEvent, this, &EventManager::Hook_FireEvent, &EventManager::Hook_FireEventPost),
@@ -64,14 +103,25 @@ bool EventManager::Initialize(bool late, char* error, std::size_t maxlen)
 
     if (late)
     {
-        auto* table = utils::CModule::FindVirtualTable(init, "CGameEventManager");
-        if (!table)
+        // Init already ran. Plugins can create events in on_load, before the next FireEvent.
+        const auto* reference = g_GameData.ResolveSignature("CGameEventManager_Instance", error, maxlen);
+        if (!reference)
+            return false;
+
+        auto* manager = ActiveManager(reference, init);
+        if (!manager)
         {
-            utils::SetError(error, maxlen, "Source2Rust could not find CGameEventManager vtable");
+            utils::SetError(error, maxlen, "Source2Rust could not validate the active CGameEventManager");
             return false;
         }
-        m_FireHook.AddGlobal(reinterpret_cast<IGameEventManager2*>(&table));
-        m_LoadEventsHook.AddGlobal(reinterpret_cast<IGameEventManager2*>(&table));
+
+        m_LoadEventsHook.AddGlobal(manager);
+        BindManager(manager);
+    }
+    else
+    {
+        // Other Metamod plugins may load files after Init but before Rust plugins start.
+        m_StartupFiles.emplace();
     }
 
     m_GetClientListener = reinterpret_cast<decltype(m_GetClientListener)>(listener);
@@ -88,15 +138,26 @@ KHook::Return<bool> EventManager::Hook_InitPre(IGameEventManager2* manager)
 
 KHook::Return<bool> EventManager::Hook_Init(IGameEventManager2* manager)
 {
-    BindManager(manager);
+    if (!KHook::WasOriginalFunctionSkipped() && KHook::GetOriginalReturn<bool>())
+        BindManager(manager);
     return {KHook::Action::Ignore, true};
 }
 
 KHook::Return<int> EventManager::Hook_LoadEventsFromFilePost(IGameEventManager2*, const char* filename, bool searchAll)
 {
-    if (!KHook::WasOriginalFunctionSkipped())
+    if (KHook::WasOriginalFunctionSkipped() || !filename)
+        return {KHook::Action::Ignore, 0};
+
+    if (m_StartupFiles)
+        m_StartupFiles->emplace_back(filename, searchAll);
+    else
         RSDispatchListeners<void (*)(const char*, bool)>(LISTENER_ON_LOAD_EVENTS_FROM_FILE, filename, searchAll);
     return {KHook::Action::Ignore, 0};
+}
+
+EventManager::StartupFiles EventManager::TakeStartupFiles()
+{
+    return std::exchange(m_StartupFiles, std::nullopt).value_or(StartupFiles{});
 }
 
 void EventManager::BindManager(IGameEventManager2* manager)
@@ -183,8 +244,6 @@ int32_t EventManager::Dispatch(IGameEvent* event, RSEventContext& context, int32
 
 KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IGameEvent* event, bool dontBroadcast)
 {
-    if (!m_Manager)
-        BindManager(manager);
     if (!event)
     {
         m_Pending.push_back({nullptr, {dontBroadcast}});
@@ -310,6 +369,7 @@ void EventManager::Shutdown()
     m_Subscriptions.clear();
     m_OwnedEvents.clear();
     m_Pending.clear();
+    m_StartupFiles.reset();
     m_Manager = nullptr;
     m_GetClientListener = nullptr;
 }

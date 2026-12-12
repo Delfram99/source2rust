@@ -40,10 +40,27 @@
 #else
 #include <dlfcn.h>
 #include <link.h>
+#include <sys/uio.h>
+#include <unistd.h>
 #endif
 
 namespace source2rust::utils
 {
+
+// A stale signature can resolve to an unreadable address. Copy through the OS
+// so the caller can reject the binding before dereferencing an engine object.
+bool CModule::TryRead(const void* address, void* destination, std::size_t size)
+{
+#ifdef _WIN32
+    SIZE_T copied = 0;
+    return ReadProcessMemory(GetCurrentProcess(), address, destination, size, &copied) && copied == size;
+#else
+    const iovec local{destination, size};
+    const iovec remote{const_cast<void*>(address), size};
+    const auto copied = process_vm_readv(getpid(), &local, 1, &remote, 1, 0);
+    return copied >= 0 && static_cast<std::size_t>(copied) == size;
+#endif
+}
 
 void* CModule::FindSymbol(const char* path, const char* name)
 {

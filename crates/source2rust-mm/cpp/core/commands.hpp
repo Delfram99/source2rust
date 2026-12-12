@@ -8,6 +8,7 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -65,6 +66,8 @@ private:
     KHook::Return<void> Hook_ClientCommand(IServerGameClients*, CPlayerSlot, const CCommand&);
     KHook::Return<void> Hook_ClientCommandPost(IServerGameClients*, CPlayerSlot, const CCommand&);
 
+    std::optional<ConCommand> m_FrameworkCommand;
+    std::optional<CConVar<int32>> m_ShowActivity;
     std::map<std::string, Command, std::less<>> m_Commands;
     std::map<std::string, std::vector<Subscription>, std::less<>> m_Listeners;
     std::vector<DispatchFrame> m_Frames;

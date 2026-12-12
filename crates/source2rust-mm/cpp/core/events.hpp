@@ -8,7 +8,9 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace source2rust
@@ -17,8 +19,11 @@ namespace source2rust
 class EventManager final : public IGameEventListener2
 {
 public:
+    using StartupFiles = std::vector<std::pair<std::string, bool>>;
+
     EventManager();
     bool Initialize(bool late, char* error, std::size_t maxlen);
+    StartupFiles TakeStartupFiles();
     void Shutdown();
     bool Hook(const char* name, int32_t mode, RSEventCallback callback);
     bool Unhook(const char* name, int32_t mode, RSEventCallback callback);
@@ -73,6 +78,7 @@ private:
     std::map<std::string, std::vector<Subscription>, std::less<>> m_Subscriptions;
     std::map<IGameEvent*, uintptr_t> m_OwnedEvents;
     std::vector<PendingEvent> m_Pending;
+    std::optional<StartupFiles> m_StartupFiles;
 };
 
 extern EventManager g_Events;

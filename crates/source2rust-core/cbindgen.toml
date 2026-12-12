@@ -22,6 +22,7 @@ parse_deps = false
 include = [
     "rs_abi_fingerprint",
     "rs_core_start",
+    "rs_core_activate_plugins",
     "rs_core_stop",
     "rs_admin_create_admin",
     "rs_admin_remove_admin",

@@ -42,6 +42,7 @@ public:
     void* FindVirtualTable(const char* name) const;
     static void* GetInterface(const char* path, const char* name);
     static void* FindSymbol(const char* path, const char* name);
+    static bool TryRead(const void* address, void* destination, std::size_t size);
     static void* FindVirtualTable(const void* address, const char* name);
     static std::string GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop);
 

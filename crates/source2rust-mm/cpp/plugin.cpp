@@ -298,6 +298,25 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 
 void Source2RustPlugin::AllPluginsLoaded()
 {
+    // At cold start CS2 initializes game events between Load and this callback.
+    // Metamod also calls this immediately after a successful late load.
+    if (!g_Events.GetManager())
+    {
+        logger::Write(LOG_ERROR, "Cannot start Rust plugins: CS2 did not initialize the game event manager");
+        return;
+    }
+
+    // Files loaded by plugins in on_load must still notify listeners synchronously.
+    const auto startupFiles = g_Events.TakeStartupFiles();
+    if (!rs_core_activate_plugins())
+    {
+        logger::Write(LOG_ERROR, "Cannot start Rust plugins");
+        return;
+    }
+
+    for (const auto& [filename, searchAll] : startupFiles)
+        RSDispatchListeners<void (*)(const char*, bool)>(LISTENER_ON_LOAD_EVENTS_FROM_FILE, filename.c_str(), searchAll);
+
     RSDispatchListeners<void (*)()>(LISTENER_ON_ALL_PLUGINS_LOADED);
 }
 
