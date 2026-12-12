@@ -89,10 +89,21 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends "libclang-${LLVM_MAJOR}-dev"
           echo "LIBCLANG_PATH=/usr/lib/llvm-${LLVM_MAJOR}/lib" >> "$GITHUB_ENV"
-      - name: Use preinstalled libclang
+      - name: Install libclang for the MSVC headers
         if: runner.os == 'Windows'
+        working-directory: ${{ runner.temp }}
         run: |
-          "LIBCLANG_PATH=$env:ProgramFiles\LLVM\bin" >> $env:GITHUB_ENV
+          $version = '23.1.7'
+          $llvm = "clang+llvm-$version-x86_64-pc-windows-msvc"
+          $archive = "$llvm.tar.zst"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$version/$archive"
+          curl.exe -fsSL --retry 3 $url -o $archive
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash $archive).Hash -ne '525654af41500b4ead89a02f1657d23fc1351ffb3950a936155fd19bf77c5322') {
+            throw 'LLVM download verification failed'
+          }
+          & "$env:ProgramFiles\7-Zip\7z.exe" x -so $archive | tar.exe -xf - "$llvm/bin/libclang.dll" "$llvm/lib/clang/23/include"
+          if ($LASTEXITCODE -ne 0) { throw 'LLVM extraction failed' }
+          "LIBCLANG_PATH=$PWD\$llvm\bin" >> $env:GITHUB_ENV
       - name: Run workspace tests including native SDK integration tests
         run: cargo test --locked --workspace --no-fail-fast -- --include-ignored
 

@@ -1,0 +1,129 @@
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check version and find the tested build
+        id: build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          tag="v$version"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            echo "::error::Tag $tag already exists. Update the workspace version before releasing."
+            exit 1
+          fi
+
+          run_id=$(gh run list --workflow ci.yml --event push --branch main --commit "$GITHUB_SHA" \
+            --limit 1 --json databaseId,conclusion --jq '.[0] | select(.conclusion == "success") | .databaseId')
+          if [[ -z "$run_id" ]]; then
+            echo "::error::CI must pass on main for $GITHUB_SHA before releasing."
+            exit 1
+          fi
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v8
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.build.outputs.run_id }}
+          pattern: source2rust-cs2-*-x64
+          path: packages
+
+      - name: Package Linux and Windows builds
+        env:
+          TAG: ${{ steps.build.outputs.tag }}
+        run: |
+          prepare_package() {
+            local addons="$1/addons" platform="$2" ext="$3" file
+            for file in metamod/source2rust.vdf "source2rust/bin/$platform/source2rust.$ext" \
+              source2rust/extensions/sdk-cs2.json "source2rust/extensions/$platform/sdk-cs2.$ext" \
+              source2rust/configs/core.jsonc.example source2rust/gamedata/gamedata.jsonc; do
+              if [[ ! -s "$addons/$file" ]]; then
+                echo "::error::Missing or empty file in the release: $addons/$file"
+                exit 1
+              fi
+            done
+            if ! grep -Fq "addons/source2rust/bin/$platform/source2rust" "$addons/metamod/source2rust.vdf"; then
+              echo "::error::Incorrect Metamod module path for $platform"
+              exit 1
+            fi
+            mkdir -p "$addons/source2rust"/{logs,plugins}
+          }
+
+          linux=packages/source2rust-cs2-Linux-x64
+          windows=packages/source2rust-cs2-Windows-x64
+          prepare_package "$linux" linuxsteamrt64 so
+          prepare_package "$windows" win64 dll
+
+          mkdir dist
+          name="source2rust-$TAG-cs2"
+          tar -czf "dist/$name-linux-x64.tar.gz" --owner=0 --group=0 --numeric-owner \
+            --exclude='addons/.source2rust-managed.json' -C "$linux" addons
+          (cd "$windows" && zip -qr "$GITHUB_WORKSPACE/dist/$name-windows-x64.zip" addons \
+            -x 'addons/.source2rust-managed.json' '*.pdb')
+          tar -tzf "dist/$name-linux-x64.tar.gz" > /dev/null
+          unzip -tq "dist/$name-windows-x64.zip"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.build.outputs.tag }}
+          RUN_ID: ${{ steps.build.outputs.run_id }}
+        run: |
+          previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 --json tagName --jq '.[].tagName')
+          range="$GITHUB_SHA"
+          options=()
+          if [[ -n "$previous" ]]; then
+            git merge-base --is-ancestor "refs/tags/$previous" "$GITHUB_SHA"
+            range="$previous..$GITHUB_SHA"
+            options+=(--notes-start-tag "$previous")
+          fi
+
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          {
+            echo "Built from [${GITHUB_SHA:0:8}]($repo/commit/$GITHUB_SHA) | [CI run]($repo/actions/runs/$RUN_ID)"
+            echo
+            echo 'Download the Linux x64 (`.tar.gz`) or Windows x64 (`.zip`) package and extract it into `game/csgo/` on a server running Metamod:Source.'
+            echo "Back up your configuration before updating. [Installation guide]($repo/blob/$TAG/docs/content/docs/server-setup.mdx)"
+            echo
+            echo '#### SHA-256'
+            echo
+            echo '```text'
+            (cd dist && sha256sum *.tar.gz *.zip)
+            echo '```'
+            echo
+            # GitHub generates notes for merged pull requests. Include direct commits too.
+            if [[ -n $(git log -1 --first-parent --no-merges --format=%H "$range") ]]; then
+              echo '<details><summary>Commits on main</summary>'
+              echo
+              git log --first-parent --no-merges --format="- [%h]($repo/commit/%H) %s by %aN" "$range"
+              echo
+              echo '</details>'
+            fi
+          } > notes.md
+
+          gh release create "$TAG" dist/*.tar.gz dist/*.zip --target "$GITHUB_SHA" --title "${TAG#v}" \
+            --generate-notes "${options[@]}" --notes-file notes.md

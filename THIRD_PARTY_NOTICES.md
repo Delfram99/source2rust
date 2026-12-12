@@ -648,17 +648,17 @@ Software.
 </details>
 
 <details>
-<summary><strong>source2rust-abi 0.0.1 and related packages</strong> - GNU General Public License v3.0 only</summary>
+<summary><strong>source2rust-abi 0.1.0 and related packages</strong> - GNU General Public License v3.0 only</summary>
 
 Used by:
 
-- [source2rust-abi 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-cs2 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-host 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-macros 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-runtime 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-sdk 0.0.1](https://github.com/Delfram99/source2rust)
-- [source2rust-sys 0.0.1](https://github.com/Delfram99/source2rust)
+- [source2rust-abi 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-cs2 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-host 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-macros 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-runtime 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-sdk 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-sys 0.1.0](https://github.com/Delfram99/source2rust)
 
 <pre>GNU GENERAL PUBLIC LICENSE
 Version 3, 29 June 2007

@@ -4,7 +4,7 @@ Unsafe S2SDK bindings for Source2Rust plugins. CS2 is the default game.
 
 ```toml
 [dependencies]
-source2rust-sys = { version = "=0.0.1", default-features = false, features = ["cs2"] }
+source2rust-sys = { version = "=0.1.0", default-features = false, features = ["cs2"] }
 ```
 
 Choose one game at compile time. Only `cs2` is currently supported; Dota 2 and

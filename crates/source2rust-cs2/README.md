@@ -24,7 +24,7 @@ edition = "2024"
 crate-type = ["cdylib"]
 
 [dependencies]
-source2rust-cs2 = "=0.0.1"
+source2rust-cs2 = "=0.1.0"
 
 [profile.dev]
 panic = "unwind"
