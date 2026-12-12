@@ -131,6 +131,7 @@ fn provider_rejects_changed_protobuf_enum_without_regeneration() {
         "rust-toolchain.toml",
         ".cargo",
         "crates",
+        "example",
         "tools",
         "xtask",
     ] {

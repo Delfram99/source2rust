@@ -37,25 +37,72 @@ jobs:
           tool: cargo-deny@0.19.0
       - run: cargo deny --locked check
 
-  unit-tests:
-    name: Unit tests
-    runs-on: ubuntu-24.04
-    env:
-      LLVM_MAJOR: "23"
+  build:
+    name: Release build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy: &native-platforms
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
     steps:
-      - uses: actions/checkout@v6
-      - name: Install dependencies for generator tests
+      - &checkout-sdk
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+      # Compiling the generated SDK bridge can exceed the 8 GiB on private runners.
+      - &sdk-swap
+        name: Add swap for the native SDK build
+        if: runner.os == 'Linux' && github.event.repository.private
         run: |
-          git submodule update --init external/metamod-source
-          git -C external/metamod-source submodule update --init third_party/khook
+          swap="$RUNNER_TEMP/sdk.swap"
+          umask 077
+          fallocate -l 8G "$swap"
+          mkswap "$swap"
+          sudo swapon "$swap"
+      - name: Build and package Source2Rust
+        run: cargo xtask build --release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: source2rust-cs2-${{ runner.os }}-x64
+          path: build/package/cs2/
+          include-hidden-files: true
+          if-no-files-found: error
+
+  tests:
+    name: Rust tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy: *native-platforms
+    env:
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - *checkout-sdk
+      - *sdk-swap
+      - name: Install libclang
+        if: runner.os == 'Linux'
+        env:
+          LLVM_MAJOR: "23"
+        shell: bash
+        run: |
           curl -fsSL --retry 3 https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /usr/share/keyrings/llvm.asc > /dev/null
           echo "deb [signed-by=/usr/share/keyrings/llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-${LLVM_MAJOR} main" | sudo tee /etc/apt/sources.list.d/llvm.list
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends "libclang-${LLVM_MAJOR}-dev"
           echo "LIBCLANG_PATH=/usr/lib/llvm-${LLVM_MAJOR}/lib" >> "$GITHUB_ENV"
-      - name: Run Rust unit tests
-        run: >-
-          cargo test --locked --workspace --lib --bin '*'
-          --exclude source2rust --exclude source2rust-extension-sdk-cs2
-      - name: Check ABI layouts and plugin lifecycle
-        run: cargo test --locked -p source2rust-abi --test host_api -p source2rust-sdk --test tasks
+      - name: Use preinstalled libclang
+        if: runner.os == 'Windows'
+        run: |
+          "LIBCLANG_PATH=$env:ProgramFiles\LLVM\bin" >> $env:GITHUB_ENV
+      - name: Run workspace tests including native SDK integration tests
+        run: cargo test --locked --workspace --no-fail-fast -- --include-ignored
+
+  catalog-tests:
+    name: Documentation catalog tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r docs/scripts/catalog/requirements.txt
+      - run: python -m unittest discover -s docs/scripts/catalog

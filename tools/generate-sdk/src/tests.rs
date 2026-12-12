@@ -36,6 +36,15 @@ fn shared_provider_id_tracks_nested_native_sources() -> Result<()> {
     Ok(())
 }
 
+fn fixture_args(extra: &[&str]) -> Vec<String> {
+    let mut args = vec!["-x".into(), "c++".into(), "-std=c++20".into()];
+    if let Some(resource) = clang_resource_directory() {
+        args.push(format!("-resource-dir={}", resource.display()));
+    }
+    args.extend(extra.iter().map(|arg| (*arg).to_owned()));
+    args
+}
+
 fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     let fixture = r#"
         struct Vector { float x, y, z; };
@@ -70,7 +79,7 @@ fn field_accessor_names(index: &Index<'_>, directory: &Path) -> Result<()> {
     let input = directory.join("field-names.cpp");
     let unit = index
         .parser(&input)
-        .arguments(&["-x", "c++", "-std=c++20"])
+        .arguments(&fixture_args(&[]))
         .unsaved(&[Unsaved::new(&input, fixture)])
         .parse()?;
     check_diagnostics(&unit)?;
@@ -172,7 +181,7 @@ fn enum_constant_modules(index: &Index<'_>, directory: &Path) -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20"])
+            .arguments(&fixture_args(&[]))
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
@@ -555,7 +564,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20"])
+            .arguments(&fixture_args(&[]))
             .detailed_preprocessing_record(true)
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
@@ -651,7 +660,7 @@ fn generated_bridge_round_trip() -> Result<()> {
     let relocated = directory.path().join("relocated/fixture-input.cpp");
     let relocated_unit = index
         .parser(&relocated)
-        .arguments(&["-x", "c++", "-std=c++20"])
+        .arguments(&fixture_args(&[]))
         .unsaved(&[Unsaved::new(&relocated, format!("{FIXTURE}\n{probes}"))])
         .parse()?;
     check_diagnostics(&relocated_unit)?;
@@ -1316,7 +1325,7 @@ fn manual_subscriptions(index: &Index<'_>, directory: &Path) -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20"])
+            .arguments(&fixture_args(&[]))
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
@@ -1407,7 +1416,7 @@ inline bool Unsubscribe(uint64_t) { auto value = std::move(registration); value-
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20"])
+            .arguments(&fixture_args(&[]))
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
@@ -1676,7 +1685,7 @@ fn abi_lifecycle(index: &Index<'_>, directory: &Path) -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20"])
+            .arguments(&fixture_args(&[]))
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
@@ -1755,7 +1764,7 @@ fn extended_adapters(index: &Index<'_>, directory: &Path) -> Result<()> {
     let parse = |source: &str| {
         index
             .parser(&input)
-            .arguments(&["-x", "c++", "-std=c++20", "-DRS_BINDINGS_PARSE"])
+            .arguments(&fixture_args(&["-DRS_BINDINGS_PARSE"]))
             .unsaved(&[Unsaved::new(&input, source)])
             .parse()
     };
