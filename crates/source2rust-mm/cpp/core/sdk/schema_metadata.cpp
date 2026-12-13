@@ -81,6 +81,31 @@ const ClassMetadata* CopyClass(const SchemaClassInfoData_t* info)
     return &result;
 }
 
+void CopyBindings(const CSchemaSystemTypeScope& scope, CSchemaSystemTypeScope& server)
+{
+    const auto& bindings = scope.m_ClassBindings;
+    const int capacity = bindings.Count();
+    if (capacity <= 0)
+        return;
+
+    std::vector<UtlTSHashHandle_t> handles(capacity);
+    const int count = bindings.GetElements(0, capacity, handles.data());
+    g_Metadata.reserve(g_Metadata.size() + count);
+    for (int i = 0; i < count; ++i)
+    {
+        const auto* info = bindings.Element(handles[i]);
+        if (!info || !info->m_pName)
+            continue;
+
+        // Global bindings are candidates. Use the same lookup as live server access
+        // so module-local definitions take precedence and unrelated types stay out.
+        if (&scope != &server)
+            info = server.FindDeclaredClass(info->m_pName).Get();
+        if (info)
+            CopyClass(info);
+    }
+}
+
 const ClassMetadata* FindClassMetadata(const char* name)
 {
     if (!name || !*name)
@@ -163,17 +188,17 @@ bool InitializeMetadata()
 {
     detail::ClearNotificationCache();
     g_Metadata.clear();
-    auto* scope = g_pSchemaSystem ? g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT) : nullptr;
-    if (!scope || scope->m_ClassBindings.Count() <= 0)
+    auto* server = g_pSchemaSystem ? g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT) : nullptr;
+    if (!server)
         return false;
 
-    std::vector<UtlTSHashHandle_t> handles(scope->m_ClassBindings.Count());
-    const int count = scope->m_ClassBindings.GetElements(0, static_cast<int>(handles.size()), handles.data());
-    g_Metadata.reserve(count);
-    for (int i = 0; i < count; ++i)
-        if (const auto* info = scope->m_ClassBindings.Element(handles[i]))
-            CopyClass(info);
-    return !g_Metadata.empty();
+    CopyBindings(*server, *server);
+    if (g_Metadata.empty())
+        return false;
+
+    if (auto* global = g_pSchemaSystem->GlobalTypeScope(); global && global != server)
+        CopyBindings(*global, *server);
+    return true;
 }
 
 void ShutdownMetadata()
