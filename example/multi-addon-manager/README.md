@@ -4,6 +4,18 @@ A CS2 plugin that mounts Steam Workshop addons on the server and offers them to 
 
 It uses [`source2rust-cs2`](https://crates.io/crates/source2rust-cs2) for commands and events, and [`source2rust-sys`](https://crates.io/crates/source2rust-sys) for Workshop downloads, search paths and client connections. The [server package](https://github.com/Delfram99/source2rust/releases) includes the required `sdk-cs2` extension.
 
+## Installation
+
+[Install Source2Rust](../../crates/source2rust-cs2/README.md#1-install-source2rust-on-the-server) and build for the server's platform from the repository root.
+
+```sh
+cargo build --locked --release -p multi-addon-manager
+```
+
+1. Copy the **required** [multiaddonmanager.gamedata.jsonc](gamedata/multiaddonmanager.gamedata.jsonc) to `game/csgo/addons/source2rust/gamedata/` alongside the existing `gamedata.jsonc`.
+2. Copy `target/release/libmulti_addon_manager.so` (Linux) or `target/release/multi_addon_manager.dll` (Windows) to `game/csgo/addons/source2rust/plugins/`.
+3. Start the server and run `rs plugins list` in the server console. Check that Multi Addon Manager is listed as `loaded`.
+
 ## Server console commands
 
 | Command | Action |

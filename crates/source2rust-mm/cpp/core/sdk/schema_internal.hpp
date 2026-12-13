@@ -45,6 +45,8 @@ struct Value
 
 const SchemaClassInfoData_t* FindClass(const SchemaClassInfoData_t* info, const char* name, size_t& offset);
 bool IsClass(const SchemaClassInfoData_t* info, const char* name);
+bool LookupField(const char* className, const char* fieldName, SchemaKey& key);
+bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8_t* address, Notification& notification);
 bool ResolveEntity(int32_t handle, Object& object);
 bool ResolveValue(const RSSchemaObject* path, Value& value);
 bool ResolveVData(Value& value);

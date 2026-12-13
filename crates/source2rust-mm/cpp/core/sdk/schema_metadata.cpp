@@ -147,7 +147,9 @@ SchemaKey FindField(const SchemaClassInfoData_t* info, const char* fieldName, in
     return {};
 }
 
-bool LookupField(const char* className, const char* fieldName, SchemaKey& key)
+}  // namespace
+
+bool detail::LookupField(const char* className, const char* fieldName, SchemaKey& key)
 {
     const SchemaClassInfoData_t* info;
     if (!fieldName || !*fieldName || !LookupClass(className, info))
@@ -156,8 +158,6 @@ bool LookupField(const char* className, const char* fieldName, SchemaKey& key)
     key = FindField(info, fieldName);
     return true;
 }
-
-}  // namespace
 
 bool InitializeMetadata()
 {
@@ -234,7 +234,7 @@ bool HasField(const char* className, const char* fieldName, uint8_t* output)
 bool IsNetworked(const char* className, const char* fieldName, uint8_t* output)
 {
     SchemaKey key;
-    if (!output || !LookupField(className, fieldName, key) || !key.field)
+    if (!output || !detail::LookupField(className, fieldName, key) || !key.field)
         return false;
 
     const char* owner = key.owner->m_pName;

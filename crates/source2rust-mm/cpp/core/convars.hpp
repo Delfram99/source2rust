@@ -29,6 +29,8 @@ public:
     ~ConVarManager();
     bool Initialize(char* error, std::size_t maxlen);
     void Shutdown();
+    void UnlockConVars();
+    void UnlockConCommands();
     void Update();
     void ClearPlugin(uintptr_t owner);
     void ClearClient(int32_t slot);
@@ -80,6 +82,13 @@ private:
         Value value;
     };
 
+    struct UnlockedEntry
+    {
+        std::string name;
+        uint16_t index;
+        uint64_t flags;
+    };
+
     static void OnChanged(ConVarRefAbstract* ref, CSplitScreenSlot, const char* value, const char* oldValue, ConVarUserInfoSet_t*);
     KHook::Return<bool> OnResponse(CServerSideClient* client, const CNetMessagePB<CCLCMsg_RespondCvarValue>& message);
 
@@ -88,6 +97,8 @@ private:
     std::map<uintptr_t, std::shared_ptr<Change>> m_Changes;
     std::map<int32_t, std::shared_ptr<QueryRequest>> m_Queries;
     std::vector<PendingValue> m_PendingValues;
+    std::vector<UnlockedEntry> m_UnlockedConVars;
+    std::vector<UnlockedEntry> m_UnlockedConCommands;
     uintptr_t m_NextHook = 1;
     uint32_t m_NextCookie = 0;
     std::unique_ptr<KHook::Virtual<CServerSideClient, bool, const CNetMessagePB<CCLCMsg_RespondCvarValue>&>> m_ResponseHook;
@@ -98,8 +109,5 @@ private:
 };
 
 extern ConVarManager g_ConVars;
-
-void UnlockConVars();
-void UnlockConCommands();
 
 }  // namespace source2rust

@@ -208,11 +208,6 @@ static bool InitSchemaFieldsForClass(SchemaTableMap_t& tableMap, const char* cla
     return true;
 }
 
-int16_t schema::FindChainOffset(const char* className, uint32_t classNameHash)
-{
-    return schema::GetOffset(className, classNameHash, "__m_pChainEntity", g_ChainKey).offset;
-}
-
 SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char* memberName, uint32_t memberKey)
 {
     static SchemaTableMap_t schemaTableMap;

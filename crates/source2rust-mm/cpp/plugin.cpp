@@ -216,8 +216,8 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         return false;
     }
 
-    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) || !InitializeCustomHud(error, maxlen) ||
-        !INavPhysicsInterface::Initialize(error, maxlen) || !navmesh::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
+    if (!engine::Initialize(error, maxlen) || !players::Initialize(error, maxlen) || !entities::Initialize(error, maxlen) || !INavPhysicsInterface::Initialize(error, maxlen) ||
+        !navmesh::Initialize(error, maxlen) || !g_ListenerHooks.Initialize(error, maxlen) || !InstallServerHooks(error, maxlen))
     {
         engine::Shutdown();
         RemoveServerHooks();
@@ -232,6 +232,7 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
     g_UserMessages.Initialize();
     typed_hooks::Initialize(m_TypedHookApi);
     logger::Initialize(g_SMAPI->GetBaseDir());
+    custom_hud::Initialize();
 
     if (late)
     {
@@ -265,9 +266,9 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
         AddEntityListener();
 
     if (g_CoreConfig.UnlockConVars())
-        UnlockConVars();
+        g_ConVars.UnlockConVars();
     if (g_CoreConfig.UnlockConCommands())
-        UnlockConCommands();
+        g_ConVars.UnlockConCommands();
 
     g_Translations.Load(std::filesystem::path(g_SMAPI->GetBaseDir()) / "addons/source2rust/translations");
 

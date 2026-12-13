@@ -20,10 +20,10 @@
     "follow_cs2_server_guidelines": true,
 
     // Remove hidden and development-only flags from console commands.
-    "unlock_con_commands": true,
+    "unlock_con_commands": false,
 
     // Remove hidden and development-only flags from console variables.
-    "unlock_con_vars": true,
+    "unlock_con_vars": false,
 
     // Reduce flicker of center HTML messages and menus during live rounds.
     "html_hud_fix": false,

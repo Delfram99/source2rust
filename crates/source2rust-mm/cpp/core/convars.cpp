@@ -22,6 +22,34 @@ namespace source2rust
 {
 ConVarManager g_ConVars;
 
+namespace
+{
+constexpr uint64_t VisibilityFlags = FCVAR_HIDDEN | FCVAR_DEVELOPMENTONLY;
+
+void UnlockEntry(auto& ref, auto& entries)
+{
+    const auto flags = ref.GetFlags() & VisibilityFlags;
+    if (!flags)
+        return;
+
+    entries.push_back({ref.GetName(), ref.GetAccessIndex(), flags});
+    ref.RemoveFlags(flags);
+}
+
+template <typename Ref>
+void RestoreFlags(auto& entries)
+{
+    // Other plugins may unregister entries or change unrelated flags while we are loaded.
+    for (const auto& [name, index, flags] : entries)
+    {
+        Ref ref(name.c_str(), true);
+        if (ref.IsValidRef() && ref.GetAccessIndex() == index)
+            ref.AddFlags(flags);
+    }
+    entries.clear();
+}
+}  // namespace
+
 ConVarManager::~ConVarManager() = default;
 
 ConVarManager::Callback::~Callback()
@@ -54,6 +82,8 @@ void ConVarManager::Shutdown()
         return;
 
     m_Initialized = false;
+    RestoreFlags<ConVarRefAbstract>(m_UnlockedConVars);
+    RestoreFlags<ConCommandRef>(m_UnlockedConCommands);
     g_pCVar->RemoveGlobalChangeCallback(&OnChanged);
     m_ResponseHook.reset();
     ClearPlugin(0);
@@ -387,43 +417,34 @@ void ConVarManager::ClearQueries()
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
 // GPL-3.0-only; see LICENSE.
-static uint64 g_iFlagsToRemove = (FCVAR_HIDDEN | FCVAR_DEVELOPMENTONLY);
-
-void UnlockConVars()
+// The SDK's FindFirst/FindNext iterators skip hidden entries.
+void ConVarManager::UnlockConVars()
 {
-    if (!g_pCVar)
-        return;
-
-    int iUnhiddenConVars = 0;
-    for (ConVarRefAbstract ref(ConVarRef((uint16) 0)); ref.IsValidRef(); ref = ConVarRefAbstract(ConVarRef(ref.GetAccessIndex() + 1)))
+    for (uint16_t index = 0; index < std::numeric_limits<uint16_t>::max(); ++index)
     {
-        if (!ref.IsFlagSet(g_iFlagsToRemove))
-            continue;
+        ConVarRefAbstract ref{ConVarRef(index)};
+        if (!ref.IsValidRef())
+            break;
 
-        ref.RemoveFlags(g_iFlagsToRemove);
-        iUnhiddenConVars++;
+        UnlockEntry(ref, m_UnlockedConVars);
     }
 
-    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(iUnhiddenConVars) + " convars").c_str());
+    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(m_UnlockedConVars.size()) + " convars").c_str());
 }
 
-void UnlockConCommands()
+void ConVarManager::UnlockConCommands()
 {
-    if (!g_pCVar)
-        return;
-
-    int iUnhiddenConCommands = 0;
-
-    ConCommandData* data = g_pCVar->GetConCommandData(ConCommandRef());
-    for (ConCommandRef ref = ConCommandRef((uint16) 0); ref.GetRawData() != data; ref = ConCommandRef(ref.GetAccessIndex() + 1))
+    const auto* invalid = g_pCVar->GetConCommandData(ConCommandRef());
+    for (uint16_t index = 0; index < std::numeric_limits<uint16_t>::max(); ++index)
     {
-        if (!ref.IsFlagSet(g_iFlagsToRemove))
-            continue;
-        ref.RemoveFlags(g_iFlagsToRemove);
-        iUnhiddenConCommands++;
+        ConCommandRef ref(index);
+        if (ref.GetRawData() == invalid)
+            break;
+
+        UnlockEntry(ref, m_UnlockedConCommands);
     }
 
-    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(iUnhiddenConCommands) + " commands").c_str());
+    logger::Write(LOG_INFO, ("Removed hidden flags from " + std::to_string(m_UnlockedConCommands.size()) + " commands").c_str());
 }
 
 }  // namespace source2rust

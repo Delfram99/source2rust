@@ -40,8 +40,8 @@ private:
     bool m_FollowCS2ServerGuidelines = true;
     const char* m_ServerLanguage = "en";
     std::int32_t m_ShowActivity = DefaultShowActivity;
-    bool m_UnlockConCommands = true;
-    bool m_UnlockConVars = true;
+    bool m_UnlockConCommands = false;
+    bool m_UnlockConVars = false;
     bool m_HtmlHudFix = false;
     bool m_PluginHotReload = false;
     bool m_LoggingEnabled = true;

@@ -176,6 +176,7 @@ static bool FindNotificationLayout(const SchemaClassInfoData_t* info, Notificati
         {"CPlayerControllerComponent",             0 },
         {"CPlayerPawnComponent",                   0 },
         {"CGlowProperty",                          4 },
+        {"CCSCustomHudLayoutState",                1 },
         {"CAttributeContainer",                    1 },
         {"CSPerRoundStats_t",                      1 },
         {"CSMatchStats_t",                         1 },
