@@ -36,6 +36,7 @@
 #include "core_config.hpp"
 #include "translations.hpp"
 #include "../natives/console.hpp"
+#include "../plugin.hpp"
 #include "dispatch.hpp"
 #include "interfaces/interfaces.h"
 
@@ -85,10 +86,11 @@ void FrameworkCommand(const CCommandContext& context, const CCommand& args)
 
     if (group == "plugins")
     {
+        const bool nativeIdle = Source2RustPlugin::NativeCallsIdle();
         if (args.ArgC() == 2 || (args.ArgC() == 3 && action == "list"))
-            rs_plugin_command("list", "");
+            rs_plugin_command("list", "", nativeIdle);
         else if (args.ArgC() == 4)
-            rs_plugin_command(args[2], args[3]);
+            rs_plugin_command(args[2], args[3], nativeIdle);
         else
             ConMsg("[Source2Rust] Usage: rs plugins list | load/unload/reload <ID|name|file>\n");
         return;

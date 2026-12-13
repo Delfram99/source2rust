@@ -93,6 +93,7 @@ include = [
     "rs_timer_reschedule",
     "rs_timer_clear_plugin",
     "rs_timer_on_game_frame",
+    "rs_timer_on_server_wake",
     "rs_timer_on_map_start",
     "rs_timer_on_map_end",
     "rs_engine_next_frame",

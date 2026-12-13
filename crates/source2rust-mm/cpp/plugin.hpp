@@ -31,6 +31,8 @@ public:
     bool Unload(char* error, size_t max_length) override;
     void AllPluginsLoaded() override;
 
+    static bool NativeCallsIdle();
+
     bool IsClientConnected(int slot) const
     {
         return m_Clients[slot].connected;
@@ -127,6 +129,7 @@ private:
     KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*);
     KHook::Return<bool> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
     KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
+    static void ProcessPluginCommands();
     void UpdateClientListeners(bool simulating);
     bool InstallServerHooks(char* error, std::size_t maxlen);
     void RemoveServerHooks();
@@ -155,6 +158,7 @@ private:
     PluginHook<INetworkGameServer, bool> m_ActivateServer;
     void* m_ServerTable = nullptr;
     bool m_LevelInitialized = false;
+    bool m_HadGameFrame = false;
     bool m_ButtonsPolling = false;
     int m_PendingAuthentications = 0;
 

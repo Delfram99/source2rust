@@ -321,11 +321,16 @@ void Source2RustPlugin::AllPluginsLoaded()
     RSDispatchListeners<void (*)()>(LISTENER_ON_ALL_PLUGINS_LOADED);
 }
 
+bool Source2RustPlugin::NativeCallsIdle()
+{
+    return !native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy();
+}
+
 bool Source2RustPlugin::Unload(char* error, size_t max_length)
 {
-    if (typed_hooks::Dispatching() || native_functions::Dispatching() || extensions::Busy())
+    if (!NativeCallsIdle())
     {
-        utils::SetError(error, max_length, "Source2Rust cannot unload while a native hook is running");
+        utils::SetError(error, max_length, "Source2Rust cannot unload during a hook or extension call");
         return false;
     }
     if (!rs_core_stop())
@@ -353,13 +358,19 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     return true;
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
+void Source2RustPlugin::ProcessPluginCommands()
 {
-    rs_engine_begin_frame();
-    logger::FlushGameLog();
-    rs_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy(), g_CoreConfig.PluginHotReload());
+    rs_plugin_process_commands(NativeCallsIdle(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
+{
+    m_HadGameFrame = true;
+    rs_engine_begin_frame();
+    logger::FlushGameLog();
+    ProcessPluginCommands();
     g_ConVars.Update();
     UpdateClientListeners(simulating);
     auto* globals = g_pEngineServer->GetServerGlobals();

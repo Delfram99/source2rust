@@ -56,6 +56,11 @@ KHook::Return<bool> Source2RustPlugin::Hook_ActivateServer(INetworkGameServer*)
 
 KHook::Return<void> Source2RustPlugin::Hook_PreWorldUpdate(IServerGameDLL*, bool simulating)
 {
+    // CS2 skips GameFrame during hibernation, even when simulating is true.
+    if (!m_HadGameFrame)
+        ProcessPluginCommands();
+    m_HadGameFrame = false;
+
     rs_engine_run_tasks(true);
     RSDispatchListeners<void (*)(bool)>(LISTENER_ON_PRE_WORLD_UPDATE, simulating);
     return {KHook::Action::Ignore};
@@ -93,6 +98,12 @@ KHook::Return<void> Source2RustPlugin::Hook_PreFatalShutdown(const IServerGameDL
 
 KHook::Return<void> Source2RustPlugin::Hook_ServerHibernationUpdate(IServerGameDLL*, bool hibernating)
 {
+    if (!hibernating)
+    {
+        if (const auto* globals = g_pEngineServer->GetServerGlobals())
+            rs_timer_on_server_wake(globals->curtime);
+    }
+
     RSDispatchListeners<void (*)(bool)>(LISTENER_ON_SERVER_HIBERNATION_UPDATE, hibernating);
     return {KHook::Action::Ignore};
 }

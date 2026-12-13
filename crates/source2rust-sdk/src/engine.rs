@@ -156,7 +156,7 @@ pub fn get_tick_interval() -> f64 {
     expect_api(host::get_tick_interval(), "engine::get_tick_interval")
 }
 
-/// Elapsed game time used by timers; map loading does not advance it.
+/// Elapsed game time used by timers. Excludes pauses, server hibernation and map loading.
 #[track_caller]
 pub fn get_ticked_time() -> f64 {
     expect_api(host::get_ticked_time(), "engine::get_ticked_time")

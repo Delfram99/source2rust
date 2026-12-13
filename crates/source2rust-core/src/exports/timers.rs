@@ -43,6 +43,11 @@ pub extern "C" fn rs_timer_on_game_frame(simulating: bool, curtime: f32) {
 }
 
 #[unsafe(no_mangle)]
+pub extern "C" fn rs_timer_on_server_wake(curtime: f32) {
+    panic_guard::catch_or_ignore("timer_on_server_wake", || timers::on_server_wake(curtime));
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn rs_timer_on_map_start() {
     panic_guard::catch_or_ignore("timer_on_map_start", timers::on_map_start);
 }

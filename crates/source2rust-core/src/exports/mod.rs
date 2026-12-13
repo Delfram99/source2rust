@@ -120,11 +120,12 @@ pub extern "C" fn rs_plugin_can_register(plugin_id: usize) -> bool {
 }
 
 #[unsafe(no_mangle)]
-/// Queues a server console plugin command.
+/// Runs a server console plugin command or queues it until the next update.
 ///
 /// # Safety
-/// Both arguments must be valid null-terminated UTF-8 strings. Call on the game thread.
-pub unsafe extern "C" fn rs_plugin_command(action: *const c_char, selector: *const c_char) {
+/// Both strings must be valid null-terminated UTF-8. Call on the game thread.
+/// Only pass `native_idle` as true outside native hooks and extension calls.
+pub unsafe extern "C" fn rs_plugin_command(action: *const c_char, selector: *const c_char, native_idle: bool) {
     panic_guard::catch_or_default("plugin_command", || {
         if action.is_null() || selector.is_null() {
             return;
@@ -137,7 +138,7 @@ pub unsafe extern "C" fn rs_plugin_command(action: *const c_char, selector: *con
             return;
         };
 
-        crate::plugins::command(action, selector);
+        crate::plugins::command(action, selector, native_idle);
     });
 }
 

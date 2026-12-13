@@ -1,4 +1,5 @@
-//! Timers use elapsed game time. Pauses and map loading do not consume their delay.
+//! Timers use elapsed game time. Pauses, server hibernation and map loading do not consume their delay.
+//! Timers created during hibernation start counting down when the server wakes up.
 //! Plugin unload always removes its timers, including persistent ones.
 //!
 //! Without flags, a timer runs once and survives map changes. Use `REPEAT` to repeat

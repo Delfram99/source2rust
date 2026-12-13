@@ -140,6 +140,16 @@ pub(crate) fn time() -> f64 {
     SYSTEM.with_borrow(|system| system.time)
 }
 
+pub(crate) fn on_server_wake(curtime: f32) {
+    // CS2 advances curtime while GameFrame is suspended. Keep the first tick
+    // after wake, but exclude the time spent asleep.
+    SYSTEM.with_borrow_mut(|system| {
+        if let Some(previous) = &mut system.last_time {
+            *previous = curtime;
+        }
+    });
+}
+
 pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
     let ready: Vec<_> = SYSTEM.with_borrow_mut(|system| {
         if simulating && let Some(previous) = system.last_time {
@@ -245,4 +255,55 @@ fn clear_matching(owner: usize, matches: impl Fn(&Timer) -> bool) {
 
     // Release captures outside the borrow, before the plugin library is closed.
     drop(removed);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    thread_local! {
+        static FIRED: RefCell<Vec<usize>> = const { RefCell::new(Vec::new()) };
+    }
+
+    unsafe extern "C" fn record(id: usize, _: *mut c_void) -> bool {
+        FIRED.with_borrow_mut(|ids| ids.push(id));
+        true
+    }
+
+    unsafe extern "C" fn noop(_: *mut c_void) {}
+
+    #[test]
+    fn wake_preserves_remaining_time_and_delays_started_during_sleep() {
+        clear_all();
+        let _active = ActivePlugin::enter(1);
+        on_game_frame(true, 5.0);
+        let prior = create(0.5, record, std::ptr::null_mut(), TIMER_FLAG_REPEAT, noop);
+        on_game_frame(true, 5.25);
+        let during = create(0.5, record, std::ptr::null_mut(), TIMER_FLAG_STOP_ON_MAP_CHANGE, noop);
+
+        on_server_wake(14.0);
+        assert_eq!(time(), 0.25);
+        on_game_frame(true, 14.0 + 1.0 / 64.0);
+        assert_eq!(time(), 0.25 + 1.0 / 64.0);
+        assert!(FIRED.take().is_empty());
+
+        on_game_frame(true, 14.25);
+        assert_eq!(FIRED.take(), [prior]);
+        on_game_frame(true, 14.5);
+        assert_eq!(FIRED.take(), [during]);
+        on_game_frame(true, 14.75);
+        assert_eq!(FIRED.take(), [prior]);
+        clear_all();
+    }
+
+    #[test]
+    fn wake_before_the_first_frame_does_not_end_the_map() {
+        clear_all();
+        let _active = ActivePlugin::enter(1);
+        let timer = create(1.0, record, std::ptr::null_mut(), TIMER_FLAG_STOP_ON_MAP_CHANGE, noop);
+
+        on_server_wake(10.0);
+        on_map_start();
+        assert!(kill(timer));
+    }
 }

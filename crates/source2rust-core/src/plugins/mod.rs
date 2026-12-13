@@ -23,7 +23,7 @@ enum State {
 
 thread_local! {
     // Keep the exclusive borrow across plugin callbacks. Nested management requests
-    // must fail or wait for the next frame, including while loading and unloading.
+    // must fail or wait for the next update, including while loading and unloading.
     static MANAGER: RefCell<State> = const { RefCell::new(State::Stopped) };
     static ACTIVE_PLUGIN: Cell<usize> = const { Cell::new(0) };
     static COMMANDS: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
@@ -33,7 +33,7 @@ pub(crate) fn can_register(owner: usize) -> bool {
     owner != 0 && !crate::interfaces::is_unloading(owner)
 }
 
-pub(crate) fn command(action: &str, selector: &str) {
+pub(crate) fn command(action: &str, selector: &str, native_idle: bool) {
     let result = MANAGER.with(|state| {
         if !matches!(action, "list" | "load" | "unload" | "reload") || ((action == "list") != selector.is_empty()) {
             return Err("Usage: rs plugins list | load/unload/reload <ID|name|file>".into());
@@ -44,13 +44,14 @@ pub(crate) fn command(action: &str, selector: &str) {
             return Err("Plugin manager is not running".into());
         };
 
-        if action == "list" {
+        // Never unload code on the call stack or overtake an earlier deferred command.
+        if action == "list" || (native_idle && active_plugin() == 0 && COMMANDS.with_borrow(Vec::is_empty)) {
             return manager.command(action, selector);
         }
 
         COMMANDS.with_borrow_mut(|queue| {
             if queue.len() >= 64 {
-                return Err("Plugin command queue is full; retry after the next frame".into());
+                return Err("Plugin command queue is full. Retry after the next update.".into());
             }
 
             queue.push((action.to_owned(), selector.to_owned()));
@@ -72,9 +73,7 @@ pub(crate) fn process_commands(safe: bool, hot_reload: bool) {
 
         if !safe {
             for (action, selector) in commands {
-                reply(Err(format!(
-                    "Cannot {action} '{selector}' while a native hook encloses GameFrame; remove that hook and retry"
-                )));
+                reply(Err(format!("Cannot {action} '{selector}' during a hook or extension call")));
             }
 
             return;
@@ -165,12 +164,11 @@ mod tests {
     use super::*;
     use std::ffi::{CStr, c_char, c_void};
 
-    #[test]
-    fn startup_can_be_cancelled_and_passes_the_load_mode_exactly_once() {
-        thread_local! {
-            static EVENTS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
-        }
+    thread_local! {
+        static EVENTS: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+    }
 
+    fn plugin_fixture() -> (tempfile::TempDir, RSHostApi) {
         unsafe extern "C" fn interface(_: *const c_char, _: i32) -> *const c_void {
             std::ptr::null()
         }
@@ -193,7 +191,12 @@ mod tests {
 
         let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
         crate::test_library::compile(&plugins, "fixture", &source, &[]);
+        (directory, host)
+    }
 
+    #[test]
+    fn startup_can_be_cancelled_and_passes_the_load_mode_exactly_once() {
+        let (directory, host) = plugin_fixture();
         assert!(!activate());
 
         prepare(&host, directory.path(), false).unwrap();
@@ -212,6 +215,36 @@ mod tests {
             assert!(try_unload());
             assert_eq!(EVENTS.take(), ["shutdown", "finalize"]);
         }
+    }
+
+    #[test]
+    fn console_commands_run_immediately_unless_busy_or_queued() {
+        let (directory, host) = plugin_fixture();
+        prepare(&host, directory.path(), false).unwrap();
+        assert!(activate());
+        assert_eq!(EVENTS.take(), ["cold load"]);
+
+        command("unload", "1", true);
+        assert_eq!(EVENTS.take(), ["hot unload", "finalize"]);
+        command("load", "1", true);
+        assert_eq!(EVENTS.take(), ["hot load"]);
+        command("reload", "1", true);
+        assert_eq!(EVENTS.take(), ["hot unload", "finalize", "hot load"]);
+
+        {
+            let _active = ActivePlugin::enter(999);
+            command("unload", "1", true);
+        }
+        command("load", "1", true);
+        assert!(EVENTS.with_borrow(Vec::is_empty));
+        process_commands(true, false);
+        assert_eq!(EVENTS.take(), ["hot unload", "finalize", "hot load"]);
+
+        command("unload", "1", false);
+        assert!(EVENTS.with_borrow(Vec::is_empty));
+        process_commands(true, false);
+        assert_eq!(EVENTS.take(), ["hot unload", "finalize"]);
+        assert!(try_unload());
     }
 
     #[test]
