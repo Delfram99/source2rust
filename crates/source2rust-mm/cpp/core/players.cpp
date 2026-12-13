@@ -3,8 +3,8 @@
 #include "gamedata.hpp"
 #include "engine.hpp"
 #include "entities.hpp"
-#include "sdk/schema.hpp"
 #include "sdk/schema_access.hpp"
+#include "sdk/schema_fields.hpp"
 #include "sdk/vscript.hpp"
 #include "utils/utils.hpp"
 #include "utils/virtual.hpp"
@@ -24,19 +24,15 @@ void (*g_RemoveItem)(CEntityInstance*, CEntityInstance*) = nullptr;
 void* WeaponServices(CEntityInstance* controller)
 {
     auto* pawn = Pawn(controller);
-    if (!pawn)
-        return nullptr;
-    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pWeaponServices", hash_32_fnv1a_const("m_pWeaponServices"));
-    return field.field ? *reinterpret_cast<void**>(reinterpret_cast<char*>(pawn) + field.offset) : nullptr;
+    const auto& services = schema_access::fields.weaponServices;
+    return pawn && services ? services.Read(pawn) : nullptr;
 }
 
 void* ItemServices(CEntityInstance* controller)
 {
     auto* pawn = Pawn(controller);
-    if (!pawn)
-        return nullptr;
-    static const auto field = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pItemServices", hash_32_fnv1a_const("m_pItemServices"));
-    return field.field ? *reinterpret_cast<void**>(reinterpret_cast<char*>(pawn) + field.offset) : nullptr;
+    const auto& services = schema_access::fields.itemServices;
+    return pawn && services ? services.Read(pawn) : nullptr;
 }
 }  // namespace
 
@@ -72,15 +68,11 @@ bool Initialize(char* error, std::size_t maxlen)
 
 CEntityInstance* Pawn(CEntityInstance* controller, bool current)
 {
-    if (!controller)
+    const auto& field = current ? schema_access::fields.currentPawn : schema_access::fields.playerPawn;
+    if (!controller || !field)
         return nullptr;
-    static const auto playerPawn = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn", hash_32_fnv1a_const("m_hPlayerPawn"));
-    static const auto currentPawn = schema::GetOffset("CBasePlayerController", hash_32_fnv1a_const("CBasePlayerController"), "m_hPawn", hash_32_fnv1a_const("m_hPawn"));
-    const auto& field = current ? currentPawn : playerPawn;
-    if (!field.field)
-        return nullptr;
-    const auto handle = *reinterpret_cast<CEntityHandle*>(reinterpret_cast<char*>(controller) + field.offset);
-    return GameEntitySystem()->GetEntityInstance(handle);
+
+    return entities::FromHandle(field.Read(controller).ToInt());
 }
 
 // Adapted from CS2Fixes. Copyright (C) 2023-2026 Source2ZE.
@@ -108,10 +100,10 @@ bool Respawn(CEntityInstance* controller)
     auto* pawn = Pawn(controller);
     if (!pawn)
         return false;
-    static const auto lifeState = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_lifeState", hash_32_fnv1a_const("m_lifeState"));
-    if (!lifeState.field)
+    const auto& lifeState = schema_access::fields.lifeState;
+    if (!lifeState)
         return false;
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(pawn) + lifeState.offset) == 0)
+    if (lifeState.Read(pawn) == 0)
         return true;
 
     SetPawn(controller, pawn);
@@ -184,9 +176,8 @@ bool SwitchWeapon(CEntityInstance* controller, CEntityInstance* weapon)
     if (!services)
         return false;
 
-    static const auto activeWeapon = schema::GetOffset("CPlayer_WeaponServices", hash_32_fnv1a_const("CPlayer_WeaponServices"), "m_hActiveWeapon",
-                                                       hash_32_fnv1a_const("m_hActiveWeapon"));
-    if (!activeWeapon.field)
+    const auto& activeWeapon = schema_access::fields.activeWeapon;
+    if (!activeWeapon)
         return false;
 
     const auto controllerHandle = entities::Handle(controller);
@@ -195,8 +186,8 @@ bool SwitchWeapon(CEntityInstance* controller, CEntityInstance* weapon)
     CALL_VIRTUAL(void, offset, services, weapon, 0);
 
     // Hooks can replace the pawn or remove entities during the switch.
-    const auto* currentServices = static_cast<const char*>(WeaponServices(entities::FromHandle(controllerHandle)));
-    return currentServices && *reinterpret_cast<const CEntityHandle*>(currentServices + activeWeapon.offset) == weaponHandle;
+    const auto* currentServices = WeaponServices(entities::FromHandle(controllerHandle));
+    return currentServices && activeWeapon.Read(currentServices) == weaponHandle;
 }
 
 CEntityInstance* GiveNamedItem(CEntityInstance* controller, const char* name)

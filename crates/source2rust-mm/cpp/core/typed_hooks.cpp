@@ -9,7 +9,7 @@
 #include "gamedata.hpp"
 #include "logger.hpp"
 #include "memory.hpp"
-#include "sdk/schema_internal.hpp"
+#include "sdk/schema_fields.hpp"
 #include "entity2/entityidentity.h"
 #include "entity2/variant.h"
 #include "interfaces/interfaces.h"
@@ -34,7 +34,6 @@ uintptr_t g_Unloading = 0;
 int32_t g_Deleting = -1;
 bool g_MapEnding = false;
 bool g_ShuttingDown = false;
-int g_ChainOffset = -1;
 
 bool GameThread()
 {
@@ -220,10 +219,8 @@ KHook::Return<bool> AcceptInputPost(CEntityIdentity*, CUtlSymbolLarge*, CEntityI
 
 int32_t Pawn(void* services)
 {
-    if (!services || g_ChainOffset < 0)
-        return -1;
-    auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + g_ChainOffset)->GetObject();
-    return Handle(pawn);
+    const auto& chain = schema_access::fields.pawnChain;
+    return services && chain ? Handle(chain.Get(services).GetObject()) : -1;
 }
 
 KHook::Return<bool> WeaponCanUse(void* services, CEntityInstance* weapon)
@@ -281,13 +278,9 @@ bool EnsureHook(uint32_t point)
 {
     if ((point == 0 && g_Input) || (point == 1 && g_CanUse) || (point == 2 && g_Equip))
         return true;
-    if (point != TYPED_HOOK_ACCEPT_INPUT && g_ChainOffset < 0)
-    {
-        const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
-        if (!chain.field)
-            return false;
-        g_ChainOffset = chain.offset;
-    }
+    if (point != TYPED_HOOK_ACCEPT_INPUT && !schema_access::fields.pawnChain)
+        return false;
+
     constexpr const char* names[] = {"CEntityIdentity_AcceptInput", "CCSPlayer_WeaponServices_CanUse", "CCSPlayer_WeaponServices_EquipWeapon"};
     char error[256]{};
     void* address = g_GameData.ResolveSignature(names[point], error, sizeof(error));
@@ -470,6 +463,5 @@ void Shutdown()
     Remove([](const auto&) { return true; });
     Collect();
     g_Subscribers = {};
-    g_ChainOffset = -1;
 }
 }  // namespace source2rust::typed_hooks

@@ -9,9 +9,7 @@
 #include "sdk/damage_info.hpp"
 #include "sdk/entity_io.hpp"
 #include "gameentitysystem.h"
-#include "sdk/schema.hpp"
-#include "sdk/schema_access.hpp"
-#include "sdk/schema_internal.hpp"
+#include "sdk/schema_fields.hpp"
 #include "sdk/vscript.hpp"
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
@@ -309,14 +307,12 @@ KHook::Return<int> ListenerHooks::CanAcquire(void* services, void* item, int met
     if (!rs_listener_count(LISTENER_ON_CAN_ACQUIRE))
         return {KHook::Action::Ignore};
 
-    static const auto chain = schema::GetOffset("CPlayerPawnComponent", hash_32_fnv1a_const("CPlayerPawnComponent"), "__m_pChainEntity", hash_32_fnv1a_const("__m_pChainEntity"));
-    static const auto definition = schema::GetOffset("CEconItemView", hash_32_fnv1a_const("CEconItemView"), "m_iItemDefinitionIndex",
-                                                     hash_32_fnv1a_const("m_iItemDefinitionIndex"));
-    if (!chain.field || !definition.field)
+    const auto& fields = schema_access::fields;
+    if (!services || !item || !fields.pawnChain || !fields.itemDefinition)
         return {KHook::Action::Ignore};
 
-    auto* pawn = reinterpret_cast<CNetworkVarChainer*>(static_cast<char*>(services) + chain.offset)->GetObject();
-    const uint16_t itemDefinition = *reinterpret_cast<uint16_t*>(static_cast<char*>(item) + definition.offset);
+    auto* pawn = fields.pawnChain.Get(services).GetObject();
+    const uint16_t itemDefinition = fields.itemDefinition.Read(item);
     int32_t result = KHook::GetCurrentReturn<int>();
     const auto action = RSDispatchHook<int32_t (*)(int32_t, uint16_t, int32_t, int32_t*)>(LISTENER_ON_CAN_ACQUIRE, Handle(pawn), itemDefinition, method, &result);
     if (action >= HOOK_CHANGED)

@@ -3,8 +3,7 @@
 #include "../core/entities.hpp"
 #include "../core/sdk/navphysics.hpp"
 #include "../core/sdk/navmesh.hpp"
-#include "../core/sdk/schema.hpp"
-#include "../core/sdk/schema_access.hpp"
+#include "../core/sdk/schema_fields.hpp"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
 #include "engine2/isource2server.h"
@@ -45,22 +44,13 @@ bool BuildFilter(CEntityInstance* ignore, const RSTraceOptions& options, CTraceF
 
     if (ignore)
     {
-        static const auto ownerField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_hOwnerEntity", hash_32_fnv1a_const("m_hOwnerEntity"));
-        static const auto collisionField = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_pCollision", hash_32_fnv1a_const("m_pCollision"));
-        static const auto attributeField = schema::GetOffset("CCollisionProperty", hash_32_fnv1a_const("CCollisionProperty"), "m_collisionAttribute",
-                                                             hash_32_fnv1a_const("m_collisionAttribute"));
-        static const auto hierarchyField = schema::GetOffset("VPhysicsCollisionAttribute_t", hash_32_fnv1a_const("VPhysicsCollisionAttribute_t"), "m_nHierarchyId",
-                                                             hash_32_fnv1a_const("m_nHierarchyId"));
-        if (!ownerField.field || !collisionField.field || !attributeField.field || !hierarchyField.field)
+        const auto& fields = schema_access::fields;
+        if (!fields.owner || !fields.collision || !fields.hierarchy)
             return false;
 
-        auto* entity = reinterpret_cast<const uint8_t*>(ignore);
-        const auto ownerHandle = *reinterpret_cast<const CEntityHandle*>(entity + ownerField.offset);
-        owner = entities::FromHandle(ownerHandle.ToInt());
-
-        auto* collision = *reinterpret_cast<const uint8_t* const*>(entity + collisionField.offset);
-        if (collision)
-            hierarchy = *reinterpret_cast<const uint16*>(collision + attributeField.offset + hierarchyField.offset);
+        owner = entities::FromHandle(fields.owner.Read(ignore).ToInt());
+        if (const auto* collision = fields.collision.Read(ignore))
+            hierarchy = fields.hierarchy.Read(collision);
     }
 
     filter.SetPassEntity1(ignore);

@@ -7,7 +7,7 @@
 #include "translations.hpp"
 #include "voice.hpp"
 #include "user_messages.hpp"
-#include "sdk/schema.hpp"
+#include "sdk/schema_fields.hpp"
 #include "entity2/entitysystem.h"
 #include "entity2/entityinstance.h"
 #include "interfaces/interfaces.h"
@@ -162,7 +162,8 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientSvcUserMessage(IServerGameClie
 void Source2RustPlugin::UpdateClientListeners(bool simulating)
 {
     const bool auth = m_PendingAuthentications != 0;
-    const bool buttons = simulating && rs_listener_count(LISTENER_ON_PLAYER_BUTTONS_CHANGED) != 0;
+    const auto& fields = schema_access::fields;
+    const bool buttons = simulating && rs_listener_count(LISTENER_ON_PLAYER_BUTTONS_CHANGED) != 0 && fields.playerPawn && fields.movementServices && fields.buttonStates;
     if (!auth && !buttons)
     {
         m_ButtonsPolling = false;
@@ -190,20 +191,11 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
         if (!buttons || !system)
             continue;
 
-        static const auto pawnField = schema::GetOffset("CCSPlayerController", hash_32_fnv1a_const("CCSPlayerController"), "m_hPlayerPawn", hash_32_fnv1a_const("m_hPlayerPawn"));
-        static const auto movementField = schema::GetOffset("CBasePlayerPawn", hash_32_fnv1a_const("CBasePlayerPawn"), "m_pMovementServices",
-                                                            hash_32_fnv1a_const("m_pMovementServices"));
-        static const auto buttonsField = schema::GetOffset("CPlayer_MovementServices", hash_32_fnv1a_const("CPlayer_MovementServices"), "m_nButtons",
-                                                           hash_32_fnv1a_const("m_nButtons"));
-        static const auto statesField = schema::GetOffset("CInButtonState", hash_32_fnv1a_const("CInButtonState"), "m_pButtonStates", hash_32_fnv1a_const("m_pButtonStates"));
-        if (!pawnField.field || !movementField.field || !buttonsField.field || !statesField.field)
-            continue;
-
         auto* controller = system->GetPlayerController(CPlayerSlot(slot));
         if (!controller)
             continue;
 
-        const auto handle = *reinterpret_cast<CEntityHandle*>(reinterpret_cast<char*>(controller) + pawnField.offset);
+        const auto handle = fields.playerPawn.Read(controller);
         auto* pawn = system->GetEntityInstance(handle);
         if (!pawn)
         {
@@ -212,10 +204,10 @@ void Source2RustPlugin::UpdateClientListeners(bool simulating)
             continue;
         }
 
-        auto* movement = *reinterpret_cast<char**>(reinterpret_cast<char*>(pawn) + movementField.offset);
+        const auto* movement = fields.movementServices.Read(pawn);
         if (!movement)
             continue;
-        const uint64_t current = *reinterpret_cast<uint64_t*>(movement + buttonsField.offset + statesField.offset);
+        const uint64_t current = fields.buttonStates.Get(movement)[0];
 
         const uint64_t previous = m_ButtonsPolling && client.pawn == static_cast<int32_t>(handle.ToInt()) ? client.buttons : current;
         client.pawn = handle.ToInt();

@@ -20,7 +20,7 @@
 
 #include "voice_state.hpp"
 #include "../plugin.hpp"
-#include "sdk/schema.hpp"
+#include "sdk/schema_fields.hpp"
 #include "entity2/entitysystem.h"
 #include "interfaces/interfaces.h"
 #include <charconv>
@@ -44,10 +44,9 @@ bool SameTeam(int receiver, int sender)
     auto* senderController = system->GetPlayerController(CPlayerSlot(sender));
     if (!receiverController || !senderController)
         return false;
-    static const auto team = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_iTeamNum", hash_32_fnv1a_const("m_iTeamNum"));
-    if (!team.field)
-        return false;
-    return *(reinterpret_cast<const uint8_t*>(receiverController) + team.offset) == *(reinterpret_cast<const uint8_t*>(senderController) + team.offset);
+
+    const auto& team = schema_access::fields.team;
+    return team && team.Read(receiverController) == team.Read(senderController);
 }
 
 KHook::Return<bool> SetClientListening(IVEngineServer2* engine, CPlayerSlot receiver, CPlayerSlot sender, bool listen)

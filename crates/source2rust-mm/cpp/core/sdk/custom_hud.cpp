@@ -20,9 +20,8 @@
 
 #include "custom_hud.hpp"
 
-#include "schema_internal.hpp"
+#include "schema_fields.hpp"
 #include "../entities.hpp"
-#include "../logger.hpp"
 #include "entity2/entitykeyvalues.h"
 #include "gameentitysystem.h"
 #include "schemasystem/schemasystem.h"
@@ -41,56 +40,8 @@ constexpr auto State = "CCSCustomHudLayoutState";
 constexpr auto HasClass = "HUDPanelHasClass_t";
 constexpr auto Dialog = "HUDPanelDialogVariableString_t";
 
-bool InvalidField(const char* owner, const char* name)
-{
-    logger::Write(LOG_WARN, (std::string("Custom HUD disabled: missing or incompatible schema field ") + owner + "::" + name).c_str());
-    return false;
-}
-
-// Resolve the live server schema before touching any HUD entity. Offset zero is valid.
-CSchemaType* Resolve(const char* owner, const char* name, int& offset, int& size)
-{
-    SchemaKey key{};
-    if (!schema_access::detail::LookupField(owner, name, key) || !key.field || !key.owner || !key.owner->m_pName)
-        return nullptr;
-    if (std::strcmp(key.owner->m_pName, owner) != 0 || !schema::CanAccessField(key))
-        return nullptr;
-
-    auto* type = key.field->m_pType;
-    uint8 alignment = 0;
-    if (!type || !type->GetSizeAndAlignment(size, alignment) || size <= 0)
-        return nullptr;
-    if (key.offset < 0 || key.owner->m_nSizeOf < size || key.offset > key.owner->m_nSizeOf - size)
-        return nullptr;
-
-    offset = key.offset;
-    return type;
-}
-
-template <typename T>
-struct Field
-{
-    int offset = 0;
-
-    bool Bind(const char* owner, const char* name, const char* expected)
-    {
-        int size = 0;
-        auto* type = Resolve(owner, name, offset, size);
-        if (!type || !type->IsTypeByName(expected) || size != sizeof(T) || offset % alignof(T) != 0)
-            return InvalidField(owner, name);
-        return true;
-    }
-
-    const T& Get(const void* object) const
-    {
-        return *reinterpret_cast<const T*>(static_cast<const uint8_t*>(object) + offset);
-    }
-
-    T& Get(void* object) const
-    {
-        return *reinterpret_cast<T*>(static_cast<uint8_t*>(object) + offset);
-    }
-};
+using schema_access::BoundField;
+using schema_access::InvalidField;
 
 // Let CS2 construct collection elements and handle network notifications.
 struct Collection
@@ -116,7 +67,7 @@ struct VectorField
     bool Bind(const char* owner, const char* name, const char* element)
     {
         int size = 0;
-        auto* field = Resolve(owner, name, offset, size);
+        auto* field = schema_access::ResolveField(owner, name, offset, size);
         type = field ? field->ReinterpretAs<CSchemaType_Atomic_CollectionOfT>() : nullptr;
         if (!type || offset % alignof(void*) != 0 || !type->m_pfnManipulator || !type->m_pTemplateType || !type->m_pTemplateType->IsTypeByName(element))
             return InvalidField(owner, name);
@@ -144,8 +95,8 @@ struct VectorField
 
 struct Entry
 {
-    Field<uint16_t> panel;
-    Field<uint16_t> name;
+    BoundField<uint16_t> panel;
+    BoundField<uint16_t> name;
 
     void* FindOrAdd(Collection entries, uint16_t panelIndex, uint16_t nameIndex) const
     {
@@ -177,18 +128,15 @@ struct HudSchema
     int global = 0;
     VectorField players, panels, classes, variables, classEntries, dialogEntries;
     Entry classKey, dialogKey;
-    Field<int32_t> status;
-    Field<CUtlString> text;
-    Field<bool> isSet, capture;
+    BoundField<int32_t> status;
+    BoundField<CUtlString> text;
+    BoundField<bool> isSet, capture;
     const SchemaClassInfoData_t* state = nullptr;
 
     bool Bind()
     {
-        int size = 0;
-        auto* field = Resolve(Layout, "m_globalLayoutState", global, size);
-        auto* declared = field ? field->ReinterpretAs<CSchemaType_DeclaredClass>() : nullptr;
-        state = declared ? declared->m_pClassInfo : nullptr;
-        if (!state || !state->m_pName || std::strcmp(state->m_pName, State) != 0 || size != state->m_nSizeOf || global % alignof(void*) != 0)
+        state = schema_access::ResolveEmbedded(Layout, "m_globalLayoutState", State, global);
+        if (!state || global % alignof(void*) != 0)
             return InvalidField(Layout, "m_globalLayoutState");
 
         if (!players.Bind(Layout, "m_vecPlayerLayoutStates", State) || !panels.Bind(Layout, "m_vecPanelIds", "CUtlString") ||
@@ -320,10 +268,11 @@ bool Target::SetDialogVariableString(const char* panel, const char* name, const 
 bool Target::SetInputCaptureEnabled(bool enabled) const
 {
     auto* object = static_cast<uint8_t*>(state);
+    auto& capture = hud.capture.Get(state);
     schema_access::detail::Notification notification;
-    if (!schema_access::detail::FindNotification(object, hud.state, object + hud.capture.offset, notification))
+    if (!schema_access::detail::FindNotification(object, hud.state, reinterpret_cast<uint8_t*>(&capture), notification))
         return false;
-    hud.capture.Get(state) = enabled;
+    capture = enabled;
     notification.Send();
     return true;
 }

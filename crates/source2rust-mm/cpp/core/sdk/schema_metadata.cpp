@@ -1,4 +1,5 @@
 #include "schema_internal.hpp"
+#include "schema_fields.hpp"
 
 #include "../core_config.hpp"
 #include "../gamedata.hpp"
@@ -236,6 +237,7 @@ bool InitializeMetadata()
     if (auto* global = g_pSchemaSystem->GlobalTypeScope(); global && global != server)
         CopyBindings(*global, *server);
 
+    fields.Bind();
     g_VDataOffset = ResolveVDataOffset();
     if (g_VDataOffset < 0)
         logger::Write(LOG_WARN, "Entity VData disabled: check CBaseEntity::VDataFromSubclassID in gamedata and the server schema.");
@@ -246,6 +248,7 @@ bool InitializeMetadata()
 void ShutdownMetadata()
 {
     detail::ClearNotificationCache();
+    fields = {};
     g_Metadata.clear();
     g_VDataOffset = -1;
 }

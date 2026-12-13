@@ -28,6 +28,7 @@
     "cpp/core/sdk/schema.cpp",
     "cpp/core/sdk/schema_access.cpp",
     "cpp/core/sdk/schema_collections.cpp",
+    "cpp/core/sdk/schema_fields.cpp",
     "cpp/core/sdk/schema_metadata.cpp",
     "cpp/core/sdk/schema_values.cpp",
     "cpp/core/sdk/vscript.cpp",

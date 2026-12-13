@@ -22,7 +22,7 @@
 
 #include "gamedata.hpp"
 #include "memory.hpp"
-#include "sdk/schema.hpp"
+#include "sdk/schema_fields.hpp"
 #include "sdk/entity_io.hpp"
 #include "sdk/damage_info.hpp"
 #include "schemasystem/schemasystem.h"
@@ -244,11 +244,11 @@ void EndTouch(CEntityInstance* entity, CEntityInstance* other)
 
 bool SetMoveType(CEntityInstance* entity, int moveType)
 {
-    static const auto collide = schema::GetOffset("CBaseEntity", hash_32_fnv1a_const("CBaseEntity"), "m_MoveCollide", hash_32_fnv1a_const("m_MoveCollide"));
-    if (!collide.field)
+    const auto& collide = schema_access::fields.moveCollide;
+    if (!entity || !collide)
         return false;
 
-    const auto moveCollide = *reinterpret_cast<uint8_t*>(reinterpret_cast<char*>(entity) + collide.offset);
+    const auto moveCollide = collide.Read(entity);
     g_SetMoveType(entity, static_cast<uint8_t>(moveType), moveCollide);
     return true;
 }
