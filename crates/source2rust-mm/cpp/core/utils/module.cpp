@@ -99,7 +99,13 @@ void* CModule::GetInterface(const char* path, const char* name)
 
 std::string CModule::GetVirtualClassName(const void* table, std::ptrdiff_t& offsetToTop)
 {
-    const auto* entries = static_cast<const void* const*>(table);
+    // A readable object can still contain a stale vtable. Check each RTTI link
+    // and bound the name read before constructing a string view.
+    const auto address = reinterpret_cast<uintptr_t>(table);
+    if (address < 2 * sizeof(void*) || address % alignof(void*) != 0)
+        return {};
+
+    uintptr_t nameAddress;
 #ifdef _WIN32
     struct CompleteObjectLocator
     {
@@ -111,12 +117,35 @@ std::string CModule::GetVirtualClassName(const void* table, std::ptrdiff_t& offs
         uint32_t selfRva;
     };
 
-    auto* locator = static_cast<const CompleteObjectLocator*>(entries[-1]);
-    if (!locator || locator->signature != 1 || locator->constructorOffset != 0)
+    uintptr_t location;
+    CompleteObjectLocator locator;
+    if (!TryRead(reinterpret_cast<const void*>(address - sizeof(void*)), &location, sizeof(location)) ||
+        !TryRead(reinterpret_cast<const void*>(location), &locator, sizeof(locator)) || locator.signature != 1 || locator.constructorOffset != 0)
         return {};
 
-    const auto* base = reinterpret_cast<const char*>(locator) - locator->selfRva;
-    std::string_view name(base + locator->typeRva + 2 * sizeof(void*));
+    nameAddress = location - locator.selfRva + locator.typeRva + 2 * sizeof(void*);
+#else
+    struct
+    {
+        std::ptrdiff_t offset;
+        uintptr_t typeInfo;
+    } header;
+
+    if (!TryRead(reinterpret_cast<const void*>(address - sizeof(header)), &header, sizeof(header)) || !header.typeInfo ||
+        !TryRead(reinterpret_cast<const void*>(header.typeInfo + sizeof(void*)), &nameAddress, sizeof(nameAddress)))
+        return {};
+#endif
+
+    char buffer[256];
+    if (!TryRead(reinterpret_cast<const void*>(nameAddress), buffer, sizeof(buffer)))
+        return {};
+
+    const auto* end = static_cast<const char*>(std::memchr(buffer, '\0', sizeof(buffer)));
+    if (!end)
+        return {};
+
+    std::string_view name(buffer, end - buffer);
+#ifdef _WIN32
     if ((!name.starts_with(".?AV") && !name.starts_with(".?AU")) || !name.ends_with("@@"))
         return {};
 
@@ -125,20 +154,15 @@ std::string CModule::GetVirtualClassName(const void* table, std::ptrdiff_t& offs
     if (name.find('@') != std::string_view::npos)
         return {};
 
-    offsetToTop = -static_cast<std::ptrdiff_t>(locator->offset);
+    offsetToTop = -static_cast<std::ptrdiff_t>(locator.offset);
 #else
-    const auto* typeInfo = static_cast<const char* const*>(entries[-1]);
-    if (!typeInfo)
-        return {};
-
-    std::string_view encoded(typeInfo[1]);
     size_t length = 0;
-    const auto [start, error] = std::from_chars(encoded.data(), encoded.data() + encoded.size(), length);
-    if (error != std::errc{} || length != static_cast<size_t>(encoded.data() + encoded.size() - start))
+    const auto [start, error] = std::from_chars(name.data(), end, length);
+    if (error != std::errc{} || length != static_cast<size_t>(end - start))
         return {};
 
-    std::string_view name(start, length);
-    std::memcpy(&offsetToTop, entries - 2, sizeof(offsetToTop));
+    name = std::string_view(start, length);
+    offsetToTop = header.offset;
 #endif
     return std::string(name);
 }

@@ -269,20 +269,25 @@ struct DynamicClass
     std::ptrdiff_t offsetToTop = 0;
 };
 
-static DynamicClass FindDynamicClass(const uint8_t* pointer)
+static DynamicClass ClassFromVTable(const void* table)
 {
     static std::unordered_map<const void*, DynamicClass> classes;
-    const void* table;
-    std::memcpy(&table, pointer, sizeof(table));
-    auto [entry, inserted] = classes.try_emplace(table);
-    auto& type = entry->second;
-    if (inserted && table)
-    {
-        const auto name = utils::CModule::GetVirtualClassName(table, type.offsetToTop);
-        auto* scope = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
-        if (!name.empty() && scope)
-            type.info = scope->FindDeclaredClass(name.c_str()).Get();
-    }
+    if (!table)
+        return {};
+
+    if (const auto found = classes.find(table); found != classes.end())
+        return found->second;
+
+    DynamicClass type;
+    const auto name = utils::CModule::GetVirtualClassName(table, type.offsetToTop);
+    if (name.empty())
+        return {};
+
+    auto* scope = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
+    if (scope)
+        type.info = scope->FindDeclaredClass(name.c_str()).Get();
+    if (type.info)
+        classes.emplace(table, type);
 
     return type;
 }
@@ -292,7 +297,9 @@ static void ResolveDynamicClass(Object& object)
     if (!object.info || !(object.info->m_nClassFlags1 & SCHEMA_CF1_HAS_VIRTUAL_MEMBERS))
         return;
 
-    const auto type = FindDynamicClass(object.pointer);
+    const void* table;
+    std::memcpy(&table, object.pointer, sizeof(table));
+    const auto type = ClassFromVTable(table);
     size_t baseOffset = 0;
     if (type.info && FindClass(type.info, object.info->m_pName, baseOffset) && static_cast<std::ptrdiff_t>(baseOffset) == -type.offsetToTop)
     {
@@ -381,18 +388,26 @@ static bool ResolveSkeletonInstance(Value& value)
 // GPL-3.0-only; see LICENSE.
 bool ResolveVData(Value& value)
 {
+    const int slot = VDataOffset();
     Object entity;
-    Field subclass;
-    if (!ValueAsObject(value, entity) || !FindField(entity, "CBaseEntity", "m_nSubclassID", subclass))
+    size_t baseOffset = 0;
+    if (slot < 0 || !ValueAsObject(value, entity) || !FindObjectClass(entity, "CBaseEntity", baseOffset))
         return false;
 
+    const size_t offset = baseOffset + static_cast<size_t>(slot);
+    if (entity.info->m_nSizeOf < static_cast<int>(sizeof(void*)) || offset > static_cast<size_t>(entity.info->m_nSizeOf) - sizeof(void*))
+        return false;
+
+    // The slot is inside the entity, but its contents are not described by Schema.
     uint8_t* pointer;
-    std::memcpy(&pointer, subclass.address + sizeof(uint32_t), sizeof(pointer));
-    if (!pointer)
+    std::memcpy(&pointer, entity.pointer + offset, sizeof(pointer));
+    const void* table;
+    if (!pointer || !utils::CModule::TryRead(pointer, &table, sizeof(table)))
         return false;
 
-    const auto type = FindDynamicClass(pointer);
-    if (!IsClass(type.info, "CEntitySubclassVDataBase"))
+    const auto type = ClassFromVTable(table);
+    size_t dataOffset = 0;
+    if (!FindClass(type.info, "CEntitySubclassVDataBase", dataOffset) || type.offsetToTop != -static_cast<std::ptrdiff_t>(dataOffset))
         return false;
 
     pointer += type.offsetToTop;

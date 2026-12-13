@@ -242,6 +242,11 @@
       "windows": 188,
       "linux": 187
     },
+    // The pointer must end at m_flAnimTime. A missing or incompatible entry disables VData access.
+    "CBaseEntity::VDataFromSubclassID": {
+      "windows": 4,
+      "linux": 4
+    },
     "CGameSceneNode::GetSkeletonInstance": {
       "windows": 12,
       "linux": 13

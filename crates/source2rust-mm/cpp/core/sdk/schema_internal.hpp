@@ -49,6 +49,7 @@ bool LookupField(const char* className, const char* fieldName, SchemaKey& key);
 bool FindNotification(uint8_t* pointer, const SchemaClassInfoData_t* info, uint8_t* address, Notification& notification);
 bool ResolveEntity(int32_t handle, Object& object);
 bool ResolveValue(const RSSchemaObject* path, Value& value);
+int VDataOffset();
 bool ResolveVData(Value& value);
 bool ResolveMember(Value& value, const char* className, const char* fieldName);
 bool ValueAsObject(Value& value, Object& object);

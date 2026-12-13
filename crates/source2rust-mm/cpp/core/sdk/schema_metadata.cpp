@@ -1,6 +1,8 @@
 #include "schema_internal.hpp"
 
 #include "../core_config.hpp"
+#include "../gamedata.hpp"
+#include "../logger.hpp"
 #include "../memory.hpp"
 #include "interfaces/interfaces.h"
 #include "schemasystem/schemasystem.h"
@@ -52,6 +54,7 @@ struct ClassMetadata
 // Built on the game thread before plugin loading, then immutable until shutdown.
 // Own all names and values: readers never dereference engine schema or entity data.
 NameMap<ClassMetadata> g_Metadata;
+int g_VDataOffset = -1;
 
 const ClassMetadata* CopyClass(const SchemaClassInfoData_t* info)
 {
@@ -115,6 +118,35 @@ const ClassMetadata* FindClassMetadata(const char* name)
     return found == metadata.end() ? nullptr : &found->second;
 }
 
+// Schema describes the fields on both sides of VData, but not the pointer itself.
+int ResolveVDataOffset()
+{
+    const auto* entity = FindClassMetadata("CBaseEntity");
+    const int delta = g_GameData.GetOffset("CBaseEntity::VDataFromSubclassID");
+    if (!entity || delta < 0)
+        return -1;
+
+    const auto id = entity->fields.find("m_nSubclassID");
+    const auto anim = entity->fields.find("m_flAnimTime");
+    if (id == entity->fields.end() || anim == entity->fields.end())
+        return -1;
+
+    const auto& token = id->second;
+    const auto& time = anim->second;
+    if (token.offset < 0 || token.size != sizeof(uint32_t) || delta < token.size || time.size != sizeof(float))
+        return -1;
+
+    const int64_t slot = static_cast<int64_t>(token.offset) + delta;
+    if (slot % alignof(void*) != 0 || slot + static_cast<int>(sizeof(void*)) != time.offset || static_cast<int64_t>(time.offset) + time.size > entity->size)
+        return -1;
+
+    for (const auto& [name, field] : entity->fields)
+        if (field.offset < time.offset && (field.offset >= slot || static_cast<int64_t>(field.offset) + field.size > slot))
+            return -1;
+
+    return static_cast<int>(slot);
+}
+
 bool FindFieldMetadata(const ClassMetadata* info, const char* name, FieldMetadata& output)
 {
     if (!info || !name || !*name)
@@ -174,6 +206,11 @@ SchemaKey FindField(const SchemaClassInfoData_t* info, const char* fieldName, in
 
 }  // namespace
 
+int detail::VDataOffset()
+{
+    return g_VDataOffset;
+}
+
 bool detail::LookupField(const char* className, const char* fieldName, SchemaKey& key)
 {
     const SchemaClassInfoData_t* info;
@@ -186,8 +223,8 @@ bool detail::LookupField(const char* className, const char* fieldName, SchemaKey
 
 bool InitializeMetadata()
 {
-    detail::ClearNotificationCache();
-    g_Metadata.clear();
+    ShutdownMetadata();
+
     auto* server = g_pSchemaSystem ? g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT) : nullptr;
     if (!server)
         return false;
@@ -198,6 +235,11 @@ bool InitializeMetadata()
 
     if (auto* global = g_pSchemaSystem->GlobalTypeScope(); global && global != server)
         CopyBindings(*global, *server);
+
+    g_VDataOffset = ResolveVDataOffset();
+    if (g_VDataOffset < 0)
+        logger::Write(LOG_WARN, "Entity VData disabled: check CBaseEntity::VDataFromSubclassID in gamedata and the server schema.");
+
     return true;
 }
 
@@ -205,6 +247,7 @@ void ShutdownMetadata()
 {
     detail::ClearNotificationCache();
     g_Metadata.clear();
+    g_VDataOffset = -1;
 }
 
 bool GetOffset(const char* className, const char* fieldName, int32_t* output)
