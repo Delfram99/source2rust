@@ -387,7 +387,9 @@ pub fn get_client_value(player: &impl Player, name: &str) -> Option<String> {
     )
 }
 
-/// Queries a real client asynchronously. Disconnect/map end reports Cancelled; plugin unload only releases the callback.
+/// Queries a real client asynchronously. The callback receives [`QueryCvarStatus::Cancelled`]
+/// on disconnect, map end, or after 10 seconds without a reply. For bots, it runs
+/// immediately with the same status. Unloading the plugin drops the callback without calling it.
 ///
 /// ```no_run
 /// use source2rust_sdk::prelude::*;

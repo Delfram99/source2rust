@@ -7,6 +7,7 @@
 #include "utils/module.hpp"
 #include "utils/utils.hpp"
 #include "../natives/console.hpp"
+#include "../plugin.hpp"
 #include "engine2/igameeventsystem.h"
 #include "interfaces/interfaces.h"
 #include "engine2/ivengineserver2.h"
@@ -25,6 +26,7 @@ ConVarManager g_ConVars;
 namespace
 {
 constexpr uint64_t VisibilityFlags = FCVAR_HIDDEN | FCVAR_DEVELOPMENTONLY;
+constexpr std::chrono::seconds QueryTimeout{10};
 
 void UnlockEntry(auto& ref, auto& entries)
 {
@@ -210,6 +212,16 @@ bool ConVarManager::QueueSet(uint64_t handle, Value value)
 
 void ConVarManager::Update()
 {
+    if (!m_Queries.empty())
+    {
+        const auto now = std::chrono::steady_clock::now();
+        while (!m_Queries.empty() && m_Queries.begin()->second->deadline <= now)
+        {
+            auto expired = m_Queries.extract(m_Queries.begin());
+            expired.mapped()->Cancel();
+        }
+    }
+
     auto pending = std::move(m_PendingValues);
     m_PendingValues.clear();
     for (auto& [owner, handle, value] : pending)
@@ -323,8 +335,17 @@ bool ConVarManager::QueryClientLanguage(int32_t slot, RSConVarQueryCallback call
 // GPL-3.0-only; original notice in THIRD_PARTY_NOTICES.md.
 bool ConVarManager::StartQuery(int32_t slot, const char* name, RSConVarQueryCallback callback, void* data, RSConVarDrop release, uintptr_t owner)
 {
-    if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT ||
-        !g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
+    if (!m_Initialized || m_CancellingQueries || !callback || !release || !name || !*name || slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT)
+        return false;
+
+    if (gPlugin.IsClientFake(slot))
+    {
+        callback(slot, -1, name, "", data);
+        release(data);
+        return true;
+    }
+
+    if (!g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
         return false;
 
     auto* messageType = g_pNetworkMessages->FindNetworkMessagePartial("CSVCMsg_GetCvarValue");
@@ -346,6 +367,7 @@ bool ConVarManager::StartQuery(int32_t slot, const char* name, RSConVarQueryCall
     entry->slot = slot;
     entry->name = name;
     entry->call = callback;
+    entry->deadline = std::chrono::steady_clock::now() + QueryTimeout;
     m_Queries.emplace(cookie, std::move(entry));
 
     CPlayerBitVec recipients;
@@ -365,8 +387,13 @@ KHook::Return<bool> ConVarManager::OnResponse(CServerSideClient* client, const C
 
     auto entry = std::move(found->second);
     m_Queries.erase(found);
-    ActivePluginScope scope(entry->owner);
-    entry->call(slot, message.status_code(), entry->name.c_str(), message.value().c_str(), entry->data);
+    if (entry->deadline <= std::chrono::steady_clock::now())
+        entry->Cancel();
+    else
+    {
+        ActivePluginScope scope(entry->owner);
+        entry->call(slot, message.status_code(), entry->name.c_str(), message.value().c_str(), entry->data);
+    }
     return {KHook::Action::Ignore};
 }
 
@@ -388,6 +415,12 @@ void ConVarManager::ClearPlugin(uintptr_t owner)
     std::erase_if(m_PendingValues, [owner](const auto& entry) { return !owner || entry.owner == owner; });
 }
 
+void ConVarManager::QueryRequest::Cancel() const
+{
+    ActivePluginScope scope(owner);
+    call(slot, -1, name.c_str(), "", data);
+}
+
 void ConVarManager::ClearClient(int32_t slot)
 {
     const bool wasCancelling = m_CancellingQueries;
@@ -402,10 +435,7 @@ void ConVarManager::ClearClient(int32_t slot)
                       return true;
                   });
     for (const auto& entry : removed)
-    {
-        ActivePluginScope scope(entry->owner);
-        entry->call(entry->slot, -1, entry->name.c_str(), "", entry->data);
-    }
+        entry->Cancel();
     removed.clear();
     m_CancellingQueries = wasCancelling;
 }

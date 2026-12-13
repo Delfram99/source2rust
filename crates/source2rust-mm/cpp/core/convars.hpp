@@ -5,6 +5,7 @@
 #include <engine2/serversideclient.h>
 #include "rust_abi.hpp"
 
+#include <chrono>
 #include <map>
 #include <memory>
 #include <string>
@@ -73,6 +74,9 @@ private:
         int32_t slot;
         std::string name;
         RSConVarQueryCallback call;
+        std::chrono::steady_clock::time_point deadline;
+
+        void Cancel() const;
     };
 
     struct PendingValue

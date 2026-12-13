@@ -17,7 +17,13 @@ pub(crate) fn list() -> Result<String, String> {
         rows.extend(state.loaded.iter().map(|extension| (extension.name.as_str(), LoadState::Loaded)));
 
         let name_width = rows.keys().map(|name| name.len()).max().unwrap_or(0).max("Extension".len());
-        let mut table = ConsoleList::new("Extensions", state.loaded.len(), rows.len(), &[("Extension", name_width)]);
+        let mut table = ConsoleList::new(
+            "Extensions",
+            state.loaded.len(),
+            rows.len(),
+            rows.len(),
+            &[("Extension", name_width)],
+        );
 
         for (index, (name, status)) in rows.into_iter().enumerate() {
             table.row(index + 1, format_args!("{name:\u{a0}<name_width$}"), status);

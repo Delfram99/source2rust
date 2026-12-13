@@ -30,8 +30,8 @@ pub(crate) struct ConsoleList {
 }
 
 impl ConsoleList {
-    pub(crate) fn new(title: &str, loaded: usize, known: usize, columns: &[(&str, usize)]) -> Self {
-        let id_width = known.to_string().len().max(2);
+    pub(crate) fn new(title: &str, loaded: usize, known: usize, max_id: usize, columns: &[(&str, usize)]) -> Self {
+        let id_width = max_id.to_string().len().max(2);
         let mut output = format!("{ORANGE}{title}{GRAY} | {GREEN}{loaded} loaded{GRAY} / {WHITE}{known} known{RESET}\n");
 
         write!(output, "{CYAN}\u{a0}\u{a0}{:\u{a0}>id_width$}", "ID").unwrap();

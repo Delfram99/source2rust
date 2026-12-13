@@ -45,11 +45,55 @@ fn listing_discovers_files_without_opening_libraries() {
 
     let next_owner = manager.next_owner;
     std::fs::remove_file(path).unwrap();
-    manager.list().unwrap();
+    let output = manager.list().unwrap();
+    assert!(output.contains("0 known"));
+    assert!(!output.contains("failed"));
     assert_eq!(manager.slots.len(), 1);
-    assert_eq!(manager.select("#1"), Ok(1));
+    assert_eq!(manager.select("load", "#1"), Ok(1));
     assert_eq!(manager.next_owner, next_owner);
     assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 0);
+}
+
+#[test]
+fn moving_a_plugin_keeps_ids_stable_and_ignores_missing_unloaded_files() {
+    let builds = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let library = crate::test_library::compile(builds.path(), "sample", &source, &[]);
+    let directory = tempfile::tempdir().unwrap();
+    let mut manager = empty_manager(directory.path());
+    let file = format!("sample.{}", std::env::consts::DLL_EXTENSION);
+    let original = manager.directory.join(&file);
+    let moved = manager.directory.join("sub").join(&file);
+    std::fs::create_dir(moved.parent().unwrap()).unwrap();
+    std::fs::copy(&library, &original).unwrap();
+
+    assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #1 Fixture (good)");
+    std::fs::rename(&original, &moved).unwrap();
+
+    // The running copy remains addressable even when its original file is gone.
+    let listing = manager.list().unwrap();
+    assert!(listing.contains("2 known"));
+    assert!(listing.contains("Fixture"));
+    assert_eq!(manager.command("unload", "sample").unwrap(), "Unloaded #1 Fixture");
+
+    assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #2 Fixture (good)");
+    let listing = manager.list().unwrap();
+    assert!(listing.contains("1 known"));
+    assert_eq!(listing.matches("Fixture").count(), 1);
+    assert_eq!(manager.command("reload", "Fixture").unwrap(), "Reloaded #2 Fixture (good)");
+
+    assert_eq!(manager.command("unload", "Fixture").unwrap(), "Unloaded #2 Fixture");
+    for (action, selector) in [("unload", "Fixture"), ("reload", "sample"), ("unload", "#2")] {
+        assert_eq!(manager.command(action, selector).unwrap_err(), "Plugin #2 is not loaded; use load");
+    }
+
+    std::fs::rename(&moved, original).unwrap();
+    assert!(manager.command("load", "#2").unwrap_err().contains("missing or is a link"));
+    assert_eq!(manager.command("load", "Fixture").unwrap(), "Loaded #1 Fixture (good)");
+
+    std::fs::copy(library, moved).unwrap();
+    assert!(manager.command("load", "sample").unwrap_err().contains("Ambiguous"));
+    manager.unload();
 }
 
 #[test]
@@ -96,14 +140,17 @@ fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
         ("\u{420}\u{443}\u{441}\u{441}\u{43a}\u{438}\u{439}", "1.0"),
     ];
     for (index, (name, version)) in metadata.iter().enumerate() {
+        let path = manager.directory.join(format!("plugin{index}.{}", std::env::consts::DLL_EXTENSION));
+        std::fs::write(&path, b"").unwrap();
         manager.slots.push(Slot {
-            path: directory.path().join(format!("plugin{index}.so")),
+            path,
             info: PluginInfo {
                 name: (*name).into(),
                 version: (*version).into(),
                 author: (*name).into(),
                 description: if index == 0 { "Optional description".into() } else { String::new() },
             },
+            on_disk: true,
             failed: false,
             last_used_sys: false,
         });
@@ -139,23 +186,26 @@ fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
                 author: "-".into(),
                 description: String::new(),
             },
+            on_disk: true,
             failed: false,
             last_used_sys: false,
         });
     }
-    assert_eq!(manager.select("#1"), Ok(1));
-    assert!(manager.select("1").unwrap_err().contains("Ambiguous"));
-    assert_eq!(manager.select("my plugin"), Ok(1));
-    assert_eq!(manager.select("a/plugin.so"), Ok(1));
-    assert_eq!(manager.select("a\\plugin.so"), Ok(1));
-    assert_eq!(manager.select("third"), Ok(3));
-    assert!(manager.select("plugin.so").unwrap_err().contains("Ambiguous"));
+    assert_eq!(manager.select("load", "#1"), Ok(1));
+    assert!(manager.select("load", "1").unwrap_err().contains("Ambiguous"));
+    assert_eq!(manager.select("load", "my plugin"), Ok(1));
+    assert_eq!(manager.select("load", "a/plugin.so"), Ok(1));
+    assert_eq!(manager.select("load", "a\\plugin.so"), Ok(1));
+    assert_eq!(manager.select("load", "third"), Ok(3));
+    assert!(manager.select("load", "plugin.so").unwrap_err().contains("Ambiguous"));
+    assert!(manager.command("unload", "plugin.so").unwrap_err().contains("Ambiguous"));
+    assert!(manager.command("unload", "unknown").unwrap_err().contains("Unknown plugin"));
 
     for selector in ["0", "#0", "#4", "../plugin.so", ""] {
-        assert!(manager.select(selector).is_err());
+        assert!(manager.select("load", selector).is_err());
     }
     assert!(manager.command("unload", "#1").unwrap_err().contains("not loaded"));
-    assert_eq!(manager.select("#3"), Ok(3));
+    assert_eq!(manager.select("load", "#3"), Ok(3));
 }
 
 #[test]

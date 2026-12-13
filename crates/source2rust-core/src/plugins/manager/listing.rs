@@ -11,31 +11,47 @@ impl PluginManager {
             .slots
             .iter()
             .enumerate()
-            .map(|(index, slot)| {
-                let loaded = self.plugins.iter().find(|plugin| plugin.slot == index + 1);
+            .filter_map(|(index, slot)| {
+                let id = index + 1;
+                let loaded = self.plugins.iter().find(|plugin| plugin.slot == id);
+                if loaded.is_none() && !slot.on_disk {
+                    return None;
+                }
+
                 let uses_sys = loaded.map_or(slot.last_used_sys && !slot.failed, |plugin| crate::extensions::uses_sys(plugin.id));
                 let suffix = if uses_sys { " [Sys]" } else { "" };
-                (slot, loaded.is_some(), suffix)
+                Some((id, slot, loaded.is_some(), suffix))
             })
             .collect();
 
         let name_width = rows
             .iter()
-            .map(|(slot, _, suffix)| slot.info.name.width() + suffix.len())
+            .map(|(_, slot, _, suffix)| slot.info.name.width() + suffix.len())
             .max()
             .unwrap_or(6)
             .max(6);
-        let version_width = self.slots.iter().map(|slot| slot.info.version.width()).max().unwrap_or(7).max(7);
-        let author_width = self.slots.iter().map(|slot| slot.info.author.width()).max().unwrap_or(6).max(6);
+        let version_width = rows
+            .iter()
+            .map(|(_, slot, _, _)| slot.info.version.width())
+            .max()
+            .unwrap_or(7)
+            .max(7);
+        let author_width = rows
+            .iter()
+            .map(|(_, slot, _, _)| slot.info.author.width())
+            .max()
+            .unwrap_or(6)
+            .max(6);
 
         let mut table = ConsoleList::new(
             "Plugins",
             self.plugins.len(),
-            self.slots.len(),
+            rows.len(),
+            rows.last().map_or(0, |row| row.0),
             &[("Plugin", name_width), ("Version", version_width), ("Author", author_width)],
         );
 
-        for (index, (slot, loaded, suffix)) in rows.into_iter().enumerate() {
+        for (id, slot, loaded, suffix) in rows {
             let state = if loaded {
                 LoadState::Loaded
             } else if slot.failed {
@@ -45,7 +61,7 @@ impl PluginManager {
             };
 
             table.row(
-                index + 1,
+                id,
                 format_args!(
                     "{}{GRAY}{suffix}{name_padding} | {}{version_padding} | {}{author_padding}",
                     slot.info.name,

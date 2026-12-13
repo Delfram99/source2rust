@@ -33,6 +33,7 @@ struct PluginInfo {
 struct Slot {
     path: PathBuf,
     info: PluginInfo,
+    on_disk: bool,
     failed: bool,
     last_used_sys: bool,
 }
@@ -48,6 +49,7 @@ impl Slot {
                 author: "-".into(),
                 description: String::new(),
             },
+            on_disk: true,
             failed: false,
             last_used_sys: false,
         }
@@ -188,6 +190,7 @@ impl PluginManager {
         let slot = Slot {
             path: plugin.path.clone(),
             info: plugin.info.clone(),
+            on_disk: true,
             failed: false,
             last_used_sys: false,
         };
@@ -195,18 +198,25 @@ impl PluginManager {
     }
 
     fn refresh(&mut self) -> Result<(), String> {
-        for path in discovery::discover(&self.directory).map_err(|error| error.to_string())? {
-            if self.slots.iter().any(|slot| slot.path == path) {
-                continue;
-            }
+        let paths = discovery::discover(&self.directory).map_err(|error| error.to_string())?;
 
-            self.slots.push(Slot::discovered(path, &self.directory));
+        // Keep the slot reserved so a returning file gets its original ID.
+        for slot in &mut self.slots {
+            slot.on_disk = false;
+        }
+
+        for path in paths {
+            if let Some(slot) = self.slots.iter_mut().find(|slot| slot.path == path) {
+                slot.on_disk = true;
+            } else {
+                self.slots.push(Slot::discovered(path, &self.directory));
+            }
         }
 
         Ok(())
     }
 
-    fn select(&self, selector: &str) -> Result<usize, String> {
+    fn select(&self, action: &str, selector: &str) -> Result<usize, String> {
         if let Some(id) = selector.strip_prefix('#') {
             return id
                 .parse::<usize>()
@@ -216,17 +226,32 @@ impl PluginManager {
         }
 
         let numeric = selector.parse::<usize>().ok();
-        let matches: Vec<_> = self
+        let is_loaded = |id| self.plugins.iter().any(|plugin| plugin.slot == id);
+        let mut matches: Vec<_> = self
             .slots
             .iter()
             .enumerate()
             .filter_map(|(index, slot)| {
-                (numeric == Some(index + 1)
-                    || slot.info.name.eq_ignore_ascii_case(selector)
-                    || discovery::matches(&self.directory, &slot.path, selector))
-                .then_some(index + 1)
+                let id = index + 1;
+                if numeric == Some(id) {
+                    return Some(id);
+                }
+
+                if !slot.info.name.eq_ignore_ascii_case(selector) && !discovery::matches(&self.directory, &slot.path, selector) {
+                    return None;
+                }
+
+                (slot.on_disk || is_loaded(id)).then_some(id)
             })
             .collect();
+
+        // Prefer the running copy after a move, but keep known unloaded plugins for diagnostics.
+        if action != "load" && matches.len() > 1 {
+            let preferred = |&id: &usize| numeric == Some(id) || is_loaded(id);
+            if matches.iter().any(preferred) {
+                matches.retain(preferred);
+            }
+        }
 
         match matches.as_slice() {
             [id] => Ok(*id),
@@ -273,7 +298,7 @@ impl PluginManager {
             self.refresh()?;
         }
 
-        let slot = self.select(selector)?;
+        let slot = self.select(action, selector)?;
         let result = self.execute(action, slot, None);
 
         if action == "load" && result.is_err() && !self.plugins.iter().any(|plugin| plugin.slot == slot) {
@@ -307,16 +332,17 @@ impl PluginManager {
             return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].info.name));
         }
 
-        let path = self.slots[slot - 1].path.clone();
-
-        // Only files still discoverable under the plugin directory may be loaded.
-        if !discovery::discover(&self.directory)
-            .map_err(|error| error.to_string())?
-            .contains(&path)
-        {
-            return Err(format!("Plugin file '{}' is missing or is a link", path.display()));
+        // Load already refreshed the catalog before selection. Reload can also come from the file watcher.
+        if action == "reload" {
+            self.refresh()?;
         }
 
+        let target = &self.slots[slot - 1];
+        if !target.on_disk {
+            return Err(format!("Plugin file '{}' is missing or is a link", target.path.display()));
+        }
+
+        let path = target.path.clone();
         let plugin = self.open_one(slot, &path)?.ok_or("library has no Source2Rust plugin entry point")?;
 
         if expected.is_some_and(|stamp| stamp != plugin.watch.current) {
