@@ -31,13 +31,23 @@ struct TaskQueue {
 }
 
 thread_local! {
+    static NEXT_FRAME: RefCell<TaskQueue> = RefCell::default();
     static FRAME: RefCell<TaskQueue> = RefCell::default();
     static WORLD: RefCell<TaskQueue> = RefCell::default();
     static TICK: RefCell<TaskQueue> = RefCell::default();
 }
 
-fn queue(world_update: bool) -> &'static std::thread::LocalKey<RefCell<TaskQueue>> {
-    if world_update { &WORLD } else { &FRAME }
+type Queue = &'static std::thread::LocalKey<RefCell<TaskQueue>>;
+const ALL_QUEUES: &[Queue] = &[&NEXT_FRAME, &FRAME, &WORLD, &TICK];
+
+pub(crate) fn begin_frame() {
+    // Freeze this frame's work before any callbacks can queue more. Both buffers
+    // stay visible to plugin cleanup until dispatch.
+    FRAME.with_borrow_mut(|frame| {
+        if !frame.clearing && !frame.running && frame.pending.is_empty() {
+            NEXT_FRAME.with_borrow_mut(|next| std::mem::swap(&mut frame.pending, &mut next.pending));
+        }
+    });
 }
 
 pub(crate) fn add(world_update: bool, call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
@@ -46,7 +56,8 @@ pub(crate) fn add(world_update: bool, call: RSEngineTaskFn, data: *mut c_void, r
         return false;
     }
 
-    queue(world_update).with_borrow_mut(|queue| {
+    let queue = if world_update { &WORLD } else { &NEXT_FRAME };
+    queue.with_borrow_mut(|queue| {
         if queue.clearing {
             return false;
         }
@@ -62,7 +73,7 @@ pub(crate) fn add(world_update: bool, call: RSEngineTaskFn, data: *mut c_void, r
 }
 
 pub(crate) fn run(world_update: bool) {
-    run_queue(queue(world_update));
+    run_queue(if world_update { &WORLD } else { &FRAME });
 }
 
 pub(crate) fn add_on_tick(tick: i32, call: RSEngineTaskFn, data: *mut c_void, release: RSEngineTaskFn) -> bool {
@@ -113,7 +124,7 @@ pub(crate) fn run_tick(tick: i32) {
     run_queue(&TICK);
 }
 
-fn run_queue(queue: &'static std::thread::LocalKey<RefCell<TaskQueue>>) {
+fn run_queue(queue: Queue) {
     let Some((count, generation)) = queue.with_borrow_mut(|queue| {
         if queue.clearing || queue.running || queue.pending.is_empty() {
             return None;
@@ -144,22 +155,19 @@ fn run_queue(queue: &'static std::thread::LocalKey<RefCell<TaskQueue>>) {
 }
 
 pub(crate) fn clear_plugin(owner: usize) {
-    clear(&[&FRAME, &WORLD, &TICK], Some(owner));
+    clear(ALL_QUEUES, Some(owner));
 }
 
 pub(crate) fn clear_all() {
-    clear(&[&FRAME, &WORLD, &TICK], None);
+    clear(ALL_QUEUES, None);
 }
 
 pub(crate) fn clear_ticks() {
     clear(&[&TICK], None);
 }
 
-fn clear(queues: &[&'static std::thread::LocalKey<RefCell<TaskQueue>>], owner: Option<usize>) {
-    if [&FRAME, &WORLD, &TICK]
-        .iter()
-        .any(|queue| queue.with_borrow(|queue| queue.clearing))
-    {
+fn clear(queues: &[Queue], owner: Option<usize>) {
+    if ALL_QUEUES.iter().any(|queue| queue.with_borrow(|queue| queue.clearing)) {
         return;
     }
 

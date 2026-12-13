@@ -74,6 +74,31 @@ fn tick_tasks_order_deadlines_and_defer_nested_work() {
 }
 
 #[test]
+fn next_frame_from_tick_waits_for_the_following_frame() {
+    clear_all();
+    let released = Rc::new(Cell::new(0));
+    let calls = Rc::new(Cell::new(0));
+    let called = calls.clone();
+    enqueue(false, 1, &released, move || called.set(1));
+
+    let called = calls.clone();
+    let nested_released = released.clone();
+    enqueue_tick(10, 1, &released, move || {
+        enqueue(false, 1, &nested_released, move || called.set(2));
+    });
+
+    begin_frame();
+    run_tick(10);
+    run(false);
+    assert_eq!((calls.get(), released.get()), (1, 2));
+
+    begin_frame();
+    run_tick(11);
+    run(false);
+    assert_eq!((calls.get(), released.get()), (2, 3));
+}
+
+#[test]
 fn tick_unload_cancels_due_and_future_work_without_running_callbacks() {
     clear_all();
     let released = Rc::new(Cell::new(0));
@@ -106,6 +131,7 @@ fn map_end_cancels_tick_work_but_preserves_phase_queues() {
         enqueue(world, 3, &released, move || called.set(called.get() + 1));
     }
 
+    begin_frame();
     run_tick(10);
     run_tick(100);
     assert_eq!(released.get(), 3);
@@ -129,30 +155,34 @@ fn callback_tasks_wait_for_the_next_dispatch_and_release_once() {
         enqueue(false, 7, &nested_released, move || nested_calls.set(2));
         run(false);
     });
+    begin_frame();
     run(false);
     assert_eq!((calls.get(), released.get()), (1, 1));
     assert_eq!(active_plugin(), 0);
 
+    begin_frame();
     run(false);
     run(false);
     assert_eq!((calls.get(), released.get()), (2, 2));
 }
 
 #[test]
-fn unloading_one_plugin_cancels_its_tasks_in_both_queues() {
+fn unloading_one_plugin_cancels_ready_and_future_tasks() {
     clear_all();
     let released = Rc::new(Cell::new(0));
+    enqueue(false, 1, &released, || panic!("unloaded ready task ran"));
+    begin_frame();
     enqueue(false, 1, &released, || panic!("unloaded task ran"));
     enqueue(true, 1, &released, || panic!("unloaded task ran"));
     let calls = Rc::new(Cell::new(0));
     let called = calls.clone();
     enqueue(true, 2, &released, move || called.set(1));
     clear_plugin(1);
-    assert_eq!(released.get(), 2);
+    assert_eq!(released.get(), 3);
 
     run(false);
     run(true);
-    assert_eq!((calls.get(), released.get()), (1, 3));
+    assert_eq!((calls.get(), released.get()), (1, 4));
 }
 
 #[test]
@@ -166,6 +196,7 @@ fn map_transition_keeps_both_task_queues() {
     }
     crate::exports::timers::rs_timer_on_map_end();
     crate::exports::timers::rs_timer_on_map_start();
+    begin_frame();
     run(false);
     run(true);
     assert_eq!((calls.get(), released.get()), (2, 2));
@@ -178,6 +209,7 @@ fn shutdown_cancels_the_remaining_dispatch_and_other_queue() {
     enqueue(false, 1, &released, clear_all);
     enqueue(false, 2, &released, || panic!("old map task ran"));
     enqueue(true, 2, &released, || panic!("old map task ran"));
+    begin_frame();
     run(false);
     run(true);
     assert_eq!(released.get(), 3);
@@ -185,6 +217,7 @@ fn shutdown_cancels_the_remaining_dispatch_and_other_queue() {
     let calls = Rc::new(Cell::new(0));
     let called = calls.clone();
     enqueue(false, 1, &released, move || called.set(1));
+    begin_frame();
     run(false);
     assert_eq!((calls.get(), released.get()), (1, 4));
 }
@@ -207,10 +240,12 @@ fn dispatch_runs_all_pending_tasks_in_fifo_order() {
             let order = order.clone();
             enqueue(world, 1, &released, move || order.borrow_mut().push(index));
         }
+        begin_frame();
         run(world);
         assert_eq!(released.get(), TASK_COUNT);
         assert_eq!(*order.borrow(), (0..TASK_COUNT).collect::<Vec<_>>());
 
+        begin_frame();
         run(world);
         assert_eq!(released.get(), TASK_COUNT + 1);
         assert_eq!(*order.borrow(), (0..=TASK_COUNT).collect::<Vec<_>>());

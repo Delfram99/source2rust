@@ -355,6 +355,7 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
+    rs_engine_begin_frame();
     logger::FlushGameLog();
     rs_plugin_process_commands(!native_functions::Dispatching() && !typed_hooks::Dispatching() && !extensions::Busy(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();

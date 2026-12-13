@@ -97,6 +97,7 @@ include = [
     "rs_timer_on_map_end",
     "rs_engine_next_frame",
     "rs_engine_next_world_update",
+    "rs_engine_begin_frame",
     "rs_engine_run_tasks",
     "rs_engine_run_on_tick",
     "rs_engine_run_tick_tasks",

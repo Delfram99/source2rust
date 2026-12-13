@@ -22,6 +22,11 @@ pub unsafe extern "C" fn rs_engine_next_world_update(
 }
 
 #[unsafe(no_mangle)]
+pub extern "C" fn rs_engine_begin_frame() {
+    panic_guard::catch_or_ignore("begin_frame", crate::tasks::begin_frame);
+}
+
+#[unsafe(no_mangle)]
 pub extern "C" fn rs_engine_run_tasks(world_update: bool) {
     panic_guard::catch_or_ignore("run_engine_tasks", || crate::tasks::run(world_update));
 }
