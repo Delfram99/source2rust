@@ -427,6 +427,12 @@ mod api {
         assert_eq!(id.flags(AccessMode::Effective), AdminFlags::KICK);
         assert_eq!(id.flags(AccessMode::Real), AdminFlags::empty());
         assert_eq!(id.immunity(), 10);
+
+        let junior = AdminId::create("junior");
+        assert!(id.can_target(Some(junior)));
+        assert!(!junior.can_target(Some(id)));
+        assert!(junior.can_target(None));
+
         // Custom permissions do not belong to the default (empty) command group.
         sdk::set_override("", OverrideType::CommandGroup, AdminFlags::empty());
         assert!(!source2rust_host::admin::check_access(1, "custom_permission", AdminFlags::BAN.bits(), true).unwrap());

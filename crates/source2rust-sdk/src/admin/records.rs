@@ -1,7 +1,6 @@
 use source2rust_host::{admin as host, expect_api};
 
 use super::{AccessMode, AdminFlag, AdminFlags, AdminId, GroupId, OverrideRule, OverrideType};
-use crate::players::Player;
 
 impl AdminId {
     pub(super) fn from_raw(value: u64) -> Option<Self> {
@@ -113,9 +112,10 @@ impl AdminId {
         GroupId::from_raw(expect_api(host::admin_group(self.0, index), "admin.group"))
     }
 
-    /// A missing target admin means a player without an admin record.
+    /// Checks whether this admin can target another player under the server's immunity rules.
+    /// Pass `None` for a player without an admin record.
     #[track_caller]
-    pub fn can_target<P: Player>(self, target: Option<AdminId>) -> bool {
+    pub fn can_target(self, target: Option<AdminId>) -> bool {
         expect_api(
             host::can_admin_target(self.0, target.map_or(0, |value| value.0)),
             "admin.can_target",
