@@ -58,7 +58,7 @@ KHook::Return<void> Source2RustPlugin::Hook_PreWorldUpdate(IServerGameDLL*, bool
 {
     // CS2 skips GameFrame during hibernation, even when simulating is true.
     if (!m_HadGameFrame)
-        ProcessPluginCommands();
+        UpdatePluginsAndConVars();
     m_HadGameFrame = false;
 
     rs_engine_run_tasks(true);

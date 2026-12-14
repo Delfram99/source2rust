@@ -83,6 +83,7 @@ private:
     {
         uintptr_t owner;
         uint64_t handle;
+        int timesChanged;
         Value value;
     };
 

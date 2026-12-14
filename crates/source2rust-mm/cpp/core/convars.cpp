@@ -204,9 +204,11 @@ bool ConVarManager::Set(uint64_t handle, const char* value)
 bool ConVarManager::QueueSet(uint64_t handle, Value value)
 {
     const auto owner = rs_plugin_get_active();
-    if (!m_Initialized || !rs_plugin_can_register(owner))
+    const auto* ref = Get(handle);
+    if (!m_Initialized || !ref || !rs_plugin_can_register(owner))
         return false;
-    m_PendingValues.push_back({owner, handle, std::move(value)});
+
+    m_PendingValues.push_back({owner, handle, ref->GetConVarData()->GetTimesChanged(), std::move(value)});
     return true;
 }
 
@@ -224,12 +226,19 @@ void ConVarManager::Update()
 
     auto pending = std::move(m_PendingValues);
     m_PendingValues.clear();
-    for (auto& [owner, handle, value] : pending)
+    for (auto it = pending.begin(); it != pending.end(); ++it)
     {
-        ActivePluginScope scope(owner);
-        auto* ref = Get(handle);
-        if (!ref)
+        auto& [owner, handle, timesChanged, value] = *it;
+        // Pick the last write only after unloaded plugins have had their entries removed.
+        if (std::any_of(it + 1, pending.end(), [handle](const auto& later) { return later.handle == handle; }))
             continue;
+
+        // A console command or another callback may have changed this ConVar since it was queued.
+        auto* ref = Get(handle);
+        if (!ref || ref->GetConVarData()->GetTimesChanged() != timesChanged)
+            continue;
+
+        ActivePluginScope scope(owner);
         if (ref->IsFlagSet(FCVAR_PERFORMING_CALLBACKS))
         {
             QueueSet(handle, std::move(value));

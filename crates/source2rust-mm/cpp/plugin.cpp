@@ -362,11 +362,12 @@ bool Source2RustPlugin::Unload(char* error, size_t max_length)
     return true;
 }
 
-void Source2RustPlugin::ProcessPluginCommands()
+void Source2RustPlugin::UpdatePluginsAndConVars()
 {
     rs_plugin_process_commands(NativeCallsIdle(), g_CoreConfig.PluginHotReload());
     native_functions::CollectRetired();
     typed_hooks::Collect();
+    g_ConVars.Update();
 }
 
 KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
@@ -378,8 +379,7 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
         rs_timer_begin_frame(simulating, globals->curtime);
 
     logger::FlushGameLog();
-    ProcessPluginCommands();
-    g_ConVars.Update();
+    UpdatePluginsAndConVars();
     UpdateClientListeners(simulating);
 
     if (globals)

@@ -50,7 +50,10 @@
 //! Use a setter to change the current value explicitly; use stable names across reloads.
 //! New defaults and bounds passed to `create_*` take effect after a server restart.
 //! Copying or dropping a [`ConVar`] handle does not change that lifetime.
-//! Setters respect engine bounds and change callbacks. Writes inside a change callback may be deferred to the next frame.
+//! Setters respect engine bounds and change callbacks. Writing to a ConVar from its own change
+//! callback defers the write until the next game frame or pre-world update during hibernation.
+//! Only the last pending write from a still-loaded plugin applies. If the ConVar changes again
+//! before then, the pending writes for that ConVar are discarded.
 //!
 //! [`get_client_value`] reads cached userinfo. [`query_client_value`] asks a real
 //! client asynchronously and reports a [`QueryCvarStatus`]; see its example below.

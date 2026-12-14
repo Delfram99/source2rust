@@ -129,7 +129,7 @@ private:
     KHook::Return<void> Hook_ClientDisconnectPost(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*);
     KHook::Return<bool> Hook_SpawnServer(INetworkGameServer*, const char* mapName);
     KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
-    static void ProcessPluginCommands();
+    static void UpdatePluginsAndConVars();
     void UpdateClientListeners(bool simulating);
     bool InstallServerHooks(char* error, std::size_t maxlen);
     void RemoveServerHooks();
