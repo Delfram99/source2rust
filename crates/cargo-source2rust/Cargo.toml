@@ -1,0 +1,20 @@
+[package]
+name = "cargo-source2rust"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = ["crates-io"]
+description = "Cargo subcommand for creating Counter-Strike 2 server plugins with Source2Rust"
+readme = "README.md"
+keywords = ["cargo", "cs2", "source2rust", "metamod", "plugins"]
+categories = ["development-tools::cargo-plugins", "game-development"]
+include = ["src/**", "template/**", "tests/**", "README.md", "LICENSE"]
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -197,7 +197,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ### License overview
 
 - MIT License: 71 package(s)
-- GNU General Public License v3.0 only: 7 package(s)
+- GNU General Public License v3.0 only: 8 package(s)
 - Apache License 2.0: 3 package(s)
 - ISC License: 2 package(s)
 - Mozilla Public License 2.0: 1 package(s)
@@ -648,10 +648,11 @@ Software.
 </details>
 
 <details>
-<summary><strong>source2rust-abi 0.1.0 and related packages</strong> - GNU General Public License v3.0 only</summary>
+<summary><strong>cargo-source2rust 0.1.0 and related packages</strong> - GNU General Public License v3.0 only</summary>
 
 Used by:
 
+- [cargo-source2rust 0.1.0](https://github.com/Delfram99/source2rust)
 - [source2rust-abi 0.1.0](https://github.com/Delfram99/source2rust)
 - [source2rust-cs2 0.1.0](https://github.com/Delfram99/source2rust)
 - [source2rust-host 0.1.0](https://github.com/Delfram99/source2rust)

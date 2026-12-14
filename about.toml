@@ -20,6 +20,9 @@ accepted = ["Apache-2.0 WITH LLVM-exception"]
 accepted = ["MPL-2.0"]
 
 # Public Source2Rust packages retain the project license.
+[cargo-source2rust]
+accepted = ["GPL-3.0-only"]
+
 [source2rust-abi]
 accepted = ["GPL-3.0-only"]
 

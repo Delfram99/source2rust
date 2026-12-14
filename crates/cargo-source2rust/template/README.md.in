@@ -1,0 +1,8 @@
+# {name}
+
+A Counter-Strike 2 server plugin built with [Source2Rust](https://github.com/Delfram99/source2rust).
+
+1. Install [Source2Rust](https://github.com/Delfram99/source2rust/releases) on the server.
+2. Run `cargo build --release` on the same platform as the server.
+3. Copy the plugin library from `target/release/` to `game/csgo/addons/source2rust/plugins/`.
+4. Start the server and run `rs plugins list` in the server console to verify that `{name}` loaded.

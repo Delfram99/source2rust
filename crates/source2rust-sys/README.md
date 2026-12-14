@@ -10,28 +10,17 @@ native engine calls. The `cs2` feature is enabled by default.
 The `rs_recording` server command checks whether CS2 is recording a demo.
 It uses the CS2 SDK to register the command and Sys to call `IVEngineServer2::IsRecordingDemo`.
 
-[Install Source2Rust on the server](https://github.com/Delfram99/source2rust/blob/main/crates/source2rust-cs2/README.md).
-The server package includes the `sdk-cs2` extension. Create a plugin with
-`cargo new --lib demo-status` and replace the two files below.
+The [server package](https://github.com/Delfram99/source2rust/blob/main/crates/source2rust-cs2/README.md#1-install-source2rust-on-the-server)
+includes the `sdk-cs2` extension.
 
-**Cargo.toml**
-
-```toml
-[package]
-name = "demo-status"
-version = "0.1.0"
-edition = "2024"
-rust-version = "1.100.1"
-
-[lib]
-crate-type = ["cdylib"]
-
-[dependencies]
-source2rust-cs2 = "=0.1.0"
-source2rust-sys = "=0.1.0"
+```sh
+cargo install cargo-source2rust
+cargo source2rust new demo-status
+cd demo-status
+cargo add source2rust-sys
 ```
 
-**src/lib.rs**
+Replace the contents of `src/lib.rs` with the following code.
 
 ```rust no_run
 use source2rust_cs2::prelude::*;

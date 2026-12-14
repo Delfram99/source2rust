@@ -1,6 +1,6 @@
 # Source2Rust
 
-Source2Rust is an experimental [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
+Source2Rust is an **experimental** [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
 
 The plugin API was designed exclusively for Rust, with a focus on ease of use. You can turn a function into a command or event handler with a single attribute, access entity properties through typed methods, and reload plugins without restarting the server.
 
@@ -11,6 +11,91 @@ LLM tools were used during development, and the code they generated was reviewed
 Currently supports **Counter-Strike 2** on Linux x64 and Windows x64.
 
 [Download the server package](https://github.com/Delfram99/source2rust/releases) - [Install and write your first plugin](crates/source2rust-cs2/README.md) - [CS2 SDK on crates.io](https://crates.io/crates/source2rust-cs2)
+
+## Create a plugin
+
+Scaffold a CS2 plugin project with [`cargo-source2rust`](crates/cargo-source2rust/).
+
+```sh
+cargo install cargo-source2rust
+cargo source2rust new my-plugin
+cd my-plugin
+cargo build --release
+```
+
+## Example plugin
+
+**src/lib.rs**
+
+```rust
+use source2rust_cs2::prelude::*;
+
+plugin! {
+    name: "Round Recap",
+    version: env!("CARGO_PKG_VERSION"),
+    author: "Example",
+    description: "Share round stats in chat and announce the MVP.",
+
+    fn on_load(hot_reload: bool) -> bool { // Optional
+        info!("Round Recap loaded (hot_reload={hot_reload})");
+        true
+    }
+
+    fn on_unload(hot_reload: bool) { // Optional
+        info!("Round Recap unloaded (hot_reload={hot_reload})");
+    }
+}
+
+#[console_command("rs_stats", "Share your round stats with everyone in chat")]
+fn stats(player: CCSPlayerController, _command: &CommandInfo) {
+    announce_stats("Round stats", &player);
+}
+
+#[game_event_handler]
+fn on_round_mvp(event: RoundMvpEvent) {
+    if let Some(mvp) = event.userid {
+        announce_stats("Round MVP", &mvp);
+    }
+}
+
+fn announce_stats(title: &str, player: &CCSPlayerController) {
+    let stats = player.action_tracking_services();
+    if !stats.is_valid() {
+        return;
+    }
+
+    let name = player.player_name();
+    let kills = stats.num_round_kills();
+    let headshots = stats.num_round_kills_headshots();
+    let damage = stats.total_round_damage_dealt();
+
+    console::print_to_chat_all(format!(
+        "{{green}}{title}{{default}} - {name} | Kills: {kills} | Headshots: {headshots} | Damage: {damage:.0}"
+    ));
+}
+```
+
+<details>
+<summary><strong>Build and install Round Recap</strong></summary>
+
+[Install Source2Rust on the server](crates/source2rust-cs2/README.md#1-install-source2rust-on-the-server) and [`cargo-source2rust`](#create-a-plugin) on your development machine.
+
+```sh
+cargo source2rust new round-recap
+cd round-recap
+```
+
+1. Replace the contents of `src/lib.rs` with the Rust code above.
+2. Run `cargo build --release` on the same platform as the server.
+3. Copy `libround_recap.so` (Linux) or `round_recap.dll` (Windows) from `target/release/` to `game/csgo/addons/source2rust/plugins/`.
+4. Start the server, join a team and try `!stats` in chat or `rs_stats` in the client console.
+
+</details>
+
+### More examples
+
+- [Schema Example](example/schema-example/) greets players in chat and uses a typed schema setter to change the caller's health with `!sethealth <hp>`.
+- [Multi Addon Manager](example/multi-addon-manager/) combines the CS2 SDK with Sys to download and mount Workshop addons.
 
 ## Why (A)I built this
 
@@ -40,7 +125,7 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 
 ## Features
 
-[Rust API reference](https://delfram99.github.io/source2rust/) - [Example plugin](#example-plugin) - [Benchmarks](BENCHMARKS.md)
+[Rust API reference](https://delfram99.github.io/source2rust/) - [Benchmarks](BENCHMARKS.md)
 
 ### Commands, permissions and ConVars
 
@@ -122,62 +207,6 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 - [x] **Gamedata** - load platform-specific offsets, signatures, library names, and keys from JSONC or KV gamedata. Resolve exported symbols or scan for byte patterns with wildcards.
 - [x] **Native calls and hooks** - prepare calls by address or virtual method and register pre- or post-hooks. Supported signatures accept scalar and pointer arguments and results.
 - [x] **Bundled Sys bindings** - connect to the on-demand `sdk-cs2` extension from `source2rust-sys`. Use typed views or raw bindings for supported S2SDK operations, including engine interfaces, network string tables, and protocol messages. [Sys API reference](https://delfram99.github.io/source2rust/source2rust_sys/index.html)
-
-## Example plugin
-
-This plugin logs each map change and adds a `my_map` command. Run `cargo new --lib map-info` and replace the two files below. [Server setup and plugin installation](crates/source2rust-cs2/README.md)
-
-**Cargo.toml**
-
-```toml
-[package]
-name = "map-info"
-version = "0.1.0"
-edition = "2024"
-rust-version = "1.100.1"
-
-[lib]
-crate-type = ["cdylib"]
-
-[dependencies]
-source2rust-cs2 = "=0.1.0"
-
-[profile.release]
-codegen-units = 1
-lto = "thin"
-panic = "unwind"
-strip = "symbols"
-```
-
-**src/lib.rs**
-
-```rust
-use source2rust_cs2::prelude::*;
-
-plugin! {
-    name: "Map Info",
-    version: env!("CARGO_PKG_VERSION"),
-    author: "Example",
-    description: "Reports the current map.",
-}
-
-#[listener(OnMapStart)]
-fn on_map_start(map_name: &str) {
-    info!("Map started: {map_name}");
-}
-
-#[console_command("my_map", "Show the current map")]
-fn current_map(_player: Option<CCSPlayerController>, command: &CommandInfo) {
-    command.reply(engine::get_current_map());
-}
-```
-
-Run `cargo build --release` in `map-info/` on the server's target platform. Copy `libmap_info.so` (Linux) or `map_info.dll` (Windows) from `target/release/` to `game/csgo/addons/source2rust/plugins/`. Once the plugin is loaded, running `my_map` in the server console on `de_dust2` prints `de_dust2`.
-
-### More examples
-
-- [Schema Example](example/schema-example/) greets players in chat and uses a typed schema setter to change the caller's health with `!sethealth <hp>`.
-- [Multi Addon Manager](example/multi-addon-manager/) combines the CS2 SDK with Sys to download and mount Workshop addons.
 
 ## Building
 

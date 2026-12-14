@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/cargo-source2rust",
     "crates/source2rust-abi",
     "crates/source2rust-core",
     "crates/source2rust-host",
