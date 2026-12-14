@@ -226,6 +226,82 @@ fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
     assert_eq!(manager.select("load", "#3"), Ok(3));
 }
 
+fn watched_plugin(directory: &Path) -> (PluginManager, PathBuf) {
+    let mut manager = empty_manager(directory);
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let path = crate::test_library::compile(directory, "sample", &source, &[]);
+    manager.command("load", "sample").unwrap();
+    (manager, path)
+}
+
+fn poll_changes(manager: &mut PluginManager, polls: usize) {
+    for _ in 0..polls {
+        manager.next_poll = Instant::now();
+        manager.poll_changes();
+    }
+}
+
+#[cfg(windows)]
+#[test]
+fn hot_reload_picks_up_a_locked_dll_after_release() {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, path) = watched_plugin(directory.path());
+    let original = manager.plugins[0].id;
+
+    let file = std::fs::File::options().write(true).open(&path).unwrap();
+    let modified = file.metadata().unwrap().modified().unwrap();
+    file.set_modified(modified + Duration::from_secs(2)).unwrap();
+    drop(file);
+
+    let lock = std::fs::File::options().read(true).share_mode(0).open(&path).unwrap();
+    assert!(std::fs::symlink_metadata(&path).is_ok());
+    assert!(std::fs::File::open(&path).is_err());
+    poll_changes(&mut manager, 3);
+    assert_eq!(manager.plugins[0].id, original);
+
+    drop(lock);
+    poll_changes(&mut manager, 5);
+    assert_eq!(manager.plugins[0].id, original + 1);
+    manager.unload();
+}
+
+#[test]
+fn hot_reload_rejects_a_broken_library_once_and_accepts_its_replacement() {
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, path) = watched_plugin(directory.path());
+    let original = manager.plugins[0].id;
+    let next_owner = manager.next_owner;
+    let good = std::fs::read(&path).unwrap();
+
+    std::fs::write(&path, b"not a library").unwrap();
+    poll_changes(&mut manager, 5);
+    assert_eq!(manager.plugins[0].id, original);
+    assert_eq!(manager.next_owner, next_owner + 1);
+
+    std::fs::write(&path, good).unwrap();
+    poll_changes(&mut manager, 5);
+    assert_eq!(manager.plugins[0].id, next_owner + 1);
+    manager.unload();
+}
+
+#[test]
+fn hot_reload_checks_the_snapshot_before_opening_a_changed_library() {
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, path) = watched_plugin(directory.path());
+    let next_owner = manager.next_owner;
+
+    std::fs::write(&path, b"first change").unwrap();
+    let expected = FileStamp::read(&path.metadata().unwrap()).unwrap();
+    std::fs::write(&path, b"still being written").unwrap();
+
+    let error = manager.execute("reload", 1, Some(expected)).unwrap_err();
+    assert!(error.contains("changed before reload"));
+    assert_eq!(manager.next_owner, next_owner);
+    manager.unload();
+}
+
 #[test]
 fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     thread_local! {

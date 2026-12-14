@@ -107,7 +107,10 @@ impl Startup {
             manager.slots.push(Slot::discovered(path.clone(), &manager.directory));
             let slot = manager.slots.len();
 
-            match manager.open_one(slot, &path) {
+            let candidate = manager
+                .snapshot(&path)
+                .and_then(|(shadow, stamp)| manager.open_shadow(slot, &path, shadow, stamp));
+            match candidate {
                 Ok(Some(plugin)) => {
                     manager.remember(&plugin);
 
@@ -175,9 +178,8 @@ impl Startup {
 }
 
 impl PluginManager {
-    fn open_one(&mut self, slot: usize, path: &Path) -> Result<Option<LoadedPlugin>, String> {
-        let (shadow, stamp) = copy_library(path, &self.game_directory).map_err(|error| format!("cannot copy library: {error}"))?;
-        self.open_shadow(slot, path, shadow, stamp)
+    fn snapshot(&self, path: &Path) -> Result<(ShadowLibrary, FileStamp), String> {
+        copy_library(path, &self.game_directory).map_err(|error| format!("cannot copy library: {error}"))
     }
 
     fn open_shadow(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<LoadedPlugin>, String> {
@@ -351,11 +353,20 @@ impl PluginManager {
         }
 
         let path = target.path.clone();
-        let plugin = self.open_one(slot, &path)?.ok_or("library has no Source2Rust plugin entry point")?;
+        let (shadow, stamp) = self.snapshot(&path)?;
 
-        if expected.is_some_and(|stamp| stamp != plugin.watch.current) {
-            return Err("Plugin changed before reload; waiting for the file to settle".into());
+        if let (Some(index), Some(expected)) = (current, expected) {
+            if stamp != expected {
+                return Err("Plugin changed before reload; waiting for the file to settle".into());
+            }
+
+            // Retry unavailable files, but try loading each stable snapshot only once.
+            self.plugins[index].watch = FileWatch::new(stamp);
         }
+
+        let plugin = self
+            .open_shadow(slot, &path, shadow, stamp)?
+            .ok_or("library has no Source2Rust plugin entry point")?;
 
         if action == "reload" && plugin.info.name != self.slots[slot - 1].info.name {
             return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
@@ -458,8 +469,9 @@ impl PluginManager {
         let mut ready = Vec::new();
         for plugin in &mut self.plugins {
             let stamp = std::fs::symlink_metadata(&plugin.path)
-                .and_then(|metadata| FileStamp::read(&metadata))
-                .ok();
+                .ok()
+                .filter(|metadata| metadata.is_file() && !discovery::is_link(metadata))
+                .and_then(|metadata| FileStamp::read(&metadata).ok());
 
             if plugin.watch.observe(stamp) {
                 ready.push((plugin.slot, stamp.unwrap()));
@@ -467,23 +479,23 @@ impl PluginManager {
         }
 
         for (slot, stamp) in ready {
-            let Some(index) = self.plugins.iter().position(|plugin| plugin.slot == slot) else {
-                continue;
-            };
-
-            if let Err(error) = self.check_dependents(index) {
-                let plugin = &mut self.plugins[index];
-                if plugin.watch.blocked.as_ref() != Some(&error) {
-                    log::warn!("Hot reload deferred: {error}");
-                    plugin.watch.blocked = Some(error);
-                }
-                continue;
-            }
-
-            self.plugins[index].watch = FileWatch::new(stamp);
             match self.execute("reload", slot, Some(stamp)) {
                 Ok(message) => log::info!("Hot reload: {message}"),
-                Err(error) => log::error!("Hot reload #{slot}: {error}"),
+                Err(error) => {
+                    let Some(plugin) = self
+                        .plugins
+                        .iter_mut()
+                        .find(|plugin| plugin.slot == slot && plugin.watch.current != stamp)
+                    else {
+                        log::error!("Hot reload #{slot}: {error}");
+                        continue;
+                    };
+
+                    if plugin.watch.blocked.as_ref() != Some(&error) {
+                        log::warn!("Hot reload #{slot} deferred: {error}");
+                        plugin.watch.blocked = Some(error);
+                    }
+                }
             }
         }
     }

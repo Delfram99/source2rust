@@ -92,7 +92,7 @@ pub(super) fn matches(directory: &Path, path: &Path, selector: &str) -> bool {
     equal(&relative) || equal(&file) || equal(&stem) || (!cfg!(windows) && stem.strip_prefix("lib").is_some_and(equal))
 }
 
-fn is_link(metadata: &fs::Metadata) -> bool {
+pub(super) fn is_link(metadata: &fs::Metadata) -> bool {
     #[cfg(windows)]
     {
         use std::os::windows::fs::MetadataExt;
