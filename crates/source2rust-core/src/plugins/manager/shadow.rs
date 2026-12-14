@@ -104,10 +104,7 @@ fn snapshot_path(root: &Path, _package: &Path, installed: &Path) -> io::Result<P
     Ok(root.join(installed.file_name().ok_or_else(|| io::Error::other("missing library filename"))?))
 }
 
-pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
-    let mut source = File::open(path)?;
-    let before = FileStamp::read(&source.metadata()?)?;
-
+fn shadow_directory(_game_directory: &Path) -> io::Result<tempfile::TempDir> {
     let mut builder = tempfile::Builder::new();
     builder.prefix("source2rust-");
     #[cfg(unix)]
@@ -115,7 +112,36 @@ pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLib
         use std::os::unix::fs::PermissionsExt;
         builder.permissions(std::fs::Permissions::from_mode(0o700));
     }
-    let directory = builder.tempdir()?;
+
+    let temp = std::env::temp_dir();
+    #[cfg(target_os = "linux")]
+    {
+        use rustix::fs::{StatVfsMountFlags, statvfs};
+
+        // dlopen needs executable mappings. Keep the fallback outside plugin discovery.
+        if statvfs(&temp).is_ok_and(|fs| fs.f_flag.contains(StatVfsMountFlags::NOEXEC)) {
+            let bin = _game_directory.join("addons/source2rust/bin/linuxsteamrt64");
+            return builder.prefix(".source2rust-").tempdir_in(bin).map_err(|error| {
+                io::Error::new(
+                    error.kind(),
+                    format!(
+                        "{} is mounted noexec and the fallback directory is unavailable ({error}). \
+                         Set TMPDIR to a writable directory on a filesystem that allows execution.",
+                        temp.display()
+                    ),
+                )
+            });
+        }
+    }
+
+    builder.tempdir_in(temp)
+}
+
+pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
+    let mut source = File::open(path)?;
+    let before = FileStamp::read(&source.metadata()?)?;
+
+    let directory = shadow_directory(package)?;
     let snapshot = snapshot_path(directory.path(), package, path)?;
     let mut copy = File::create_new(&snapshot)?;
     let count = io::copy(&mut source, &mut copy)?;

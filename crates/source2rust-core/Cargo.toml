@@ -26,6 +26,9 @@ source2rust-abi.workspace = true
 source2rust-host.workspace = true
 source2rust-runtime.workspace = true
 
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix.workspace = true
+
 [build-dependencies]
 cbindgen.workspace = true
 

@@ -37,6 +37,7 @@ log = "0.4"
 libloading = "0.9"
 libffi-sys = "4.2.2"
 inventory = "0.3"
+rustix = { version = "1", features = ["fs"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 hex = "0.4"

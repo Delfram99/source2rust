@@ -597,6 +597,7 @@ dependencies = [
  "libffi-sys",
  "libloading 0.9.1",
  "log",
+ "rustix",
  "serde",
  "serde_json",
  "source2rust-abi",

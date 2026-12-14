@@ -28,6 +28,10 @@ Start with a CS2 dedicated server on Linux x64 or Windows x64. Stop it before ch
 
 The first start creates `game/csgo/addons/source2rust/configs/core.jsonc` with the default settings.
 
+On Linux, if the temporary directory is mounted with `noexec`, Source2Rust creates private
+plugin copies next to `source2rust.so`. If that directory is read-only, set `TMPDIR` to a
+writable directory on a filesystem that allows execution before starting the server.
+
 ## 2. Create a plugin
 
 [Schema Example](https://github.com/Delfram99/source2rust/tree/main/example/schema-example)
