@@ -949,14 +949,14 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>cc 1.12.0 and related packages</strong> - MIT License</summary>
+<summary><strong>cc 1.14.0 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [cc 1.12.0](https://github.com/rust-lang/cc-rs)
+- [cc 1.14.0](https://github.com/rust-lang/cc-rs)
 - [cfg-if 1.0.5](https://github.com/rust-lang/cfg-if)
-- [find-msvc-tools 0.1.16](https://github.com/rust-lang/cc-rs)
-- [socket2 0.6.5](https://github.com/rust-lang/socket2)
+- [find-msvc-tools 0.1.18](https://github.com/rust-lang/cc-rs)
+- [socket2 0.6.7](https://github.com/rust-lang/socket2)
 - [stacker 0.1.25](https://github.com/rust-lang/stacker)
 
 <pre>Copyright (c) 2014 Alex Crichton
@@ -988,11 +988,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>mio 1.2.5</strong> - MIT License</summary>
+<summary><strong>mio 1.2.6</strong> - MIT License</summary>
 
 Used by:
 
-- [mio 1.2.5](https://github.com/tokio-rs/mio)
+- [mio 1.2.6](https://github.com/tokio-rs/mio)
 
 <pre>Copyright (c) 2014 Carl Lerche and other MIO contributors
 
@@ -1268,11 +1268,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>indexmap 2.14.2</strong> - MIT License</summary>
+<summary><strong>indexmap 2.15.0</strong> - MIT License</summary>
 
 Used by:
 
-- [indexmap 2.14.2](https://github.com/indexmap-rs/indexmap)
+- [indexmap 2.15.0](https://github.com/indexmap-rs/indexmap)
 
 <pre>Copyright (c) 2016--2017
 
@@ -1447,11 +1447,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>block-buffer 0.12.1</strong> - MIT License</summary>
+<summary><strong>block-buffer 0.12.2</strong> - MIT License</summary>
 
 Used by:
 
-- [block-buffer 0.12.1](https://github.com/RustCrypto/utils)
+- [block-buffer 0.12.2](https://github.com/RustCrypto/utils)
 
 <pre>Copyright (c) 2018-2025 The RustCrypto Project Developers
 
@@ -1482,11 +1482,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>getrandom 0.4.3</strong> - MIT License</summary>
+<summary><strong>getrandom 0.4.4</strong> - MIT License</summary>
 
 Used by:
 
-- [getrandom 0.4.3](https://github.com/rust-random/getrandom)
+- [getrandom 0.4.4](https://github.com/rust-random/getrandom)
 
 <pre>Copyright (c) 2018-2026 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
@@ -1553,11 +1553,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>cpufeatures 0.3.1</strong> - MIT License</summary>
+<summary><strong>cpufeatures 0.3.2</strong> - MIT License</summary>
 
 Used by:
 
-- [cpufeatures 0.3.1](https://github.com/RustCrypto/utils)
+- [cpufeatures 0.3.2](https://github.com/RustCrypto/utils)
 
 <pre>Copyright (c) 2020-2026 The RustCrypto Project Developers
 
@@ -1623,11 +1623,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>hybrid-array 0.4.15</strong> - MIT License</summary>
+<summary><strong>hybrid-array 0.4.16</strong> - MIT License</summary>
 
 Used by:
 
-- [hybrid-array 0.4.15](https://github.com/RustCrypto/hybrid-array)
+- [hybrid-array 0.4.16](https://github.com/RustCrypto/hybrid-array)
 
 <pre>Copyright (c) 2022-2026 The RustCrypto Project Developers
 
@@ -1816,11 +1816,11 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>tokio 1.54.1</strong> - MIT License</summary>
+<summary><strong>tokio 1.54.2</strong> - MIT License</summary>
 
 Used by:
 
-- [tokio 1.54.1](https://github.com/tokio-rs/tokio)
+- [tokio 1.54.2](https://github.com/tokio-rs/tokio)
 
 <pre>MIT License
 
@@ -1959,11 +1959,11 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>memchr 2.8.3 and related packages</strong> - MIT License</summary>
+<summary><strong>memchr 2.8.4 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [memchr 2.8.3](https://github.com/BurntSushi/memchr)
+- [memchr 2.8.4](https://github.com/BurntSushi/memchr)
 - [ucd-trie 0.1.8](https://github.com/BurntSushi/ucd-generate)
 
 <pre>The MIT License (MIT)
@@ -2022,11 +2022,11 @@ THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>jsonc-parser 0.34.0</strong> - MIT License</summary>
+<summary><strong>jsonc-parser 0.34.2</strong> - MIT License</summary>
 
 Used by:
 
-- [jsonc-parser 0.34.0](https://github.com/dprint/jsonc-parser)
+- [jsonc-parser 0.34.2](https://github.com/dprint/jsonc-parser)
 
 <pre>The MIT License (MIT)
 
@@ -2053,11 +2053,11 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>libffi-sys 4.2.4</strong> - MIT License</summary>
+<summary><strong>libffi-sys 4.2.5</strong> - MIT License</summary>
 
 Used by:
 
-- [libffi-sys 4.2.4](https://github.com/libffi-rs/libffi-rs)
+- [libffi-sys 4.2.5](https://github.com/libffi-rs/libffi-rs)
 
 <pre>libffi - Copyright (c) 1996-2025  Anthony Green, Red Hat, Inc and others.
 See source files for details.
