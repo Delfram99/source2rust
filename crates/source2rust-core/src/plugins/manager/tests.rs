@@ -40,7 +40,11 @@ fn listing_discovers_files_without_opening_libraries() {
     assert_eq!(manager.next_owner, 1);
     assert_eq!(std::fs::read_dir(&subdirectory).unwrap().count(), 1);
 
-    assert!(manager.command("load", "#1").is_err());
+    let error = manager.command("load", "#1").unwrap_err();
+    #[cfg(unix)]
+    assert!(error.contains("plugin.so: "), "{error}");
+    #[cfg(windows)]
+    assert!(error.contains("os error 193"), "{error}"); // ERROR_BAD_EXE_FORMAT
     assert!(manager.slots[0].failed);
 
     let next_owner = manager.next_owner;

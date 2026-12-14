@@ -172,7 +172,11 @@ pub(crate) fn shutdown() {
 
         unsafe { loaded.api.on_unload.unwrap()() };
         if let Err(error) = loaded.library.close() {
-            log::error!("Cannot close extension '{}': {error}", loaded.name);
+            log::error!(
+                "Cannot close extension '{}': {}",
+                loaded.name,
+                crate::library::describe_error(error)
+            );
         }
     }
 
@@ -235,8 +239,8 @@ fn load(name: &str) -> Result<RSExtensionApi, String> {
     };
     let load_path = shadow.as_ref().map_or(path.as_path(), |copy| copy.path());
     // SAFETY: Installed extensions and their native initializers must satisfy the host ABI.
-    let library = unsafe { crate::library::open(load_path) }.map_err(|e| e.to_string())?;
-    let entry = unsafe { library.get::<RSGetExtensionApi>(b"rs_extension_entry\0") }.map_err(|e| e.to_string())?;
+    let library = unsafe { crate::library::open(load_path) }?;
+    let entry = unsafe { library.get::<RSGetExtensionApi>(b"rs_extension_entry\0") }.map_err(crate::library::describe_error)?;
     let pointer = unsafe { entry(EXTENSION_ABI_VERSION) };
     if pointer.is_null() || unsafe { (*pointer).size } != std::mem::size_of::<RSExtensionApi>() as u32 {
         return Err(format!("extension '{name}' has an incompatible ABI"));

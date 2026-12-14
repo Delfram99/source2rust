@@ -25,7 +25,7 @@ pub(super) struct LoadedPlugin {
 impl LoadedPlugin {
     pub(super) fn open(id: usize, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<Self>, String> {
         // SAFETY: The installed plugin and its native dependencies are trusted to run in the host.
-        let library = unsafe { crate::library::open(shadow.path()) }.map_err(|error| error.to_string())?;
+        let library = unsafe { crate::library::open(shadow.path()) }?;
 
         // SAFETY: The plugin ABI defines this symbol with the RSPluginEntry signature.
         let entry = match unsafe { library.get::<RSPluginEntry>(b"rs_plugin_entry\0") } {
@@ -104,7 +104,11 @@ impl LoadedPlugin {
         crate::logging::remove_plugin(self.id);
         match self.library.close() {
             Ok(()) => log::info!("Unloaded plugin '{}'", self.info.name),
-            Err(error) => log::error!("Cannot close plugin '{}': {error}", self.path.display()),
+            Err(error) => log::error!(
+                "Cannot close plugin '{}': {}",
+                self.path.display(),
+                crate::library::describe_error(error)
+            ),
         }
         crate::interfaces::finish_unload(self.id);
         self.shadow
