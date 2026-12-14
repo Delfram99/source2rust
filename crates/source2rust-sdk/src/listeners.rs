@@ -245,6 +245,8 @@
 //!
 //! Runs once after the initial Rust plugins have loaded and the core has delivered any startup event file notifications.
 //! Loading or reloading an individual plugin does not repeat this notification.
+//! On a cold start, the first admin cache rebuild happens later. Read initial
+//! permissions in [`OnMapStart`](#onmapstart) once providers have populated the cache.
 //!
 //! No arguments.
 //!
@@ -837,7 +839,14 @@
 //!
 //! ## OnRebuildAdminCache
 //!
-//! Called synchronously when the core requests a cache rebuild, including map startup. A complete rebuild requests Overrides, Groups, then Admins. Rebuilding Groups also rebuilds Admins; admin records created during the Groups phase are discarded. Populate only the requested section using [crate::admin], and do not recursively request another rebuild. The core stores permissions; a provider plugin is responsible for reading its own data source.
+//! The core rebuilds the shared cache before `OnMapStart` on each map. If the core
+//! loads on an active map, it rebuilds the cache after activating the plugins.
+//! Loading, unloading or reloading a single plugin leaves the cache intact.
+//!
+//! A full rebuild requests `Overrides`, `Groups`, then `Admins` synchronously.
+//! Use [crate::admin] to populate only the requested section. Rebuilding `Groups`
+//! also clears and rebuilds `Admins`, so create admin records during the `Admins`
+//! phase. Do not request another rebuild from this callback.
 //!
 //! | Argument | Rust type | Meaning |
 //! | --- | --- | --- |

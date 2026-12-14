@@ -24,14 +24,10 @@ fn notify_rebuild(part: RSAdminCachePart) {
     }
 }
 
-pub(crate) fn rebuild_all() {
-    rs_admin_dump_cache(RSAdminCachePart::Overrides as u32, true);
-    rs_admin_dump_cache(RSAdminCachePart::Groups as u32, true);
-}
-
 #[unsafe(no_mangle)]
 pub extern "C" fn rs_admin_rebuild_cache() {
-    panic_guard::catch_or_default("admin.rebuild_cache", rebuild_all)
+    rs_admin_dump_cache(RSAdminCachePart::Overrides as u32, true);
+    rs_admin_dump_cache(RSAdminCachePart::Groups as u32, true);
 }
 
 #[unsafe(no_mangle)]

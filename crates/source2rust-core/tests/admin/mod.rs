@@ -407,7 +407,14 @@ mod api {
             let mut listeners = listener_dispatch::LISTENER_DISPATCHER.write().unwrap();
             assert!(listeners.register(LISTENER_ON_REBUILD_ADMIN_CACHE, provider as *const () as usize, 0, 555));
         }
-        rebuild_all();
+
+        // The native host requests the first rebuild at map startup or on a late load.
+        let server = tempfile::tempdir().unwrap();
+        crate::plugins::prepare(&host, server.path(), false).unwrap();
+        assert!(crate::exports::rs_core_activate_plugins());
+        assert!(REBUILDS.with_borrow(Vec::is_empty));
+
+        rs_admin_rebuild_cache();
         REBUILDS.with_borrow(|parts| {
             assert_eq!(
                 parts,
@@ -415,6 +422,7 @@ mod api {
             )
         });
         let id = AdminId::find("steam", "STEAM_1:1:61").unwrap();
+        assert_eq!(admin::player_flags(1, true), AdminFlags::KICK.bits());
         assert_eq!(id.name().as_deref(), Some("operator"));
         assert_eq!(id.flags(AccessMode::Effective), AdminFlags::KICK);
         assert_eq!(id.flags(AccessMode::Real), AdminFlags::empty());
@@ -448,13 +456,15 @@ mod api {
         sdk::dump_cache(RSAdminCachePart::Admins, false);
         assert_eq!(id.name(), None);
         assert_eq!(admin::get_player_admin(1), 0);
-        assert_eq!(GroupId::find("moderators"), Some(group));
+
         listener_dispatch::clear_plugin(555);
-        rebuild_all(); // Unloaded providers must never be invoked again.
+        assert_eq!(GroupId::find("moderators"), Some(group));
+        rs_admin_rebuild_cache(); // Unloaded providers must never be invoked again.
         assert_eq!(GroupId::find("moderators"), None);
         REBUILDS.with_borrow(|parts| assert_eq!(parts.len(), 3));
         assert_eq!(crate::plugins::active_plugin(), 0);
 
+        assert!(crate::plugins::try_unload());
         admin::shutdown();
         source2rust_host::clear_host();
     }

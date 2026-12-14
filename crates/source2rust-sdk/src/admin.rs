@@ -53,6 +53,11 @@
 //!
 //! # Cache lifetime
 //!
+//! All providers share the cache. Loading, unloading or reloading one plugin leaves
+//! existing records in place until the next map or an explicit rebuild. To refresh
+//! all providers mid-map, call [`dump_cache`] for `Overrides` and then `Groups`
+//! with `rebuild` set to `true`.
+//!
 //! IDs are shared references, not owning Rust handles. Dropping an [`AdminId`] or
 //! [`GroupId`] does not remove a record. Clearing Groups also clears Admins and
 //! invalidates their IDs. Providers must rebuild assignments after a cache rebuild.

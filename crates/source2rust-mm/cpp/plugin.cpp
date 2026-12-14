@@ -315,6 +315,10 @@ void Source2RustPlugin::AllPluginsLoaded()
         return;
     }
 
+    // StartupServer rebuilds the cache on each map. A late load missed that callback.
+    if (m_LevelInitialized)
+        rs_admin_rebuild_cache();
+
     for (const auto& [filename, searchAll] : startupFiles)
         RSDispatchListeners<void (*)(const char*, bool)>(LISTENER_ON_LOAD_EVENTS_FROM_FILE, filename.c_str(), searchAll);
 
