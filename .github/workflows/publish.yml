@@ -1,0 +1,73 @@
+name: Publish to crates.io
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (verify packages without uploading)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crates-io
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    outputs:
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - &checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - &plan
+        name: Select unpublished versions
+        id: plan
+        run: python3 .github/scripts/publish-plan.py
+      - name: Test selected crates
+        if: steps.plan.outputs.packages != ''
+        env: &selected
+          PACKAGES: ${{ steps.plan.outputs.packages }}
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          cargo test --locked "${packages[@]}"
+      - name: Verify packages without uploading
+        if: inputs.dry_run && steps.plan.outputs.packages != ''
+        env: *selected
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          cargo publish --locked --registry crates-io --dry-run "${packages[@]}"
+
+  publish:
+    needs: check
+    if: ${{ !inputs.dry_run && needs.check.outputs.packages != '' }}
+    runs-on: ubuntu-24.04
+    environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      HAS_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+    steps:
+      - *checkout
+      # Re-running only this job after a partial upload must skip versions already published.
+      - *plan
+      # New crates need an API token. Once all crates trust this workflow, remove the secret.
+      - name: Authenticate with crates.io Trusted Publishing
+        if: steps.plan.outputs.packages != '' && env.HAS_TOKEN != 'true'
+        id: auth
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish in dependency order
+        if: steps.plan.outputs.packages != ''
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN || steps.auth.outputs.token }}
+          PACKAGES: ${{ steps.plan.outputs.packages }}
+        run: |
+          read -ra packages <<< "$PACKAGES"
+          cargo publish --locked --registry crates-io "${packages[@]}"
