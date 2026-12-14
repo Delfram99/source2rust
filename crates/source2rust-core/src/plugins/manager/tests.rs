@@ -241,6 +241,43 @@ fn poll_changes(manager: &mut PluginManager, polls: usize) {
     }
 }
 
+#[test]
+fn optional_interface_calls_do_not_reverse_a_declared_dependency() {
+    use crate::{interfaces, plugins::ActivePlugin};
+    use std::ptr::{null, null_mut};
+
+    unsafe extern "C" fn ping(_: *mut c_void, _: u32, _: *const c_void, _: *mut c_void) -> bool {
+        true
+    }
+
+    unsafe extern "C" fn release(_: *mut c_void) {}
+
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, _) = watched_plugin(directory.path());
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    crate::test_library::compile(directory.path(), "module", &source, &["DEPENDS_ON_FIXTURE"]);
+    manager.command("load", "module").unwrap();
+
+    // Module requires Fixture, but Fixture can optionally call back into Module.
+    {
+        let _module = ActivePlugin::enter(manager.plugins[1].id);
+        assert!(interfaces::register("ping", 1, "()", null_mut(), ping, release));
+    }
+    {
+        let _fixture = ActivePlugin::enter(manager.plugins[0].id);
+        let handle = interfaces::find("ping", 1, "()");
+        assert_ne!(handle, 0);
+        // SAFETY: ping has no arguments or output.
+        assert!(unsafe { interfaces::invoke(handle, 0, null(), null_mut()) });
+    }
+
+    for action in ["reload", "unload"] {
+        assert!(manager.command(action, "Fixture").unwrap_err().contains("required by #2 Module"));
+        manager.command(action, "Module").unwrap();
+    }
+    manager.command("unload", "Fixture").unwrap();
+}
+
 #[cfg(windows)]
 #[test]
 fn hot_reload_picks_up_a_locked_dll_after_release() {

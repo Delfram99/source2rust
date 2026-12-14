@@ -115,7 +115,7 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 - [x] **Callback cleanup** - the SDK catches and logs unwinding Rust panics at callback boundaries. On unload it releases registered handlers and timers, cancels pending async work, and waits for running blocking tasks.
 - [x] **Reloading** - list, load, unload, or reload a plugin from the server console. Enable file-change reloads during development. The core loads a private copy of each library so the installed file can be replaced.
 - [x] **Failed reloads** - the core validates replacement libraries before swapping them. If a replacement fails during plugin startup, the core attempts to load the previous binary again.
-- [x] **Shared plugin APIs** - publish or consume a versioned Rust interface with `#[plugin_interface]`. The core tracks consumers and checks dependencies before unloading a provider.
+- [x] **Shared plugin APIs** - publish or consume a versioned Rust interface with `#[plugin_interface]`. Declare required providers in `plugin!` to keep them loaded, or look up optional services as needed.
 
 ### Gamedata, native calls and Sys
 

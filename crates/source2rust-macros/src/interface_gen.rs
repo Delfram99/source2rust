@@ -68,7 +68,8 @@ pub(crate) fn expand(arguments: TokenStream, mut item: ItemTrait) -> syn::Result
                 /// Generated wire signature checked in addition to name and version.
                 pub const CONTRACT: &'static str = #contract;
 
-                /// Looks up the provider once; cache this client for later calls.
+                /// Cache the client for a declared dependency. For an optional
+                /// provider, look it up when needed so reloads are picked up.
                 ///
                 /// Returns `None` for a missing provider or a version/contract mismatch.
                 /// Requires the initialized host API on the game thread.

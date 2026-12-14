@@ -276,11 +276,10 @@ impl PluginManager {
 
     fn check_dependents(&self, index: usize) -> Result<(), String> {
         let target = &self.plugins[index];
-        let consumers = crate::interfaces::consumers(target.id);
         let blockers: Vec<_> = self
             .plugins
             .iter()
-            .filter(|plugin| plugin.id != target.id && (plugin.dependencies.contains(&target.info.name) || consumers.contains(&plugin.id)))
+            .filter(|plugin| plugin.dependencies.contains(&target.info.name))
             .map(|plugin| format!("#{} {}", plugin.slot, plugin.info.name))
             .collect();
 
@@ -448,13 +447,9 @@ impl PluginManager {
     }
 
     pub(super) fn unload(&mut self) {
-        while !self.plugins.is_empty() {
-            let index = (0..self.plugins.len())
-                .rev()
-                .find(|&index| self.check_dependents(index).is_ok())
-                .unwrap_or(self.plugins.len() - 1);
-
-            self.plugins.remove(index).unload(false);
+        // Startup, reload and rollback always append a plugin after its required providers.
+        while let Some(plugin) = self.plugins.pop() {
+            plugin.unload(false);
         }
     }
 

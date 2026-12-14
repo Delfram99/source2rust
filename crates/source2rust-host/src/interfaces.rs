@@ -35,8 +35,9 @@ impl InterfaceHandle {
     }
 }
 
-/// Resolves an exact version and wire contract. Cache the handle for subsequent
-/// calls. A missing provider or an incompatible contract returns None.
+/// Returns `None` if no provider matches the exact version and wire contract.
+/// Look up optional services when needed. After a provider reloads, calling
+/// [`InterfaceHandle::invoke`] on the old handle returns [`ApiError::InterfaceCallFailed`].
 #[track_caller]
 pub fn find(name: &str, version: u32, contract: &str) -> Option<InterfaceHandle> {
     expect_api(

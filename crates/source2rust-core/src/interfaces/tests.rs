@@ -139,7 +139,6 @@ fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles(
     }
     let _consumer = ActivePlugin::enter(20);
     let client = CounterClient::get().unwrap();
-    assert_eq!(consumers(10), HashSet::from([20]));
     assert!(WrongContractClient::get().is_none());
 
     let _: fn(&WrongContractClient, f32) -> i32 = WrongContract::add;
@@ -153,20 +152,32 @@ fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles(
     assert_eq!(active_plugin(), 20);
     assert_eq!(client.add(1), 7);
 
-    clear_plugin(20);
-    assert!(consumers(10).is_empty());
-    assert_eq!(client.add(0), 7);
-    assert_eq!(consumers(10), HashSet::from([20]));
     begin_unload(10);
     assert!(CounterClient::get().is_none());
+    assert!(std::panic::catch_unwind(|| client.add(1)).is_err());
     {
         let _provider = ActivePlugin::enter(10);
         assert_eq!(CounterClient::get().unwrap().add(0), 7);
     }
     clear_plugin(10);
+    finish_unload(10);
     assert_eq!(drops.get(), 2);
     assert!(CounterClient::get().is_none());
-    assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| client.add(1))).is_err());
+    assert!(std::panic::catch_unwind(|| client.add(1)).is_err());
+
+    // Re-registering the same contract must never revive a cached client.
+    {
+        let _provider = ActivePlugin::enter(10);
+        CounterRegistrar::register(Service {
+            value: Cell::new(0),
+            drops: drops.clone(),
+        });
+    }
+    assert!(std::panic::catch_unwind(|| client.add(1)).is_err());
+    assert_eq!(CounterClient::get().unwrap().add(1), 1);
+    clear_plugin(10);
+    assert_eq!(drops.get(), 3);
+
     source2rust_host::clear_host();
     finish_shutdown();
 }

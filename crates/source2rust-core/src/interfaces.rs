@@ -8,7 +8,6 @@ use crate::plugins::{ActivePlugin, active_plugin};
 
 struct Interface {
     owner: usize,
-    consumers: HashSet<usize>,
     name: String,
     version: u32,
     contract: String,
@@ -23,6 +22,14 @@ struct Registry {
     // Slots are never reused: a client cannot accidentally call a new provider.
     entries: Vec<Option<Interface>>,
     unloading: HashSet<usize>,
+}
+
+impl Registry {
+    fn resolve(&self, id: usize) -> Option<&Interface> {
+        let entry = self.entries.get(id)?.as_ref()?;
+        // Only the provider itself may use its services during on_unload.
+        (!self.unloading.contains(&entry.owner) || entry.owner == active_plugin()).then_some(entry)
+    }
 }
 
 thread_local! {
@@ -58,7 +65,6 @@ pub(crate) fn register(
         let id = registry.entries.len();
         registry.entries.push(Some(Interface {
             owner,
-            consumers: HashSet::new(),
             name: name.into(),
             version,
             contract: contract.into(),
@@ -72,38 +78,21 @@ pub(crate) fn register(
 }
 
 pub(crate) fn find(name: &str, version: u32, contract: &str) -> usize {
-    let consumer = active_plugin();
-
-    REGISTRY.with_borrow_mut(|registry| {
-        let id = registry.by_name.get(name).and_then(|ids| {
-            ids.iter().copied().find(|&id| {
-                registry.entries[id].as_ref().is_some_and(|entry| {
-                    entry.version == version
-                        && entry.contract == contract
-                        && (entry.owner == consumer || !registry.unloading.contains(&entry.owner))
-                })
+    REGISTRY
+        .with_borrow(|registry| {
+            registry.by_name.get(name)?.iter().copied().find(|&id| {
+                registry
+                    .resolve(id)
+                    .is_some_and(|entry| entry.version == version && entry.contract == contract)
             })
-        });
-        let Some(id) = id else { return 0 };
-        let entry = registry.entries[id].as_mut().unwrap();
-        if consumer != 0 && consumer != entry.owner {
-            entry.consumers.insert(consumer);
-        }
-        id + 1
-    })
+        })
+        .map_or(0, |id| id + 1)
 }
 
 pub(crate) unsafe fn invoke(handle: usize, method: u32, arguments: *const c_void, output: *mut c_void) -> bool {
     let Some(id) = handle.checked_sub(1) else { return false };
 
-    let entry = REGISTRY.with_borrow_mut(|registry| {
-        let entry = registry.entries.get_mut(id)?.as_mut()?;
-        let consumer = active_plugin();
-        if consumer != 0 && consumer != entry.owner {
-            entry.consumers.insert(consumer);
-        }
-        Some((entry.owner, entry.data, entry.call))
-    });
+    let entry = REGISTRY.with_borrow(|registry| registry.resolve(id).map(|entry| (entry.owner, entry.data, entry.call)));
     let Some((owner, data, call)) = entry else { return false };
 
     // No registry borrow or lock survives into plugin code; nested calls work.
@@ -121,18 +110,6 @@ pub(crate) fn is_unloading(owner: usize) -> bool {
     REGISTRY.with_borrow(|registry| registry.unloading.contains(&owner))
 }
 
-pub(crate) fn consumers(owner: usize) -> HashSet<usize> {
-    REGISTRY.with_borrow(|registry| {
-        registry
-            .entries
-            .iter()
-            .flatten()
-            .filter(|entry| entry.owner == owner)
-            .flat_map(|entry| entry.consumers.iter().copied())
-            .collect()
-    })
-}
-
 pub(crate) fn finish_shutdown() {
     REGISTRY.with_borrow_mut(|registry| registry.unloading.clear());
 }
@@ -140,9 +117,6 @@ pub(crate) fn finish_shutdown() {
 pub(crate) fn finish_unload(owner: usize) {
     REGISTRY.with_borrow_mut(|registry| {
         registry.unloading.remove(&owner);
-        for entry in registry.entries.iter_mut().flatten() {
-            entry.consumers.remove(&owner);
-        }
     });
 }
 
@@ -150,9 +124,6 @@ pub(crate) fn clear_plugin(owner: usize) {
     let removed = REGISTRY.with_borrow_mut(|registry| {
         let mut removed = Vec::new();
         for slot in &mut registry.entries {
-            if let Some(entry) = slot {
-                entry.consumers.remove(&owner);
-            }
             if slot.as_ref().is_some_and(|entry| entry.owner == owner) {
                 removed.push(slot.take().unwrap());
             }

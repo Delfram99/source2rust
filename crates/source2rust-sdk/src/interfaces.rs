@@ -32,14 +32,13 @@
 //! the `ScoreApi` trait in scope. Providers load first; consumers unload first.
 //! Missing, failed or cyclic dependencies prevent the affected modules loading.
 //!
-//! For an optional service, omit the dependency and resolve it in
-//! `#[listener(OnAllPluginsLoaded)]` during initial server startup. That notification
-//! is not replayed for a plugin loaded later; optional integrations must also handle
-//! a missing provider and resolve again at an appropriate lifecycle point.
-//! `get()` returns `None` if the provider is missing or its version/contract does not
-//! match. A cached client does not automatically reconnect to a reloaded provider.
-//! Calls through a stale client panic instead of dereferencing unloaded code;
-//! generated plugin callback boundaries catch and log the panic.
+//! For an optional service, call `ScoreApiClient::get()` when you need it and handle
+//! `None` if the provider is unavailable or the version or contract differs.
+//! Looking up or calling a service leaves its provider free to unload or reload.
+//! Only a dependency declared in `plugin!` keeps the provider loaded.
+//!
+//! A cached client refers to one registration. Calling it after the provider unloads
+//! or reloads panics. Resolve the service again to use the new registration.
 //!
 //! # Provider and consumer example
 //!

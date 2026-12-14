@@ -52,10 +52,21 @@ static void finalize()
 #define EXPORT __attribute__((visibility("default")))
 #endif
 
+#ifdef DEPENDS_ON_FIXTURE
+constexpr char pluginName[] = "Module";
+
+extern "C" EXPORT const char* rs_get_plugin_dependency(uintptr_t index)
+{
+    return index == 0 ? "Fixture" : nullptr;
+}
+#else
+constexpr char pluginName[] = "Fixture";
+#endif
+
 extern "C" EXPORT const RSPluginApi* rs_plugin_entry()
 {
     static const RSPluginApi api{
-        apiVersion, sizeof(RSPluginApi), {"Fixture", version, nullptr, nullptr},
+        apiVersion, sizeof(RSPluginApi), {pluginName, version, nullptr, nullptr},
           load, unload, finalize
     };
     return &api;
