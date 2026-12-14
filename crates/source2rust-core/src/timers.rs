@@ -1,5 +1,5 @@
 use std::cell::RefCell;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, VecDeque};
 use std::ffi::c_void;
 
 use source2rust_abi::{RSTimerCallback, RSTimerDrop, TIMER_FLAG_REPEAT, TIMER_FLAG_STOP_ON_MAP_CHANGE};
@@ -32,6 +32,7 @@ struct Timer {
 
 struct TimerSystem {
     timers: BTreeMap<usize, Timer>,
+    ready: VecDeque<usize>,
     next_id: usize,
     time: f64,
     last_time: Option<f32>,
@@ -41,6 +42,7 @@ impl TimerSystem {
     const fn new() -> Self {
         Self {
             timers: BTreeMap::new(),
+            ready: VecDeque::new(),
             next_id: 1,
             time: 0.0,
             last_time: None,
@@ -150,29 +152,33 @@ pub(crate) fn on_server_wake(curtime: f32) {
     });
 }
 
-pub(crate) fn on_game_frame(simulating: bool, curtime: f32) {
-    let ready: Vec<_> = SYSTEM.with_borrow_mut(|system| {
+pub(crate) fn begin_frame(simulating: bool, curtime: f32) {
+    SYSTEM.with_borrow_mut(|system| {
         if simulating && let Some(previous) = system.last_time {
             system.time += f64::from((curtime - previous).max(0.0));
         }
         system.last_time = Some(curtime);
-        system
-            .timers
-            .iter()
-            .filter(|(_, timer)| timer.deadline <= system.time && !timer.cancelled && timer.callback.is_some())
-            .map(|(&id, _)| id)
-            .collect()
-    });
 
-    // Snapshot IDs only: callbacks can cancel or reschedule other ready timers.
-    for id in ready {
+        // Snapshot only IDs before plugin reloads and listeners can schedule new work.
+        system.ready.clear();
+        for (&id, timer) in &mut system.timers {
+            if timer.deadline <= system.time && !timer.cancelled && timer.callback.is_some() {
+                timer.rescheduled = false;
+                system.ready.push_back(id);
+            }
+        }
+    });
+}
+
+pub(crate) fn run_ready() {
+    while let Some(id) = SYSTEM.with_borrow_mut(|system| system.ready.pop_front()) {
         let callback = SYSTEM.with_borrow_mut(|system| {
+            // Unloading, cancellation or rescheduling (even to zero) invalidates this entry.
             let timer = system.timers.get_mut(&id)?;
-            if timer.cancelled || timer.deadline > system.time {
+            if timer.cancelled || timer.rescheduled {
                 return None;
             }
 
-            timer.rescheduled = false;
             timer.callback.take()
         });
         let Some(callback) = callback else {
@@ -222,6 +228,7 @@ pub(crate) fn clear_plugin(owner: usize) {
 pub(crate) fn clear_all() {
     clear_matching(0, |_| true);
     SYSTEM.with_borrow_mut(|system| {
+        system.ready.clear();
         system.time = 0.0;
         system.last_time = None;
     });
@@ -271,6 +278,55 @@ mod tests {
     }
 
     unsafe extern "C" fn noop(_: *mut c_void) {}
+
+    fn on_game_frame(simulating: bool, curtime: f32) {
+        begin_frame(simulating, curtime);
+        run_ready();
+    }
+
+    #[test]
+    fn timers_created_during_frame_setup_start_from_the_current_tick() {
+        clear_all();
+        let _active = ActivePlugin::enter(1);
+        let tick = 1.0 / 64.0;
+        on_game_frame(true, 5.0);
+
+        begin_frame(true, 5.0 + tick);
+        assert_eq!(time(), f64::from(tick));
+        let zero = create(0.0, record, std::ptr::null_mut(), 0, noop);
+        let one = create(f64::from(tick), record, std::ptr::null_mut(), 0, noop);
+        let two = create(f64::from(2.0 * tick), record, std::ptr::null_mut(), 0, noop);
+        run_ready();
+        assert!(FIRED.take().is_empty());
+
+        on_game_frame(true, 5.0 + 2.0 * tick);
+        assert_eq!(FIRED.take(), [zero, one]);
+        on_game_frame(true, 5.0 + 3.0 * tick);
+        assert_eq!(FIRED.take(), [two]);
+    }
+
+    #[test]
+    fn ready_timers_can_be_unloaded_cancelled_or_rescheduled_before_dispatch() {
+        clear_all();
+        let _active = ActivePlugin::enter(1);
+        create(0.0, record, std::ptr::null_mut(), TIMER_FLAG_REPEAT, noop);
+        let _other = ActivePlugin::enter(2);
+        let cancelled = create(0.0, record, std::ptr::null_mut(), 0, noop);
+        let deferred = create(0.0, record, std::ptr::null_mut(), 0, noop);
+        let remaining = create(0.0, record, std::ptr::null_mut(), 0, noop);
+
+        begin_frame(true, 5.0);
+        clear_plugin(1);
+        assert!(kill(cancelled));
+        assert!(reschedule(deferred, 0.0));
+        run_ready();
+        assert_eq!(FIRED.take(), [remaining]);
+
+        on_game_frame(true, 5.25);
+        assert_eq!(FIRED.take(), [deferred]);
+        on_game_frame(true, 5.5);
+        assert!(FIRED.take().is_empty());
+    }
 
     #[test]
     fn wake_preserves_remaining_time_and_delays_started_during_sleep() {

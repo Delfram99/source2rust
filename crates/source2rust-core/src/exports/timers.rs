@@ -38,8 +38,13 @@ pub extern "C" fn rs_timer_clear_plugin(plugin_id: usize) {
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn rs_timer_on_game_frame(simulating: bool, curtime: f32) {
-    panic_guard::catch_or_ignore("timer_on_game_frame", || timers::on_game_frame(simulating, curtime));
+pub extern "C" fn rs_timer_begin_frame(simulating: bool, curtime: f32) {
+    panic_guard::catch_or_ignore("timer_begin_frame", || timers::begin_frame(simulating, curtime));
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn rs_timer_run_ready() {
+    panic_guard::catch_or_ignore("timer_run_ready", timers::run_ready);
 }
 
 #[unsafe(no_mangle)]

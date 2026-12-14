@@ -373,16 +373,20 @@ KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simu
 {
     m_HadGameFrame = true;
     rs_engine_begin_frame();
+    const auto* globals = g_pEngineServer->GetServerGlobals();
+    if (globals)
+        rs_timer_begin_frame(simulating, globals->curtime);
+
     logger::FlushGameLog();
     ProcessPluginCommands();
     g_ConVars.Update();
     UpdateClientListeners(simulating);
-    auto* globals = g_pEngineServer->GetServerGlobals();
-    if (globals)
-        rs_timer_on_game_frame(simulating, globals->curtime);
 
     if (globals)
+    {
+        rs_timer_run_ready();
         rs_engine_run_tick_tasks(globals->tickcount);
+    }
     rs_engine_run_tasks(false);
 
     if (simulating)
