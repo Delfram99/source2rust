@@ -73,26 +73,35 @@ jobs:
     if: *code-checks
     name: Release build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      packages: read
     strategy: &native-platforms
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2025]
+        include:
+          - os: ubuntu-24.04
+            # Same Debian 11 / Clang 22 toolchain as Metamod:Source and SourceMod.
+            image: ghcr.io/alliedmodders/build-containers/debian11-clang22@sha256:7038e79e4159ce6fb4f8b29bf93e57338c0c2ce6b8812a35bdc0ed1fc0c863b6
+          - os: windows-2025
+    container:
+      image: ${{ matrix.image }}
     steps:
       - uses: actions/checkout@v6
         with:
           # The Metamod build number counts all commits reachable from HEAD.
           fetch-depth: 0
           submodules: recursive
-      # Leave headroom for the SDK bridge and the core compiling concurrently.
-      - &sdk-swap
-        name: Reserve swap for the native SDK build
-        if: runner.os == 'Linux' && github.event.repository.private
+      - name: Install rustup in the Linux build container
+        if: runner.os == 'Linux'
+        shell: bash
+        env:
+          # Actions mounts HOME at /github/home instead of the container user's /root.
+          RUSTUP_INIT_SKIP_SUDO_CHECK: "yes"
         run: |
-          swap="$RUNNER_TEMP/sdk.swap"
-          sudo fallocate -l 4G "$swap"
-          sudo chmod 600 "$swap"
-          sudo mkswap "$swap"
-          sudo swapon "$swap"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain none
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - &compiler-cache
         name: Set up Rust and C++ compiler cache
         id: sccache
@@ -102,13 +111,24 @@ jobs:
           version: v0.21.0
       - name: Build and package Source2Rust
         env: &compiler-env
-          # GCC alone can use over 13 GiB on the generated SDK bridge.
-          CXX_x86_64_unknown_linux_gnu: clang++-18
           CARGO_INCREMENTAL: "0"
           RUSTC_WRAPPER: ${{ steps.sccache.outcome == 'success' && 'sccache' || '' }}
           SCCACHE_GHA_ENABLED: "true"
           SCCACHE_IGNORE_SERVER_IO_ERROR: "1"
         run: cargo xtask build --release
+      - name: Check Linux binary compatibility
+        if: runner.os == 'Linux'
+        shell: bash
+        working-directory: build/package/cs2/addons/source2rust
+        run: |
+          for lib in bin/linuxsteamrt64/source2rust.so extensions/linuxsteamrt64/sdk-cs2.so; do
+            version=$(readelf --version-info --wide "$lib" | grep -oE 'GLIBC_[0-9.]+' | sort -Vu | tail -1)
+            echo "$lib requires $version"
+            if ! dpkg --compare-versions "${version#GLIBC_}" le 2.31; then
+              echo "::error::$lib requires $version, exceeding the Debian 11 baseline (GLIBC_2.31)"
+              exit 1
+            fi
+          done
       - uses: actions/upload-artifact@v7
         with:
           name: source2rust-cs2-${{ runner.os }}-x64
@@ -123,6 +143,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy: *native-platforms
     env:
+      # Use the runner's Clang for tests. Release builds use the container's compiler.
+      CXX_x86_64_unknown_linux_gnu: clang++-18
       CARGO_PROFILE_TEST_DEBUG: "0"
       # Integration tests build temporary plugins and providers with --release.
       # Only the separate release job needs optimized binaries.
@@ -132,7 +154,14 @@ jobs:
       - uses: actions/checkout@v6
         with:
           submodules: recursive
-      - *sdk-swap
+      - name: Reserve swap for the native SDK build
+        if: runner.os == 'Linux' && github.event.repository.private
+        run: |
+          swap="$RUNNER_TEMP/sdk.swap"
+          sudo fallocate -l 4G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
       - name: Install libclang
         if: runner.os == 'Linux'
         env:

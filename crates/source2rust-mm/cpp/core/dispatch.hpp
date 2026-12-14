@@ -2,9 +2,9 @@
 
 #include "source2rust_ffi.hpp"
 
-#include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <vector>
 
 namespace source2rust
@@ -40,7 +40,11 @@ struct ListenerCollector
     template <typename Fn>
     Fn Callback(std::size_t index) const
     {
-        return std::bit_cast<Fn>(callbacks[index]);
+        // The Linux release toolchain uses libstdc++ 10, which lacks std::bit_cast.
+        static_assert(sizeof(Fn) == sizeof(callbacks[index]));
+        Fn callback;
+        std::memcpy(&callback, &callbacks[index], sizeof(callback));
+        return callback;
     }
 };
 

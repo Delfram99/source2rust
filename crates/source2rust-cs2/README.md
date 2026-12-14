@@ -106,6 +106,9 @@ fn set_health(player: CCSPlayerController, command: &CommandInfo) {
 ## 3. Build, load and test
 
 Run `cargo build --release` in `schema-example/` on the same platform as the server.
+On Linux, build with a glibc version no newer than the server's. We build the Linux
+release on Debian 11 (glibc 2.31).
+
 If `rustc --version` shows an older toolchain, run `rustup toolchain install 1.100.1`
 and use `cargo +1.100.1 build --release` for this plugin.
 
