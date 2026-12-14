@@ -41,7 +41,9 @@
 #include "interfaces/interfaces.h"
 
 #include <algorithm>
+#include <string>
 #include <string_view>
+#include <vector>
 
 namespace source2rust
 {
@@ -58,10 +60,58 @@ std::string CommandName(const char* name)
     return result;
 }
 
-RSCommandArgs CommandArguments(const CCommand& args)
+// CCommand splits an unquoted SteamID at each colon. Rejoin only contiguous
+// selectors in the plugin view, leaving the engine command and raw text intact.
+class CommandArguments
 {
-    return {args.ArgC(), args.ArgV(), args.GetCommandString(), args.ArgS()};
-}
+public:
+    explicit CommandArguments(const CCommand& args) : view{args.ArgC(), args.ArgV(), args.GetCommandString(), args.ArgS()}
+    {
+        if (args.ArgC() < 6)
+            return;
+
+        std::string_view text = args.ArgS();
+        if (text.find("#STEAM_") == text.npos && text.find("#[U:") == text.npos)
+            return;
+
+        // Each split selector occupies five tokens. Keep its c_str() stable until the callback returns.
+        m_Selectors.reserve(args.ArgC() / 5);
+        m_Values.reserve(args.ArgC());
+        m_Values.push_back(args[0]);
+        for (int i = 1; i < args.ArgC(); ++i)
+        {
+            m_Values.push_back(args[i]);
+            const std::string_view token = args[i];
+            const auto start = text.find(token);
+            if (start == text.npos)
+                return;
+            text.remove_prefix(start + token.size());
+
+            if (i + 4 >= args.ArgC() || (!token.starts_with("#STEAM_") && token != "#[U"))
+                continue;
+            if (std::string_view(args[i + 1]) != ":" || std::string_view(args[i + 3]) != ":")
+                continue;
+
+            const auto suffix = text.substr(0, text.find_first_of(" \t\r\n\""));
+            if (suffix != std::string(":") + args[i + 2] + ":" + args[i + 4])
+                continue;
+
+            m_Selectors.emplace_back(token).append(suffix);
+            m_Values.back() = m_Selectors.back().c_str();
+            text.remove_prefix(suffix.size());
+            i += 4;
+        }
+
+        view.count = static_cast<int32_t>(m_Values.size());
+        view.values = m_Values.data();
+    }
+
+    RSCommandArgs view;
+
+private:
+    std::vector<std::string> m_Selectors;
+    std::vector<const char*> m_Values;
+};
 
 void CommandCallback(const CCommandContext& context, const CCommand& args)
 {
@@ -247,7 +297,7 @@ void CommandManager::Execute(const CCommandContext& context, const CCommand& arg
     const auto callback = found->second.callback;
     const auto arguments = CommandArguments(args);
     ActivePluginScope scope(found->second.owner);
-    callback(context.GetPlayerSlot().Get(), callingContext, &arguments);
+    callback(context.GetPlayerSlot().Get(), callingContext, &arguments.view);
 }
 
 int32_t CommandManager::Dispatch(const CCommandContext& context, const CCommand& args, int32_t mode, int32_t callingContext)
@@ -272,7 +322,7 @@ int32_t CommandManager::Dispatch(const CCommandContext& context, const CCommand&
                 continue;
 
             ActivePluginScope scope(entry.owner);
-            const auto action = entry.callback(context.GetPlayerSlot().Get(), callingContext, &arguments);
+            const auto action = entry.callback(context.GetPlayerSlot().Get(), callingContext, &arguments.view);
             result = (std::max) (result, action);
             if (action >= HOOK_STOP)
                 return result;

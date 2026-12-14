@@ -35,7 +35,8 @@
 //! `#SteamID64`, `#STEAM_1:1:123`, `#[U:1:247]`, `@me`, `@aim`, `@all`, `@!me`,
 //! `@ct`/`@cts`, `@t`/`@ts`, `@spec`, `@alive`, `@dead`, `@bots`, `@humans`/`@human`.
 //! Selector keywords are case-insensitive. `#exact name` is case-sensitive.
-//! Quote names with spaces when entering a command; their whitespace is preserved.
+//! In chat and the console, a Steam ID with colons counts as one argument even without quotes.
+//! Quote names with spaces to preserve their whitespace.
 //! Duplicate names are ambiguous,
 //! even if immunity or other filters would leave only one eligible player.
 //!
@@ -53,7 +54,7 @@
 //! use source2rust_cs2::prelude::*;
 //!
 //! #[console_command("rs_target", "Show matching players")]
-//! #[command_helper(min_args = 1, usage = "<name|#userid|@selector>")]
+//! #[command_helper(min_args = 1, usage = "<name|#userid|#SteamID|@selector>")]
 //! #[requires_permissions(AdminFlags::GENERIC)]
 //! fn target(_player: Option<CCSPlayerController>, command: &CommandInfo) {
 //!     let Some(targets) = command.targets(0, TargetFlags::empty()) else { return };
