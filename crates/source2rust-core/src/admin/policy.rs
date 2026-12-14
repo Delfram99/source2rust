@@ -35,8 +35,8 @@ use source2rust_abi::ADMIN_FLAG_ROOT;
 use super::State;
 
 impl State {
-    pub(super) fn check_access(&self, id: u64, console: bool, command: &str, group: Option<&str>, default_flags: u32) -> bool {
-        let flags = self.overrides.get(command, group).copied().unwrap_or(default_flags);
+    pub(super) fn check_access(&self, id: u64, console: bool, command: &str, command_group: Option<&str>, default_flags: u32) -> bool {
+        let flags = self.overrides.get(command, command_group).copied().unwrap_or(default_flags);
         if flags == 0 || console {
             return true;
         }
@@ -47,10 +47,9 @@ impl State {
             return true;
         }
 
-        // SourceMod checks both group override kinds against the command name.
         // Inheritance order matters; an exact command rule wins within each group.
         for id in &admin.groups {
-            if let Some(allow) = self.groups.get(id).and_then(|group| group.overrides.get(command, Some(command))) {
+            if let Some(allow) = self.groups.get(id).and_then(|group| group.overrides.get(command, command_group)) {
                 return *allow;
             }
         }

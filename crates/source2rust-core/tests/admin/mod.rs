@@ -117,6 +117,25 @@ mod cache {
     }
 
     #[test]
+    fn command_group_overrides_match_only_the_registered_group() {
+        shutdown();
+        let moderators = create_group("moderators");
+        let id = create_admin("operator");
+        player(0, id);
+        assert!(inherit_group(id, moderators));
+
+        assert!(set_group_override(moderators, "tools", 2, true));
+        assert!(check_access(0, "kick", Some("tools"), KICK));
+        assert!(!check_access(0, "tools", Some("other"), KICK));
+        assert!(!check_access(0, "tools", None, KICK));
+
+        assert!(set_admin_flags(id, KICK, false));
+        assert!(set_group_override(moderators, "tools", 2, false));
+        assert!(!check_access(0, "kick", Some("tools"), KICK));
+        assert!(check_access(0, "tools", Some("other"), KICK));
+    }
+
+    #[test]
     fn command_overrides_follow_sourcemod_precedence() {
         shutdown();
         let first = create_group("first");
@@ -130,7 +149,7 @@ mod cache {
         assert!(check_access(0, "kick", Some("tools"), KICK));
         assert!(set_override("kick", 1, BAN));
         assert!(!check_access(0, "kick", Some("tools"), KICK));
-        assert!(set_group_override(first, "kick", 2, false));
+        assert!(set_group_override(first, "tools", 2, false));
         assert!(set_group_override(first, "kick", 1, true));
         assert!(check_access(0, "kick", Some("tools"), KICK));
         assert!(set_group_override(first, "kick", 1, false));
