@@ -62,9 +62,9 @@ fn moving_a_plugin_keeps_ids_stable_and_ignores_missing_unloaded_files() {
     let directory = tempfile::tempdir().unwrap();
     let mut manager = empty_manager(directory.path());
     let file = format!("sample.{}", std::env::consts::DLL_EXTENSION);
-    let original = manager.directory.join(&file);
-    let moved = manager.directory.join("sub").join(&file);
-    std::fs::create_dir(moved.parent().unwrap()).unwrap();
+    let original = manager.directory.join("sub").join(&file);
+    let moved = manager.directory.join(&file);
+    std::fs::create_dir(original.parent().unwrap()).unwrap();
     std::fs::copy(&library, &original).unwrap();
 
     assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #1 Fixture (good)");
@@ -74,6 +74,7 @@ fn moving_a_plugin_keeps_ids_stable_and_ignores_missing_unloaded_files() {
     let listing = manager.list().unwrap();
     assert!(listing.contains("2 known"));
     assert!(listing.contains("Fixture"));
+    assert_eq!(manager.select("unload", &file), Ok(1));
     assert_eq!(manager.command("unload", "sample").unwrap(), "Unloaded #1 Fixture");
 
     assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #2 Fixture (good)");
@@ -170,6 +171,23 @@ fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
     assert_eq!(check_columns(&output, &[5, 22, 37, 48]), metadata.len() + 1);
     manager.slots[1].failed = true;
     assert!(!manager.list().unwrap().contains("[Sys]"));
+}
+
+#[test]
+fn selectors_prefer_exact_plugin_names_over_case_insensitive_matches() {
+    let directory = tempfile::tempdir().unwrap();
+    let mut manager = empty_manager(directory.path());
+    for (file, name) in [("first.so", "FrameCheck"), ("second.so", "framecheck")] {
+        let mut slot = Slot::discovered(manager.directory.join(file), &manager.directory);
+        slot.info.name = name.into();
+        manager.slots.push(slot);
+    }
+
+    for action in ["load", "unload", "reload"] {
+        assert_eq!(manager.select(action, "FrameCheck"), Ok(1));
+        assert_eq!(manager.select(action, "framecheck"), Ok(2));
+        assert!(manager.select(action, "FRAMECHECK").unwrap_err().contains("Ambiguous"));
+    }
 }
 
 #[test]

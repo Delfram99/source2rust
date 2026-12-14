@@ -245,6 +245,14 @@ impl PluginManager {
             })
             .collect();
 
+        // Prefer exact spelling only among case variants. Keep file and ID matches.
+        if matches.len() > 1 {
+            let name = |id: usize| self.slots[id - 1].info.name.as_str();
+            if matches.iter().any(|&id| name(id) == selector) {
+                matches.retain(|&id| name(id) == selector || !name(id).eq_ignore_ascii_case(selector));
+            }
+        }
+
         // Prefer the running copy after a move, but keep known unloaded plugins for diagnostics.
         if action != "load" && matches.len() > 1 {
             let preferred = |&id: &usize| numeric == Some(id) || is_loaded(id);
