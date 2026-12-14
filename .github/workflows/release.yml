@@ -37,10 +37,13 @@ jobs:
             exit 1
           fi
 
-          run_id=$(gh run list --workflow ci.yml --event push --branch main --commit "$GITHUB_SHA" \
-            --limit 1 --json databaseId,conclusion --jq '.[0] | select(.conclusion == "success") | .databaseId')
+          # Require the latest push or manual CI run for this exact commit to pass.
+          run_id=$(gh run list --workflow ci.yml --branch main --commit "$GITHUB_SHA" \
+            --json databaseId,event,conclusion --jq '
+              first(.[] | select(.event == "push" or .event == "workflow_dispatch"))
+              | select(.conclusion == "success") | .databaseId')
           if [[ -z "$run_id" ]]; then
-            echo "::error::CI must pass on main for $GITHUB_SHA before releasing."
+            echo "::error::CI must pass for $GITHUB_SHA. Wait for CI to finish or run it manually on main, then retry Release."
             exit 1
           fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
@@ -83,7 +86,7 @@ jobs:
           linux=packages/source2rust-cs2-Linux-x64
           windows=packages/source2rust-cs2-Windows-x64
           if [[ ! -d "$linux" || ! -d "$windows" ]]; then
-            echo "::error::Release requires both CI builds for $GITHUB_SHA. Documentation-only runs do not produce packages."
+            echo "::error::Release requires both CI builds for $GITHUB_SHA. Run CI manually on main, then retry Release."
             exit 1
           fi
           prepare_package "$linux" linuxsteamrt64 so

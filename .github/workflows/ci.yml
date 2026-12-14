@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -33,7 +34,7 @@ jobs:
             if git diff --quiet HEAD^1 HEAD -- . ':(exclude)*.md'; then
               docs_only=true
             fi
-          else
+          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
             # A trailing docs commit must not hide code changes in the same push.
             docs_only=$(jq '.commits | length > 0 and all(.[]; .message | test("^docs?:"; "i"))' "$GITHUB_EVENT_PATH")
           fi
