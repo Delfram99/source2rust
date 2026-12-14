@@ -143,7 +143,7 @@ bool CommandManager::Register(const char* name, const char* description, RSComma
         return false;
 
     const auto key = CommandName(name);
-    if (m_Commands.contains(key))
+    if (m_Commands.contains(key) || g_pCVar->FindConVar(name, true).IsValidRef())
         return false;
 
     // The engine keeps the name after UnregisterConCommandCallbacks; only a live callback conflicts.
