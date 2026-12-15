@@ -12,6 +12,7 @@ mod manager;
 pub(crate) use manager::shadow::{ShadowLibrary, copy_library};
 
 pub(crate) const BINDINGS_DIRECTORY: &str = "_bindings";
+const PLUGIN_ENTRY: &std::ffi::CStr = c"rs_plugin_entry";
 
 #[derive(Default)]
 enum State {

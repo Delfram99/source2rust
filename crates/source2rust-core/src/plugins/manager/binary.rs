@@ -7,7 +7,7 @@ use source2rust_abi::{API_VERSION, MIN_PLUGIN_API_VERSION, RSGetPluginDependency
 use super::PluginInfo;
 use super::shadow::{FileStamp, FileWatch, ShadowLibrary};
 use crate::dispatch::listener_dispatch;
-use crate::plugins::ActivePlugin;
+use crate::plugins::{ActivePlugin, PLUGIN_ENTRY};
 
 pub(super) struct LoadedPlugin {
     pub(super) id: usize,
@@ -23,18 +23,13 @@ pub(super) struct LoadedPlugin {
 }
 
 impl LoadedPlugin {
-    pub(super) fn open(id: usize, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<Self>, String> {
+    pub(super) fn open(id: usize, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Self, String> {
         // SAFETY: The installed plugin and its native dependencies are trusted to run in the host.
         let library = unsafe { crate::library::open(shadow.path()) }?;
 
         // SAFETY: The plugin ABI defines this symbol with the RSPluginEntry signature.
-        let entry = match unsafe { library.get::<RSPluginEntry>(b"rs_plugin_entry\0") } {
-            Ok(entry) => entry,
-            Err(_) => {
-                log::warn!("Skipping '{}': no rs_plugin_entry entry point", path.display());
-                return Ok(None);
-            }
-        };
+        let entry = unsafe { library.get::<RSPluginEntry>(PLUGIN_ENTRY.to_bytes_with_nul()) }
+            .map_err(|error| format!("cannot resolve rs_plugin_entry: {}", crate::library::describe_error(error)))?;
 
         // SAFETY: The entry belongs to the open library and follows the plugin ABI.
         let api = unsafe { read_plugin_api(entry(), MIN_PLUGIN_API_VERSION..=API_VERSION) }?;
@@ -48,7 +43,7 @@ impl LoadedPlugin {
         // SAFETY: The plugin ABI has been validated before reading optional exports.
         let dependencies = unsafe { read_dependencies(&library) }?;
 
-        Ok(Some(Self {
+        Ok(Self {
             id,
             slot,
             info,
@@ -58,7 +53,7 @@ impl LoadedPlugin {
             shadow,
             dependencies,
             watch: FileWatch::new(stamp),
-        }))
+        })
     }
 
     pub(super) fn load(&self, host: &RSHostApi, directory: &Path, hot_reload: bool) -> bool {
@@ -240,7 +235,7 @@ mod tests {
         // SAFETY: The fixture implements RSPluginEntry and its table lives until the library closes.
         unsafe {
             let library = crate::library::open(&path).unwrap();
-            let entry = library.get::<RSPluginEntry>(b"rs_plugin_entry\0").unwrap();
+            let entry = library.get::<RSPluginEntry>(PLUGIN_ENTRY.to_bytes_with_nul()).unwrap();
             let table = entry();
             assert_eq!(read_plugin_api(table, previous..=next).unwrap().version, previous);
             assert!(read_plugin_api(table, next..=next).is_err());

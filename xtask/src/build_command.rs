@@ -71,7 +71,7 @@ pub(super) fn run(root: &Path, arguments: impl Iterator<Item = String>) -> TaskR
     let output = cargo::build(root, options.release, sdk)?;
     update_compilation_database(root, &output.core_out)?;
 
-    package::install(root, sdk, &options, &config.addon_copy_dirs, &output.extensions)
+    package::install(root, sdk, &options, &config.addon_copy_dirs, &output)
 }
 
 fn update_compilation_database(root: &Path, out_dir: &Path) -> TaskResult<()> {

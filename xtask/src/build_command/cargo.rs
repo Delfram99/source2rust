@@ -12,7 +12,37 @@ use crate::TaskResult;
 
 pub(super) struct BuildOutput {
     pub(super) core_out: PathBuf,
+    pub(super) core_binary: PathBuf,
+    pub(super) core_pdb: Option<PathBuf>,
     pub(super) extensions: Vec<ExtensionPackage>,
+}
+
+#[derive(Default)]
+struct Artifacts {
+    out_dir: Option<PathBuf>,
+    binary: Option<PathBuf>,
+    pdb: Option<PathBuf>,
+}
+
+impl Artifacts {
+    fn record(&mut self, message: &Value) {
+        match message["reason"].as_str() {
+            Some("build-script-executed") => {
+                self.out_dir = message["out_dir"].as_str().map(PathBuf::from);
+            }
+            Some("compiler-artifact") if is_cdylib(&message["target"]) => {
+                let Some(files) = message["filenames"].as_array() else { return };
+                for path in files.iter().filter_map(Value::as_str).map(Path::new) {
+                    if path.extension() == Some(OsStr::new(LIBRARY_EXTENSION)) {
+                        self.binary = Some(path.to_owned());
+                    } else if cfg!(windows) && path.extension() == Some(OsStr::new("pdb")) {
+                        self.pdb = Some(path.to_owned());
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
 }
 
 #[derive(Deserialize)]
@@ -27,8 +57,7 @@ pub(super) struct ExtensionPackage {
     name: String,
     directory: PathBuf,
     manifest: ManifestSource,
-    out_dir: Option<PathBuf>,
-    binary: Option<PathBuf>,
+    artifacts: Artifacts,
 }
 
 impl ExtensionPackage {
@@ -52,27 +81,8 @@ impl ExtensionPackage {
             name: package["name"].as_str().ok_or("missing package name")?.into(),
             directory: directory.to_owned(),
             manifest,
-            out_dir: None,
-            binary: None,
+            artifacts: Artifacts::default(),
         })
-    }
-
-    fn record_artifact(&mut self, message: &Value) {
-        match message["reason"].as_str() {
-            Some("build-script-executed") => {
-                self.out_dir = message["out_dir"].as_str().map(PathBuf::from);
-            }
-            Some("compiler-artifact") if is_cdylib(&message["target"]) => {
-                if let Some(files) = message["filenames"].as_array() {
-                    self.binary = files
-                        .iter()
-                        .filter_map(Value::as_str)
-                        .map(PathBuf::from)
-                        .find(|path| path.extension() == Some(OsStr::new(LIBRARY_EXTENSION)));
-                }
-            }
-            _ => {}
-        }
     }
 
     pub(super) fn manifest_path(&self) -> TaskResult<PathBuf> {
@@ -80,6 +90,7 @@ impl ExtensionPackage {
             ManifestSource::Manifest(path) => Ok(self.directory.join(path)),
             ManifestSource::GeneratedManifest(path) => {
                 let out_dir = self
+                    .artifacts
                     .out_dir
                     .as_ref()
                     .ok_or_else(|| format!("{} did not produce a manifest output directory", self.name))?;
@@ -89,7 +100,8 @@ impl ExtensionPackage {
     }
 
     pub(super) fn library(&self) -> TaskResult<&Path> {
-        self.binary
+        self.artifacts
+            .binary
             .as_deref()
             .ok_or_else(|| format!("Cargo did not produce a library for {}", self.name).into())
     }
@@ -121,7 +133,7 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
 
     let mut child = command.spawn()?;
     let stdout = child.stdout.take().ok_or("failed to capture Cargo output")?;
-    let core_out = read_build_messages(BufReader::new(stdout), &core_id, &mut extensions)?;
+    let core = read_build_messages(BufReader::new(stdout), &core_id, &mut extensions)?;
 
     let status = child.wait()?;
     if !status.success() {
@@ -129,7 +141,9 @@ pub(super) fn build(root: &Path, release: bool, sdk: &str) -> TaskResult<BuildOu
     }
 
     Ok(BuildOutput {
-        core_out: core_out.ok_or("Cargo did not report the source2rust build output directory")?,
+        core_out: core.out_dir.ok_or("Cargo did not report the source2rust build output directory")?,
+        core_binary: core.binary.ok_or("Cargo did not produce a library for source2rust")?,
+        core_pdb: core.pdb,
         extensions,
     })
 }
@@ -177,8 +191,8 @@ fn workspace_packages(root: &Path, cargo: &OsStr) -> TaskResult<(String, Vec<Ext
     Ok((core_id.ok_or("missing source2rust workspace package")?.to_owned(), extensions))
 }
 
-fn read_build_messages(stdout: impl BufRead, core_id: &str, extensions: &mut [ExtensionPackage]) -> TaskResult<Option<PathBuf>> {
-    let mut core_out = None;
+fn read_build_messages(stdout: impl BufRead, core_id: &str, extensions: &mut [ExtensionPackage]) -> TaskResult<Artifacts> {
+    let mut core = Artifacts::default();
 
     for line in stdout.lines() {
         let line = line?;
@@ -195,18 +209,52 @@ fn read_build_messages(stdout: impl BufRead, core_id: &str, extensions: &mut [Ex
         }
 
         let package_id = message["package_id"].as_str();
-        if let Some(extension) = extensions.iter_mut().find(|extension| Some(extension.id.as_str()) == package_id) {
-            extension.record_artifact(&message);
-        } else if package_id == Some(core_id) && reason == Some("build-script-executed") {
-            core_out = message["out_dir"].as_str().map(PathBuf::from);
+        if package_id == Some(core_id) {
+            core.record(&message);
+        } else if let Some(extension) = extensions.iter_mut().find(|extension| Some(extension.id.as_str()) == package_id) {
+            extension.artifacts.record(&message);
         }
     }
 
-    Ok(core_out)
+    Ok(core)
 }
 
 fn is_cdylib(target: &Value) -> bool {
     target["crate_types"]
         .as_array()
         .is_some_and(|types| types.iter().any(|kind| kind == "cdylib"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn uses_the_cdylib_reported_for_each_package_even_on_a_cached_build() {
+        let core = format!("custom/release/core.{LIBRARY_EXTENSION}");
+        let sdk = format!("custom/release/sdk.{LIBRARY_EXTENSION}");
+        let target = json!({"crate_types": ["cdylib"]});
+        let package = json!({"id": "sdk", "name": "sdk", "manifest_path": "sdk/Cargo.toml", "targets": [target]});
+        let mut extensions = [ExtensionPackage::from_metadata(&package, &json!({"manifest": "sdk.json"})).unwrap()];
+
+        let messages = [
+            json!({"reason": "build-script-executed", "package_id": "core", "out_dir": "custom/build/out"}),
+            json!({
+                "reason": "compiler-artifact", "package_id": "core", "target": target, "fresh": true,
+                "filenames": ["custom/release/core.dll.lib", core, "custom/release/core.pdb"]
+            }),
+            json!({"reason": "compiler-artifact", "package_id": "sdk", "target": target, "filenames": [sdk]}),
+        ];
+        let input = messages.map(|message| message.to_string()).join("\n");
+        let artifacts = read_build_messages(input.as_bytes(), "core", &mut extensions).unwrap();
+
+        assert_eq!(artifacts.out_dir.as_deref(), Some(Path::new("custom/build/out")));
+        assert_eq!(artifacts.binary.as_deref(), Some(Path::new(&core)));
+        assert_eq!(
+            artifacts.pdb.as_deref(),
+            cfg!(windows).then_some(Path::new("custom/release/core.pdb"))
+        );
+        assert_eq!(extensions[0].library().unwrap(), Path::new(&sdk));
+    }
 }

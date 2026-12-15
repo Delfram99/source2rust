@@ -144,7 +144,7 @@ impl Startup {
                 manager.open_shadow(slot, &path, shadow, stamp)
             });
             match candidate {
-                Ok(Some(plugin)) => {
+                Ok(plugin) => {
                     manager.remember(&plugin);
 
                     if names.insert(plugin.info.name.clone()) {
@@ -154,7 +154,6 @@ impl Startup {
                         log::error!("Cannot load plugin '{}': duplicate name '{}'", path.display(), plugin.info.name);
                     }
                 }
-                Ok(None) => manager.slots[slot - 1].failed = true,
                 Err(error) => {
                     manager.slots[slot - 1].failed = true;
                     log::error!("Cannot load plugin '{}': {error}", path.display());
@@ -215,7 +214,7 @@ impl PluginManager {
         copy_library(path, &self.game_directory).map_err(|error| format!("cannot copy library: {error}"))
     }
 
-    fn open_shadow(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<Option<LoadedPlugin>, String> {
+    fn open_shadow(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<LoadedPlugin, String> {
         let id = self.next_owner;
         self.next_owner = id.checked_add(1).ok_or("plugin owner IDs exhausted")?;
         LoadedPlugin::open(id, slot, path, shadow, stamp)
@@ -380,17 +379,25 @@ impl PluginManager {
             return Err(format!("Plugin #{slot} is not loaded; use load"));
         }
 
-        // Load already refreshed the catalog before selection. Reload can also come from the file watcher.
-        let expected = if let Action::Reload(stamp) = action {
-            self.refresh()?;
-            stamp
-        } else {
-            None
+        let target = &self.slots[slot - 1];
+        let (installed, expected) = match action {
+            Action::Reload(stamp) => (discovery::is_installed_file(&self.directory, &target.path), stamp),
+            _ => (target.on_disk, None),
         };
 
-        let target = &self.slots[slot - 1];
-        if !target.on_disk {
+        if !installed {
             return Err(format!("Plugin file '{}' is missing or is a link", target.path.display()));
+        }
+
+        // A confirmed non-plugin cannot become loadable until the file changes.
+        // Leave transient inspection failures to the normal snapshot and retry path.
+        if let Some(index) = current
+            && discovery::exports_plugin_entry(&target.path) == Some(false)
+        {
+            if let Some(stamp) = expected {
+                self.plugins[index].watch = FileWatch::new(stamp);
+            }
+            return Err(format!("Library '{}' does not export rs_plugin_entry", target.path.display()));
         }
 
         let path = target.path.clone();
@@ -425,9 +432,7 @@ impl PluginManager {
         }
 
         let activate = || {
-            let plugin = self
-                .open_shadow(slot, &path, shadow, stamp)?
-                .ok_or("library has no Source2Rust plugin entry point")?;
+            let plugin = self.open_shadow(slot, &path, shadow, stamp)?;
 
             if let Action::Load(selector) = action {
                 let target = &self.slots[slot - 1];
@@ -521,9 +526,7 @@ impl PluginManager {
         }
 
         shadow.share_imports(self.plugins.iter(), None).map_err(|error| error.message)?;
-        let plugin = self
-            .open_shadow(slot, path, shadow, stamp)?
-            .ok_or("previous library has no Source2Rust entry point")?;
+        let plugin = self.open_shadow(slot, path, shadow, stamp)?;
         self.check_candidate(&plugin)?;
 
         if !plugin.load(&self.host, &self.directory, true) {

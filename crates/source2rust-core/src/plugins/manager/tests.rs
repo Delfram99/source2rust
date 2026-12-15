@@ -420,6 +420,12 @@ fn shared_dependency_updates_wait_for_the_last_consumer() {
 
     let mut manager = empty_manager(dir);
     assert_eq!(manager.plugins.len(), 2);
+    assert_eq!(manager.slots.len(), 2);
+    let listing = manager.list().unwrap();
+    assert!(listing.contains("2 known"));
+    assert!(!listing.contains("rs_shared"));
+    assert!(manager.command("load", "rs_shared").unwrap_err().contains("Unknown plugin"));
+
     let original = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
     manager.command("reload", "Another").unwrap();
     let owner = manager.plugins[0].id;
@@ -664,6 +670,58 @@ fn hot_reload_picks_up_a_locked_dll_after_release() {
     drop(lock);
     poll_changes(&mut manager, 5);
     assert_eq!(manager.plugins[0].id, original + 1);
+    manager.unload();
+}
+
+#[test]
+fn hot_reload_ignores_a_non_plugin_until_the_file_changes() {
+    let directory = tempfile::tempdir().unwrap();
+    let builds = tempfile::tempdir().unwrap();
+    let (mut manager, path) = watched_plugin(directory.path());
+    let original = manager.plugins[0].id;
+    let good = std::fs::read(&path).unwrap();
+    let helper = build_dependency(builds.path(), "other", "helper", "one");
+
+    std::fs::copy(helper, &path).unwrap();
+    let copies = shadow::FILE_COPIES.get();
+    poll_changes(&mut manager, 2);
+    assert_eq!(manager.plugins[0].id, original);
+    assert!(manager.plugins[0].watch.current == FileStamp::for_file(&path).unwrap());
+
+    // A rescan would discover the other file even without a list or load command.
+    let other = path.with_file_name(format!("new.{}", std::env::consts::DLL_EXTENSION));
+    std::fs::write(other, &good).unwrap();
+    poll_changes(&mut manager, 10);
+    assert_eq!(manager.slots.len(), 1);
+    assert!(manager.command("reload", "Fixture").unwrap_err().contains("rs_plugin_entry"));
+    assert_eq!(shadow::FILE_COPIES.get(), copies);
+    assert!(manager.list().unwrap().contains("Fixture"));
+
+    std::fs::write(&path, good).unwrap();
+    touch_library(&path);
+    poll_changes(&mut manager, 2);
+    assert_eq!(manager.plugins[0].id, original + 1);
+    manager.unload();
+}
+
+#[cfg(unix)]
+#[test]
+fn reload_rejects_a_replaced_parent_directory_link() {
+    let directory = tempfile::tempdir().unwrap();
+    let nested = directory.path().join("nested");
+    let moved = directory.path().join("moved");
+    std::fs::create_dir(&nested).unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let path = crate::test_library::compile(&nested, "sample", &source, &[]);
+    let mut manager = empty_manager(directory.path());
+    let original = manager.plugins[0].id;
+
+    std::fs::rename(&nested, &moved).unwrap();
+    std::os::unix::fs::symlink(&moved, &nested).unwrap();
+    touch_library(&path);
+    poll_changes(&mut manager, 2);
+    assert!(manager.command("reload", "Fixture").unwrap_err().contains("is a link"));
+    assert_eq!(manager.plugins[0].id, original);
     manager.unload();
 }
 

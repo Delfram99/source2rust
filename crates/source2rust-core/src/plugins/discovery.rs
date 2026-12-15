@@ -2,6 +2,8 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use object::read::{NameOrOrdinal, Object, ReadCache};
+
 pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
     fs::create_dir_all(directory)?;
     let root = directory.canonicalize()?;
@@ -47,7 +49,7 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
                     continue;
                 }
                 directories.push(path);
-            } else if metadata.is_file() && is_library(&path) {
+            } else if metadata.is_file() && is_library(&path) && exports_plugin_entry(&path).unwrap_or(true) {
                 libraries.push(path);
             }
         }
@@ -56,6 +58,37 @@ pub(super) fn discover(directory: &Path) -> io::Result<Vec<PathBuf>> {
     libraries.sort();
 
     Ok(libraries)
+}
+
+// Reload already knows the file. Check its path without following links
+// introduced in a parent directory since the last discovery.
+pub(super) fn is_installed_file(root: &Path, path: &Path) -> bool {
+    for part in path.ancestors() {
+        let Ok(metadata) = fs::symlink_metadata(part) else { return false };
+        if is_link(&metadata) || (part == path && !metadata.is_file()) {
+            return false;
+        }
+        if part == root {
+            return true;
+        }
+    }
+
+    false
+}
+
+// Skip dependencies without running their initializers. If inspection fails,
+// keep the candidate so the normal loader can report the underlying error.
+pub(super) fn exports_plugin_entry(path: &Path) -> Option<bool> {
+    let data = ReadCache::new(fs::File::open(path).ok()?);
+    let file = object::File::parse(&data).ok()?;
+
+    for export in file.exports().ok()? {
+        if export.ok()?.name() == NameOrOrdinal::Name(super::PLUGIN_ENTRY.to_bytes()) {
+            return Some(true);
+        }
+    }
+
+    Some(false)
 }
 
 fn is_library(path: &Path) -> bool {

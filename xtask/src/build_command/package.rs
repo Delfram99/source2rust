@@ -1,7 +1,6 @@
 mod deployment;
 
 use std::collections::BTreeSet;
-use std::env;
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -9,7 +8,7 @@ use serde::Deserialize;
 use serde_json::Value;
 
 use self::deployment::Deployment;
-use super::cargo::ExtensionPackage;
+use super::cargo::{BuildOutput, ExtensionPackage};
 use super::{BuildOptions, LIBRARY_EXTENSION, PLATFORM_DIRECTORY, validate_component};
 use crate::{TaskResult, plugin_crate};
 
@@ -19,26 +18,13 @@ struct PluginMetadata {
     alias: String,
 }
 
-pub(super) fn install(
-    root: &Path,
-    sdk: &str,
-    options: &BuildOptions,
-    addon_paths: &[String],
-    extensions: &[ExtensionPackage],
-) -> TaskResult<()> {
+pub(super) fn install(root: &Path, sdk: &str, options: &BuildOptions, addon_paths: &[String], output: &BuildOutput) -> TaskResult<()> {
     let metadata_path = plugin_crate(root).join("plugin-metadata.json");
     let metadata: PluginMetadata = serde_json::from_str(&fs::read_to_string(metadata_path)?)?;
     validate_component(&metadata.alias, "plugin alias")?;
 
-    let profile = if options.release { "release" } else { "debug" };
-    let target = target_directory(root).join(profile);
-    let source_binary = if cfg!(windows) {
-        target.join(format!("{}.dll", metadata.alias))
-    } else {
-        target.join(format!("lib{}.so", metadata.alias))
-    };
-    if !source_binary.is_file() {
-        return Err(format!("built plugin was not found: {}", source_binary.display()).into());
+    if !output.core_binary.is_file() {
+        return Err(format!("built plugin was not found: {}", output.core_binary.display()).into());
     }
 
     let addons = options
@@ -56,16 +42,13 @@ pub(super) fn install(
 
     let mut deployment = Deployment::new(&addons);
     let binary_name = format!("{}.{LIBRARY_EXTENSION}", metadata.alias);
-    deployment.copy(&source_binary, &binary_directory.join(binary_name))?;
-    install_extensions(&mut deployment, extensions, &plugin_directory.join("extensions"))?;
+    deployment.copy(&output.core_binary, &binary_directory.join(binary_name))?;
+    install_extensions(&mut deployment, &output.extensions, &plugin_directory.join("extensions"))?;
 
-    if cfg!(windows) {
-        let pdb_name = format!("{}.pdb", metadata.alias);
-        let source_pdb = target.join(&pdb_name);
-
-        if source_pdb.is_file() {
-            deployment.copy(&source_pdb, &binary_directory.join(pdb_name))?;
-        }
+    if let Some(pdb) = &output.core_pdb
+        && pdb.is_file()
+    {
+        deployment.copy(pdb, &binary_directory.join(format!("{}.pdb", metadata.alias)))?;
     }
 
     install_licenses(&mut deployment, root, &plugin_directory)?;
@@ -79,13 +62,6 @@ pub(super) fn install(
     deployment.finish()?;
     println!("Addons: {}", addons.display());
     Ok(())
-}
-
-fn target_directory(root: &Path) -> PathBuf {
-    match env::var_os("CARGO_TARGET_DIR") {
-        Some(directory) => root.join(directory),
-        None => root.join("target"),
-    }
 }
 
 fn install_extensions(deployment: &mut Deployment<'_>, extensions: &[ExtensionPackage], directory: &Path) -> TaskResult<()> {
