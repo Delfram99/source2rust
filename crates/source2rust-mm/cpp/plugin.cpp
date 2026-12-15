@@ -147,7 +147,6 @@ bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t max
 {
     PLUGIN_SAVEVARS();
     g_SMAPI->AddListener(this, this);
-    logger::EnableConsoleColors();
 
     const std::uint64_t abi_fingerprint = (static_cast<std::uint64_t>(ABI_MAGIC) << 32u) | API_VERSION;
     if (rs_abi_fingerprint() != abi_fingerprint)

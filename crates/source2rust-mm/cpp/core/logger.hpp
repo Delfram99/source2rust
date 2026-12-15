@@ -5,7 +5,6 @@
 namespace source2rust::logger
 {
 
-void EnableConsoleColors() noexcept;
 void Initialize(const char* gameDirectory);
 void SetConsoleEcho(bool enabled) noexcept;
 void MapStart(const char* mapName);

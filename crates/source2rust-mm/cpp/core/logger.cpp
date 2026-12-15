@@ -47,6 +47,11 @@ std::atomic_size_t g_QueuedGameBytes{0};
 std::vector<std::string> g_QueuedGameLines;
 bool g_FileErrorReported = false;
 
+#ifdef _WIN32
+UINT g_PreviousOutputCP = 0;
+HANDLE g_EnabledVtOutput = nullptr;
+#endif
+
 struct Style
 {
     const char* name;
@@ -144,21 +149,22 @@ void PrintJournalOutput(const JournalOutput& output)
 
 }  // namespace
 
-void EnableConsoleColors() noexcept
+void Initialize(const char* gameDirectory)
 {
 #ifdef _WIN32
     const HANDLE output = GetStdHandle(STD_OUTPUT_HANDLE);
-    if (output == nullptr || output == INVALID_HANDLE_VALUE)
-        return;
-
     DWORD mode = 0;
     if (GetConsoleMode(output, &mode))
-        SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
-#endif
-}
+    {
+        if (!(mode & ENABLE_VIRTUAL_TERMINAL_PROCESSING) && SetConsoleMode(output, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING))
+            g_EnabledVtOutput = output;
 
-void Initialize(const char* gameDirectory)
-{
+        const UINT codePage = GetConsoleOutputCP();
+        if (codePage != 0 && codePage != CP_UTF8 && SetConsoleOutputCP(CP_UTF8))
+            g_PreviousOutputCP = codePage;
+    }
+#endif
+
     const ConVarRefAbstract echo("sv_logecho", true);
     SetConsoleEcho(!echo.IsValidRef() || !echo.IsConVarDataAvailable() || echo.GetBool());
 
@@ -235,6 +241,17 @@ void Shutdown()
     FlushGameLog();
     g_GameThread = false;
     PrintJournalOutput(output);
+
+#ifdef _WIN32
+    const UINT previous = std::exchange(g_PreviousOutputCP, 0u);
+    if (previous != 0 && GetConsoleOutputCP() == CP_UTF8)
+        SetConsoleOutputCP(previous);
+
+    const HANDLE handle = std::exchange(g_EnabledVtOutput, nullptr);
+    DWORD mode = 0;
+    if (handle && handle == GetStdHandle(STD_OUTPUT_HANDLE) && GetConsoleMode(handle, &mode))
+        SetConsoleMode(handle, mode & ~ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+#endif
 }
 
 void Write(std::uint32_t level, const char* message) noexcept
