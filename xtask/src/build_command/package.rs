@@ -68,7 +68,7 @@ pub(super) fn install(
         }
     }
 
-    install_licenses(&mut deployment, root, &plugin_directory.join("licenses"))?;
+    install_licenses(&mut deployment, root, &plugin_directory)?;
 
     let addon_source = root.join("addons").join(sdk).join(&metadata.alias);
     deployment.install_addons(&addon_source, &plugin_directory, addon_paths)?;
@@ -133,21 +133,21 @@ fn install_extensions(deployment: &mut Deployment<'_>, extensions: &[ExtensionPa
 }
 
 fn install_licenses(deployment: &mut Deployment<'_>, root: &Path, directory: &Path) -> TaskResult<()> {
-    fs::create_dir_all(directory)?;
-    let protobuf_license = find_protobuf_license(root)?;
+    let mut notices = fs::read_to_string(root.join("THIRD_PARTY_NOTICES.md"))?;
+    notices.push_str("\n## Native license texts\n");
 
-    for (source, name) in [
-        (root.join("LICENSE"), "LICENSE"),
-        (root.join("THIRD_PARTY_NOTICES.md"), "THIRD_PARTY_NOTICES.md"),
-        (root.join("external/metamod-source/LICENSE.txt"), "metamod-source-LICENSE.txt"),
-        (root.join("external/metamod-source/third_party/khook/LICENSE"), "khook-LICENSE.txt"),
-        (root.join("external/nlohmann/LICENSE.MIT"), "nlohmann-json-LICENSE.txt"),
-        (protobuf_license, "protobuf-LICENSE.txt"),
+    for (name, path) in [
+        ("Metamod:Source", root.join("external/metamod-source/LICENSE.txt")),
+        ("KHook", root.join("external/metamod-source/third_party/khook/LICENSE")),
+        ("nlohmann/json", root.join("external/nlohmann/LICENSE.MIT")),
+        ("Protocol Buffers", find_protobuf_license(root)?),
     ] {
-        deployment.copy(&source, &directory.join(name))?;
+        let text = fs::read_to_string(path)?;
+        notices.push_str(&format!("\n### {name}\n\n```text\n{text}\n```\n"));
     }
 
-    Ok(())
+    deployment.copy(&root.join("LICENSE"), &directory.join("LICENSE.txt"))?;
+    deployment.write(&directory.join("THIRD_PARTY_NOTICES.md"), notices)
 }
 
 fn find_protobuf_license(root: &Path) -> TaskResult<PathBuf> {
