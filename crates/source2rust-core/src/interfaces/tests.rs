@@ -111,6 +111,41 @@ unsafe extern "C" fn host_interface(name: *const c_char, _: i32) -> *const c_voi
 }
 
 #[test]
+fn interface_registry_reclaims_entries_without_reusing_handles() {
+    unsafe extern "C" fn ping(_: *mut c_void, _: u32, _: *const c_void, _: *mut c_void) -> bool {
+        true
+    }
+
+    unsafe extern "C" fn release(_: *mut c_void) {}
+
+    {
+        let _other = ActivePlugin::enter(20);
+        assert!(register("ping", 2, "()", std::ptr::null_mut(), ping, release));
+    }
+    let other = find("ping", 2, "()");
+    assert_ne!(other, 0);
+
+    let _active = ActivePlugin::enter(10);
+    let mut previous = 0;
+    for _ in 0..1_000 {
+        assert!(register("ping", 1, "()", std::ptr::null_mut(), ping, release));
+        let handle = find("ping", 1, "()");
+        assert!(handle > previous);
+        REGISTRY.with_borrow(|registry| assert!(registry.resolve(previous).is_none()));
+        clear_plugin(10);
+        previous = handle;
+    }
+
+    assert_eq!(find("ping", 1, "()"), 0);
+    assert_eq!(find("ping", 2, "()"), other);
+    clear_plugin(20);
+    REGISTRY.with_borrow(|registry| {
+        assert!(registry.entries.is_empty());
+        assert!(registry.by_name.is_empty());
+    });
+}
+
+#[test]
 fn generated_contract_owns_data_and_rejects_mismatches_panics_and_stale_handles() {
     let host = RSHostApi {
         version: API_VERSION as i32,

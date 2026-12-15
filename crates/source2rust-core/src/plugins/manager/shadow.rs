@@ -16,7 +16,7 @@ pub(crate) struct FileStamp {
 }
 
 impl FileStamp {
-    fn for_file(path: &Path) -> Option<Self> {
+    pub(super) fn for_file(path: &Path) -> Option<Self> {
         let metadata = path.metadata().ok().filter(Metadata::is_file)?;
         Self::read(&metadata).ok()
     }

@@ -22,6 +22,12 @@ pub(super) struct PluginManager {
     next_poll: Instant,
 }
 
+enum Action<'a> {
+    Load(&'a str),
+    Unload,
+    Reload(Option<FileStamp>),
+}
+
 #[derive(Clone)]
 struct PluginInfo {
     name: String,
@@ -30,9 +36,22 @@ struct PluginInfo {
     description: String,
 }
 
+impl PluginInfo {
+    fn placeholder(path: &Path, directory: &Path) -> Self {
+        Self {
+            name: display_path(path, directory),
+            version: "-".into(),
+            author: "-".into(),
+            description: String::new(),
+        }
+    }
+}
+
 struct Slot {
     path: PathBuf,
+    stamp: Option<FileStamp>,
     info: PluginInfo,
+    previous_name: Option<String>,
     on_disk: bool,
     failed: bool,
     last_used_sys: bool,
@@ -40,19 +59,30 @@ struct Slot {
 
 impl Slot {
     fn discovered(path: PathBuf, directory: &Path) -> Self {
-        let name = display_path(&path, directory);
         Self {
+            stamp: FileStamp::for_file(&path),
+            info: PluginInfo::placeholder(&path, directory),
             path,
-            info: PluginInfo {
-                name,
-                version: "-".into(),
-                author: "-".into(),
-                description: String::new(),
-            },
+            previous_name: None,
             on_disk: true,
             failed: false,
             last_used_sys: false,
         }
+    }
+
+    fn invalidate(&mut self, directory: &Path, stamp: Option<FileStamp>) {
+        // Keep the original name only for validation, even across repeated file changes.
+        let previous = std::mem::replace(&mut self.info, PluginInfo::placeholder(&self.path, directory));
+        self.previous_name.get_or_insert(previous.name);
+        self.stamp = stamp;
+        self.last_used_sys = false;
+        self.failed = false;
+    }
+
+    fn matches(&self, directory: &Path, selector: &str) -> bool {
+        self.info.name.eq_ignore_ascii_case(selector)
+            || discovery::matches_file(directory, &self.path, selector)
+            || discovery::matches_stem(&self.path, selector)
     }
 }
 
@@ -194,7 +224,9 @@ impl PluginManager {
     fn remember(&mut self, plugin: &LoadedPlugin) {
         let slot = Slot {
             path: plugin.path.clone(),
+            stamp: Some(plugin.watch.current),
             info: plugin.info.clone(),
+            previous_name: None,
             on_disk: true,
             failed: false,
             last_used_sys: false,
@@ -211,10 +243,17 @@ impl PluginManager {
         }
 
         for path in paths {
-            if let Some(slot) = self.slots.iter_mut().find(|slot| slot.path == path) {
-                slot.on_disk = true;
-            } else {
+            let Some((index, slot)) = self.slots.iter_mut().enumerate().find(|(_, slot)| slot.path == path) else {
                 self.slots.push(Slot::discovered(path, &self.directory));
+                continue;
+            };
+
+            slot.on_disk = true;
+            if !self.plugins.iter().any(|plugin| plugin.slot == index + 1) {
+                let stamp = FileStamp::for_file(&path);
+                if stamp != slot.stamp {
+                    slot.invalidate(&self.directory, stamp);
+                }
             }
         }
 
@@ -242,7 +281,7 @@ impl PluginManager {
                     return Some(id);
                 }
 
-                if !slot.info.name.eq_ignore_ascii_case(selector) && !discovery::matches(&self.directory, &slot.path, selector) {
+                if !slot.matches(&self.directory, selector) {
                     return None;
                 }
 
@@ -298,20 +337,19 @@ impl PluginManager {
     }
 
     pub(super) fn command(&mut self, action: &str, selector: &str) -> Result<String, String> {
-        if !matches!(action, "list" | "load" | "unload" | "reload") {
-            return Err(format!("Unknown plugin action '{action}'"));
-        }
-
-        if action == "list" {
-            return self.list();
-        }
-
-        if action == "load" {
-            self.refresh()?;
-        }
+        let operation = match action {
+            "list" => return self.list(),
+            "load" => {
+                self.refresh()?;
+                Action::Load(selector)
+            }
+            "unload" => Action::Unload,
+            "reload" => Action::Reload(None),
+            _ => return Err(format!("Unknown plugin action '{action}'")),
+        };
 
         let slot = self.select(action, selector)?;
-        let result = self.execute(action, slot, None);
+        let result = self.execute(slot, operation);
 
         if action == "load" && result.is_err() && !self.plugins.iter().any(|plugin| plugin.slot == slot) {
             self.slots[slot - 1].failed = true;
@@ -320,34 +358,35 @@ impl PluginManager {
         result
     }
 
-    fn execute(&mut self, action: &str, slot: usize, expected: Option<FileStamp>) -> Result<String, String> {
+    fn execute(&mut self, slot: usize, action: Action<'_>) -> Result<String, String> {
         let current = self.plugins.iter().position(|plugin| plugin.slot == slot);
 
-        if action == "load" && current.is_some() {
-            return Err(format!("Plugin #{slot} is already loaded; use reload"));
-        }
+        if let Some(index) = current {
+            if matches!(action, Action::Load(_)) {
+                return Err(format!("Plugin #{slot} is already loaded; use reload"));
+            }
 
-        if action != "load" && current.is_none() {
+            self.check_dependents(index)?;
+
+            if matches!(action, Action::Unload) {
+                let plugin = self.plugins.remove(index);
+                self.slots[slot - 1].last_used_sys = crate::extensions::uses_sys(plugin.id);
+                plugin.unload(true);
+                self.slots[slot - 1].failed = false;
+
+                return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].info.name));
+            }
+        } else if !matches!(action, Action::Load(_)) {
             return Err(format!("Plugin #{slot} is not loaded; use load"));
         }
 
-        if let Some(index) = current {
-            self.check_dependents(index)?;
-        }
-
-        if action == "unload" {
-            let plugin = self.plugins.remove(current.unwrap());
-            self.slots[slot - 1].last_used_sys = crate::extensions::uses_sys(plugin.id);
-            plugin.unload(true);
-            self.slots[slot - 1].failed = false;
-
-            return Ok(format!("Unloaded #{slot} {}", self.slots[slot - 1].info.name));
-        }
-
         // Load already refreshed the catalog before selection. Reload can also come from the file watcher.
-        if action == "reload" {
+        let expected = if let Action::Reload(stamp) = action {
             self.refresh()?;
-        }
+            stamp
+        } else {
+            None
+        };
 
         let target = &self.slots[slot - 1];
         if !target.on_disk {
@@ -390,7 +429,19 @@ impl PluginManager {
                 .open_shadow(slot, &path, shadow, stamp)?
                 .ok_or("library has no Source2Rust plugin entry point")?;
 
-            if current.is_none() {
+            if let Action::Load(selector) = action {
+                let target = &self.slots[slot - 1];
+                let cached = target.previous_name.as_deref().unwrap_or(&target.info.name);
+                if plugin.info.name != cached
+                    && cached.eq_ignore_ascii_case(selector)
+                    && !discovery::matches_file(&self.directory, &path, selector)
+                {
+                    self.slots[slot - 1].invalidate(&self.directory, Some(stamp));
+                    return Err(format!(
+                        "Plugin #{slot} changed from '{selector}' to '{}'. Use #{slot} or the full filename.",
+                        plugin.info.name
+                    ));
+                }
                 self.remember(&plugin);
             } else if plugin.info.name != self.slots[slot - 1].info.name {
                 return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
@@ -400,7 +451,6 @@ impl PluginManager {
 
             if let Some(index) = current {
                 rollback.get_or_insert_with(|| self.plugins.remove(index).unload(true));
-                self.remember(&plugin);
             }
 
             if !plugin.load(&self.host, &self.directory, true) {
@@ -411,6 +461,9 @@ impl PluginManager {
                 return Err(format!("Plugin #{slot} failed in on_load"));
             }
 
+            if current.is_some() {
+                self.remember(&plugin);
+            }
             Ok(plugin)
         };
 
@@ -425,7 +478,7 @@ impl PluginManager {
 
         let message = format!(
             "{} #{slot} {} ({})",
-            if action == "reload" { "Reloaded" } else { "Loaded" },
+            if current.is_some() { "Reloaded" } else { "Loaded" },
             plugin.info.name,
             plugin.info.version
         );
@@ -478,7 +531,8 @@ impl PluginManager {
             return Err("previous version's on_load failed".into());
         }
 
-        self.remember(&plugin);
+        // The catalog still describes the restored image, not the rejected file being watched.
+        self.slots[slot - 1].failed = false;
         let version = plugin.info.version.clone();
         self.plugins.push(plugin);
         Ok(version)
@@ -517,7 +571,7 @@ impl PluginManager {
                 continue;
             }
 
-            match self.execute("reload", slot, Some(stamp)) {
+            match self.execute(slot, Action::Reload(Some(stamp))) {
                 Ok(message) => log::info!("Hot reload: {message}"),
                 Err(error) => {
                     let Some(plugin) = self

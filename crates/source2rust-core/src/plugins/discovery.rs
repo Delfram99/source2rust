@@ -77,19 +77,24 @@ fn is_library(path: &Path) -> bool {
     }
 }
 
-pub(super) fn matches(directory: &Path, path: &Path, selector: &str) -> bool {
+fn equal(value: &str, selector: &str) -> bool {
+    if cfg!(windows) {
+        value.eq_ignore_ascii_case(selector)
+    } else {
+        value == selector
+    }
+}
+
+pub(super) fn matches_file(directory: &Path, path: &Path, selector: &str) -> bool {
     let selector = selector.replace('\\', "/");
     let relative = path.strip_prefix(directory).unwrap_or(path).to_string_lossy().replace('\\', "/");
     let file = path.file_name().unwrap_or_default().to_string_lossy();
+    equal(&relative, &selector) || equal(&file, &selector)
+}
+
+pub(super) fn matches_stem(path: &Path, selector: &str) -> bool {
     let stem = path.file_stem().unwrap_or_default().to_string_lossy();
-    let equal = |value: &str| {
-        if cfg!(windows) {
-            value.eq_ignore_ascii_case(&selector)
-        } else {
-            value == selector
-        }
-    };
-    equal(&relative) || equal(&file) || equal(&stem) || (!cfg!(windows) && stem.strip_prefix("lib").is_some_and(equal))
+    equal(&stem, selector) || (!cfg!(windows) && stem.strip_prefix("lib").is_some_and(|value| equal(value, selector)))
 }
 
 pub(super) fn is_link(metadata: &fs::Metadata) -> bool {

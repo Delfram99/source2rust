@@ -148,6 +148,8 @@ fn plugin_list_aligns_unicode_names_and_versions_by_display_width() {
         let path = manager.directory.join(format!("plugin{index}.{}", std::env::consts::DLL_EXTENSION));
         std::fs::write(&path, b"").unwrap();
         manager.slots.push(Slot {
+            stamp: FileStamp::for_file(&path),
+            previous_name: None,
             path,
             info: PluginInfo {
                 name: (*name).into(),
@@ -202,6 +204,8 @@ fn selectors_reject_ambiguity_and_keep_unloaded_ids() {
     for (file, name) in [("a/plugin.so", "My Plugin"), ("b/plugin.so", "1"), ("c/third.so", "Third")] {
         manager.slots.push(Slot {
             path: directory.join(file),
+            stamp: None,
+            previous_name: None,
             info: PluginInfo {
                 name: name.into(),
                 version: "1".into(),
@@ -255,6 +259,92 @@ fn touch_library(path: &Path) {
     let file = std::fs::File::options().write(true).open(path).unwrap();
     let modified = file.metadata().unwrap().modified().unwrap();
     file.set_modified(modified + Duration::from_secs(2)).unwrap();
+}
+
+#[test]
+fn replaced_plugin_forgets_the_unloaded_name_but_keeps_its_slot() {
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, path) = watched_plugin(directory.path());
+    manager.command("unload", "Fixture").unwrap();
+
+    let builds = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let replacement = crate::test_library::compile(builds.path(), "other", &source, &["SECOND_FIXTURE"]);
+    std::fs::copy(replacement, &path).unwrap();
+    touch_library(&path);
+
+    let next_owner = manager.next_owner;
+    let listing = manager.list().unwrap();
+    assert!(!listing.contains("Fixture"));
+    assert!(listing.contains(path.file_name().unwrap().to_str().unwrap()));
+    assert!(manager.command("load", "Fixture").is_err());
+    assert_eq!(manager.next_owner, next_owner);
+    assert_eq!(manager.command("load", "#1").unwrap(), "Loaded #1 Another (good)");
+
+    touch_library(&path);
+    assert!(manager.list().unwrap().contains("Another"));
+    manager.command("unload", "Another").unwrap();
+    assert!(!manager.list().unwrap().contains("Another"));
+    assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #1 Another (good)");
+    manager.unload();
+}
+
+#[test]
+fn modified_plugin_still_loads_by_its_matching_file_stem() {
+    let directory = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let path = crate::test_library::compile(directory.path(), "Fixture", &source, &[]);
+    let mut manager = empty_manager(directory.path());
+    manager.command("unload", "Fixture").unwrap();
+
+    touch_library(&path);
+    assert_eq!(manager.command("load", "Fixture").unwrap(), "Loaded #1 Fixture (good)");
+    manager.unload();
+}
+
+#[test]
+fn replaced_plugin_cannot_use_its_old_name_as_a_file_stem() {
+    let builds = tempfile::tempdir().unwrap();
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let replacement = crate::test_library::compile(builds.path(), "other", &source, &["SECOND_FIXTURE"]);
+
+    for stem in ["fixture", "Fixture"] {
+        let directory = tempfile::tempdir().unwrap();
+        let path = crate::test_library::compile(directory.path(), stem, &source, &[]);
+        let mut manager = empty_manager(directory.path());
+        manager.command("unload", stem).unwrap();
+
+        std::fs::copy(&replacement, &path).unwrap();
+        touch_library(&path);
+        manager.list().unwrap();
+
+        // A second change must not replace the original name with the display path.
+        touch_library(&path);
+        let error = manager.command("load", stem).unwrap_err();
+        assert!(error.contains("to 'Another'"), "{error}");
+        assert!(manager.plugins.is_empty());
+
+        let file = path.file_name().unwrap().to_str().unwrap();
+        assert_eq!(manager.command("load", file).unwrap(), "Loaded #1 Another (good)");
+        manager.unload();
+    }
+}
+
+#[test]
+fn replaced_plugin_checks_the_actual_name_before_activation() {
+    let directory = tempfile::tempdir().unwrap();
+    let (mut manager, _) = watched_plugin(directory.path());
+    manager.command("unload", "Fixture").unwrap();
+
+    // Simulate a replacement that preserved the file stamp.
+    manager.slots[0].info.name = "Previous".into();
+    assert!(manager.command("load", "Previous").is_err());
+    assert!(manager.plugins.is_empty());
+    assert!(!manager.list().unwrap().contains("Previous"));
+    assert_eq!(manager.command("load", "sample").unwrap(), "Loaded #1 Fixture (good)");
+    manager.command("unload", "#1").unwrap();
+    assert_eq!(manager.command("load", "fixture").unwrap(), "Loaded #1 Fixture (good)");
+    manager.unload();
 }
 
 #[test]
@@ -606,7 +696,7 @@ fn hot_reload_checks_the_snapshot_before_opening_a_changed_library() {
     let expected = FileStamp::read(&path.metadata().unwrap()).unwrap();
     std::fs::write(&path, b"still being written").unwrap();
 
-    let error = manager.execute("reload", 1, Some(expected)).unwrap_err();
+    let error = manager.execute(1, Action::Reload(Some(expected))).unwrap_err();
     assert!(error.contains("changed before reload"));
     assert_eq!(manager.next_owner, next_owner);
     manager.unload();
@@ -667,12 +757,15 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     assert_eq!(manager.plugins[0].id, initial_owner);
 
     std::fs::copy(bad, &installed).unwrap();
+    touch_library(&installed);
     let error = manager.command("reload", "#1").unwrap_err();
     assert!(error.contains("restored previous version (good)"), "{error}");
     assert_eq!(manager.plugins.len(), 1);
 
     let restored_owner = manager.plugins[0].id;
     assert_ne!(restored_owner, initial_owner);
+    assert!(manager.list().unwrap().contains("good"));
+    assert!(manager.slots[0].stamp != Some(manager.plugins[0].watch.current));
     assert_eq!(manager.slots[0].info.version, "good");
 
     #[cfg(target_os = "linux")]
