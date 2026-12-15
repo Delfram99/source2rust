@@ -17,7 +17,7 @@ pub(super) struct LoadedPlugin {
     api: RSPluginApi,
     library: Library,
     // The library must close before Windows can remove the shadow file.
-    shadow: ShadowLibrary,
+    pub(super) shadow: ShadowLibrary,
     pub(super) dependencies: Vec<String>,
     pub(super) watch: FileWatch,
 }

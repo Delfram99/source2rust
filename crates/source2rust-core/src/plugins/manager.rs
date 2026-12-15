@@ -430,6 +430,12 @@ impl PluginManager {
     }
 
     fn restore(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<String, String> {
+        // Linux may keep a finalized library mapped after dlclose. Load the saved
+        // bytes from a fresh file, but keep watching the rejected build's stamp.
+        #[cfg(target_os = "linux")]
+        let (shadow, _) = shadow::copy_library_from(shadow.path(), path, &self.game_directory)
+            .map_err(|error| format!("cannot copy previous library: {error}"))?;
+
         let plugin = self
             .open_shadow(slot, path, shadow, stamp)?
             .ok_or("previous library has no Source2Rust entry point")?;

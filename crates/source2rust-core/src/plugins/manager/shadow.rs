@@ -138,11 +138,15 @@ fn shadow_directory(_game_directory: &Path) -> io::Result<tempfile::TempDir> {
 }
 
 pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
+    copy_library_from(path, path, package)
+}
+
+pub(super) fn copy_library_from(path: &Path, installed: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
     let mut source = File::open(path)?;
     let before = FileStamp::read(&source.metadata()?)?;
 
     let directory = shadow_directory(package)?;
-    let snapshot = snapshot_path(directory.path(), package, path)?;
+    let snapshot = snapshot_path(directory.path(), package, installed)?;
     let mut copy = File::create_new(&snapshot)?;
     let count = io::copy(&mut source, &mut copy)?;
     copy.flush()?;

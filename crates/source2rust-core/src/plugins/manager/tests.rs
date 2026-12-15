@@ -383,6 +383,14 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     let mut manager = Startup::discover(&host, plugins.path(), plugins.path(), false).unwrap().load();
     let initial_owner = manager.plugins[0].id;
 
+    // Keep the finalized image mapped so reopening its path would reuse its TLS.
+    #[cfg(target_os = "linux")]
+    let (original, _retained) = {
+        let path = manager.plugins[0].shadow.path();
+        // SAFETY: This is a second handle to the fixture we just built and loaded.
+        (path.to_owned(), unsafe { crate::library::open(path) }.unwrap())
+    };
+
     // An incompatible replacement must fail before unloading the running plugin.
     std::fs::copy(newer, &installed).unwrap();
     let error = manager.command("reload", "#1").unwrap_err();
@@ -397,6 +405,16 @@ fn failed_reload_restores_the_running_binary_and_finalizes_each_owner() {
     let restored_owner = manager.plugins[0].id;
     assert_ne!(restored_owner, initial_owner);
     assert_eq!(manager.slots[0].info.version, "good");
+
+    #[cfg(target_os = "linux")]
+    {
+        assert_ne!(manager.plugins[0].shadow.path(), original);
+        assert!(!original.exists());
+    }
+
+    // The failed update is still installed. Polling must not retry it.
+    poll_changes(&mut manager, 3);
+    assert_eq!(manager.plugins[0].id, restored_owner);
 
     std::fs::copy(good, &installed).unwrap();
     assert_eq!(manager.command("reload", "#1").unwrap(), "Reloaded #1 Fixture (good)");
