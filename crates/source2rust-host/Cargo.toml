@@ -19,6 +19,9 @@ inventory.workspace = true
 smallvec.workspace = true
 source2rust-abi.workspace = true
 
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc.workspace = true
+
 [lints]
 workspace = true
 

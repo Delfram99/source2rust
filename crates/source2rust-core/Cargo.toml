@@ -36,5 +36,10 @@ cbindgen.workspace = true
 cc.workspace = true
 source2rust-sdk.workspace = true
 
+[[example]]
+name = "plugin_tls_fixture"
+path = "tests/fixtures/plugin_tls.rs"
+crate-type = ["cdylib"]
+
 [lints]
 workspace = true

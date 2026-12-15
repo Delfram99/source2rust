@@ -63,6 +63,9 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
     });
 
     quote! {
+        #[cfg(all(target_os = "linux", target_env = "gnu", not(test)))]
+        #sdk::__host::__plugin_tls!();
+
         const _: () = {
             #on_load
             #on_unload
@@ -172,6 +175,11 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
             #[allow(unsafe_code)]
             unsafe extern "C" fn __rs_on_finalize() {
                 #sdk::__host::clear_host();
+
+                // SAFETY: Workers have joined and the game thread still owns the
+                // library. Run destructors before dlclose takes the loader lock.
+                #[cfg(all(target_os = "linux", target_env = "gnu", not(test)))]
+                unsafe { #sdk::__host::plugin_tls::cleanup() }
             }
 
             const fn __rs_metadata(value: &'static [u8]) -> *const ::core::ffi::c_char {

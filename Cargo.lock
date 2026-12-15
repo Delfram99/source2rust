@@ -645,6 +645,7 @@ name = "source2rust-host"
 version = "0.1.0"
 dependencies = [
  "inventory",
+ "libc",
  "smallvec",
  "source2rust-abi",
 ]

@@ -1,8 +1,8 @@
 use std::any::Any;
+use std::cell::Cell;
 use std::mem;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Mutex, MutexGuard};
-use std::thread::{self, ThreadId};
 
 use source2rust_host::ApiError;
 use tokio::runtime::{Builder, Handle, Runtime};
@@ -29,7 +29,6 @@ impl PhaseQueue {
 }
 
 struct State {
-    game_thread: Option<ThreadId>,
     register: Option<Register>,
     runtime: Option<Runtime>,
     stopping: bool,
@@ -38,14 +37,10 @@ struct State {
 
 impl State {
     fn runtime(&mut self) -> &Runtime {
-        assert!(!self.stopping && self.game_thread.is_some(), "Task runtime is not available");
+        assert!(!self.stopping && self.register.is_some(), "Task runtime is not available");
 
         self.runtime.get_or_insert_with(|| {
-            assert_eq!(
-                self.game_thread,
-                Some(thread::current().id()),
-                "Start tasks from a plugin callback first"
-            );
+            assert!(is_game_thread(), "Start tasks from a plugin callback first");
 
             let runtime = Builder::new_multi_thread()
                 .worker_threads(1)
@@ -66,8 +61,12 @@ impl State {
     }
 }
 
+thread_local! {
+    // thread::current() can install a thread-exit callback that outlives the plugin.
+    static GAME_THREAD: Cell<bool> = const { Cell::new(false) };
+}
+
 static STATE: Mutex<State> = Mutex::new(State {
-    game_thread: None,
     register: None,
     runtime: None,
     stopping: false,
@@ -84,9 +83,9 @@ fn state() -> MutexGuard<'static, State> {
 #[doc(hidden)]
 pub fn initialize(register: Register) {
     let mut state = state();
-    assert!(state.game_thread.is_none(), "Task runtime is already initialized");
+    assert!(state.register.is_none(), "Task runtime is already initialized");
 
-    state.game_thread = Some(thread::current().id());
+    GAME_THREAD.set(true);
     state.register = Some(register);
     state.stopping = false;
 }
@@ -96,7 +95,7 @@ pub(super) fn runtime_handle() -> Handle {
 }
 
 pub(super) fn is_game_thread() -> bool {
-    state().game_thread == Some(thread::current().id())
+    GAME_THREAD.get()
 }
 
 pub(super) fn enqueue(world_update: bool, callback: Callback) {
@@ -131,11 +130,7 @@ pub fn dispatch(world_update: bool) {
 
     let mut callbacks = {
         let mut state = state();
-        assert_eq!(
-            state.game_thread,
-            Some(thread::current().id()),
-            "Game callbacks require the game thread"
-        );
+        assert!(is_game_thread(), "Game callbacks require the game thread");
 
         let queue = &mut state.queues[phase];
         if queue.dispatching {
@@ -161,11 +156,11 @@ pub fn dispatch(world_update: bool) {
 pub fn shutdown() {
     let runtime = {
         let mut state = state();
-        if state.game_thread.is_none() {
+        if state.register.is_none() {
             return;
         }
 
-        assert_eq!(state.game_thread, Some(thread::current().id()), "Stop tasks on the game thread");
+        assert!(is_game_thread(), "Stop tasks on the game thread");
         state.stopping = true;
         state.runtime.take()
     };
@@ -175,7 +170,7 @@ pub fn shutdown() {
 
     let queues = {
         let mut state = state();
-        state.game_thread = None;
+        GAME_THREAD.set(false);
         state.register = None;
 
         for pending in &PENDING {
@@ -201,13 +196,17 @@ mod tests {
 
     #[test]
     fn dispatch_reuses_buffers_and_defers_callbacks_added_during_dispatch() {
+        assert!(!is_game_thread());
         initialize(|| Ok(()));
+        assert!(is_game_thread());
+        assert!(!std::thread::spawn(is_game_thread).join().unwrap());
 
         for world_update in [false, true] {
             check_phase_dispatch(world_update);
         }
 
         shutdown();
+        assert!(!is_game_thread());
         let state = state();
         for queue in &state.queues {
             assert_eq!(queue.pending.capacity(), 0);

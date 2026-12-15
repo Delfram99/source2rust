@@ -41,6 +41,7 @@ mod types;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 use std::ffi::CString;
+use std::mem::{self, ManuallyDrop};
 use std::rc::Rc;
 
 use source2rust_host::menus as host;
@@ -72,11 +73,19 @@ struct Menus {
     active: BTreeMap<i32, ActiveMenu>,
     listeners: Vec<crate::listeners::ListenerHandle>,
     next_id: u64,
-    closing: bool,
+    closing_epoch: Option<u64>,
+}
+
+impl Menus {
+    fn closing(&self) -> bool {
+        self.closing_epoch == Some(source2rust_host::host_epoch())
+    }
 }
 
 thread_local! {
-    static MENUS: RefCell<Menus> = RefCell::default();
+    // A TLS destructor would keep the plugin mapped until the game thread exits on Linux.
+    // shutdown() takes and drops the entire menu state while the host is still available.
+    static MENUS: RefCell<ManuallyDrop<Menus>> = RefCell::new(ManuallyDrop::new(Menus::default()));
 }
 
 fn ensure_registered() {
@@ -92,7 +101,7 @@ fn ensure_registered() {
 fn unregister_if_empty() {
     let handles = MENUS.with_borrow_mut(|menus| {
         if menus.active.is_empty() {
-            std::mem::take(&mut menus.listeners)
+            mem::take(&mut menus.listeners)
         } else {
             Vec::new()
         }
@@ -108,7 +117,7 @@ fn unregister_if_empty() {
 pub fn open(player: &CCSPlayerController, menu: Menu) {
     expect_api(player.checked_slot(), "menu::open");
 
-    if MENUS.with_borrow(|menus| menus.closing) || !player.is_in_game() || player.is_fake_client() {
+    if MENUS.with_borrow(|menus| menus.closing()) || !player.is_in_game() || player.is_fake_client() {
         return;
     }
     let Some(pawn) = player.current_pawn() else { return };
@@ -143,11 +152,12 @@ fn show_menu(player: &CCSPlayerController, pawn: &CBasePlayerPawn, menu: Menu) {
     let html = encode(render::render_html(&state, &language, spectator));
 
     MENUS.with_borrow_mut(|menus| {
-        menus.next_id = menus.next_id.wrapping_add(1);
+        let id = menus.next_id.wrapping_add(1);
+        menus.next_id = id;
         menus.active.insert(
             player.slot(),
             ActiveMenu {
-                id: menus.next_id,
+                id,
                 player: player.clone(),
                 pawn: pawn.clone(),
                 saved_move_type,
@@ -193,21 +203,28 @@ pub fn shutdown() {
 
 fn clear(shutdown: bool) {
     let pending = MENUS.with_borrow_mut(|menus| {
-        if menus.closing {
+        if menus.closing() {
             return None;
         }
 
-        menus.closing = true;
-        Some(std::mem::take(&mut menus.active))
+        let pending = mem::take::<Menus>(menus);
+        menus.next_id = pending.next_id;
+        menus.closing_epoch = Some(source2rust_host::host_epoch());
+        Some(pending)
     });
     let Some(pending) = pending else { return };
 
-    unregister_if_empty();
-    for (_, menu) in pending {
+    for handle in pending.listeners {
+        handle.unregister();
+    }
+
+    for menu in pending.active.into_values() {
         finish_menu(menu, true);
     }
 
-    MENUS.with_borrow_mut(|menus| menus.closing = shutdown);
+    if !shutdown {
+        MENUS.with_borrow_mut(|menus| menus.closing_epoch = None);
+    }
 }
 
 fn finish(slot: i32, id: Option<u64>, notify: bool) {

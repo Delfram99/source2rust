@@ -34,6 +34,7 @@ publish = false
 bitflags = "2"
 cbindgen = { version = "0.29", default-features = false }
 cc = "1"
+libc = "0.2"
 log = "0.4"
 libloading = "0.9"
 libffi-sys = "4.2.2"

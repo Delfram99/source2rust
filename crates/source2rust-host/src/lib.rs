@@ -5,6 +5,11 @@ mod error;
 #[allow(unsafe_code)]
 mod host;
 
+#[cfg(all(target_os = "linux", target_env = "gnu"))]
+#[doc(hidden)]
+#[allow(unsafe_code)]
+pub mod plugin_tls;
+
 #[allow(unsafe_code)]
 pub mod admin;
 

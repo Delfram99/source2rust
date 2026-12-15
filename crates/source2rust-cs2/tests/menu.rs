@@ -195,13 +195,13 @@ fn menu() -> Menu {
 
 #[test]
 fn cached_display_callbacks_and_cleanup_preserve_player_and_pawn_identity() {
-    assert!(unsafe {
-        source2rust_host::init_host(&RSHostApi {
-            version: 1,
-            get_interface: interface,
-            log,
-        })
-    });
+    let host = RSHostApi {
+        version: API_VERSION as i32,
+        get_interface: interface,
+        log,
+    };
+    // SAFETY: All interface tables and callbacks are static test fixtures.
+    assert!(unsafe { source2rust_host::init_host(&host) });
     let first = CCSPlayerController::from_slot(0).unwrap();
     let second = CCSPlayerController::from_slot(1).unwrap();
     menu::open(&first, menu());
@@ -324,5 +324,17 @@ fn cached_display_callbacks_and_cleanup_preserve_player_and_pawn_identity() {
     assert!(HOOKS.with_borrow(|hooks| hooks.is_empty()));
     assert!(LEASES.with_borrow(|leases| leases.is_empty()));
     assert!(ERRORS.with_borrow(|errors| errors.is_empty()));
+    source2rust_host::clear_host();
+
+    // A failed reload may restore the previous library in the same process.
+    // SAFETY: The same static test host is still available.
+    assert!(unsafe { source2rust_host::init_host(&host) });
+    let restored = CCSPlayerController::from_slot(0).unwrap();
+    menu::open(&restored, menu());
+    assert!(menu::is_open(&restored));
+    menu::shutdown();
+    assert!(HOOKS.with_borrow(Vec::is_empty));
+    assert!(LEASES.with_borrow(BTreeMap::is_empty));
+    assert_eq!(MOVEMENT.with_borrow(|moves| moves[&300]), 2);
     source2rust_host::clear_host();
 }
