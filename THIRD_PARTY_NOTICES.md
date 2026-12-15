@@ -196,7 +196,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### License overview
 
-- MIT License: 71 package(s)
+- MIT License: 72 package(s)
 - GNU General Public License v3.0 only: 8 package(s)
 - Apache License 2.0: 3 package(s)
 - ISC License: 2 package(s)
@@ -893,11 +893,12 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>object 0.39.1</strong> - MIT License</summary>
+<summary><strong>object 0.39.1 and related packages</strong> - MIT License</summary>
 
 Used by:
 
 - [object 0.39.1](https://github.com/gimli-rs/object)
+- [object 0.41.1](https://github.com/gimli-rs/object)
 
 <pre>Copyright (c) 2015 The Gimli Developers
 

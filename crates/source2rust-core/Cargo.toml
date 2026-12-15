@@ -27,7 +27,11 @@ source2rust-host.workspace = true
 source2rust-runtime.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
+object = { workspace = true, features = ["elf"] }
 rustix.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+object = { workspace = true, features = ["pe"] }
 
 [build-dependencies]
 cbindgen.workspace = true

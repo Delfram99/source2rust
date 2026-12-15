@@ -1,6 +1,10 @@
 use std::path::{Path, PathBuf};
 
 pub(crate) fn compile(output: &Path, name: &str, source: &Path, defines: &[&str]) -> PathBuf {
+    compile_linked(output, name, source, defines, &[])
+}
+
+pub(crate) fn compile_linked(output: &Path, name: &str, source: &Path, defines: &[&str], link_args: &[&str]) -> PathBuf {
     let target = if cfg!(windows) {
         "x86_64-pc-windows-msvc"
     } else {
@@ -33,7 +37,7 @@ pub(crate) fn compile(output: &Path, name: &str, source: &Path, defines: &[&str]
             .arg("-o")
             .arg(format!("{name}.so"));
     }
-    let result = command.output().unwrap();
+    let result = command.args(link_args).output().unwrap();
     assert!(
         result.status.success(),
         "{}{}",

@@ -1,7 +1,12 @@
+use std::collections::BTreeMap;
+use std::ffi::OsString;
 use std::fs::{File, Metadata};
-use std::io::{self, Write};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 use std::time::SystemTime;
+
+mod imports;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) struct FileStamp {
@@ -11,6 +16,11 @@ pub(crate) struct FileStamp {
 }
 
 impl FileStamp {
+    fn for_file(path: &Path) -> Option<Self> {
+        let metadata = path.metadata().ok().filter(Metadata::is_file)?;
+        Self::read(&metadata).ok()
+    }
+
     pub(super) fn read(metadata: &Metadata) -> io::Result<Self> {
         Ok(Self {
             length: metadata.len(),
@@ -20,10 +30,15 @@ impl FileStamp {
     }
 }
 
+// A missing candidate has no stamp until the file appears.
+type ImportPaths = Vec<(PathBuf, Option<FileStamp>)>;
+
 pub(super) struct FileWatch {
     pub(super) current: FileStamp,
     pending: Option<FileStamp>,
-    pub(super) blocked: Option<String>,
+    pub(super) last_error: Option<String>,
+    pub(super) waiting_for: Option<usize>,
+    files: ImportPaths,
 }
 
 impl FileWatch {
@@ -31,77 +46,183 @@ impl FileWatch {
         Self {
             current,
             pending: None,
-            blocked: None,
+            last_error: None,
+            waiting_for: None,
+            files: Vec::new(),
         }
     }
 
     pub(super) fn observe(&mut self, stamp: Option<FileStamp>) -> bool {
-        if stamp.is_none() || stamp == Some(self.current) {
-            self.pending = None;
-            self.blocked = None;
+        let stamp = stamp.filter(|stamp| *stamp != self.current);
+        if self.pending != stamp {
+            self.pending = stamp;
+            self.last_error = None;
+            self.waiting_for = None;
+            self.files.clear();
             return false;
         }
 
-        if self.pending != stamp {
-            self.pending = stamp;
-            self.blocked = None;
-            return false;
+        // A conflict can clear either by replacing the file or by unloading its owner.
+        if self.files.iter().any(|(path, before)| FileStamp::for_file(path) != *before) {
+            self.files.clear();
+            self.waiting_for = None;
         }
-        true
+        stamp.is_some() && (self.files.is_empty() || self.waiting_for.is_some())
+    }
+
+    pub(super) fn defer(&mut self, error: ImportError) -> String {
+        self.waiting_for = error.blocker;
+        self.files = error.files;
+        error.message
     }
 }
 
 pub(crate) struct ShadowLibrary {
     path: PathBuf,
-    _directory: tempfile::TempDir,
+    directory: Rc<tempfile::TempDir>,
+    // Keep unresolved names too: a loaded library can mask a missing import.
+    imports: BTreeMap<OsString, Import>,
+}
+
+#[derive(Default)]
+struct Import {
+    local: Option<LocalDependency>,
+    files: ImportPaths,
+}
+
+struct LocalDependency {
+    copy: PathBuf,
+    // Windows keeps the first copy locked until the last consumer closes.
+    owner: Rc<tempfile::TempDir>,
+}
+
+pub(super) struct ImportError {
+    pub(super) message: String,
+    blocker: Option<usize>,
+    files: ImportPaths,
 }
 
 impl ShadowLibrary {
     pub(crate) fn path(&self) -> &Path {
         &self.path
     }
+
+    pub(super) fn has_local_dependencies(&self) -> bool {
+        self.imports.values().any(|import| import.local.is_some())
+    }
+
+    pub(super) fn share_imports<'a>(
+        &mut self,
+        others: impl Iterator<Item = &'a super::LoadedPlugin> + Clone,
+        previous: Option<&Self>,
+    ) -> Result<(), ImportError> {
+        for (name, import) in &mut self.imports {
+            let files = std::mem::take(&mut import.files);
+            let shared = others
+                .clone()
+                .find_map(|plugin| plugin.shadow.imports.get(name).map(|dep| (plugin, dep.local.as_ref())));
+
+            let Some(new) = &mut import.local else {
+                // Leave system imports to the loader. A known local file may still be in transit.
+                let was_local = previous
+                    .and_then(|old| old.imports.get(name))
+                    .is_some_and(|dep| dep.local.is_some());
+                let shared_local = shared.is_some_and(|(_, dep)| dep.is_some());
+                if !shared_local && (!was_local || files.is_empty()) {
+                    continue;
+                }
+
+                return Err(ImportError {
+                    message: format!("Missing local dependency '{}'", name.display()),
+                    blocker: None,
+                    files,
+                });
+            };
+
+            let Some((plugin, existing)) = shared else {
+                // A rollback can become the first user of a previously shared library.
+                new.owner = Rc::clone(&self.directory);
+                continue;
+            };
+
+            let name = name.display();
+            if let Some(old) = existing {
+                let same = same_contents(&new.copy, &old.copy).map_err(|error| ImportError {
+                    message: format!("cannot compare {name}: {error}"),
+                    blocker: None,
+                    files: Vec::new(),
+                })?;
+                if same {
+                    new.owner = Rc::clone(&old.owner);
+                    continue;
+                }
+            }
+            return Err(ImportError {
+                message: format!(
+                    "Conflicting dependency '{name}'; unload #{} {} first",
+                    plugin.slot, plugin.info.name
+                ),
+                blocker: Some(plugin.id),
+                files,
+            });
+        }
+        Ok(())
+    }
+
+    // Keep the saved dependencies in place, even if the installed files are gone.
+    #[cfg(target_os = "linux")]
+    pub(super) fn fresh_image(mut self) -> io::Result<Self> {
+        let parent = self.path.parent().ok_or_else(|| io::Error::other("missing snapshot directory"))?;
+        let mut fresh = tempfile::Builder::new().suffix(".so").tempfile_in(parent)?;
+        io::copy(&mut File::open(&self.path)?, &mut fresh)?;
+        std::fs::remove_file(&self.path)?;
+        self.path = fresh.into_temp_path().keep().map_err(|error| error.error)?;
+        Ok(self)
+    }
 }
 
-// Keep $ORIGIN-relative paths (including ../lib) inside a private view of the
-// installation. Only the branch leading to the plugin needs real directories.
-#[cfg(unix)]
-fn snapshot_path(root: &Path, package: &Path, installed: &Path) -> io::Result<PathBuf> {
-    let package = package.canonicalize()?;
-    // Keep parent-relative lookups in this private tree, away from other temp users.
-    let mut image = root.join(package.strip_prefix("/").map_err(io::Error::other)?);
-    std::fs::create_dir_all(&image)?;
-    let relative = installed.strip_prefix(&package).map_err(io::Error::other)?;
-    let mut parent = package;
-    for component in relative.iter() {
-        for entry in parent.read_dir()? {
-            let entry = entry?;
-            if entry.file_name() != component && entry.path() != root {
-                std::os::unix::fs::symlink(entry.path(), image.join(entry.file_name()))?;
-            }
+fn same_contents(left: &Path, right: &Path) -> io::Result<bool> {
+    let mut left = File::open(left)?;
+    let mut right = File::open(right)?;
+    if left.metadata()?.len() != right.metadata()?.len() {
+        return Ok(false);
+    }
+
+    // Bound memory use even for large native libraries.
+    let (mut a, mut b) = ([0; 16 * 1024], [0; 16 * 1024]);
+    loop {
+        let n = left.read(&mut a)?;
+        if n == 0 {
+            return Ok(true);
         }
-        image.push(component);
-        parent.push(component);
-        if parent != installed {
-            std::fs::create_dir(&image)?;
+        right.read_exact(&mut b[..n])?;
+        if a[..n] != b[..n] {
+            return Ok(false);
         }
     }
-    Ok(image)
 }
 
-#[cfg(windows)]
-fn snapshot_path(root: &Path, _package: &Path, installed: &Path) -> io::Result<PathBuf> {
-    let parent = installed.parent().ok_or_else(|| io::Error::other("missing library directory"))?;
-    for entry in parent.read_dir()? {
+// Fill in resources only after copying the plugin and its imports. No writes
+// through links to the installation, including for $ORIGIN/../lib.
+#[cfg(unix)]
+fn link_resources(source: &Path, image: &Path, root: &Path) -> io::Result<()> {
+    for entry in source.read_dir()? {
         let entry = entry?;
         let path = entry.path();
-        if path != installed && path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("dll")) && path.is_file() {
-            let adjacent = root.join(entry.file_name());
-            if std::fs::hard_link(&path, &adjacent).is_err() {
-                std::fs::copy(path, adjacent)?;
-            }
+        if path == root {
+            continue;
+        }
+
+        let target = image.join(entry.file_name());
+        // Never follow directory links already mirrored by import discovery.
+        match target.symlink_metadata() {
+            Ok(meta) if meta.is_dir() => link_resources(&path, &target, root)?,
+            Ok(_) => {}
+            Err(error) if error.kind() == io::ErrorKind::NotFound => std::os::unix::fs::symlink(path, target)?,
+            Err(error) => return Err(error),
         }
     }
-    Ok(root.join(installed.file_name().ok_or_else(|| io::Error::other("missing library filename"))?))
+    Ok(())
 }
 
 fn shadow_directory(_game_directory: &Path) -> io::Result<tempfile::TempDir> {
@@ -137,18 +258,20 @@ fn shadow_directory(_game_directory: &Path) -> io::Result<tempfile::TempDir> {
     builder.tempdir_in(temp)
 }
 
-pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
-    copy_library_from(path, path, package)
+#[cfg(test)]
+thread_local! {
+    pub(super) static FILE_COPIES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
-pub(super) fn copy_library_from(path: &Path, installed: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
+fn copy_stable(path: &Path, snapshot: &Path) -> io::Result<FileStamp> {
     let mut source = File::open(path)?;
     let before = FileStamp::read(&source.metadata()?)?;
 
-    let directory = shadow_directory(package)?;
-    let snapshot = snapshot_path(directory.path(), package, installed)?;
-    let mut copy = File::create_new(&snapshot)?;
+    std::fs::create_dir_all(snapshot.parent().ok_or_else(|| io::Error::other("missing snapshot directory"))?)?;
+    let mut copy = File::create_new(snapshot)?;
     let count = io::copy(&mut source, &mut copy)?;
+    #[cfg(test)]
+    FILE_COPIES.set(FILE_COPIES.get() + 1);
     copy.flush()?;
 
     let after = FileStamp::read(&source.metadata()?)?;
@@ -156,12 +279,36 @@ pub(super) fn copy_library_from(path: &Path, installed: &Path, package: &Path) -
         return Err(io::Error::other("plugin changed while copying; finish the build and retry"));
     }
 
+    Ok(before)
+}
+
+pub(crate) fn copy_library(path: &Path, package: &Path) -> io::Result<(ShadowLibrary, FileStamp)> {
+    let directory = Rc::new(shadow_directory(package)?);
+    #[cfg(unix)]
+    let package = &package.canonicalize()?;
+    // Preserve the installation depth for parent-relative $ORIGIN paths.
+    #[cfg(unix)]
+    let image = &directory.path().join(package.strip_prefix("/").map_err(io::Error::other)?);
+    #[cfg(windows)]
+    let (package, image) = (
+        path.parent().ok_or_else(|| io::Error::other("missing library directory"))?,
+        directory.path(),
+    );
+
+    let relative = path.strip_prefix(package).map_err(io::Error::other)?;
+    let snapshot = image.join(relative);
+    let stamp = copy_stable(path, &snapshot)?;
+    let imports = imports::copy(package, image, relative, &directory)?;
+    #[cfg(unix)]
+    link_resources(package, image, directory.path())?;
+
     Ok((
         ShadowLibrary {
             path: snapshot,
-            _directory: directory,
+            directory,
+            imports,
         },
-        before,
+        stamp,
     ))
 }
 
@@ -223,6 +370,9 @@ mod tests {
         assert!(!watch.observe(None));
         assert!(!watch.observe(Some(complete)));
         assert!(watch.observe(Some(complete)));
+        watch.waiting_for = Some(42);
+        assert!(!watch.observe(Some(changed)));
+        assert!(watch.waiting_for.is_none());
         watch = FileWatch::new(complete);
         assert!(!watch.observe(Some(complete)));
         assert!(!watch.observe(Some(complete)));

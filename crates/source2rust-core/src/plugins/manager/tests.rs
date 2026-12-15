@@ -245,6 +245,18 @@ fn poll_changes(manager: &mut PluginManager, polls: usize) {
     }
 }
 
+fn assert_no_recopies(manager: &mut PluginManager) {
+    let before = shadow::FILE_COPIES.get();
+    poll_changes(manager, 10);
+    assert_eq!(shadow::FILE_COPIES.get(), before);
+}
+
+fn touch_library(path: &Path) {
+    let file = std::fs::File::options().write(true).open(path).unwrap();
+    let modified = file.metadata().unwrap().modified().unwrap();
+    file.set_modified(modified + Duration::from_secs(2)).unwrap();
+}
+
 #[test]
 fn optional_interface_calls_do_not_reverse_a_declared_dependency() {
     use crate::{interfaces, plugins::ActivePlugin};
@@ -282,6 +294,266 @@ fn optional_interface_calls_do_not_reverse_a_declared_dependency() {
     manager.command("unload", "Fixture").unwrap();
 }
 
+fn build_dependency(dir: &Path, library: &str, function: &str, version: &str) -> PathBuf {
+    let export = if cfg!(windows) { "__declspec(dllexport)" } else { "" };
+    let source = dir.join("version.cpp");
+    let code = format!(r#"extern "C" {export} const char* {function}() {{ return "{version}"; }}"#);
+    std::fs::write(&source, code).unwrap();
+    crate::test_library::compile(dir, library, &source, &[])
+}
+
+#[test]
+fn shared_dependency_updates_wait_for_the_last_consumer() {
+    use crate::test_library::compile_linked;
+    use std::fs;
+
+    let builds = tempfile::tempdir().unwrap();
+    let package = tempfile::tempdir().unwrap();
+    let dir = package.path();
+    let build = |version| build_dependency(builds.path(), "rs_shared", "helper", version);
+    let initial = build("one");
+    let library = dir.join(initial.file_name().unwrap());
+    fs::copy(&initial, &library).unwrap();
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let args: &[&str] = if cfg!(windows) {
+        &["rs_shared.lib"]
+    } else {
+        &["-L.", "-l:rs_shared.so", "-Wl,-rpath,$ORIGIN"]
+    };
+    for (name, flags) in [
+        ("a", &["PROBE_LOCAL_DEPENDENCY"][..]),
+        ("b", &["PROBE_LOCAL_DEPENDENCY", "SECOND_FIXTURE"][..]),
+    ] {
+        let plugin = compile_linked(builds.path(), name, &fixture, flags, args);
+        fs::copy(&plugin, dir.join(plugin.file_name().unwrap())).unwrap();
+    }
+
+    let mut manager = empty_manager(dir);
+    assert_eq!(manager.plugins.len(), 2);
+    let original = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
+    manager.command("reload", "Another").unwrap();
+    let owner = manager.plugins[0].id;
+
+    // The loaded copy must not mask a missing file on disk.
+    fs::remove_file(&library).unwrap();
+    assert!(manager.command("reload", "Fixture").unwrap_err().contains("rs_shared"));
+
+    // A deployment may replace the plugin before restoring the same dependency.
+    let previous = manager.plugins[1].id;
+    touch_library(&manager.plugins[1].path);
+    poll_changes(&mut manager, 2);
+    assert_eq!(manager.plugins[1].id, previous);
+    assert_no_recopies(&mut manager);
+    fs::copy(&initial, &library).unwrap();
+    poll_changes(&mut manager, 1);
+    assert_ne!(manager.plugins[1].id, previous);
+    assert_eq!(manager.plugins[0].id, owner);
+
+    let compatible = fs::read(&initial).unwrap();
+    let replacement = build("two");
+    fs::copy(&replacement, &library).unwrap();
+    let error = manager.command("reload", "Fixture").unwrap_err();
+    assert!(error.contains("rs_shared") && error.contains("Another"), "{error}");
+    assert_eq!(manager.plugins[0].id, owner);
+    assert_eq!(manager.plugins[0].info.version, "one");
+
+    // Replacing the conflicting file can unblock the reload without unloading its owner.
+    let waiting = manager.plugins[1].id;
+    touch_library(&manager.plugins[1].path);
+    poll_changes(&mut manager, 2);
+    assert_no_recopies(&mut manager);
+    assert_eq!(manager.plugins[1].id, waiting);
+    assert_eq!(manager.plugins[1].info.version, "one");
+    fs::write(&library, compatible).unwrap();
+    touch_library(&library);
+    poll_changes(&mut manager, 1);
+    assert_ne!(manager.plugins[1].id, waiting);
+    assert_eq!(manager.plugins[0].id, owner);
+
+    // The first user may unload while the other one still uses its library.
+    fs::copy(&replacement, &library).unwrap();
+    touch_library(&manager.plugins[1].path);
+    poll_changes(&mut manager, 2);
+    assert_no_recopies(&mut manager);
+    manager.command("unload", "Fixture").unwrap();
+    assert!(manager.command("load", "Fixture").unwrap_err().contains("rs_shared"));
+    poll_changes(&mut manager, 1);
+    assert_eq!(manager.plugins[0].info.version, "two");
+    assert!(!original.exists());
+    manager.command("load", "Fixture").unwrap();
+    assert_eq!(manager.plugins[1].info.version, "two");
+    let current = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
+    manager.unload();
+    assert!(!current.exists());
+}
+
+#[test]
+fn reload_updates_local_dependencies_and_releases_the_old_snapshot() {
+    use crate::test_library::compile_linked;
+    use std::env::consts::DLL_EXTENSION;
+    use std::fs;
+    #[cfg(windows)]
+    use std::os::windows::fs::OpenOptionsExt;
+
+    let package = tempfile::tempdir().unwrap();
+    let dir = &package.path().join("plugins");
+    fs::create_dir(dir).unwrap();
+    let mut manager = empty_manager(package.path());
+    let builds = tempfile::tempdir().unwrap();
+    let source = builds.path().join("fixture.cpp");
+    let export = if cfg!(windows) { "__declspec(dllexport)" } else { "" };
+    let build_leaf = |version| build_dependency(builds.path(), "rs_leaf", "leaf", version);
+
+    // The plugin reports the version returned by a transitive dependency.
+    let initial = build_leaf("one");
+    fs::write(
+        &source,
+        format!(
+            r#"extern "C" const char* leaf();
+extern "C" {export} const char* helper() {{ return leaf(); }}"#
+        ),
+    )
+    .unwrap();
+
+    // Only the plugin declares a search path. The helper relies on inherited RPATH.
+    let leaf_args: &[&str] = if cfg!(windows) {
+        &["rs_leaf.lib"]
+    } else {
+        &["-L.", "-l:rs_leaf.so"]
+    };
+    let helper = compile_linked(builds.path(), "rs_helper", &source, &[], leaf_args);
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let args: &[&str] = if cfg!(windows) {
+        &["rs_helper.lib"]
+    } else {
+        &["-L.", "-l:rs_helper.so", "-Wl,--disable-new-dtags,-rpath,$ORIGIN:$ORIGIN/../lib"]
+    };
+    let sample = compile_linked(builds.path(), "sample", &fixture, &["PROBE_LOCAL_DEPENDENCY"], args);
+
+    // Exercise both $ORIGIN and $ORIGIN/../lib on Linux.
+    let leaf_path = if cfg!(windows) { "rs_leaf.dll" } else { "../lib/rs_leaf.so" };
+    let leaf = dir.join(leaf_path);
+    #[cfg(target_os = "linux")]
+    {
+        fs::create_dir(package.path().join("lib-v1")).unwrap();
+        std::os::unix::fs::symlink("lib-v1", package.path().join("lib")).unwrap();
+    }
+    fs::copy(initial, &leaf).unwrap();
+    fs::copy(&helper, dir.join(helper.file_name().unwrap())).unwrap();
+    let installed = dir.join(sample.file_name().unwrap());
+    fs::copy(&sample, &installed).unwrap();
+
+    #[cfg(target_os = "linux")]
+    {
+        // The same layout with RUNPATH must only copy the direct import.
+        let args = ["-L.", "-l:rs_helper.so", "-Wl,--enable-new-dtags,-rpath,$ORIGIN:$ORIGIN/../lib"];
+        let direct = compile_linked(builds.path(), "direct", &fixture, &["PROBE_LOCAL_DEPENDENCY"], &args);
+        let path = dir.join("direct.so");
+        fs::copy(direct, &path).unwrap();
+        let (snapshot, _) = copy_library(&path, package.path()).unwrap();
+        let parent = snapshot.path().parent().unwrap();
+        assert!(parent.join("rs_helper.so").is_file() && !parent.join("rs_helper.so").is_symlink());
+        assert_eq!(parent.join(leaf_path).canonicalize().unwrap(), leaf.canonicalize().unwrap());
+        fs::remove_file(path).unwrap();
+    }
+
+    let other = dir.join("unrelated").with_extension(DLL_EXTENSION);
+    fs::write(&other, b"busy").unwrap();
+    #[cfg(windows)]
+    let _lock = fs::File::options().read(true).share_mode(0).open(&other).unwrap();
+    manager.command("load", "sample").unwrap();
+    assert_eq!(manager.plugins[0].info.version, "one");
+    let first = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
+    let unrelated = first.join(other.file_name().unwrap());
+    assert!(!unrelated.exists() || unrelated.is_symlink());
+    for copy in [first.join(helper.file_name().unwrap()), first.join(leaf_path)] {
+        assert!(copy.is_file() && !copy.is_symlink(), "{}", copy.display());
+    }
+    assert_ne!(first.join(leaf_path).canonicalize().unwrap(), leaf.canonicalize().unwrap());
+
+    fs::copy(build_leaf("two"), &leaf).unwrap();
+    manager.command("reload", "sample").unwrap();
+    assert_eq!(manager.plugins[0].info.version, "two");
+    assert!(!first.exists());
+
+    // Failure before on_load must restore the whole previous snapshot.
+    let second = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
+    fs::remove_file(&leaf).unwrap();
+    assert!(second.join(leaf_path).is_file());
+    let error = manager.command("reload", "sample").unwrap_err();
+    assert!(error.contains("restored previous version (two)"), "{error}");
+    assert_eq!(manager.plugins[0].info.version, "two");
+
+    // A later hot reload must pick up the replacement after rollback.
+    fs::rename(build_leaf("three"), &leaf).unwrap();
+    touch_library(&installed);
+    poll_changes(&mut manager, 3);
+    assert_eq!(manager.plugins[0].info.version, "three");
+    assert!(!second.exists());
+    // Even a single consumer must stay loaded during a partial deployment.
+    let running = manager.plugins[0].id;
+    fs::remove_file(&leaf).unwrap();
+    touch_library(&installed);
+    poll_changes(&mut manager, 2);
+    assert_eq!(manager.plugins[0].id, running);
+    assert_no_recopies(&mut manager);
+    fs::rename(build_leaf("four"), &leaf).unwrap();
+    poll_changes(&mut manager, 1);
+    assert_eq!(manager.plugins[0].info.version, "four");
+
+    let last = manager.plugins[0].shadow.path().parent().unwrap().to_owned();
+    manager.unload();
+    assert!(!last.exists());
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn rpath_parent_of_a_symlink_uses_the_link_target_in_the_snapshot() {
+    use crate::test_library::compile_linked;
+    use std::fs;
+
+    let package = tempfile::tempdir().unwrap();
+    let root = package.path();
+    let mut manager = empty_manager(root);
+    let builds = tempfile::tempdir().unwrap();
+    let build = builds.path();
+    fs::create_dir_all(root.join("v1/helpers")).unwrap();
+    fs::create_dir(root.join("v1/lib")).unwrap();
+    std::os::unix::fs::symlink("v1/helpers", root.join("current")).unwrap();
+
+    let leaf = build_dependency(build, "rs_nested", "leaf", "one");
+    let installed = root.join("v1/lib/rs_nested.so");
+    fs::copy(leaf, &installed).unwrap();
+    let source = build.join("helper.cpp");
+    fs::write(
+        &source,
+        r#"extern "C" const char* leaf(); extern "C" const char* helper() { return leaf(); }"#,
+    )
+    .unwrap();
+    let helper = compile_linked(
+        build,
+        "rs_parent",
+        &source,
+        &[],
+        &["-L.", "-l:rs_nested.so", "-Wl,--disable-new-dtags,-rpath,$ORIGIN/../lib"],
+    );
+    fs::copy(helper, root.join("current/rs_parent.so")).unwrap();
+
+    let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/reload.cpp");
+    let args = ["-L.", "-l:rs_parent.so", "-Wl,--disable-new-dtags,-rpath,$ORIGIN/current"];
+    let sample = compile_linked(build, "sample", &fixture, &["PROBE_LOCAL_DEPENDENCY"], &args);
+    fs::copy(sample, root.join("sample.so")).unwrap();
+    manager.command("load", "sample").unwrap();
+    assert_eq!(manager.plugins[0].info.version, "one");
+
+    // The dependency must remain usable without the installed link or its target.
+    fs::remove_file(root.join("current")).unwrap();
+    fs::remove_file(installed).unwrap();
+    let error = manager.command("reload", "sample").unwrap_err();
+    assert!(error.contains("restored previous version (one)"), "{error}");
+    manager.unload();
+}
+
 #[cfg(windows)]
 #[test]
 fn hot_reload_picks_up_a_locked_dll_after_release() {
@@ -291,10 +563,7 @@ fn hot_reload_picks_up_a_locked_dll_after_release() {
     let (mut manager, path) = watched_plugin(directory.path());
     let original = manager.plugins[0].id;
 
-    let file = std::fs::File::options().write(true).open(&path).unwrap();
-    let modified = file.metadata().unwrap().modified().unwrap();
-    file.set_modified(modified + Duration::from_secs(2)).unwrap();
-    drop(file);
+    touch_library(&path);
 
     let lock = std::fs::File::options().read(true).share_mode(0).open(&path).unwrap();
     assert!(std::fs::symlink_metadata(&path).is_ok());

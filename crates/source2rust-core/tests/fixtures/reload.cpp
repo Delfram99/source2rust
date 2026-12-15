@@ -6,7 +6,9 @@ constexpr uint32_t apiVersion = API_VERSION + 1;
 constexpr uint32_t apiVersion = API_VERSION;
 #endif
 
-#ifdef REJECT_LOAD
+#if defined(PROBE_LOCAL_DEPENDENCY)
+extern "C" const char* helper();
+#elif defined(REJECT_LOAD)
 constexpr char version[] = "bad";
 #else
 constexpr char version[] = "good";
@@ -59,12 +61,17 @@ extern "C" EXPORT const char* rs_get_plugin_dependency(uintptr_t index)
 {
     return index == 0 ? "Fixture" : nullptr;
 }
+#elif defined(SECOND_FIXTURE)
+constexpr char pluginName[] = "Another";
 #else
 constexpr char pluginName[] = "Fixture";
 #endif
 
 extern "C" EXPORT const RSPluginApi* rs_plugin_entry()
 {
+#ifdef PROBE_LOCAL_DEPENDENCY
+    const char* version = helper();
+#endif
     static const RSPluginApi api{
         apiVersion, sizeof(RSPluginApi), {pluginName, version, nullptr, nullptr},
           load, unload, finalize

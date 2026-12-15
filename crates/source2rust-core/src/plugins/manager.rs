@@ -107,9 +107,12 @@ impl Startup {
             manager.slots.push(Slot::discovered(path.clone(), &manager.directory));
             let slot = manager.slots.len();
 
-            let candidate = manager
-                .snapshot(&path)
-                .and_then(|(shadow, stamp)| manager.open_shadow(slot, &path, shadow, stamp));
+            let candidate = manager.snapshot(&path).and_then(|(mut shadow, stamp)| {
+                shadow
+                    .share_imports(candidates.iter().flatten(), None)
+                    .map_err(|error| error.message)?;
+                manager.open_shadow(slot, &path, shadow, stamp)
+            });
             match candidate {
                 Ok(Some(plugin)) => {
                     manager.remember(&plugin);
@@ -352,48 +355,73 @@ impl PluginManager {
         }
 
         let path = target.path.clone();
-        let (shadow, stamp) = self.snapshot(&path)?;
+        let (mut shadow, stamp) = self.snapshot(&path)?;
 
-        if let (Some(index), Some(expected)) = (current, expected) {
-            if stamp != expected {
-                return Err("Plugin changed before reload; waiting for the file to settle".into());
+        if expected.is_some_and(|expected| stamp != expected) {
+            return Err("Plugin changed before reload; waiting for the file to settle".into());
+        }
+
+        let watched = current.filter(|_| expected.is_some());
+        let previous = watched.map(|index| &self.plugins[index].shadow);
+        if let Err(error) = shadow.share_imports(self.plugins.iter().filter(|plugin| plugin.slot != slot), previous) {
+            if let Some(index) = watched {
+                return Err(self.plugins[index].watch.defer(error));
             }
+            return Err(error.message);
+        }
 
-            // Retry unavailable files, but try loading each stable snapshot only once.
+        // Consume a stable change only when we can actually try loading it.
+        if let Some(index) = watched {
             self.plugins[index].watch = FileWatch::new(stamp);
         }
 
-        let plugin = self
-            .open_shadow(slot, &path, shadow, stamp)?
-            .ok_or("library has no Source2Rust plugin entry point")?;
+        let mut rollback = None;
 
-        if action == "reload" && plugin.info.name != self.slots[slot - 1].info.name {
-            return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
+        // Both loaders can reuse a dependency by name. Release local imports
+        // before opening the new image, retaining the previous files for rollback.
+        if let Some(index) = current
+            && self.plugins[index].shadow.has_local_dependencies()
+        {
+            rollback = Some(self.plugins.remove(index).unload(true));
         }
 
-        if current.is_none() {
-            self.remember(&plugin);
-        }
+        let activate = || {
+            let plugin = self
+                .open_shadow(slot, &path, shadow, stamp)?
+                .ok_or("library has no Source2Rust plugin entry point")?;
 
-        self.check_candidate(&plugin)?;
-
-        let rollback = current.map(|index| self.plugins.remove(index).unload(true));
-
-        self.remember(&plugin);
-        if !plugin.load(&self.host, &self.directory, true) {
-            let stamp = plugin.watch.current;
-            self.slots[slot - 1].failed = true;
-            plugin.unload(true);
-
-            if let Some(shadow) = rollback {
-                return Err(match self.restore(slot, &path, shadow, stamp) {
-                    Ok(version) => format!("Plugin #{slot} failed in on_load; restored previous version ({version})"),
-                    Err(error) => format!("Plugin #{slot} failed in on_load; rollback failed: {error}; plugin is now unloaded"),
-                });
+            if current.is_none() {
+                self.remember(&plugin);
+            } else if plugin.info.name != self.slots[slot - 1].info.name {
+                return Err("Reload cannot change a plugin's name; unload it and use load instead".into());
             }
 
-            return Err(format!("Plugin #{slot} failed in on_load and is now unloaded; see the plugin log"));
-        }
+            self.check_candidate(&plugin)?;
+
+            if let Some(index) = current {
+                rollback.get_or_insert_with(|| self.plugins.remove(index).unload(true));
+                self.remember(&plugin);
+            }
+
+            if !plugin.load(&self.host, &self.directory, true) {
+                plugin.unload(true);
+                if current.is_none() {
+                    return Err(format!("Plugin #{slot} failed in on_load and is now unloaded; see the plugin log"));
+                }
+                return Err(format!("Plugin #{slot} failed in on_load"));
+            }
+
+            Ok(plugin)
+        };
+
+        let plugin = activate().map_err(|error| {
+            let Some(shadow) = rollback else { return error };
+            self.slots[slot - 1].failed = true;
+            match self.restore(slot, &path, shadow, stamp) {
+                Ok(version) => format!("{error}; restored previous version ({version})"),
+                Err(reason) => format!("{error}; rollback failed: {reason}; plugin is now unloaded"),
+            }
+        })?;
 
         let message = format!(
             "{} #{slot} {} ({})",
@@ -429,13 +457,17 @@ impl PluginManager {
         Ok(())
     }
 
-    fn restore(&mut self, slot: usize, path: &Path, shadow: ShadowLibrary, stamp: FileStamp) -> Result<String, String> {
+    fn restore(&mut self, slot: usize, path: &Path, mut shadow: ShadowLibrary, stamp: FileStamp) -> Result<String, String> {
         // Linux may keep a finalized library mapped after dlclose. Load the saved
         // bytes from a fresh file, but keep watching the rejected build's stamp.
         #[cfg(target_os = "linux")]
-        let (shadow, _) = shadow::copy_library_from(shadow.path(), path, &self.game_directory)
-            .map_err(|error| format!("cannot copy previous library: {error}"))?;
+        {
+            shadow = shadow
+                .fresh_image()
+                .map_err(|error| format!("cannot copy previous library: {error}"))?;
+        }
 
+        shadow.share_imports(self.plugins.iter(), None).map_err(|error| error.message)?;
         let plugin = self
             .open_shadow(slot, path, shadow, stamp)?
             .ok_or("previous library has no Source2Rust entry point")?;
@@ -475,11 +507,16 @@ impl PluginManager {
                 .and_then(|metadata| FileStamp::read(&metadata).ok());
 
             if plugin.watch.observe(stamp) {
-                ready.push((plugin.slot, stamp.unwrap()));
+                ready.push((plugin.slot, stamp.unwrap(), plugin.watch.waiting_for));
             }
         }
 
-        for (slot, stamp) in ready {
+        for (slot, stamp, blocker) in ready {
+            // A reload gives the blocker a new owner ID, even if it keeps its slot.
+            if blocker.is_some_and(|id| self.plugins.iter().any(|plugin| plugin.id == id)) {
+                continue;
+            }
+
             match self.execute("reload", slot, Some(stamp)) {
                 Ok(message) => log::info!("Hot reload: {message}"),
                 Err(error) => {
@@ -492,9 +529,9 @@ impl PluginManager {
                         continue;
                     };
 
-                    if plugin.watch.blocked.as_ref() != Some(&error) {
+                    if plugin.watch.last_error.as_ref() != Some(&error) {
                         log::warn!("Hot reload #{slot} deferred: {error}");
-                        plugin.watch.blocked = Some(error);
+                        plugin.watch.last_error = Some(error);
                     }
                 }
             }
