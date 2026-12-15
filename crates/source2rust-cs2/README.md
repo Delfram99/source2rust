@@ -6,8 +6,8 @@ Rust SDK for Counter-Strike 2 server plugins with typed game events, players, en
 
 Stop your CS2 dedicated server before installation.
 
-1. If needed, download [Metamod:Source 2.0](https://github.com/alliedmodders/metamod-source/releases)
-   (build 2.0.0.1481 or newer) for the server platform. Extract its `addons` folder into `game/csgo/`.
+1. Install or update to the [latest Metamod:Source 2.0 build](https://github.com/alliedmodders/metamod-source/releases)
+   for your platform. Extract its `addons` folder into `game/csgo/`.
 2. In `game/csgo/gameinfo.gi`, put `Game csgo/addons/metamod` first under
    `FileSystem` > `SearchPaths` if it is missing. Keep the existing entries below it.
    [Metamod installation guide](https://wiki.alliedmods.net/Installing_Metamod:Source#Source_2)

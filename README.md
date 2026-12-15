@@ -125,7 +125,7 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 
 ## Features
 
-[Rust API reference](https://delfram99.github.io/source2rust/) - [Benchmarks](BENCHMARKS.md)
+[Rust API reference](https://docs.rs/source2rust-cs2) - [Benchmarks](BENCHMARKS.md)
 
 ### Commands, permissions and ConVars
 
@@ -142,9 +142,9 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 
 - [x] **Maps and server state** - read the map name and Workshop ID, validate or reload a map, execute server commands, and inspect server addresses, capacity, and pause state.
 - [x] **Game clock and match state** - read game time, tick count, tick interval, and frame time. Access game rules, team managers, scores, player counts, and rounds played, or end a round with a reason and delay.
-- [x] **Typed game events** - the SDK snapshot defines 273 event types, including `PlayerDeathEvent`, `PlayerSpawnEvent`, and `RoundStartEvent`. Use `#[game_event_handler]` to select an event by its Rust type. [Event types](https://delfram99.github.io/source2rust/source2rust_cs2/events/index.html)
+- [x] **Typed game events** - the SDK snapshot defines 273 event types, including `PlayerDeathEvent`, `PlayerSpawnEvent`, and `RoundStartEvent`. Use `#[game_event_handler]` to select an event by its Rust type. [Event types](https://docs.rs/source2rust-cs2/latest/source2rust_cs2/events/index.html)
 - [x] **Event editing and delivery** - read and write live scalar fields and entity handles in a pre-hook, suppress a broadcast, or observe an event after dispatch. Create events and fire them globally or to one client.
-- [x] **Engine listeners** - register typed callbacks for 52 engine notifications, including server startup, activation, hibernation, map start and end, Steam API activation, and admin cache rebuilds. [Listener catalogue and signatures](https://delfram99.github.io/source2rust/source2rust_cs2/listeners/index.html#listener-catalog)
+- [x] **Engine listeners** - register typed callbacks for 52 engine notifications, including server startup, activation, hibernation, map start and end, Steam API activation, and admin cache rebuilds. [Listener catalogue and signatures](https://docs.rs/source2rust-cs2/latest/source2rust_cs2/listeners/index.html#listener-catalog)
 - [x] **Connection lifecycle** - accept or reject a connection, observe Steam authentication, and handle entry into the server, activation, settings changes, and disconnects.
 - [x] **Frame and input callbacks** - run code on a game frame, before a world update, or after a pawn's think step. Observe button transitions or inspect and edit incoming movement commands.
 
@@ -185,7 +185,7 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 - [x] **Protobuf messages** - create user messages by name or ID. Read and write scalar and repeated fields, including strings, vectors, angles, and colors.
 - [x] **Recipient filters** - send a message to selected players, edit the recipient set, and choose reliable delivery.
 - [x] **Message hooks** - observe outgoing messages or edit and block them before dispatch. Receive client-to-server user message notifications.
-- [x] **Direct sends and signon** - intercept a send to an individual connection and inspect its destination during signon. Disconnect by connection handle before a player controller exists. [Direct-send example](https://delfram99.github.io/source2rust/source2rust_cs2/user_messages/index.html#direct-sends-to-one-client)
+- [x] **Direct sends and signon** - intercept a send to an individual connection and inspect its destination during signon. Disconnect by connection handle before a player controller exists. [Direct-send example](https://docs.rs/source2rust-cs2/latest/source2rust_cs2/user_messages/index.html#direct-sends-to-one-client)
 - [x] **Entity visibility** - inspect or edit the outgoing set of entities for each client in `OnCheckTransmit`.
 
 ### Scheduling, configuration and plugin services
@@ -206,7 +206,7 @@ I haven't settled on a final design for the native bindings yet. I'm wondering w
 
 - [x] **Gamedata** - load platform-specific offsets, signatures, library names, and keys from JSONC or KV gamedata. Resolve exported symbols or scan for byte patterns with wildcards.
 - [x] **Native calls and hooks** - prepare calls by address or virtual method and register pre- or post-hooks. Supported signatures accept scalar and pointer arguments and results.
-- [x] **Bundled Sys bindings** - connect to the on-demand `sdk-cs2` extension from `source2rust-sys`. Use typed views or raw bindings for supported S2SDK operations, including engine interfaces, network string tables, and protocol messages. [Sys API reference](https://delfram99.github.io/source2rust/source2rust_sys/index.html)
+- [x] **Bundled Sys bindings** - connect to the on-demand `sdk-cs2` extension from `source2rust-sys`. Use typed views or raw bindings for supported S2SDK operations, including engine interfaces, network string tables, and protocol messages. [Sys API reference](https://docs.rs/source2rust-sys)
 
 ## Building
 
