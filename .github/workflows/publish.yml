@@ -4,12 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       scope:
-        description: Crates to publish (use all for the first release)
+        description: Crates to publish (sdk excludes source2rust-cs2, use all for the first release)
         type: choice
         required: true
         default: sdk
         options:
           - sdk
+          - source2rust-cs2
           - cargo-source2rust
           - source2rust-keyvalues-serde
           - all

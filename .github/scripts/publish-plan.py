@@ -9,7 +9,8 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 
 KEYVALUES = "source2rust-keyvalues-serde"
-INDEPENDENT_CRATES = ("cargo-source2rust", KEYVALUES)
+CS2 = "source2rust-cs2"
+INDEPENDENT_CRATES = ("cargo-source2rust", KEYVALUES, CS2)
 
 
 def published(name, version):
@@ -62,8 +63,9 @@ def main():
             print(f"Pending: {spec}")
             packages.extend(["-p", spec])
 
-    if scope == "sdk" and packages and not published(KEYVALUES, versions[KEYVALUES]):
-        raise SystemExit(f"Publish {KEYVALUES}@{versions[KEYVALUES]} first or select 'all'.")
+    prerequisite = {"sdk": KEYVALUES, CS2: "source2rust-sdk"}.get(scope)
+    if packages and prerequisite and not published(prerequisite, versions[prerequisite]):
+        raise SystemExit(f"Publish {prerequisite}@{versions[prerequisite]} first or select 'all'.")
 
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
         print("packages=" + " ".join(packages), file=output)

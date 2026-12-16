@@ -58,7 +58,7 @@ source2rust-host = { version = "=0.1.0", path = "crates/source2rust-host" }
 source2rust-macros = { version = "=0.1.0", path = "crates/source2rust-macros" }
 source2rust-runtime = { version = "=0.1.0", path = "crates/source2rust-runtime" }
 source2rust-sdk = { version = "=0.1.0", path = "crates/source2rust-sdk" }
-source2rust-cs2 = { version = "=0.1.0", path = "crates/source2rust-cs2" }
+source2rust-cs2 = { path = "crates/source2rust-cs2" }
 source2rust-sys = { version = "=0.1.0", path = "crates/source2rust-sys", default-features = false }
 
 [profile.dev]
