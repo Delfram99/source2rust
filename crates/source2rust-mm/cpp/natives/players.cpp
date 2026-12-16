@@ -1,4 +1,5 @@
 #include "players.hpp"
+#include "engine.hpp"
 
 #include "../plugin.hpp"
 #include "../core/players.hpp"
@@ -25,8 +26,9 @@ bool ValidSlot(int32_t slot)
 
 CEntityInstance* Controller(int32_t slot)
 {
-    if (!g_pGameResourceServiceServer)
+    if (!g_pGameResourceServiceServer || !ValidSlot(slot) || slot >= GetMaxClients())
         return nullptr;
+
     auto* system = GameEntitySystem();
     return system ? system->GetPlayerController(CPlayerSlot(slot)) : nullptr;
 }
