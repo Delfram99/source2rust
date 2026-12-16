@@ -2,7 +2,7 @@
 
 Source2Rust is an **experimental** [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
 
-The plugin API was designed exclusively for Rust, with a focus on ease of use. You can turn a function into a command or event handler with a single attribute, access entity properties through typed methods, and reload plugins without restarting the server.
+The plugin API was designed exclusively for Rust, with a focus on ease of use. You can turn a function into a command or event handler with a single attribute, access entity properties through typed methods, and reload plugins without restarting the server. When you need lower-level access, [`source2rust-sys`](crates/source2rust-sys/README.md#example-plugin) lets you call selected S2SDK methods directly from the same plugin.
 
 Plugins compile to native libraries and run directly in the server process without an embedded virtual machine or garbage collector.
 
