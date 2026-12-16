@@ -47,7 +47,7 @@ namespace source2rust
 Source2RustPlugin gPlugin;
 
 Source2RustPlugin::Source2RustPlugin()
-    : m_GameFrame(&IServerGameDLL::GameFrame, this, nullptr, &Source2RustPlugin::Hook_GameFrame),
+    : m_GameFrame(&IServerGameDLL::GameFrame, this, &Source2RustPlugin::Hook_GameFrame, &Source2RustPlugin::Hook_GameFramePost),
       m_LogPrint(&IVEngineServer2::LogPrint, this, &Source2RustPlugin::Hook_LogPrint, nullptr),
       m_StartupServer(&INetworkServerService::StartupServer, this, nullptr, &Source2RustPlugin::Hook_StartupServer),
       m_OnClientConnected(&IServerGameClients::OnClientConnected, this, nullptr, &Source2RustPlugin::Hook_OnClientConnected),
@@ -369,19 +369,24 @@ void Source2RustPlugin::UpdatePluginsAndConVars()
     g_ConVars.Update();
 }
 
-KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
+KHook::Return<void> Source2RustPlugin::Hook_GameFrame(IServerGameDLL*, bool simulating, bool, bool)
+{
+    rs_engine_begin_frame();
+    if (const auto* globals = g_pEngineServer->GetServerGlobals())
+        rs_timer_begin_frame(simulating, globals->curtime);
+
+    return {KHook::Action::Ignore};
+}
+
+KHook::Return<void> Source2RustPlugin::Hook_GameFramePost(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick)
 {
     m_HadGameFrame = true;
-    rs_engine_begin_frame();
-    const auto* globals = g_pEngineServer->GetServerGlobals();
-    if (globals)
-        rs_timer_begin_frame(simulating, globals->curtime);
 
     logger::FlushGameLog();
     UpdatePluginsAndConVars();
     UpdateClientListeners(simulating);
 
-    if (globals)
+    if (const auto* globals = g_pEngineServer->GetServerGlobals())
     {
         rs_timer_run_ready();
         rs_engine_run_tick_tasks(globals->tickcount);

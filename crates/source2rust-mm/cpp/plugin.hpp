@@ -103,7 +103,8 @@ private:
     void AddEntityListener();
     void RemoveEntityListener();
 
-    KHook::Return<void> Hook_GameFrame(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick);
+    KHook::Return<void> Hook_GameFrame(IServerGameDLL*, bool simulating, bool, bool);
+    KHook::Return<void> Hook_GameFramePost(IServerGameDLL*, bool simulating, bool bFirstTick, bool bLastTick);
     KHook::Return<void> Hook_LogPrint(IVEngineServer2*, const char* message);
     KHook::Return<void> Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t& config, ISource2WorldSession* pSession, const char* pszMapName);
     KHook::Return<void> Hook_OnClientConnected(IServerGameClients*, CPlayerSlot slot, const char* pszName, uint64 xuid, const char* pszNetworkID, const char* pszAddress,
