@@ -41,21 +41,23 @@ pub(crate) fn callback(
     };
 
     quote_spanned! {Span::mixed_site()=>{
-        #[allow(unsafe_code)]
+        fn __rs_dispatch_command(slot: i32, context: i32, arguments: #sdk::commands::CommandArgs<'_>) #return_type {
+            let info = #sdk::commands::CommandInfo::new(slot, context, arguments);
+            #validation
+            #player
+            #call
+        }
+
         unsafe extern "C" fn __rs_command_callback(slot: i32, context: i32, args: *const #sdk::__abi::RSCommandArgs) #return_type {
             #sdk::__runtime::panic_guard::catch_or_default("command", || {
+                // SAFETY: The host keeps the arguments and strings alive for this callback.
                 unsafe {
-                    #sdk::__host::events::commands::with_arguments(args, |arguments| {
-                        let info = #sdk::commands::CommandInfo::new(slot, context, arguments);
-                        #validation
-                        #player
-                        #call
-                    })
+                    #sdk::__host::events::commands::with_arguments(args, |arguments| __rs_dispatch_command(slot, context, arguments))
                 }
             })
         }
 
-        #[allow(unsafe_code)]
+        // SAFETY: The generated callback matches the selected command ABI and lives in the plugin.
         unsafe { #sdk::commands::#wrapper::new(__rs_command_callback) }
     }}
 }

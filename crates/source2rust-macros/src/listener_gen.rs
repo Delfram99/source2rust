@@ -84,7 +84,6 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
     };
 
     Ok(quote! {{
-        #[allow(unsafe_code)]
         unsafe extern "C" fn __rs_listener_callback(#(#parameters),*) -> #abi_return {
             #sdk::__runtime::panic_guard::catch_or_default(stringify!(#id), || {
                 let handler: fn(#(#types),*) -> #rust_return = #handler;
@@ -92,12 +91,13 @@ pub(crate) fn expand(input: ListenerInput) -> syn::Result<TokenStream> {
             })
         }
 
-        #[allow(unsafe_code)]
+        let __rs_priority = #priority;
+        // SAFETY: The listener ID and callback ABI come from the same signature.
         unsafe {
             #sdk::__host::events::listeners::register(
                 #sdk::__abi::#id,
                 __rs_listener_callback as *const ::core::ffi::c_void,
-                #priority,
+                __rs_priority,
             )
         }
     }})

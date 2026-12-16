@@ -30,27 +30,28 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
     };
 
     Ok(quote_spanned! {Span::mixed_site()=> {
-        #[allow(unsafe_code)]
+        fn __rs_dispatch_event(event: #sdk::__host::events::game_events::GameEvent<'_>) -> i32 {
+            let event = #sdk::events::TypedGameEvent::from(event);
+            let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
+            let result = #handler(snapshot, #sdk::events::TypedGameEventInfo::new(event));
+            #sdk::events::IntoAction::into_action(result) as i32
+        }
+
         unsafe extern "C" fn __rs_event_callback(
             pointer: *mut ::core::ffi::c_void,
             context: *mut #sdk::__abi::RSEventContext,
         ) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("game_event", || {
-                unsafe {
-                    #sdk::__host::events::game_events::with_event(pointer, context, |event| {
-                        let event = #sdk::events::TypedGameEvent::from(event);
-                        let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
-                        let result = #handler(snapshot, #sdk::events::TypedGameEventInfo::new(event));
-                        #sdk::events::IntoAction::into_action(result) as i32
-                    })
-                }
+                // SAFETY: The host lends the event and its context for this callback.
+                unsafe { #sdk::__host::events::game_events::with_event(pointer, context, __rs_dispatch_event) }
             })
         }
 
-        #[allow(unsafe_code)]
+        let __rs_event_name = <#event as #sdk::events::EventSpec>::NAME;
+        // SAFETY: The generated callback matches the event ABI and lives in the plugin.
         unsafe {
             #sdk::__host::events::game_events::register(
-                <#event as #sdk::events::EventSpec>::NAME,
+                __rs_event_name,
                 #sdk::events::HookMode::#mode as i32,
                 __rs_event_callback,
             )

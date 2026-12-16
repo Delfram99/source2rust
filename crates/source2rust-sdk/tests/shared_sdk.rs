@@ -1,4 +1,6 @@
 //! These declarations must compile without a game SDK or generated schema.
+#![forbid(unsafe_code)]
+
 use source2rust_sdk::prelude::*;
 
 #[plugin_config("shared")]
@@ -17,6 +19,9 @@ fn info(player: Client, command: &CommandInfo) {
 
 #[listener(OnClientConnected)]
 fn connected(_player: Option<Client>) {}
+
+#[command_listener("shared_status", post)]
+fn after_status(_player: Option<Client>, _command: &CommandInfo) {}
 
 #[user_message_handler(124)]
 fn message(_message: UserMessage<'_>) {}

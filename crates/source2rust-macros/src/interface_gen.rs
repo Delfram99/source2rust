@@ -47,7 +47,7 @@ pub(crate) fn expand(arguments: TokenStream, mut item: ItemTrait) -> syn::Result
     Ok(quote! {
         #visibility use #module::{#trait_name, #client, #registrar};
         #[doc(hidden)]
-        #[allow(unsafe_code, non_snake_case)]
+        #[allow(non_snake_case)]
         mod #module {
             #item
 

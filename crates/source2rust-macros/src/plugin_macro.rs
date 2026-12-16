@@ -84,7 +84,6 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 });
             }
 
-            #[allow(unsafe_code)]
             fn __rs_register_async() -> Result<(), #sdk::ApiError> {
                 let frame = unsafe {
                     #sdk::__host::events::listeners::register(
@@ -110,7 +109,6 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 Ok(())
             }
 
-            #[allow(unsafe_code)]
             unsafe extern "C" fn __rs_on_load(host: *const #sdk::__abi::RSHostApi, _hot_reload: bool) -> bool {
                 #sdk::__runtime::panic_guard::catch_or_default("on_load", || {
                     let Some(host) = (unsafe { host.as_ref() }) else {
@@ -156,7 +154,6 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 })
             }
 
-            #[allow(unsafe_code)]
             unsafe extern "C" fn __rs_on_unload(_hot_reload: bool) {
                 if !#sdk::__host::is_initialized() {
                     return;
@@ -172,7 +169,6 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 });
             }
 
-            #[allow(unsafe_code)]
             unsafe extern "C" fn __rs_on_finalize() {
                 #sdk::__host::clear_host();
 
@@ -203,13 +199,11 @@ pub(crate) fn expand(input: PluginInput) -> TokenStream {
                 on_finalize: Some(__rs_on_finalize),
             };
 
-            #[allow(unsafe_code)]
             #[unsafe(no_mangle)]
             extern "C" fn rs_plugin_entry() -> *const #sdk::__abi::RSPluginApi {
                 &API
             }
 
-            #[allow(unsafe_code)]
             #[unsafe(no_mangle)]
             extern "C" fn rs_get_plugin_dependency(index: usize) -> *const ::core::ffi::c_char {
                 const NAMES: &[*const ::core::ffi::c_char] = &[

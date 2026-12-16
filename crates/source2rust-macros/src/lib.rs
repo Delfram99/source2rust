@@ -209,7 +209,7 @@ pub fn requires_permissions(_: TokenStream, item: TokenStream) -> TokenStream {
 
 /// Registers a command listener automatically on plugin load.
 ///
-/// Syntax: `#[command_listener("name")]` or add `mode = HookMode::Post`.
+/// Syntax: `#[command_listener("name")]` or `#[command_listener("name", post)]`.
 /// Pre is the default. The handler receives an optional player and `&CommandInfo`
 /// and returns `Action` or `()`. Plugin unload removes the listener.
 #[proc_macro_attribute]

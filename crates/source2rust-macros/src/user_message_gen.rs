@@ -22,7 +22,6 @@ impl Parse for Registration {
 pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let Registration { message_id, mode, handler } = input;
-    let message = Ident::new("message", proc_macro2::Span::mixed_site());
 
     let message_id = match &message_id {
         Expr::Lit(literal) if matches!(literal.lit, Lit::Str(_)) => {
@@ -40,22 +39,23 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
     };
 
     Ok(quote_spanned! {Span::mixed_site()=> {
-        #[allow(unsafe_code)]
+        fn __rs_dispatch_message(message: #sdk::__host::user_messages::UserMessage<'_>) -> i32 {
+            let result = #handler(#sdk::user_messages::UserMessage::from(message));
+            #sdk::events::IntoAction::into_action(result) as i32
+        }
+
         unsafe extern "C" fn __rs_user_message_callback(handle: u64) -> i32 {
             #sdk::__runtime::panic_guard::catch_or_default("user_message", || {
-                unsafe {
-                    #sdk::__host::user_messages::with_message(handle, |#message| {
-                        let result = #handler(#sdk::user_messages::UserMessage::from(#message));
-                        #sdk::events::IntoAction::into_action(result) as i32
-                    })
-                }
+                // SAFETY: The host keeps this plugin's message handle valid for the callback.
+                unsafe { #sdk::__host::user_messages::with_message(handle, __rs_dispatch_message) }
             })
         }
 
-        #[allow(unsafe_code)]
+        let __rs_message_id = #message_id;
+        // SAFETY: The generated callback matches the message ABI and lives in the plugin.
         unsafe {
             #sdk::__host::user_messages::register(
-                #message_id,
+                __rs_message_id,
                 #mode,
                 #incoming,
                 __rs_user_message_callback,

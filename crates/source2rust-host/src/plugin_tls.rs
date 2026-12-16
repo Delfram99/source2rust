@@ -16,7 +16,6 @@ pub type Destructor = unsafe extern "C" fn(*mut c_void);
 #[macro_export]
 macro_rules! __plugin_tls {
     () => {
-        #[allow(unsafe_code)]
         mod __source2rust_plugin_tls {
             use ::core::ffi::{c_int, c_void};
             use $crate::plugin_tls::{self, Destructor, Key};
