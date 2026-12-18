@@ -20,8 +20,35 @@
 //! PRE can block execution with
 //! `Action::Handled` or `Action::Stop`; Stop also stops subsequent listeners.
 //! POST observes the completed dispatch and cannot cancel it.
-//! Use `register_command!` and `hook_command_listener!` for registration in `on_load`.
 //! `CommandArgs::get(0)` is the first argument after the command name.
+//!
+//! # Register in `on_load`
+//!
+//! [`register_command!`](crate::register_command!) passes the full command text as `&str`.
+//! [`hook_command_listener!`](crate::hook_command_listener!) passes [`&CommandInfo`](CommandInfo).
+//! Use plain functions without registration attributes, as in the [plugin example](crate#register-handlers-in-on_load).
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! fn echo(player: Option<CCSPlayerController>, text: &str) {
+//!     if let Some(player) = player {
+//!         console::print_to_chat(&player, text);
+//!     }
+//! }
+//!
+//! fn on_join(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+//!     info!("Team requested: {}", command.args());
+//! }
+//!
+//! // Inside on_load
+//! register_command!("rs_echo", "Echo the full command", echo);
+//! hook_command_listener!("jointeam", mode = HookMode::Post, on_join);
+//! ```
+//!
+//! For admin commands, pass [`on_command!(echo)`](crate::on_command!) to [`register_admin_command`]
+//! with the required flags and group. Use [`remove_command`] with `"rs_echo"` to remove the
+//! command. [`CommandHook::unregister`] removes a listener independently.
 
 mod activity;
 pub mod targeting;

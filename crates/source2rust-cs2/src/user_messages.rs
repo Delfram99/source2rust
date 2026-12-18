@@ -73,7 +73,8 @@
 //! fn on_text_pre(_message: UserMessage<'_>) {}
 //! ```
 //!
-//! For a conditional hook, use [`crate::register_user_message`] and keep its handle:
+//! In [`on_load`](crate#register-handlers-in-on_load), use [`register_user_message!`](crate::register_user_message!)
+//! with a plain function. The default mode is `post`.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -82,15 +83,11 @@
 //!     info!("Message {}: recipients {:#x}", message.name(), message.recipients());
 //! }
 //!
-//! fn register_temporarily() {
-//!     let hook = register_user_message!("TextMsg", post, observe);
-//!     // Retain the handle in plugin state if it should remain registered.
-//!     hook.unregister();
-//! }
+//! // Inside on_load
+//! register_user_message!("TextMsg", observe);
 //! ```
 //!
-//! Dropping the handle leaves the hook registered. Plugin unload removes it.
-//! Do not also annotate the same handler for automatic registration.
+//! The hook stays active until plugin unload or [`UserMessageHook::unregister`].
 //!
 //! # Direct sends to one client
 //!

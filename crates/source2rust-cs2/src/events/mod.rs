@@ -52,10 +52,11 @@
 //! and modifying that copy cannot change a broadcast that already happened.
 //! Do not use a Post hook as proof that the engine delivered an event to clients.
 //!
-//! # Register and remove a hook manually
+//! # Register in `on_load`
 //!
-//! Use this when a hook is conditional. Do not also annotate the same handler for
-//! automatic registration.
+//! [`register_event!`](crate::register_event!) defaults to `post`. The handler takes both
+//! the event and [`GameEventInfo`], even if it ignores the second argument.
+//! See the [plugin example](crate#register-handlers-in-on_load).
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -64,11 +65,8 @@
 //!     info!("Round time limit: {}", event.timelimit);
 //! }
 //!
-//! fn register_temporarily() {
-//!     let hook = register_event!(RoundStartEvent, post, on_round);
-//!     // Keep the handle in plugin state to remove the hook later.
-//!     hook.unregister();
-//! }
+//! // Inside on_load
+//! register_event!(RoundStartEvent, on_round);
 //! ```
 //!
 //! Dropping a hook handle does not unregister it. Plugin unload removes its hooks

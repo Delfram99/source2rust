@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 
 /// CS2 chat color codes for use in `format!()` and chat messages.
+/// See the [chat color table](crate::console#chat-colors) for all tags and aliases.
 pub struct ChatColor;
 
 impl ChatColor {
@@ -88,7 +89,7 @@ fn tag_color(tag: &[u8]) -> Option<&'static str> {
     }
 }
 
-/// Replaces chat tags such as `{green}` and `{default}` with color codes.
+/// Replaces [chat tags](crate::console#chat-colors) such as `{green}` and `{default}` with color codes.
 /// Names are ASCII case-insensitive and accept underscores, e.g. `{Light_Blue}`.
 /// Unknown tags remain unchanged; unchanged text is borrowed without allocating.
 /// Chat output functions already apply this automatically.

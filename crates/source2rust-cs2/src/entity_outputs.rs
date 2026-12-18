@@ -50,10 +50,10 @@
 //!
 //! # Registration and lifetime
 //!
-//! The `plugin!` entry point registers attributed hooks. Use
-//! `register_entity_output!("math_counter", "OutValue", clamp_value)` instead
-//! for manual registration; its [`EntityOutputHook`] supports early unregistration.
-//! Dropping the handle does not unregister the hook. Plugin unload removes it.
+//! To register `clamp_value` in [`on_load`](crate#register-handlers-in-on_load), remove
+//! `#[entity_output_hook(...)]` from the example above and call
+//! `register_entity_output!("math_counter", "OutValue", clamp_value)`.
+//! The hook stays active until plugin unload or [`EntityOutputHook::unregister`].
 //!
 //! Output and variant values are callback-scoped. Post means the engine output
 //! method ran, not that delayed target inputs already executed. A blocked output

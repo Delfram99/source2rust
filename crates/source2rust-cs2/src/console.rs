@@ -12,11 +12,43 @@
 //! }
 //! ```
 //!
-//! # Formatting and translation
-//!
-//! Chat destinations accept color tags and raw `ChatColor` codes. Other destinations
-//! pass text through unchanged. In `format!()`, escape tags as `{{green}}`.
 //! The server administrator controls the center HTML flicker workaround with `html_hud_fix` in `core.jsonc`.
+//!
+//! # Chat colors
+//!
+//! [`print_to_chat`], [`print_to_chat_all`] and chat replies from [`CommandInfo::reply`](crate::commands::CommandInfo::reply)
+//! apply tags automatically. Use `{default}` to reset the color. Tags ignore ASCII case.
+//! Unknown tags and tags sent to other destinations stay unchanged.
+//!
+//! | Tag | Other spellings | [`ChatColor`] constants |
+//! | --- | --- | --- |
+//! | `{default}` | `{white}` | [`DEFAULT`](ChatColor::DEFAULT), [`WHITE`](ChatColor::WHITE) |
+//! | `{darkred}` | `{dark_red}` | [`DARK_RED`](ChatColor::DARK_RED) |
+//! | `{lightpurple}` | `{light_purple}` | [`LIGHT_PURPLE`](ChatColor::LIGHT_PURPLE) |
+//! | `{green}` | | [`GREEN`](ChatColor::GREEN) |
+//! | `{olive}` | | [`OLIVE`](ChatColor::OLIVE) |
+//! | `{lime}` | | [`LIME`](ChatColor::LIME) |
+//! | `{red}` | | [`RED`](ChatColor::RED) |
+//! | `{grey}` | `{gray}` | [`GREY`](ChatColor::GREY) |
+//! | `{yellow}` | `{lightyellow}`, `{light_yellow}` | [`YELLOW`](ChatColor::YELLOW), [`LIGHT_YELLOW`](ChatColor::LIGHT_YELLOW) |
+//! | `{silver}` | `{bluegrey}`, `{blue_grey}`, `{bluegray}`, `{blue_gray}` | [`SILVER`](ChatColor::SILVER), [`BLUE_GREY`](ChatColor::BLUE_GREY) |
+//! | `{lightblue}` | `{light_blue}`, `{blue}` | [`LIGHT_BLUE`](ChatColor::LIGHT_BLUE), [`BLUE`](ChatColor::BLUE) |
+//! | `{darkblue}` | `{dark_blue}` | [`DARK_BLUE`](ChatColor::DARK_BLUE) |
+//! | `{purple}` | `{magenta}` | [`PURPLE`](ChatColor::PURPLE), [`MAGENTA`](ChatColor::MAGENTA) |
+//! | `{lightred}` | `{light_red}` | [`LIGHT_RED`](ChatColor::LIGHT_RED) |
+//! | `{gold}` | `{orange}` | [`GOLD`](ChatColor::GOLD), [`ORANGE`](ChatColor::ORANGE) |
+//!
+//! In `format!`, double the braces around tags. Use [`ChatColor::for_team`] for a team color.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! let map = engine::get_current_map();
+//! console::print_to_chat_all(format!("Current map: {{green}}{map}{{default}}"));
+//! ```
+//!
+//! # Translation
+//!
 //! Pass `localizer.message(key, args)` to select the recipient's language automatically.
 //! Translated broadcasts are localized separately for each recipient.
 //!

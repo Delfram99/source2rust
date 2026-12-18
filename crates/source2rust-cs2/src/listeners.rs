@@ -100,7 +100,8 @@
 //! and removes them on unload. Every example below is a complete handler to place in a plugin;
 //! the attribute takes only the listener name, not a Pre/Post mode.
 //!
-//! For conditional registration or a priority, use `register_listener!` instead:
+//! In [`on_load`](crate#register-handlers-in-on_load), use [`register_listener!`](crate::register_listener!)
+//! with a plain function and an optional priority.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -109,13 +110,8 @@
 //!     info!("Map started: {map_name}");
 //! }
 //!
-//! fn enable_listener() -> listeners::ListenerHandle {
-//!     register_listener!(OnMapStart, map_started, 10)
-//! }
-//!
-//! fn disable_listener(handle: listeners::ListenerHandle) {
-//!     handle.unregister();
-//! }
+//! // Inside on_load
+//! register_listener!(OnMapStart, map_started, 10);
 //! ```
 //!
 //! Higher priorities run first; equal priorities retain registration order. Attribute handlers
