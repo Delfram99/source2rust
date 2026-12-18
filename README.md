@@ -1,5 +1,9 @@
 # Source2Rust
 
+[![source2rust-cs2 on crates.io](https://img.shields.io/crates/v/source2rust-cs2.svg?label=source2rust-cs2)](https://crates.io/crates/source2rust-cs2)
+[![source2rust-sys on crates.io](https://img.shields.io/crates/v/source2rust-sys.svg?label=source2rust-sys)](https://crates.io/crates/source2rust-sys)
+[![Latest server release](https://img.shields.io/github/v/release/Delfram99/source2rust?label=server)](https://github.com/Delfram99/source2rust/releases/latest)
+
 Source2Rust is an **experimental** [Metamod:Source](https://github.com/alliedmodders/metamod-source) plugin for writing Source 2 server plugins mostly in "safe" Rust.
 
 The plugin API was designed exclusively for Rust, with a focus on ease of use. You can turn a function into a command or event handler with a single attribute, access entity properties through typed methods, and reload plugins without restarting the server. When you need lower-level access, [`source2rust-sys`](crates/source2rust-sys/README.md#example-plugin) lets you call selected S2SDK methods directly from the same plugin.
