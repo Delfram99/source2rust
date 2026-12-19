@@ -82,7 +82,7 @@ void PrintText(int32_t slot, int32_t destination, const char* message)
     if (!message)
         return;
 
-    NetMessageInfo_t* pNetMsg = g_pNetworkMessages->FindNetworkMessagePartial("TextMsg");
+    NetMessageInfo_t* pNetMsg = g_pNetworkMessages->FindNetworkMessageById(UM_TextMsg);
     if (!pNetMsg)
         return;
 

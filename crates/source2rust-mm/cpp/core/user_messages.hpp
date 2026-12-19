@@ -89,7 +89,6 @@ private:
     static constexpr PostEvent kPostEvent = &IGameEventSystem::PostEventAbstract;
 
     uint64_t NextHandle();
-    uint64_t Create(NetMessageInfo_t* type);
     int32_t Dispatch(MessageContext& message, int32_t mode);
     static KHook::Return<void> Hook_ChannelShutdown(INetChannel* channel, ENetworkDisconnectionReason reason, const char* internalReason);
     static KHook::Return<void> Hook_PostEvent(IGameEventSystem* system, CSplitScreenSlot slot, bool localOnly, int clientCount, const uint64* clients, NetMessageInfo_t* type,

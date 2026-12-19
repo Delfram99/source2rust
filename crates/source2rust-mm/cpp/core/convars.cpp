@@ -357,7 +357,7 @@ bool ConVarManager::StartQuery(int32_t slot, const char* name, RSConVarQueryCall
     if (!g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)))
         return false;
 
-    auto* messageType = g_pNetworkMessages->FindNetworkMessagePartial("CSVCMsg_GetCvarValue");
+    auto* messageType = g_pNetworkMessages->FindNetworkMessageById(svc_GetCvarValue);
     if (!messageType)
         return false;
 

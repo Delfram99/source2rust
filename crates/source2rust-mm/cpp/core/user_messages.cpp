@@ -2,27 +2,26 @@
 
 #include "dispatch.hpp"
 #include "utils/module.hpp"
+#include "../natives/console.hpp"
+#include <cstrike15_usermessages.pb.h>
 #include <engine2/ivengineserver2.h>
 #include <engine2/inetworkserverservice.h>
 #include <engine2/networkgameserverbase.h>
 #include <engine2/serversideclientbase.h>
 #include <interfaces/interfaces.h>
-#include "../natives/console.hpp"
+#include <netmessages.pb.h>
+#include <networkbasetypes.pb.h>
 #include <networksystem/inetworkmessages.h>
+#include <usermessages.pb.h>
 #include <algorithm>
+#include <string>
+#include <utility>
 
 namespace source2rust
 {
 namespace
 {
 thread_local bool g_OnGameThread = false;
-
-NetMessageInfo_t* FindMessage(const char* name)
-{
-    if (!name || !*name || !g_pNetworkMessages)
-        return nullptr;
-    return g_pNetworkMessages->FindNetworkMessagePartial(name);
-}
 
 uint64 RecipientMask(int clientCount, const uint64* clients)
 {
@@ -148,18 +147,31 @@ uint64_t UserMessageManager::NextHandle()
 
 uint64_t UserMessageManager::Create(const char* name)
 {
-    return Create(FindMessage(name));
+    if (!name || !*name)
+        return 0;
+
+    // Keep short-name priority in sync with the SDK's message_id lookup.
+    static const std::pair<const char*, const google::protobuf::EnumDescriptor*> groups[] = {
+        {"UM_",    EBaseUserMessages_descriptor()     },
+        {"CS_UM_", ECstrike15UserMessages_descriptor()},
+        {"clc_",   CLC_Messages_descriptor()          },
+        {"net_",   NET_Messages_descriptor()          },
+    };
+
+    const std::string key(name);
+    for (const auto& [prefix, messages] : groups)
+        if (const auto* value = messages->FindValueByName(key.starts_with(prefix) ? key : prefix + key))
+            return value->number() == UM_MAX_BASE ? 0 : CreateById(value->number());
+
+    return 0;
 }
 
 uint64_t UserMessageManager::CreateById(int32_t messageId)
 {
     if (messageId < 0 || !g_pNetworkMessages)
         return 0;
-    return Create(g_pNetworkMessages->FindNetworkMessageById(messageId));
-}
 
-uint64_t UserMessageManager::Create(NetMessageInfo_t* type)
-{
+    auto* type = g_pNetworkMessages->FindNetworkMessageById(messageId);
     const auto owner = rs_plugin_get_active();
     if (!type || !rs_plugin_can_register(owner))
         return 0;
