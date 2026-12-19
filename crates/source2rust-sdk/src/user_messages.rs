@@ -190,7 +190,8 @@ impl UserMessage<'_> {
 }
 
 impl OwnedUserMessage {
-    /// Creates a native message by registered name; panics for unknown names or allocation failure.
+    /// Creates a native message by its exact short name or enum name.
+    /// Panics if the name is unknown or the server cannot create the message.
     #[track_caller]
     pub fn new(name: &str) -> Self {
         Self(expect_api(host::OwnedUserMessage::create(name), "user_message.create"))

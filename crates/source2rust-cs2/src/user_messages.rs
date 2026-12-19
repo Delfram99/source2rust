@@ -59,6 +59,12 @@
 //!
 //! # Names and manual registration
 //!
+//! [`OwnedUserMessage::new`] and hooks accept exact short names (`VoteFailed`) or enum
+//! names (`CS_UM_VoteFailed`). Short names prefer base messages. Only messages
+//! registered on the running server can be created.
+//! To create a message of the same kind as a received one, use
+//! [`OwnedUserMessage::from_id`] with [`UserMessage::id`].
+//!
 //! Use `EBaseUserMessages` for base messages or `ECstrike15UserMessages` for CS-specific messages.
 //! Both are available in the prelude. Hooks also accept string literals (`"TextMsg"`), integer IDs and constants.
 //! String names are resolved once when the hook is registered; no engine lookup is needed.
@@ -194,6 +200,7 @@ pub fn message_id(name: &str) -> i32 {
             .items
             .iter()
             .find(|item| item.name == name || item.name.strip_prefix(prefix) == Some(name))
+            .filter(|item| item.name != "UM_MAX_BASE")
         {
             return i32::try_from(item.value).expect("user message ID exceeds the ABI range");
         }

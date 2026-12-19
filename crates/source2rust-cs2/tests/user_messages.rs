@@ -224,6 +224,28 @@ fn observe_message(message: UserMessage<'_>) {
 }
 
 #[test]
+fn message_names_match_exactly_and_prefer_base_messages() {
+    assert_eq!(user_messages::message_id("VoteFailed"), 348);
+    assert_eq!(user_messages::message_id("CS_UM_VoteFailed"), 348);
+    assert_eq!(user_messages::message_id("CallVoteFailed"), 345);
+    assert_eq!(user_messages::message_id("Shake"), 120);
+    assert_eq!(user_messages::message_id("CS_UM_Shake"), 312);
+    assert_eq!(user_messages::message_id("ClientInfo"), 339);
+    assert_eq!(user_messages::message_id("clc_ClientInfo"), 20);
+
+    for name in [
+        "VoteFai",
+        "votefailed",
+        "CCSUsrMsg_VoteFailed",
+        "CCSUsrMsg_VoteFailed [348]",
+        "UM_MAX_BASE",
+        "MAX_BASE",
+    ] {
+        assert!(std::panic::catch_unwind(|| user_messages::message_id(name)).is_err(), "{name}");
+    }
+}
+
+#[test]
 fn ownership_hooks_and_callback_failures() {
     let host = RSHostApi {
         version: 1,
