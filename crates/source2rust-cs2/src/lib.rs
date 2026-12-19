@@ -17,9 +17,7 @@
 //! | [Entity output](entity_outputs) | `#[entity_output_hook("*", "OnPressed")]` | `register_entity_output!("*", "OnPressed", on_pressed)` |
 //! | [User message](user_messages) | `#[user_message_handler("TextMsg")]` | `register_user_message!("TextMsg", on_text)` |
 //!
-//! [`register_event!`] always passes the event and [`GameEventInfo`](events::GameEventInfo).
-//! [`register_command!`] passes an optional player and the full command text as `&str`.
-//! Use `#[console_command]` for [`CommandInfo`](commands::CommandInfo) and its `reply` method.
+//! Both forms accept the same handler signatures. Choose one per registration.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
@@ -42,19 +40,14 @@
 //!     info!("Map started: {map}");
 //! }
 //!
-//! fn welcome(event: PlayerConnectFullEvent, _info: GameEventInfo<'_>) {
+//! fn welcome(event: PlayerConnectFullEvent) {
 //!     if let Some(player) = event.userid {
 //!         console::print_to_chat(&player, "Type {green}!map{default} to see the current map.");
 //!     }
 //! }
 //!
-//! fn show_map(player: Option<CCSPlayerController>, _text: &str) {
-//!     let map = engine::get_current_map();
-//!     if let Some(player) = player {
-//!         console::print_to_chat(&player, format!("Current map: {{green}}{map}{{default}}"));
-//!     } else {
-//!         console::print_to_server(format!("Current map: {map}"));
-//!     }
+//! fn show_map(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+//!     command.reply(format!("Current map: {}", engine::get_current_map()));
 //! }
 //! ```
 //!

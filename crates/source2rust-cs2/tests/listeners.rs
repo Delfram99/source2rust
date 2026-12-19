@@ -14,7 +14,7 @@ use std::{
 };
 
 thread_local! {
-    static CALLBACKS: RefCell<BTreeMap<i32, usize>> = const { RefCell::new(BTreeMap::new()) };
+    static CALLBACKS: RefCell<BTreeMap<i32, (usize, i32)>> = const { RefCell::new(BTreeMap::new()) };
     static RESOURCES: RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
     static OBSERVED: RefCell<Vec<Observation>> = const { RefCell::new(Vec::new()) };
 }
@@ -28,8 +28,8 @@ enum Observation {
     HudClick(String),
 }
 
-unsafe extern "C" fn register(id: i32, callback: *const c_void, _: i32) -> bool {
-    CALLBACKS.with_borrow_mut(|callbacks| callbacks.insert(id, callback as usize).is_none())
+unsafe extern "C" fn register(id: i32, callback: *const c_void, priority: i32) -> bool {
+    CALLBACKS.with_borrow_mut(|callbacks| callbacks.insert(id, (callback as usize, priority)).is_none())
 }
 
 unsafe extern "C" fn player_handle(_: i32) -> i32 {
@@ -163,7 +163,9 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 #[listener(OnGameFrame)]
 fn on_game_frame(_: bool, _: bool, _: bool) {}
 
-#[listener(OnMapStart)]
+const MAP_PRIORITY: i32 = -10;
+
+#[listener(OnMapStart, MAP_PRIORITY)]
 fn on_map_start(_: &str) {}
 
 #[listener(OnLevelInit)]
@@ -373,7 +375,7 @@ unsafe extern "C" fn add_resource(_: *mut c_void, name: *const c_char) {
 }
 
 fn callback(id: i32) -> usize {
-    CALLBACKS.with_borrow(|callbacks| callbacks[&id])
+    CALLBACKS.with_borrow(|callbacks| callbacks[&id].0)
 }
 
 #[listener(OnLogAction)]
@@ -468,12 +470,16 @@ fn listener_contracts_preserve_returns_and_mutable_data() {
     };
     assert!(unsafe { source2rust_host::init_host(&host) });
     source2rust_host::events::listeners::register_all().unwrap();
-    CALLBACKS.with_borrow(|callbacks| {
+    CALLBACKS.with_borrow_mut(|callbacks| {
         assert_eq!(
             callbacks.keys().copied().collect::<Vec<_>>(),
             (0..LISTENER_COUNT as i32).collect::<Vec<_>>()
-        )
+        );
+        assert_eq!(callbacks[&LISTENER_ON_GAME_FRAME].1, 0);
+        assert_eq!(callbacks.remove(&LISTENER_ON_MAP_START).unwrap().1, MAP_PRIORITY);
     });
+    register_listener!(OnMapStart, on_map_start, MAP_PRIORITY);
+    CALLBACKS.with_borrow(|callbacks| assert_eq!(callbacks[&LISTENER_ON_MAP_START].1, MAP_PRIORITY));
 
     let connect: unsafe extern "C" fn(i32, *const c_char, u64, *const c_char) -> bool =
         unsafe { std::mem::transmute(callback(LISTENER_ON_CLIENT_CONNECT)) };

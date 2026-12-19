@@ -45,6 +45,14 @@ fn event(_event: SharedEvent, _info: GameEventInfo<'_>) {}
 
 #[console_command("shared_register", "Manual macro registration")]
 fn player(_player: Option<Client>, _command: &CommandInfo) {
+    macro_rules! register_inline {
+        ($handler:expr) => {
+            register_command!("shared_inline", "Inline", $handler);
+        };
+    }
+
+    register_command!("shared_alias", "Shared SDK command", info);
+    register_inline!(|_, cmd| cmd.reply("OK"));
     register_event!(SharedEvent, event);
     register_user_message!(125, handle);
 }

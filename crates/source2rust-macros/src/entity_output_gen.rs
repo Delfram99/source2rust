@@ -103,10 +103,10 @@ impl Parse for Attribute {
 pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
 
-    if !crate::handler::is_safe_sync_non_generic(&function.sig) {
+    if !crate::handler::is_valid_handler(&function.sig) {
         return Err(syn::Error::new_spanned(
             &function.sig,
-            "entity output handlers must be synchronous, safe, and non-generic",
+            "expected a safe, synchronous entity output handler without type or const parameters",
         ));
     }
 

@@ -217,8 +217,10 @@ fn edit_message(message: UserMessage<'_>) -> Action {
     Action::Changed
 }
 
-#[user_message_handler("TextMsg")]
-fn observe_message(message: UserMessage<'_>) {
+const TEXT_MESSAGE: &str = "TextMsg";
+
+#[user_message_handler(TEXT_MESSAGE)]
+fn observe_message<'a>(message: UserMessage<'a>) {
     assert_eq!(message.type_name(), "CUserMessageTextMsg");
     OBSERVED.with_borrow_mut(|values| values.push(message.get_repeated_string("param", 0)));
 }
@@ -330,7 +332,7 @@ fn ownership_hooks_and_callback_failures() {
     });
     hook.unregister();
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.len(), 3));
-    let named_hook = register_user_message!("UM_TextMsg", observe_message);
+    let named_hook = register_user_message!(TEXT_MESSAGE, observe_message);
     HOOKS.with_borrow(|hooks| assert_eq!(hooks.last().unwrap().0, 124));
     named_hook.unregister();
     let numeric_hook = register_user_message!(124, observe_message);

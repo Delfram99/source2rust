@@ -1,7 +1,7 @@
 mod common;
 
 use std::cell::{Cell, RefCell};
-use std::ffi::{CStr, c_char, c_void};
+use std::ffi::{CStr, CString, c_char, c_void};
 use std::sync::LazyLock;
 
 use source2rust_abi::*;
@@ -259,9 +259,12 @@ fn client_only(_: CCSPlayerController, _: &str) {
     panic!("must not run from server console");
 }
 
-#[console_command("rs_echo", "Reply to the caller")]
+const ECHO: &str = "rs_echo";
+const ECHO_DESCRIPTION: &str = "Reply to the caller";
+
+#[console_command(ECHO, ECHO_DESCRIPTION)]
 #[command_helper(min_args = 1, usage = "<message>")]
-fn echo(_: Option<CCSPlayerController>, command: &CommandInfo) {
+fn echo<'a>(_: Option<CCSPlayerController>, command: &CommandInfo<'a>) {
     command.reply(command.args());
 }
 
@@ -288,8 +291,10 @@ fn invalid_translation(_: Option<CCSPlayerController>, command: &CommandInfo) {
     command.reply(translations::CORE.message(command.args(), &[]));
 }
 
-#[command_listener("jointeam")]
-fn jointeam(_: Option<CCSPlayerController>, info: &commands::CommandInfo) -> Action {
+const JOIN_TEAM: &str = "jointeam";
+
+#[command_listener(JOIN_TEAM)]
+fn jointeam<'a>(_: Option<CCSPlayerController>, info: &commands::CommandInfo<'a>) -> Action {
     assert!(info.is_console());
     Action::Handled
 }
@@ -316,6 +321,14 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     source2rust_host::events::commands::register_all().unwrap();
     hook_command_listener!("panic", panicking);
     hook_command_listener!("api_error", invalid_output);
+    hook_command_listener!("jointeam_post", post, jointeam);
+    hook_command_listener!("jointeam_mode", mode = HookMode::Post, jointeam);
+    hook_command_listener!("inline", |player, command| {
+        assert!(player.is_none());
+        assert!(command.is_console());
+        Action::Handled
+    });
+    commands::add_listener("callback", on_command_listener!(|_, command| command.reply("OK")));
 
     let values = [c"rs_test".as_ptr(), c"quoted value".as_ptr(), c"42".as_ptr()];
     let args = RSCommandArgs {
@@ -409,6 +422,10 @@ fn commands_use_engine_arguments_helpers_and_contain_callback_panics() {
     });
     for (name, expected_mode, expected) in [
         ("jointeam", EVENT_HOOK_PRE, HOOK_HANDLED),
+        ("jointeam_post", EVENT_HOOK_POST, HOOK_HANDLED),
+        ("jointeam_mode", EVENT_HOOK_POST, HOOK_HANDLED),
+        ("inline", EVENT_HOOK_PRE, HOOK_HANDLED),
+        ("callback", EVENT_HOOK_PRE, HOOK_CONTINUE),
         ("panic", EVENT_HOOK_PRE, HOOK_CONTINUE),
         ("api_error", EVENT_HOOK_PRE, HOOK_CONTINUE),
     ] {
@@ -808,7 +825,77 @@ fn plugin_prefix_is_installed_on_load_for_chat_and_command_replies() {
 #[console_command("rs_protected_alias", "Protected alias")]
 #[requires_permissions(AdminFlags::KICK | AdminFlags::BAN)]
 #[command_helper(group = "moderation")]
-fn protected(_player: Option<CCSPlayerController>, _info: &CommandInfo) {}
+fn protected<'a>(_player: Option<CCSPlayerController>, _args: &'a CommandArgs<'a>) {}
+
+#[console_command("rs_player", "Player only")]
+fn player_command<'a>(player: CCSPlayerController, command: &'a CommandInfo<'a>) {
+    command.reply(format!("{}: {}", player.slot(), command.arguments().get(0).unwrap()));
+}
+
+#[test]
+fn manual_and_attributed_commands_share_callers_validation_and_replies() {
+    assert!(unsafe {
+        source2rust_host::init_host(&RSHostApi {
+            version: API_VERSION as i32,
+            get_interface: interface,
+            log,
+        })
+    });
+    source2rust_host::events::commands::register_all().unwrap();
+    register_command!("rs_manual_player", "Player only", player_command);
+    commands::register_command("rs_callback", "Player only", on_command!(player_command));
+    register_command!("rs_manual_echo", ECHO_DESCRIPTION, echo, min_args = 1, usage = "<message>");
+    register_command!("rs_inline", "Inline", |_, command| command.reply(command.args()));
+    register_command!("rs_console", "Server only", echo, who_can_execute = ServerOnly);
+
+    let run = |name: &str, slot, context, text: &CStr| {
+        let callback = COMMANDS.with_borrow(|commands| commands.iter().find(|(registered, _)| registered == name).unwrap().1.unwrap());
+        let line = CString::new(format!("{name} {}", text.to_str().unwrap()).trim_end()).unwrap();
+        let name = CString::new(name).unwrap();
+        let values = [name.as_ptr(), text.as_ptr()];
+        let args = RSCommandArgs {
+            count: if text.is_empty() { 1 } else { 2 },
+            values: values.as_ptr(),
+            command_line: line.as_ptr(),
+            args_string: text.as_ptr(),
+        };
+        unsafe { callback(slot, context, &args) };
+    };
+
+    for name in ["rs_player", "rs_manual_player", "rs_callback"] {
+        run(name, 7, COMMAND_CONTEXT_CHAT, c"ready");
+        run(name, 7, COMMAND_CONTEXT_CONSOLE, c"ready");
+        run(name, -1, COMMAND_CONTEXT_CONSOLE, c"ready");
+        run(name, 3, COMMAND_CONTEXT_CHAT, c"ready");
+
+        assert_eq!(
+            OUTPUT.take(),
+            [
+                (7, 3, "7: ready".into()),
+                (7, 2, "7: ready\n".into()),
+                (-1, 0, "This command can only be executed by clients.\n".into()),
+            ]
+        );
+    }
+
+    for name in ["rs_echo", "rs_manual_echo"] {
+        run(name, -1, COMMAND_CONTEXT_CONSOLE, c"ready");
+        run(name, 7, COMMAND_CONTEXT_CHAT, c"");
+
+        assert_eq!(
+            OUTPUT.take(),
+            [(-1, 0, "ready\n".into()), (7, 3, format!("Usage: {name} <message>"))]
+        );
+    }
+
+    run("rs_inline", 7, COMMAND_CONTEXT_CHAT, c"ready");
+    run("rs_console", 7, COMMAND_CONTEXT_CHAT, c"ready");
+    run("rs_console", -1, COMMAND_CONTEXT_CONSOLE, c"ready");
+    assert_eq!(OUTPUT.take(), [(7, 3, "ready".into()), (-1, 0, "ready\n".into())]);
+    assert!(ERRORS.take().is_empty());
+
+    source2rust_host::clear_host();
+}
 
 #[test]
 fn command_macros_and_manual_registration_pass_permissions_to_the_host() {
@@ -828,8 +915,15 @@ fn command_macros_and_manual_registration_pass_permissions_to_the_host() {
         "tools",
     );
     register_command!("rs_manual_public", "Public", |_: Option<CCSPlayerController>, _: &str| {});
+    register_command!(
+        "rs_manual_protected",
+        "Protected command",
+        protected,
+        requires_permissions = AdminFlags::KICK | AdminFlags::BAN,
+        group = "moderation",
+    );
     REQUIREMENTS.with_borrow(|requirements| {
-        for name in ["rs_protected", "rs_protected_alias"] {
+        for name in ["rs_protected", "rs_protected_alias", "rs_manual_protected"] {
             let (_, flags, group) = requirements.iter().find(|entry| entry.0 == name).unwrap();
             assert_eq!(*flags, (AdminFlags::KICK | AdminFlags::BAN).bits());
             assert_eq!(group, "moderation");

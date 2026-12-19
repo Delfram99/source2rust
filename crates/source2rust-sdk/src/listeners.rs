@@ -75,11 +75,10 @@
 //! # Registration and lifetime
 //!
 //! Import `source2rust_sdk::prelude::*` and place an attributed function at module scope.
-//! The `plugin!` entry point registers `#[listener(...)]` handlers when the plugin loads
-//! and removes them on unload. Every example below is a complete handler to place in a plugin;
-//! the attribute takes only the listener name, not a Pre/Post mode.
+//! The `plugin!` entry point registers handlers on load and removes them on unload.
+//! Use `#[listener(OnMapStart)]` or specify a priority with `#[listener(OnMapStart, 10)]`.
 //!
-//! For conditional registration or a priority, use `register_listener!` instead:
+//! For conditional registration, use `register_listener!`:
 //!
 //! ```no_run
 //! use source2rust_sdk::prelude::*;
@@ -97,8 +96,8 @@
 //! }
 //! ```
 //!
-//! Higher priorities run first; equal priorities retain registration order. Attribute handlers
-//! use priority `0`. Do not register the same handler through both mechanisms. Dropping a
+//! Both forms default to priority `0`. Higher priorities run first. Ties follow registration order.
+//! Register each handler only once. Dropping a
 //! [`ListenerHandle`] does **not** unregister it; call [`ListenerHandle::unregister`] for early removal.
 //! Register and unregister on the game thread while the plugin is active. A callback already
 //! collected for a dispatch may still run after unregistration.

@@ -166,12 +166,12 @@ fn output(
 }
 
 #[entity_output_hook("func_button", "*", PoSt)]
-fn post(
-    _: CEntityIOOutput<'_>,
+fn post<'a>(
+    _: CEntityIOOutput<'a>,
     _: &str,
     _: Option<wrappers::CEntityInstance>,
     _: Option<wrappers::CEntityInstance>,
-    value: CVariant<'_>,
+    value: CVariant<'a>,
     _: f32,
 ) {
     assert_eq!(value.get::<i32>(), 42);

@@ -33,8 +33,7 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
         fn __rs_dispatch_event(event: #sdk::__host::events::game_events::GameEvent<'_>) -> i32 {
             let event = #sdk::events::TypedGameEvent::from(event);
             let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
-            let result = #handler(snapshot, #sdk::events::TypedGameEventInfo::new(event));
-            #sdk::events::IntoAction::into_action(result) as i32
+            #sdk::events::EventHandler::dispatch(#handler, snapshot, #sdk::events::TypedGameEventInfo::new(event)) as i32
         }
 
         unsafe extern "C" fn __rs_event_callback(
@@ -62,10 +61,10 @@ pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
 pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
 
-    if !crate::handler::is_safe_sync_non_generic(&function.sig) {
+    if !crate::handler::is_valid_handler(&function.sig) {
         return Err(syn::Error::new_spanned(
             &function.sig,
-            "event handlers must be synchronous, safe, and non-generic",
+            "expected a safe, synchronous event handler without type or const parameters",
         ));
     }
 
@@ -81,7 +80,6 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
         ));
     }
 
-    let event = (*argument.ty).clone();
     let mode = if attr.is_empty() {
         syn::parse_quote!(post)
     } else {
@@ -90,18 +88,10 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
 
     let name = &function.sig.ident;
 
-    let event_arg = Ident::new("event", proc_macro2::Span::mixed_site());
-    let info_arg = Ident::new("info", proc_macro2::Span::mixed_site());
-    let call = if count == 1 {
-        quote!(#name(#event_arg))
-    } else {
-        quote!(#name(#event_arg, #info_arg))
-    };
-
     let registration = expand(EventInput {
-        event: event.clone(),
+        event: (*argument.ty).clone(),
         mode,
-        handler: syn::parse_quote!(__rs_handler),
+        handler: syn::parse_quote!(#name),
     })?;
 
     let configuration = crate::attributes::registration_conditions(&function.attrs)?;
@@ -111,14 +101,6 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
 
         #(#[#configuration])*
         const _: () = {
-            fn __rs_handler(
-                #event_arg: #event,
-                #info_arg: #sdk::events::TypedGameEventInfo<'_, <#event as #sdk::events::EventSpec>::Player>,
-            ) -> #sdk::events::Action {
-                let _ = &#info_arg;
-                #sdk::events::IntoAction::into_action(#call)
-            }
-
             fn __rs_register_event() -> ::core::result::Result<#sdk::events::EventHook, #sdk::ApiError> {
                 #registration
             }

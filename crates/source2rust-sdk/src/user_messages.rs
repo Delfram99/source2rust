@@ -82,6 +82,18 @@ use crate::players::Player;
 
 pub use host::{DirectRecipient, UserMessageHook};
 
+// The game SDK can resolve names without overlapping the numeric ID implementation.
+#[doc(hidden)]
+pub trait HookMessageId<Kind> {
+    fn resolve(self) -> impl TryInto<i32>;
+}
+
+impl<T: TryInto<i32>> HookMessageId<i32> for T {
+    fn resolve(self) -> impl TryInto<i32> {
+        self
+    }
+}
+
 /// A message borrowed for the duration of a hook callback.
 pub struct UserMessage<'a>(host::UserMessage<'a>);
 

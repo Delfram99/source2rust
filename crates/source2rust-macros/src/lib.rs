@@ -94,6 +94,7 @@ pub fn add_timer(input: TokenStream) -> TokenStream {
 /// Registers a typed game event handler. Defaults to Post: `register_event!(PlayerDeathEvent, handler)`.
 ///
 /// Supply `pre` or `post` before the handler to select timing explicitly.
+/// The handler takes the event and optionally `GameEventInfo`, just like [`game_event_handler`].
 /// Returns an `EventHook`; dropping it leaves the registration active.
 /// Use `unregister()` for early removal. The game SDK's `events` module documents
 /// supported handler signatures, snapshots and live event access.
@@ -157,23 +158,22 @@ pub fn register_listener(input: TokenStream) -> TokenStream {
 
 /// Registers a listener automatically when the plugin loads.
 ///
-/// Syntax: `#[listener(OnMapStart)]` on a module-level function. Choose the
-/// listener name and handler signature from your SDK's `listeners` catalog.
-/// The attribute accepts only the name; Pre/Post timing is part of that name
-/// where supported. The plugin entry point registers the handler at priority `0`.
-/// Use `register_listener!` instead for conditional registration or a custom priority.
+/// Use `#[listener(OnMapStart)]` or `#[listener(OnMapStart, 10)]` for a custom priority.
+/// Higher priorities run first. The default is `0`, as in [`register_listener!`].
+/// Choose the listener name and signature from your SDK's `listeners` catalog.
 #[proc_macro_attribute]
 pub fn listener(attr: TokenStream, item: TokenStream) -> TokenStream {
-    finish(listener_gen::expand_attribute(
-        parse_macro_input!(attr as syn::Ident),
-        parse_macro_input!(item as syn::ItemFn),
-    ))
+    finish(listener_gen::expand_attribute(attr.into(), parse_macro_input!(item as syn::ItemFn)))
 }
 
 /// Registers a typed command automatically on plugin load.
 ///
-/// Syntax: `#[console_command("rs_name", "Description")]`. The handler receives
-/// `Option<PlayerController>` and `&CommandInfo` from the selected SDK.
+/// Use `#[console_command("rs_name", "Description")]` on a synchronous function
+/// with two parameters and no return value. The name and description can be `&str` constants.
+/// A player parameter requires a client. Wrap it in `Option` to allow the server console.
+/// This is required for `who_can_execute = ServerOnly`.
+/// The second parameter can be `&CommandInfo`, `CommandInfo`, `&CommandArgs`, `CommandArgs`
+/// or the full command line as `&str`. [`register_command!`] accepts the same handlers.
 /// Place `command_helper` and `requires_permissions` below this attribute.
 /// Plugin unload removes the command; see the SDK `commands` module for examples.
 #[proc_macro_attribute]
@@ -219,20 +219,11 @@ pub fn command_listener(attr: TokenStream, item: TokenStream) -> TokenStream {
 
 /// Builds a panic-guarded low-level callback from a Rust command handler.
 ///
-/// The handler receives an optional player and the full command text as `&str`.
-/// Use with the SDK command registration functions, not with automatic attributes.
+/// Accepts the same handlers as [`console_command`] for use with the SDK's
+/// low-level command registration functions.
 #[proc_macro]
 pub fn on_command(input: TokenStream) -> TokenStream {
-    let handler = parse_macro_input!(input as syn::Expr);
-    let info = syn::Ident::new("info", proc_macro2::Span::mixed_site());
-    command_gen::callback(
-        quote!(#handler),
-        command_gen::CallbackKind::Command,
-        quote!(#info.arguments().full()),
-        false,
-        quote!(),
-    )
-    .into()
+    command_gen::on_command(parse_macro_input!(input as syn::Expr)).into()
 }
 
 /// Builds a panic-guarded low-level listener callback.
@@ -240,22 +231,16 @@ pub fn on_command(input: TokenStream) -> TokenStream {
 /// The handler receives an optional player and `&CommandInfo`, returning `Action` or `()`.
 #[proc_macro]
 pub fn on_command_listener(input: TokenStream) -> TokenStream {
-    let handler = parse_macro_input!(input as syn::Expr);
-    let info = syn::Ident::new("info", proc_macro2::Span::mixed_site());
-    command_gen::callback(
-        quote!(#handler),
-        command_gen::CallbackKind::Listener,
-        quote!(&#info),
-        false,
-        quote!(),
-    )
-    .into()
+    command_gen::on_command_listener(parse_macro_input!(input as syn::Expr)).into()
 }
 
 /// Registers a command at runtime: `register_command!(name, description, handler)`.
 ///
-/// The manual handler receives an optional player and the full command text, unlike
-/// the automatic `console_command` handler's `&CommandInfo`. Unload removes the command.
+/// Accepts the same handler signatures as [`console_command`]. Untyped closures
+/// receive an optional player and `&CommandInfo`. After the handler you can pass
+/// `min_args`, `usage`, `who_can_execute`, `requires_permissions` and `group` as
+/// named arguments, e.g. `register_command!("rs_kick", "Kick", kick, min_args = 1,
+/// requires_permissions = AdminFlags::KICK)`. Unload removes the command.
 #[proc_macro]
 pub fn register_command(input: TokenStream) -> TokenStream {
     command_gen::register(parse_macro_input!(input as command_gen::Registration)).into()
@@ -264,14 +249,16 @@ pub fn register_command(input: TokenStream) -> TokenStream {
 /// Registers a listener at runtime and returns its `CommandHook`.
 ///
 /// Syntax: `hook_command_listener!(name, handler)` or
-/// `hook_command_listener!(name, mode = HookMode::Post, handler)`. Pre is the default.
+/// `hook_command_listener!(name, post, handler)`. Pre is the default.
+/// Both forms of registration also accept `mode = HookMode::Post`.
 /// Call `unregister` to remove it early; dropping the handle alone leaves it registered.
 #[proc_macro]
 pub fn hook_command_listener(input: TokenStream) -> TokenStream {
     command_gen::register_listener(parse_macro_input!(input as command_gen::ListenerRegistration)).into()
 }
 
-/// Registers a user-message hook by name, enum or numeric ID.
+/// Registers a user-message hook by numeric ID. The CS2 SDK also accepts
+/// names (`&str`) and generated message constants.
 /// Modes are `pre`, `post` (default), `incoming` and `direct`, in any ASCII case.
 #[proc_macro]
 pub fn register_user_message(input: TokenStream) -> TokenStream {

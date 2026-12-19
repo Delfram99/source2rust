@@ -24,17 +24,18 @@
 //!
 //! # Register in `on_load`
 //!
-//! [`register_command!`](crate::register_command!) passes the full command text as `&str`.
-//! [`hook_command_listener!`](crate::hook_command_listener!) passes [`&CommandInfo`](CommandInfo).
-//! Use plain functions without registration attributes, as in the [plugin example](crate#register-handlers-in-on_load).
+//! [`register_command!`](crate::register_command!) and [`#[console_command]`](crate::console_command)
+//! accept the same synchronous functions returning `()`.
+//! Use `CCSPlayerController` for player-only commands or
+//! `Option<CCSPlayerController>` to accept the server console too. [`CommandInfo`] provides
+//! replies and parsed arguments. Use `&str` for the full command line or [`CommandArgs`]
+//! for the arguments alone. Both context types can be borrowed or taken by value.
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
-//! fn echo(player: Option<CCSPlayerController>, text: &str) {
-//!     if let Some(player) = player {
-//!         console::print_to_chat(&player, text);
-//!     }
+//! fn echo(_player: Option<CCSPlayerController>, command: &CommandInfo) {
+//!     command.reply(command.args());
 //! }
 //!
 //! fn on_join(_player: Option<CCSPlayerController>, command: &CommandInfo) {
@@ -42,13 +43,13 @@
 //! }
 //!
 //! // Inside on_load
-//! register_command!("rs_echo", "Echo the full command", echo);
-//! hook_command_listener!("jointeam", mode = HookMode::Post, on_join);
+//! register_command!("rs_echo", "Print arguments", echo, min_args = 1, usage = "<message>");
+//! hook_command_listener!("jointeam", post, on_join);
 //! ```
 //!
-//! For admin commands, pass [`on_command!(echo)`](crate::on_command!) to [`register_admin_command`]
-//! with the required flags and group. Use [`remove_command`] with `"rs_echo"` to remove the
-//! command. [`CommandHook::unregister`] removes a listener independently.
+//! For admin commands, add `requires_permissions = AdminFlags::KICK` and an optional
+//! `group = "moderation"` after the handler. [`remove_command`] removes a command.
+//! [`CommandHook::unregister`] removes a listener independently.
 
 mod activity;
 pub mod targeting;
@@ -66,6 +67,8 @@ pub use targeting::{TargetError, TargetFlags, Targets};
 /// CS2 command context with typed player selection and chat colors.
 #[derive(Debug)]
 pub struct CommandInfo<'a>(source2rust_sdk::commands::TypedCommandInfo<'a, CCSPlayerController>);
+
+source2rust_sdk::__command_handlers!(CCSPlayerController);
 
 impl<'a> CommandInfo<'a> {
     #[doc(hidden)]

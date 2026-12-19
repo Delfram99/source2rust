@@ -653,13 +653,13 @@ Software.
 Used by:
 
 - [cargo-source2rust 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-abi 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-cs2 0.1.2](https://github.com/Delfram99/source2rust)
-- [source2rust-host 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-macros 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-runtime 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-sdk 0.1.0](https://github.com/Delfram99/source2rust)
-- [source2rust-sys 0.1.0](https://github.com/Delfram99/source2rust)
+- [source2rust-abi 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-cs2 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-host 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-macros 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-runtime 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-sdk 0.2.0](https://github.com/Delfram99/source2rust)
+- [source2rust-sys 0.2.0](https://github.com/Delfram99/source2rust)
 
 See the [project license](https://github.com/Delfram99/source2rust/blob/main/LICENSE), included as `LICENSE.txt` in release archives.
 </details>

@@ -1,8 +1,14 @@
 use syn::parse::ParseStream;
-use syn::{Ident, Path, Signature, Token};
+use syn::{GenericParam, Ident, Path, Signature, Token};
 
-pub(crate) fn is_safe_sync_non_generic(signature: &Signature) -> bool {
-    signature.asyncness.is_none() && !matches!(signature.safety, syn::Safety::Unsafe(_)) && signature.generics.params.is_empty()
+pub(crate) fn is_valid_handler(signature: &Signature) -> bool {
+    signature.asyncness.is_none()
+        && !matches!(signature.safety, syn::Safety::Unsafe(_))
+        && signature
+            .generics
+            .params
+            .iter()
+            .all(|param| matches!(param, GenericParam::Lifetime(_)))
 }
 
 /// Parses `handler` or `mode, handler`, including an optional trailing comma.

@@ -1,7 +1,7 @@
 use proc_macro2::{Span, TokenStream};
 use quote::{quote, quote_spanned};
 use syn::parse::{Parse, ParseStream};
-use syn::{Expr, Ident, ItemFn, Lit, Path, Token};
+use syn::{Expr, Ident, ItemFn, Path, Token};
 
 pub(crate) struct Registration {
     message_id: Expr,
@@ -22,13 +22,6 @@ impl Parse for Registration {
 pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let Registration { message_id, mode, handler } = input;
-
-    let message_id = match &message_id {
-        Expr::Lit(literal) if matches!(literal.lit, Lit::Str(_)) => {
-            quote!(#sdk::user_messages::message_id(#message_id))
-        }
-        _ => quote!(#message_id),
-    };
 
     let (mode, incoming) = match mode.to_string().to_ascii_lowercase().as_str() {
         "pre" => (quote!(#sdk::__abi::EVENT_HOOK_PRE), false),
@@ -51,7 +44,7 @@ pub(crate) fn expand(input: Registration) -> syn::Result<TokenStream> {
             })
         }
 
-        let __rs_message_id = #message_id;
+        let __rs_message_id = #sdk::user_messages::HookMessageId::resolve(#message_id);
         // SAFETY: The generated callback matches the message ABI and lives in the plugin.
         unsafe {
             #sdk::__host::user_messages::register(
@@ -85,7 +78,7 @@ impl Parse for Attribute {
 pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
 
-    if !crate::handler::is_safe_sync_non_generic(&function.sig) || function.sig.inputs.len() != 1 {
+    if !crate::handler::is_valid_handler(&function.sig) || function.sig.inputs.len() != 1 {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "expected a safe, synchronous handler with one UserMessage parameter",

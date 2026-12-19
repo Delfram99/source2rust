@@ -66,7 +66,7 @@
 //! [`OwnedUserMessage::from_id`] with [`UserMessage::id`].
 //!
 //! Use `EBaseUserMessages` for base messages or `ECstrike15UserMessages` for CS-specific messages.
-//! Both are available in the prelude. Hooks also accept string literals (`"TextMsg"`), integer IDs and constants.
+//! Both hook macros accept a name (`&str`), a generated constant or an integer ID.
 //! String names are resolved once when the hook is registered; no engine lookup is needed.
 //!
 //! ```no_run
@@ -150,6 +150,15 @@
 
 pub use crate::schema::enums::{CLC_Messages, EBaseUserMessages, ECstrike15UserMessages, NET_Messages};
 pub use source2rust_sdk::user_messages::*;
+
+#[doc(hidden)]
+pub enum MessageName {}
+
+impl HookMessageId<MessageName> for &str {
+    fn resolve(self) -> impl TryInto<i32> {
+        message_id(self)
+    }
+}
 
 impl TryFrom<EBaseUserMessages> for i32 {
     type Error = core::num::TryFromIntError;

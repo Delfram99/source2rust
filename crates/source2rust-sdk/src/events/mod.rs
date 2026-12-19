@@ -299,6 +299,26 @@ impl<'event, P: Player> TypedGameEventInfo<'event, P> {
     }
 }
 
+#[doc(hidden)]
+pub trait EventHandler<E: EventSpec, Args> {
+    fn dispatch(self, event: E, info: TypedGameEventInfo<'_, E::Player>) -> Action;
+}
+
+impl<E: EventSpec, F: FnOnce(E) -> R, R: IntoAction> EventHandler<E, fn(E)> for F {
+    fn dispatch(self, event: E, _: TypedGameEventInfo<'_, E::Player>) -> Action {
+        self(event).into_action()
+    }
+}
+
+impl<E: EventSpec, F, R: IntoAction> EventHandler<E, fn(E, TypedGameEventInfo<'_, E::Player>)> for F
+where
+    F: FnOnce(E, TypedGameEventInfo<'_, E::Player>) -> R,
+{
+    fn dispatch(self, event: E, info: TypedGameEventInfo<'_, E::Player>) -> Action {
+        self(event, info).into_action()
+    }
+}
+
 /// Converts a handler return value to a hook result; `()` means `Continue`.
 pub trait IntoAction {
     /// Converts the handler result without performing another engine operation.

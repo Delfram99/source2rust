@@ -2,7 +2,7 @@ mod signature;
 
 use proc_macro2::TokenStream;
 use quote::quote;
-use syn::parse::{Parse, ParseStream};
+use syn::parse::{Parse, ParseStream, Parser};
 use syn::{Expr, Ident, ItemFn, Path, Token};
 
 use self::signature::{ReturnKind, Signature};
@@ -13,32 +13,39 @@ pub(crate) struct ListenerInput {
     priority: Expr,
 }
 
+fn parse_priority(input: ParseStream<'_>) -> syn::Result<Expr> {
+    if input.parse::<Option<Token![,]>>()?.is_none() || input.is_empty() {
+        return Ok(syn::parse_quote!(0));
+    }
+
+    let priority = input.parse()?;
+    input.parse::<Option<Token![,]>>()?;
+    Ok(priority)
+}
+
 impl Parse for ListenerInput {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let event = input.parse()?;
         input.parse::<Token![,]>()?;
         let handler = input.parse()?;
-        let priority = if input.parse::<Option<Token![,]>>()?.is_some() && !input.is_empty() {
-            let priority = input.parse()?;
-            input.parse::<Option<Token![,]>>()?;
-            priority
-        } else {
-            syn::parse_quote!(0)
-        };
+        let priority = parse_priority(input)?;
 
         Ok(Self { event, handler, priority })
     }
 }
 
-pub(crate) fn expand_attribute(event: Ident, function: ItemFn) -> syn::Result<TokenStream> {
+pub(crate) fn expand_attribute(attr: TokenStream, function: ItemFn) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let name = &function.sig.ident;
 
-    let registration = expand(ListenerInput {
-        event,
-        handler: syn::parse_quote!(#name),
-        priority: syn::parse_quote!(0),
-    })?;
+    let parse = |input: ParseStream<'_>| {
+        Ok(ListenerInput {
+            event: input.parse()?,
+            handler: syn::parse_quote!(#name),
+            priority: parse_priority(input)?,
+        })
+    };
+    let registration = expand(parse.parse2(attr)?)?;
 
     let configuration = crate::attributes::registration_conditions(&function.attrs)?;
 

@@ -12,8 +12,13 @@
 //! }
 //! ```
 //!
-//! The `plugin!` entry point registers attributed commands on load. Argument index
-//! zero is the first argument **after** the command name. With the default chat
+//! The `plugin!` entry point registers attributed commands on load. To register
+//! the same handler in `on_load`, remove the attribute and call
+//! `register_command!("rs_echo", "Print an argument", echo);`. Use `Client` for
+//! player-only commands or `Option<Client>` to allow the server console.
+//! Command handlers run synchronously and return `()`. Handle errors inside the callback.
+//!
+//! Index zero is the first argument **after** the command name. With the default chat
 //! triggers, `!echo hello` and `/echo hello` resolve to `rs_echo`; `/` hides the
 //! original chat command. Trigger configuration belongs to the server.
 //! Server console `say "!echo hello"` uses the same triggers. The callback has
@@ -51,6 +56,8 @@
 //! assert!(commands::remove_command("rs_echo"));
 //! assert!(!commands::remove_command("rs_echo")); // Already removed.
 //! ```
+
+mod handler;
 
 use crate::console;
 pub use crate::events::{Action, HookMode, IntoAction};
@@ -229,7 +236,7 @@ pub fn reply_to_command<'a>(info: &TypedCommandInfo<'_, impl Player>, message: i
 
 /// Registers a low-level command callback owned by the current plugin.
 ///
-/// Prefer `#[console_command]` for a typed, panic-guarded handler.
+/// Use `#[console_command]` or `register_command!` for a typed, panic-guarded handler.
 #[track_caller]
 pub fn register_command(name: &str, description: &str, callback: CommandCallback) {
     expect_api(host::register_command(name, description, callback), "register_command")
@@ -280,3 +287,5 @@ pub fn register_admin_command(name: &str, description: &str, callback: CommandCa
 
 /// Command context for shared plugins that do not use a game-specific controller.
 pub type CommandInfo<'a> = TypedCommandInfo<'a, Client>;
+
+crate::__command_handlers!(Client);

@@ -1,50 +1,52 @@
 mod options;
 
 use proc_macro2::{Span, TokenStream};
-use quote::quote_spanned;
+use quote::{ToTokens, quote_spanned};
 use syn::parse::{Parse, ParseStream};
-use syn::{Expr, Ident, ItemFn, LitStr, Token};
+use syn::{Expr, ItemFn, Token};
 
 use self::options::{CommandAttribute, CommandOptions};
 
-pub(crate) enum CallbackKind {
-    Command,
+enum CallbackKind<'a> {
+    Command(&'a CommandOptions),
     Listener,
 }
 
-pub(crate) fn callback(
-    handler: TokenStream,
-    kind: CallbackKind,
-    argument: TokenStream,
-    required: bool,
-    validation: TokenStream,
-) -> TokenStream {
+fn callback(handler: &impl ToTokens, kind: CallbackKind<'_>) -> TokenStream {
     let sdk = crate::sdk_path();
-    let player = if required {
-        quote_spanned! {Span::mixed_site()=> let Some(player) = info.caller() else { return; }; }
-    } else {
-        quote_spanned! {Span::mixed_site()=> let player = info.caller(); }
-    };
-
-    let (return_type, call, wrapper) = if matches!(kind, CallbackKind::Listener) {
-        (
+    let (return_type, call, wrapper) = match kind {
+        CallbackKind::Listener => (
             quote_spanned!(Span::mixed_site()=> -> i32),
-            quote_spanned!(Span::mixed_site()=> #sdk::commands::IntoAction::into_action((#handler)(player, #argument)) as i32),
+            quote_spanned!(Span::mixed_site()=> #sdk::commands::IntoAction::into_action((#handler)(info.caller(), &info)) as i32),
             quote_spanned!(Span::mixed_site()=> CommandListenerCallback),
-        )
-    } else {
-        (
-            quote_spanned!(Span::mixed_site()=> ),
-            quote_spanned! {Span::mixed_site()=> (#handler)(player, #argument); },
-            quote_spanned!(Span::mixed_site()=> CommandCallback),
-        )
+        ),
+        CallbackKind::Command(options) => {
+            let CommandOptions { who, min_args, usage, .. } = options;
+            // A server-only command can never supply a player.
+            let caller = match who {
+                Some(who) if who == "ServerOnly" => {
+                    quote_spanned!(Span::mixed_site()=> ::core::option::Option<#sdk::commands::CommandPlayer>)
+                }
+                _ => quote_spanned!(Span::mixed_site()=> _),
+            };
+            let who = match who {
+                Some(who) => quote_spanned!(Span::mixed_site()=> ::core::option::Option::Some(#sdk::commands::CommandUsage::#who)),
+                None => quote_spanned!(Span::mixed_site()=> ::core::option::Option::None),
+            };
+
+            (
+                quote_spanned!(Span::mixed_site()=> ),
+                quote_spanned! {Span::mixed_site()=>
+                    #sdk::commands::CommandHandler::<#caller, _>::dispatch(#handler, info, #who, #min_args, #usage);
+                },
+                quote_spanned!(Span::mixed_site()=> CommandCallback),
+            )
+        }
     };
 
     quote_spanned! {Span::mixed_site()=>{
         fn __rs_dispatch_command(slot: i32, context: i32, arguments: #sdk::commands::CommandArgs<'_>) #return_type {
             let info = #sdk::commands::CommandInfo::new(slot, context, arguments);
-            #validation
-            #player
             #call
         }
 
@@ -62,10 +64,43 @@ pub(crate) fn callback(
     }}
 }
 
+// Function items carry their signature. Inline closures need defaults when
+// the caller omits one or both parameter types.
+fn command_handler(handler: Expr) -> Expr {
+    let mut closure = match handler {
+        Expr::Closure(closure) => closure,
+        Expr::Group(group) if group.attrs.is_empty() => return command_handler(*group.expr),
+        Expr::Paren(paren) if paren.attrs.is_empty() => return command_handler(*paren.expr),
+        _ => return handler,
+    };
+
+    let sdk = crate::sdk_path();
+    let defaults = [
+        quote_spanned!(Span::mixed_site()=> ::core::option::Option<#sdk::commands::CommandPlayer>),
+        quote_spanned!(Span::mixed_site()=> &#sdk::commands::CommandInfo<'_>),
+    ];
+    for (parameter, ty) in closure.inputs.iter_mut().zip(defaults) {
+        if !matches!(parameter, syn::Pat::Type(_)) {
+            *parameter = syn::Pat::Type(syn::parse_quote!(#parameter: #ty));
+        }
+    }
+
+    Expr::Closure(closure)
+}
+
+pub(crate) fn on_command(handler: Expr) -> TokenStream {
+    callback(&command_handler(handler), CallbackKind::Command(&CommandOptions::default()))
+}
+
+pub(crate) fn on_command_listener(handler: Expr) -> TokenStream {
+    callback(&command_handler(handler), CallbackKind::Listener)
+}
+
 pub(crate) struct Registration {
     name: Expr,
     description: Expr,
     handler: Expr,
+    options: CommandOptions,
 }
 
 impl Parse for Registration {
@@ -74,31 +109,35 @@ impl Parse for Registration {
         input.parse::<Token![,]>()?;
         let description = input.parse()?;
         input.parse::<Token![,]>()?;
-        let handler = input.parse()?;
-        input.parse::<Option<Token![,]>>()?;
+        let handler = command_handler(input.parse()?);
+        let options = CommandOptions::from_arguments(input)?;
         Ok(Self {
             name,
             description,
             handler,
+            options,
         })
     }
 }
 
+fn registration(name: &impl ToTokens, description: &impl ToTokens, handler: &impl ToTokens, options: &CommandOptions) -> TokenStream {
+    let sdk = crate::sdk_path();
+    let callback = callback(handler, CallbackKind::Command(options));
+    let group = &options.group;
+    let flags = match &options.permissions {
+        Some(permissions) => quote_spanned!(Span::mixed_site()=> (#permissions).bits()),
+        None => quote_spanned!(Span::mixed_site()=> 0),
+    };
+
+    quote_spanned!(Span::mixed_site()=> #sdk::__host::events::commands::register_admin_command(
+        #name, #description, #callback, #flags, #group
+    ))
+}
+
 pub(crate) fn register(input: Registration) -> TokenStream {
     let sdk = crate::sdk_path();
-    let Registration {
-        name,
-        description,
-        handler,
-    } = input;
-    let callback = callback(
-        quote_spanned!(Span::mixed_site()=> #handler),
-        CallbackKind::Command,
-        quote_spanned!(Span::mixed_site()=> info.arguments().full()),
-        false,
-        quote_spanned!(Span::mixed_site()=> ),
-    );
-    quote_spanned!(Span::mixed_site()=> #sdk::commands::register_command(#name, #description, #callback))
+    let registration = registration(&input.name, &input.description, &input.handler, &input.options);
+    quote_spanned!(Span::mixed_site()=> #sdk::__host::expect_api(#registration, "register_command"))
 }
 
 pub(crate) struct ListenerRegistration {
@@ -107,46 +146,52 @@ pub(crate) struct ListenerRegistration {
     handler: Expr,
 }
 
+fn listener_mode(mode: Option<Expr>) -> syn::Result<Expr> {
+    let sdk = crate::sdk_path();
+    let variant = match mode {
+        None => quote_spanned!(Span::mixed_site()=> Pre),
+        Some(Expr::Assign(assign)) if matches!(&*assign.left, Expr::Path(path) if path.path.is_ident("mode")) => {
+            return Ok(*assign.right);
+        }
+        Some(Expr::Path(path)) => match path.path.get_ident().map(|name| name.to_string().to_ascii_lowercase()).as_deref() {
+            Some("pre") => quote_spanned!(Span::mixed_site()=> Pre),
+            Some("post") => quote_spanned!(Span::mixed_site()=> Post),
+            _ => return Err(syn::Error::new_spanned(path, "expected pre or post")),
+        },
+        Some(expr) => return Err(syn::Error::new_spanned(expr, "expected pre, post or mode = HookMode::...")),
+    };
+    Ok(syn::parse_quote_spanned!(Span::mixed_site()=> #sdk::commands::HookMode::#variant))
+}
+
 impl Parse for ListenerRegistration {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
-        let sdk = crate::sdk_path();
         let name = input.parse()?;
         input.parse::<Token![,]>()?;
-        let (mode, handler) = if input.peek(Ident) && input.peek2(Token![=]) {
-            let keyword: Ident = input.parse()?;
-            if keyword != "mode" {
-                return Err(syn::Error::new_spanned(keyword, "expected mode"));
-            }
-            input.parse::<Token![=]>()?;
-            let mode = input.parse()?;
-            input.parse::<Token![,]>()?;
-            (mode, input.parse()?)
+        let first = input.parse()?;
+        let (mode, handler) = if input.parse::<Option<Token![,]>>()?.is_some() && !input.is_empty() {
+            let handler = input.parse()?;
+            input.parse::<Option<Token![,]>>()?;
+            (Some(first), handler)
         } else {
-            (
-                syn::parse_quote_spanned!(Span::mixed_site()=> #sdk::commands::HookMode::Pre),
-                input.parse()?,
-            )
+            (None, first)
         };
-        input.parse::<Option<Token![,]>>()?;
-        Ok(Self { name, mode, handler })
+        Ok(Self {
+            name,
+            mode: listener_mode(mode)?,
+            handler,
+        })
     }
 }
 
 pub(crate) fn register_listener(input: ListenerRegistration) -> TokenStream {
     let sdk = crate::sdk_path();
     let ListenerRegistration { name, mode, handler } = input;
-    let callback = callback(
-        quote_spanned!(Span::mixed_site()=> #handler),
-        CallbackKind::Listener,
-        quote_spanned!(Span::mixed_site()=> &info),
-        false,
-        quote_spanned!(Span::mixed_site()=> ),
-    );
+    let callback = on_command_listener(handler);
     quote_spanned!(Span::mixed_site()=> #sdk::commands::add_listener_with_mode(#name, #mode, #callback))
 }
 
 fn validate(function: &ItemFn) -> syn::Result<()> {
-    if function.sig.inputs.len() != 2 || !crate::handler::is_safe_sync_non_generic(&function.sig) {
+    if function.sig.inputs.len() != 2 || !crate::handler::is_valid_handler(&function.sig) {
         return Err(syn::Error::new_spanned(
             &function.sig,
             "expected a safe, synchronous function with player and command parameters",
@@ -177,95 +222,38 @@ fn automatic(function: ItemFn, registrations: TokenStream) -> syn::Result<TokenS
 }
 
 pub(crate) fn console_command(attr: TokenStream, mut function: ItemFn) -> syn::Result<TokenStream> {
-    let sdk = crate::sdk_path();
     validate(&function)?;
-
-    let CommandOptions {
-        commands,
-        min_args,
-        usage,
-        who,
-        permissions,
-        group,
-    } = CommandOptions::parse(attr, &mut function.attrs)?;
-
-    let syn::FnArg::Typed(player) = &function.sig.inputs[0] else {
-        return Err(syn::Error::new_spanned(&function.sig, "expected player parameter"));
-    };
-
-    let required =
-        !matches!(player.ty.as_ref(), syn::Type::Path(path) if path.path.segments.last().is_some_and(|segment| segment.ident == "Option"));
-    let who = who.unwrap_or_else(|| {
-        if required {
-            syn::parse_quote_spanned!(Span::mixed_site()=> ClientOnly)
-        } else {
-            syn::parse_quote_spanned!(Span::mixed_site()=> ClientAndServer)
-        }
-    });
-    let syn::FnArg::Typed(command) = &function.sig.inputs[1] else {
-        return Err(syn::Error::new_spanned(&function.sig, "expected command parameter"));
-    };
-
-    let argument = command_argument(&command.ty);
-
-    let name = &function.sig.ident;
-    let callback = callback(
-        quote_spanned!(Span::mixed_site()=> #name),
-        CallbackKind::Command,
-        argument,
-        required,
-        quote_spanned! {Span::mixed_site()=>
-            if !info.validate(#sdk::commands::CommandUsage::#who, #min_args, #usage) { return; }
-        },
-    );
-
-    let permissions = permissions.unwrap_or_else(|| syn::parse_quote_spanned!(Span::mixed_site()=> #sdk::admin::AdminFlags::empty()));
+    let (commands, options) = CommandOptions::from_attributes(attr, &mut function.attrs)?;
     let registrations = commands
         .iter()
-        .map(|command| {
-            let CommandAttribute { name, description } = command;
-            quote_spanned! {Span::mixed_site()=>
-                #sdk::__host::events::commands::register_admin_command(
-                    #name, #description, #callback, (#permissions).bits(), #group
-                )?;
-            }
+        .map(|CommandAttribute { name, description }| {
+            let registration = registration(name, description, &function.sig.ident, &options);
+            quote_spanned!(Span::mixed_site()=> #registration?;)
         })
         .collect();
 
     automatic(function, registrations)
 }
 
-fn command_argument(ty: &syn::Type) -> TokenStream {
-    match ty {
-        syn::Type::Reference(reference) => match reference.elem.as_ref() {
-            syn::Type::Path(path) if path.path.is_ident("str") => quote_spanned!(Span::mixed_site()=> info.arguments().full()),
-            syn::Type::Path(path) if path.path.segments.last().is_some_and(|segment| segment.ident == "CommandArgs") => {
-                quote_spanned!(Span::mixed_site()=> info.arguments())
-            }
-            _ => quote_spanned!(Span::mixed_site()=> &info),
-        },
-        syn::Type::Path(path) if path.path.segments.last().is_some_and(|segment| segment.ident == "CommandArgs") => {
-            quote_spanned!(Span::mixed_site()=> info.into_arguments())
-        }
-        _ => quote_spanned!(Span::mixed_site()=> info),
-    }
-}
-
 struct ListenerAttribute {
-    name: LitStr,
-    mode: Ident,
+    name: Expr,
+    mode: Expr,
 }
 
 impl Parse for ListenerAttribute {
     fn parse(input: ParseStream<'_>) -> syn::Result<Self> {
         let name = input.parse()?;
         let mode = if input.parse::<Option<Token![,]>>()?.is_some() && !input.is_empty() {
-            input.parse()?
+            let mode = input.parse()?;
+            input.parse::<Option<Token![,]>>()?;
+            Some(mode)
         } else {
-            syn::parse_quote_spanned!(Span::mixed_site()=> pre)
+            None
         };
-        input.parse::<Option<Token![,]>>()?;
-        Ok(Self { name, mode })
+        Ok(Self {
+            name,
+            mode: listener_mode(mode)?,
+        })
     }
 }
 
@@ -274,24 +262,12 @@ pub(crate) fn command_listener(attr: TokenStream, function: ItemFn) -> syn::Resu
     validate(&function)?;
 
     let ListenerAttribute { name, mode } = syn::parse2(attr)?;
-    let mode = match mode.to_string().to_ascii_lowercase().as_str() {
-        "pre" => quote_spanned!(Span::mixed_site()=> Pre),
-        "post" => quote_spanned!(Span::mixed_site()=> Post),
-        _ => return Err(syn::Error::new_spanned(mode, "expected pre or post")),
-    };
-
-    let function_name = &function.sig.ident;
-    let callback = callback(
-        quote_spanned!(Span::mixed_site()=> #function_name),
-        CallbackKind::Listener,
-        quote_spanned!(Span::mixed_site()=> &info),
-        false,
-        quote_spanned!(Span::mixed_site()=> ),
-    );
+    let callback = callback(&function.sig.ident, CallbackKind::Listener);
     automatic(
         function,
         quote_spanned! {Span::mixed_site()=>
-            #sdk::__host::events::commands::add_listener(#name, #sdk::commands::HookMode::#mode as i32, #callback)?;
+            let mode: #sdk::commands::HookMode = #mode;
+            #sdk::__host::events::commands::add_listener(#name, mode as i32, #callback)?;
         },
     )
 }

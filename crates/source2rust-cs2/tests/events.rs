@@ -181,7 +181,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 unsafe extern "C" fn log(_: u32, _: *const c_char) {}
 
 #[game_event_handler(PRE)]
-fn weapon_fire(event: WeaponFireEvent, info: GameEventInfo<'_>) -> Action {
+fn weapon_fire<'a>(event: WeaponFireEvent, info: GameEventInfo<'a>) -> Action {
     assert!(event.userid.is_none());
     assert!(event.userid_pawn.is_none());
     info.event().set_string("weapon", "changed");
@@ -212,6 +212,16 @@ fn typed_callbacks_copy_strings_and_created_events_are_consumed_once() {
     register_event!(WeaponFireEvent, weapon_fire);
     register_event!(WeaponFireEvent, pOsT, weapon_fire);
     HOOKS.with_borrow(|hooks| assert_eq!(hooks[1..].iter().map(|(mode, _)| *mode).collect::<Vec<_>>(), [EVENT_HOOK_POST; 2]));
+
+    fn snapshot_only(event: WeaponFireEvent) {
+        SNAPSHOT.set(event.weapon);
+    }
+    register_event!(WeaponFireEvent, snapshot_only);
+    let (_, callback) = HOOKS.with_borrow(|hooks| hooks[3]);
+    let pointer = unsafe { create(c"weapon_fire".as_ptr(), true) };
+    assert_eq!(unsafe { callback(pointer, &mut context) }, Action::Continue as i32);
+    assert_eq!(SNAPSHOT.take(), "ak47");
+    unsafe { cancel(pointer) };
 
     let owned = WeaponFireEvent::create(true);
     let before = FREED.get();

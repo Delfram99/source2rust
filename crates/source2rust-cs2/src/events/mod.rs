@@ -54,14 +54,14 @@
 //!
 //! # Register in `on_load`
 //!
-//! [`register_event!`](crate::register_event!) defaults to `post`. The handler takes both
-//! the event and [`GameEventInfo`], even if it ignores the second argument.
+//! [`register_event!`](crate::register_event!) defaults to `post`. As with
+//! `#[game_event_handler]`, the second [`GameEventInfo`] parameter is optional.
 //! See the [plugin example](crate#register-handlers-in-on_load).
 //!
 //! ```no_run
 //! use source2rust_cs2::prelude::*;
 //!
-//! fn on_round(event: RoundStartEvent, _info: GameEventInfo) {
+//! fn on_round(event: RoundStartEvent) {
 //!     info!("Round time limit: {}", event.timelimit);
 //! }
 //!
@@ -115,6 +115,8 @@ use crate::{
     CCSPlayerController,
     schema::wrappers::{CBaseEntity, CCSPlayerPawn},
 };
+#[doc(hidden)]
+pub use source2rust_sdk::events::EventHandler;
 pub use source2rust_sdk::events::{
     Action, AsEventKey, EventHook, EventKey, EventSpec, HookMode, IntoAction, TypedGameEvent, TypedGameEventInfo, TypedOwnedEvent,
     load_events_from_file,
