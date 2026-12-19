@@ -42,6 +42,9 @@ plugin! {
     description: "Share round stats in chat and announce the MVP.",
 
     fn on_load(hot_reload: bool) -> bool { // Optional
+        register_command!("rs_stats", "Share your round stats with everyone in chat", stats);
+        register_event!(RoundMvpEvent, on_round_mvp);
+
         info!("Round Recap loaded (hot_reload={hot_reload})");
         true
     }
@@ -51,13 +54,13 @@ plugin! {
     }
 }
 
-#[console_command("rs_stats", "Share your round stats with everyone in chat")]
+// #[console_command("rs_stats", "Share your round stats with everyone in chat")]
 fn stats(player: CCSPlayerController, _command: &CommandInfo) {
     announce_stats("Round stats", &player);
 }
 
-#[game_event_handler]
-fn on_round_mvp(event: RoundMvpEvent) {
+// #[game_event_handler]
+fn on_round_mvp(event: RoundMvpEvent, _info: GameEventInfo<'_>) {
     if let Some(mvp) = event.userid {
         announce_stats("Round MVP", &mvp);
     }
