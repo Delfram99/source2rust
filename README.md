@@ -1,5 +1,6 @@
 # Source2Rust
 
+[![cargo-source2rust on crates.io](https://img.shields.io/crates/v/cargo-source2rust.svg?label=cargo-source2rust)](https://crates.io/crates/cargo-source2rust)
 [![source2rust-cs2 on crates.io](https://img.shields.io/crates/v/source2rust-cs2.svg?label=source2rust-cs2)](https://crates.io/crates/source2rust-cs2)
 [![source2rust-sys on crates.io](https://img.shields.io/crates/v/source2rust-sys.svg?label=source2rust-sys)](https://crates.io/crates/source2rust-sys)
 [![Latest server release](https://img.shields.io/github/v/release/Delfram99/source2rust?label=server)](https://github.com/Delfram99/source2rust/releases/latest)
