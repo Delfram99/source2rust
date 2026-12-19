@@ -11,7 +11,9 @@ The plugin API was designed exclusively for Rust, with a focus on ease of use. Y
 
 Plugins compile to native libraries and run directly in the server process without an embedded virtual machine or garbage collector.
 
-LLM tools were used during development, and the code they generated was reviewed and revised. The plugin went through several rounds of smoke testing on a CS2 server, but bugs may remain.
+LLM tools were used during development, and the code they generated was reviewed and revised.
+
+On both Windows and Linux, I combined automated unit and integration tests with extensive in-game testing on dedicated CS2 servers. Even so, some bugs may have slipped through.
 
 Currently supports **Counter-Strike 2** on Linux x64 and Windows x64.
 
