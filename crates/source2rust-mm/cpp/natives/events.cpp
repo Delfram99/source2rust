@@ -1,9 +1,8 @@
 #include "events.hpp"
 
+#include "../core/entities.hpp"
 #include "../core/events.hpp"
-#include "gameentitysystem.h"
 #include "entity2/entityinstance.h"
-#include "interfaces/interfaces.h"
 
 #include <deque>
 #include <map>
@@ -20,19 +19,6 @@ std::map<std::string, uint32_t, std::less<>> g_EventKeyIds;
 const GameEventKeySymbol_t* FindKey(uint32_t key)
 {
     return key < g_EventKeys.size() ? &g_EventKeys[key] : nullptr;
-}
-
-int32_t EntityHandle(CEntityInstance* entity)
-{
-    return entity ? entity->GetRefEHandle().ToInt() : -1;
-}
-
-CEntityInstance* FindEntity(int32_t handle)
-{
-    if (handle == -1 || !g_pGameResourceServiceServer)
-        return nullptr;
-    auto* system = GameEntitySystem();
-    return system ? system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(handle))) : nullptr;
 }
 }  // namespace
 
@@ -194,7 +180,7 @@ int32_t EventGetPlayerPawnHandleByKey(void* pointer, uint32_t key)
 {
     auto* event = static_cast<IGameEvent*>(pointer);
     const auto* symbol = FindKey(key);
-    return event && symbol ? EntityHandle(event->GetPlayerPawn(*symbol)) : -1;
+    return event && symbol ? entities::Handle(event->GetPlayerPawn(*symbol)) : -1;
 }
 
 int32_t EventGetEntityHandleByKey(void* pointer, uint32_t key)
@@ -212,7 +198,7 @@ bool EventSetEntityHandleByKey(void* pointer, uint32_t key, int32_t value)
     if (!event || !symbol)
         return false;
 
-    auto* entity = FindEntity(value);
+    auto* entity = entities::FromHandle(value);
 
     if (value != -1 && !entity)
         return false;
@@ -226,7 +212,7 @@ int32_t EventGetPlayerControllerHandleByKey(void* pointer, uint32_t key)
 {
     auto* event = static_cast<IGameEvent*>(pointer);
     const auto* symbol = FindKey(key);
-    return event && symbol ? EntityHandle(event->GetPlayerController(*symbol)) : -1;
+    return event && symbol ? entities::Handle(event->GetPlayerController(*symbol)) : -1;
 }
 
 bool EventSetPlayerControllerHandleByKey(void* pointer, uint32_t key, int32_t value)
@@ -237,7 +223,7 @@ bool EventSetPlayerControllerHandleByKey(void* pointer, uint32_t key, int32_t va
     if (!event || !symbol)
         return false;
 
-    auto* entity = FindEntity(value);
+    auto* entity = entities::FromHandle(value);
 
     if (value != -1 && !entity)
         return false;

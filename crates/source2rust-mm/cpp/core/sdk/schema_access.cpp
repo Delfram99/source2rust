@@ -58,7 +58,7 @@ static const SchemaClassInfoData_t* FindObjectClass(Object& object, const char* 
 
 bool ResolveEntity(int32_t handle, Object& object)
 {
-    if (!g_pGameResourceServiceServer || !g_pSchemaSystem)
+    if (!g_pSchemaSystem)
         return false;
 
     auto* system = GameEntitySystem();

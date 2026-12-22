@@ -11,7 +11,6 @@ struct RSDamageParams;
 namespace source2rust::entities
 {
 bool Initialize(char* error, std::size_t maxlen);
-CGameEntitySystem* System();
 CEntityInstance* FromHandle(int handle);
 int Handle(CEntityInstance* entity);
 CEntityInstance* FindByClassname(CGameEntitySystem* system, CEntityInstance* start, const char* name);

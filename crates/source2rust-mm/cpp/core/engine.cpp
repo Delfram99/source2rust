@@ -38,8 +38,6 @@ StartSoundEventInfo (*g_EmitSoundFilter)(IRecipientFilter&, CEntityIndex, const 
 
 int32_t FindEntity(int32_t& cached, const char* classname, int team = -1)
 {
-    if (!g_pGameResourceServiceServer)
-        return INVALID_EHANDLE_INDEX;
     auto* system = GameEntitySystem();
     if (!system)
         return INVALID_EHANDLE_INDEX;

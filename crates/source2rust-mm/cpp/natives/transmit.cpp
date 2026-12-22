@@ -2,7 +2,6 @@
 
 #include "engine2/isource2server.h"
 #include "gameentitysystem.h"
-#include "interfaces/interfaces.h"
 
 namespace source2rust
 {
@@ -20,7 +19,7 @@ TransmitBits* GetTransmitBits(uint64_t infoHandle, int32_t entityHandle, Transmi
 
     const CEntityHandle handle(static_cast<uint32_t>(entityHandle));
     index = handle.GetEntryIndex();
-    if (index < 0 || index >= MAX_EDICTS || !g_pGameResourceServiceServer)
+    if (index < 0 || index >= MAX_EDICTS)
         return nullptr;
 
     auto* system = GameEntitySystem();

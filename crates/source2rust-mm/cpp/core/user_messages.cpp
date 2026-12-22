@@ -3,6 +3,7 @@
 #include "dispatch.hpp"
 #include "utils/module.hpp"
 #include "../natives/console.hpp"
+#include "../natives/players.hpp"
 #include <cstrike15_usermessages.pb.h>
 #include <engine2/ivengineserver2.h>
 #include <engine2/inetworkserverservice.h>
@@ -64,7 +65,7 @@ void UserMessageManager::Shutdown()
 
 void UserMessageManager::ConnectClient(int slot)
 {
-    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT || g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() == -1)
+    if (GetPlayerUserId(slot) == -1)
         return;
 
     auto* channel = static_cast<INetChannel*>(g_pEngineServer->GetPlayerNetInfo(CPlayerSlot(slot)));
@@ -84,7 +85,7 @@ void UserMessageManager::ConnectClient(int slot)
 
 void UserMessageManager::DisconnectClient(int slot)
 {
-    if (slot < 0 || slot >= ABSOLUTE_PLAYER_LIMIT)
+    if (!CPlayerSlot(slot).IsValid())
         return;
 
     auto& filter = m_ClientFilters[slot];

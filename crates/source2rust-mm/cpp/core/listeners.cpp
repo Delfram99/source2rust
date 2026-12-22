@@ -211,7 +211,7 @@ void ListenerHooks::TouchListener::AddEntity(CEntityInstance* entity)
 
 void ListenerHooks::TouchListener::RefreshEntities()
 {
-    if (!g_pGameResourceServiceServer || !GameEntitySystem())
+    if (!GameEntitySystem())
         return;
 
     EntityInstanceIter_t iterator;

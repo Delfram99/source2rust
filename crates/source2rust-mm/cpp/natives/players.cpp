@@ -19,18 +19,13 @@ namespace source2rust
 {
 namespace
 {
-bool ValidSlot(int32_t slot)
-{
-    return slot >= 0 && slot < ABSOLUTE_PLAYER_LIMIT;
-}
-
 CEntityInstance* Controller(int32_t slot)
 {
-    if (!g_pGameResourceServiceServer || !ValidSlot(slot) || slot >= GetMaxClients())
+    auto* system = GameEntitySystem();
+    if (!system || slot >= GetMaxClients())
         return nullptr;
 
-    auto* system = GameEntitySystem();
-    return system ? system->GetPlayerController(CPlayerSlot(slot)) : nullptr;
+    return system->GetPlayerController(CPlayerSlot(slot));
 }
 
 CEntityInstance* Controller(const RSSchemaObject* object)
@@ -44,7 +39,7 @@ int ConnectedSlot(const RSSchemaObject* object)
     if (!controller)
         return -1;
     const int slot = controller->GetEntityIndex().Get() - 1;
-    return ValidSlot(slot) && gPlugin.IsClientConnected(slot) ? slot : -1;
+    return IsPlayerConnected(slot) ? slot : -1;
 }
 
 CEntityInstance* Entity(const RSSchemaObject* object, const char* className)
@@ -101,7 +96,7 @@ int32_t GetCurrentPawnHandle(int32_t slot) noexcept
 
 bool IsPlayerConnected(int32_t slot) noexcept
 {
-    return ValidSlot(slot) && gPlugin.IsClientConnected(slot);
+    return CPlayerSlot(slot).IsValid() && gPlugin.IsClientConnected(slot);
 }
 
 bool GetPlayerVoiceFlags(const RSSchemaObject* object, uint8_t* flags) noexcept
@@ -145,12 +140,12 @@ bool SetPlayerListenOverride(const RSSchemaObject* receiver, const RSSchemaObjec
 
 bool IsPlayerInGame(int32_t slot) noexcept
 {
-    return ValidSlot(slot) && gPlugin.IsClientInGame(slot);
+    return CPlayerSlot(slot).IsValid() && gPlugin.IsClientInGame(slot);
 }
 
 bool IsPlayerFakeClient(int32_t slot) noexcept
 {
-    return ValidSlot(slot) && gPlugin.IsClientFake(slot);
+    return CPlayerSlot(slot).IsValid() && gPlugin.IsClientFake(slot);
 }
 
 bool IsPlayerAuthorized(int32_t slot) noexcept
@@ -202,7 +197,13 @@ bool BanIdentity(uint64_t steam_id, float duration, bool kick) noexcept
 
 int32_t GetPlayerUserId(int32_t slot) noexcept
 {
-    return ValidSlot(slot) ? g_pEngineServer->GetPlayerUserId(CPlayerSlot(slot)).Get() : -1;
+    const CPlayerSlot playerSlot(slot);
+    if (!playerSlot.IsValid())
+        return -1;
+
+    // CPlayerUserId stores the engine's -1 sentinel as an unsigned short.
+    const auto userId = g_pEngineServer->GetPlayerUserId(playerSlot);
+    return userId == CPlayerUserId(-1) ? -1 : userId.Get();
 }
 
 const char* GetPlayerIp(int32_t slot) noexcept

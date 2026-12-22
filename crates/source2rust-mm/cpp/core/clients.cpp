@@ -67,14 +67,18 @@ KHook::Return<void> Source2RustPlugin::Hook_ClientPutInServer(IServerGameClients
 KHook::Return<void> Source2RustPlugin::Hook_ClientDisconnect(IServerGameClients*, CPlayerSlot slot, ENetworkDisconnectionReason reason, const char*, uint64, const char*)
 {
     RSDispatchListeners<void (*)(int32_t, int32_t)>(LISTENER_ON_CLIENT_DISCONNECT, slot.Get(), static_cast<int32_t>(reason));
-    g_UserMessages.DisconnectClient(slot.Get());
-    g_ConVars.ClearClient(slot.Get());
-    voice::ClearClient(slot.Get());
-    m_PendingAuthentications -= m_Clients[slot.Get()].pendingAuth;
-    m_Clients[slot.Get()] = {};
-    rs_admin_disconnect(slot.Get());
-
+    ClearClientState(slot.Get());
     return {KHook::Action::Ignore};
+}
+
+void Source2RustPlugin::ClearClientState(int slot)
+{
+    g_UserMessages.DisconnectClient(slot);
+    g_ConVars.ClearClient(slot);
+    voice::ClearClient(slot);
+    m_PendingAuthentications -= m_Clients[slot].pendingAuth;
+    m_Clients[slot] = {};
+    rs_admin_disconnect(slot);
 }
 
 KHook::Return<bool> Source2RustPlugin::Hook_ClientConnect(IServerGameClients*, CPlayerSlot slot, const char* name, uint64 xuid, const char* networkId, bool,

@@ -132,6 +132,7 @@ private:
     KHook::Return<bool> Hook_ActivateServer(INetworkGameServer*);
     static void UpdatePluginsAndConVars();
     void UpdateClientListeners(bool simulating);
+    void ClearClientState(int slot);
     bool InstallServerHooks(char* error, std::size_t maxlen);
     void RemoveServerHooks();
 

@@ -192,7 +192,7 @@ void Initialize()
 
 int32_t Create(const char* layout, const char* targetName)
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     if (!available || !system || !layout || !*layout || !targetName)
         return INVALID_EHANDLE_INDEX;
 

@@ -88,102 +88,56 @@ bool schema::CanAccessField(const SchemaKey& key)
     return false;
 }
 
-static bool IsFieldNetworked(const char* cppName, SchemaClassFieldData_t& field)
+static void InitSchemaKeyValueMap(const SchemaClassInfoData_t* info, SchemaKeyValueMap_t& fields, const CNetworkSerializerCodeGenDatabase& database, bool chainOnly = false)
 {
-    if (!GameEntitySystem())
-        return false;
+    const auto& classes = database.m_ClassInfos;
+    const auto index = classes.Find(info->m_pName);
+    const auto* serializer = index != classes.InvalidIndex() ? classes[index] : nullptr;
 
-    // Just use a random class to get access to the full database, as some schema classes don't have entity representations
-    CNetworkSerializerCodeGenDatabase* pDatabase = GameEntitySystem()->FindClassByName("CBaseEntity")->m_NetworkSerializerInfo->m_pDatabase;
-    int index = pDatabase->m_ClassInfos.Find(cppName);
-
-    if (index == pDatabase->m_ClassInfos.InvalidIndex())
-        return false;
-
-    if (pDatabase->m_ClassInfos[index]->FindField(field.m_pName))
-        return true;
-
-    return false;
-}
-
-// Try to recursively find __m_pChainEntity in base classes
-// (e.g. CCSGameRules -> CTeamplayRules -> CMultiplayRules -> CGameRules, in this case it's in CGameRules)
-static void InitChainOffset(SchemaClassInfoData_t* pClassInfo, SchemaKeyValueMap_t& keyValueMap)
-{
-    short fieldsSize = pClassInfo->m_nNumFields;
-    SchemaClassFieldData_t* pFields = pClassInfo->m_pFields;
-
-    for (int i = 0; i < fieldsSize; ++i)
+    for (int i = 0; i < info->m_nNumFields; ++i)
     {
-        SchemaClassFieldData_t& field = pFields[i];
-
-        if (hash_32_fnv1a_const(field.m_pName) != g_ChainKey)
+        const auto& field = info->m_pFields[i];
+        const auto hash = hash_32_fnv1a_const(field.m_pName);
+        if (chainOnly && hash != g_ChainKey)
             continue;
 
-        std::pair<uint32_t, SchemaKey> keyValuePair;
-        keyValuePair.first = g_ChainKey;
-        keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
-        keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pName, field);
-        keyValuePair.second.restricted = schema::IsFieldRestricted(field.m_pName);
-        keyValuePair.second.field = &field;
-        keyValuePair.second.owner = pClassInfo;
-
-        int size = 0;
-        uint8 alignment = 0;
-        if (field.m_pType && field.m_pType->GetSizeAndAlignment(size, alignment))
-            keyValuePair.second.size = size;
-
-        keyValueMap.insert(keyValuePair);
-        return;
-    }
-
-    // Not the base class yet, keep looking
-    if (pClassInfo->m_nNumBaseClasses)
-        return InitChainOffset(pClassInfo->m_pBaseClasses[0].m_pClass, keyValueMap);
-}
-
-static void InitSchemaKeyValueMap(SchemaClassInfoData_t* pClassInfo, SchemaKeyValueMap_t& keyValueMap)
-{
-    short fieldsSize = pClassInfo->m_nNumFields;
-    SchemaClassFieldData_t* pFields = pClassInfo->m_pFields;
-
-    for (int i = 0; i < fieldsSize; ++i)
-    {
-        SchemaClassFieldData_t& field = pFields[i];
-
 #ifdef _DEBUG
-        Message("%s::%s found at -> 0x%X - %p\n", pClassInfo->m_pName, field.m_pName, field.m_nSingleInheritanceOffset, static_cast<void*>(&field));
+        Message("%s::%s found at -> 0x%X - %p\n", info->m_pName, field.m_pName, field.m_nSingleInheritanceOffset, static_cast<const void*>(&field));
 #endif
 
-        std::pair<uint32_t, SchemaKey> keyValuePair;
-        keyValuePair.first = hash_32_fnv1a_const(field.m_pName);
-        keyValuePair.second.offset = field.m_nSingleInheritanceOffset;
-        keyValuePair.second.networked = IsFieldNetworked(pClassInfo->m_pName, field);
-        keyValuePair.second.restricted = schema::IsFieldRestricted(field.m_pName);
-        keyValuePair.second.field = &field;
-        keyValuePair.second.owner = pClassInfo;
+        SchemaKey key{};
+        key.offset = field.m_nSingleInheritanceOffset;
+        key.networked = serializer && serializer->FindField(field.m_pName);
+        key.restricted = schema::IsFieldRestricted(field.m_pName);
+        key.field = &field;
+        key.owner = info;
 
         int size = 0;
         uint8 alignment = 0;
         if (field.m_pType && field.m_pType->GetSizeAndAlignment(size, alignment))
-            keyValuePair.second.size = size;
+            key.size = size;
 
-        keyValueMap.insert(keyValuePair);
+        fields.emplace(hash, key);
+        if (chainOnly)
+            return;
     }
 
-    // If this is a child class there might be a parent class with __m_pChainEntity
-    if (!keyValueMap.contains(g_ChainKey) && pClassInfo->m_nNumBaseClasses)
-        InitChainOffset(pClassInfo->m_pBaseClasses[0].m_pClass, keyValueMap);
+    // Only __m_pChainEntity is inherited in this lookup table.
+    if (!fields.contains(g_ChainKey) && info->m_nNumBaseClasses)
+        InitSchemaKeyValueMap(info->m_pBaseClasses[0].m_pClass, fields, database, true);
 }
 
 static bool InitSchemaFieldsForClass(SchemaTableMap_t& tableMap, const char* className, uint32_t classKey)
 {
-    if (!g_pSchemaSystem || !g_pGameResourceServiceServer || !GameEntitySystem())
+    auto* system = GameEntitySystem();
+    if (!g_pSchemaSystem || !system)
         return false;
 
-    auto* entityClass = GameEntitySystem()->FindClassByName("CBaseEntity");
+    // CBaseEntity gives access to the shared serializer database, even for non-entity classes.
+    auto* entityClass = system->FindClassByName("CBaseEntity");
     if (!entityClass || !entityClass->m_NetworkSerializerInfo || !entityClass->m_NetworkSerializerInfo->m_pDatabase)
         return false;
+    const auto& database = *entityClass->m_NetworkSerializerInfo->m_pDatabase;
 
     CSchemaSystemTypeScope* pType = g_pSchemaSystem->FindTypeScopeForModule(MODULE_PREFIX "server" MODULE_EXT);
 
@@ -203,7 +157,7 @@ static bool InitSchemaFieldsForClass(SchemaTableMap_t& tableMap, const char* cla
 
     SchemaKeyValueMap_t& keyValueMap = tableMap.insert(std::make_pair(classKey, SchemaKeyValueMap_t())).first->second;
 
-    InitSchemaKeyValueMap(pClassInfo, keyValueMap);
+    InitSchemaKeyValueMap(pClassInfo, keyValueMap, database);
 
     return true;
 }

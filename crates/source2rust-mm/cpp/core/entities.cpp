@@ -114,14 +114,9 @@ bool Initialize(char* error, std::size_t maxlen)
     return true;
 }
 
-CGameEntitySystem* System()
-{
-    return g_pGameResourceServiceServer ? GameEntitySystem() : nullptr;
-}
-
 CEntityInstance* FromHandle(int handle)
 {
-    auto* system = System();
+    auto* system = GameEntitySystem();
     return system ? system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(handle))) : nullptr;
 }
 

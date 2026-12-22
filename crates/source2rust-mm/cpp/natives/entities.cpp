@@ -149,7 +149,7 @@ bool IsEntityPlayerController(const RSSchemaObject* object, uint8_t* outValue) n
 
 int32_t EntityIndexToHandle(int32_t entityIndex) noexcept
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     return system ? entities::Handle(system->GetEntityInstance(CEntityIndex(entityIndex))) : INVALID_EHANDLE_INDEX;
 }
 
@@ -183,7 +183,7 @@ const char* GetEntityName(const RSSchemaObject* object) noexcept
 
 int32_t FindEntityByClassname(int32_t startHandle, const char* classname) noexcept
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     if (!system || !classname || !*classname)
         return INVALID_EHANDLE_INDEX;
     auto* start = system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(startHandle)));
@@ -194,7 +194,7 @@ int32_t FindEntityByClassname(int32_t startHandle, const char* classname) noexce
 
 int32_t FindEntityByName(int32_t startHandle, const char* name) noexcept
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     if (!system || !name || !*name)
         return INVALID_EHANDLE_INDEX;
     auto* start = system->GetEntityInstance(CEntityHandle(static_cast<uint32_t>(startHandle)));
@@ -205,7 +205,7 @@ int32_t FindEntityByName(int32_t startHandle, const char* name) noexcept
 
 int32_t GetFirstActiveEntity() noexcept
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     auto* identity = system ? system->m_EntityList.m_pFirstActiveEntity : nullptr;
     return identity ? identity->GetRefEHandle().ToInt() : INVALID_EHANDLE_INDEX;
 }
@@ -219,14 +219,14 @@ int32_t GetNextActiveEntity(int32_t entityHandle) noexcept
 
 int32_t CreateEntityByName(const char* classname) noexcept
 {
-    if (!classname || !*classname || !entities::System())
+    if (!classname || !*classname || !GameEntitySystem())
         return INVALID_EHANDLE_INDEX;
     return entities::Handle(entities::Create(classname));
 }
 
 int32_t SpawnEntityByClassname(const char* classname, uint64_t keyValues) noexcept
 {
-    auto* system = entities::System();
+    auto* system = GameEntitySystem();
     auto* keys = reinterpret_cast<CEntityKeyValues*>(keyValues);
     // A queued key set is read-only, so the SDK cannot replace its classname.
     if (!system || !classname || !*classname || (keys && keys->IsQueuedForSpawn()))
@@ -273,7 +273,7 @@ bool QueueEntityInput(const RSSchemaObject* object, const char* inputName, const
     auto* caller = callerObject ? Instance(callerObject) : nullptr;
     if ((activatorObject && !activator) || (callerObject && !caller))
         return false;
-    entities::QueueInput(entities::System(), entity, inputName, activator, caller, value, delay);
+    entities::QueueInput(GameEntitySystem(), entity, inputName, activator, caller, value, delay);
     return true;
 }
 
@@ -308,7 +308,7 @@ bool TakeEntityDamage(const RSSchemaObject* object, const RSSchemaObject* inflic
     // TakeDamageOld requires a real source. Entity zero represents world damage.
     if (!inflictor)
     {
-        inflictor = entities::System()->GetEntityInstance(CEntityIndex(0));
+        inflictor = GameEntitySystem()->GetEntityInstance(CEntityIndex(0));
         if (!inflictor)
             return false;
     }
@@ -430,7 +430,7 @@ void* GetEntityRawPointer(const RSSchemaObject* object) noexcept
 
 void* GetWeaponVDataFromKey(const char* name) noexcept
 {
-    return name && *name && entities::System() ? entities::WeaponVDataFromKey(name) : nullptr;
+    return name && *name && GameEntitySystem() ? entities::WeaponVDataFromKey(name) : nullptr;
 }
 
 void* GetWeaponVData(const RSSchemaObject* object) noexcept

@@ -26,6 +26,7 @@
 #include "core/voice.hpp"
 #include "natives/console.hpp"
 #include "natives/engine.hpp"
+#include "natives/players.hpp"
 
 #include "source2rust_ffi.hpp"
 #include "rust_abi_layout.inl"
@@ -135,12 +136,8 @@ void Source2RustPlugin::AddEntityListener()
 
 void Source2RustPlugin::RemoveEntityListener()
 {
-    if (!g_pGameResourceServiceServer)
-        return;
-
-    CGameEntitySystem* pEntitySystem = GameEntitySystem();
-    if (pEntitySystem)
-        pEntitySystem->RemoveListenerEntity(&m_EntityListener);
+    if (auto* system = GameEntitySystem())
+        system->RemoveListenerEntity(&m_EntityListener);
 }
 
 bool Source2RustPlugin::Load(PluginId id, ISmmAPI* ismm, char* error, size_t maxlen, bool late)
@@ -409,6 +406,12 @@ KHook::Return<void> Source2RustPlugin::Hook_LogPrint(IVEngineServer2*, const cha
 KHook::Return<void> Source2RustPlugin::Hook_StartupServer(INetworkServerService*, const GameSessionConfiguration_t&, ISource2WorldSession*, const char* pszMapName)
 {
     logger::MapStart(pszMapName);
+
+    // changelevel can discard bots without calling ClientDisconnect.
+    for (int slot = 0; slot < ABSOLUTE_PLAYER_LIMIT; ++slot)
+        if (m_Clients[slot].fake && GetPlayerUserId(slot) == -1)
+            ClearClientState(slot);
+
     rs_timer_on_map_start();
     typed_hooks::MapStart();
     rs_admin_rebuild_cache();
