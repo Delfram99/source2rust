@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  # A docs-only push must not cancel an earlier build on main.
+  # A push that skips the release build must not cancel an earlier one on main.
   group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
@@ -20,25 +20,17 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       docs_only: ${{ steps.scope.outputs.docs_only }}
+      build: ${{ steps.scope.outputs.build }}
+      native_tests: ${{ steps.scope.outputs.native_tests }}
+      core_tests: ${{ steps.scope.outputs.core_tests }}
     steps:
       - uses: actions/checkout@v6
-        if: github.event_name == 'pull_request'
         with:
-          fetch-depth: 2
+          # A push can span multiple commits. PRs only need the merge's first parent.
+          fetch-depth: ${{ github.event_name == 'push' && '0' || '2' }}
           persist-credentials: false
       - id: scope
-        run: |
-          docs_only=false
-          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            # Compare the proposed merge with the base branch, regardless of the PR title.
-            if git diff --quiet HEAD^1 HEAD -- . ':(exclude)*.md'; then
-              docs_only=true
-            fi
-          elif [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            # A trailing docs commit must not hide code changes in the same push.
-            docs_only=$(jq '.commits | length > 0 and all(.[]; .message | test("^docs?:"; "i"))' "$GITHUB_EVENT_PATH")
-          fi
-          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+        run: python3 .github/scripts/ci-scope.py
 
   formatting:
     needs: scope
@@ -70,7 +62,7 @@ jobs:
 
   build:
     needs: scope
-    if: *code-checks
+    if: needs.scope.outputs.build == 'true'
     name: Release build (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     permissions:
@@ -153,9 +145,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          submodules: recursive
+          submodules: ${{ needs.scope.outputs.native_tests == 'true' && 'recursive' || 'false' }}
       - name: Reserve swap for the native SDK build
-        if: runner.os == 'Linux' && github.event.repository.private
+        if: needs.scope.outputs.native_tests == 'true' && runner.os == 'Linux' && github.event.repository.private
         run: |
           swap="$RUNNER_TEMP/sdk.swap"
           sudo fallocate -l 4G "$swap"
@@ -163,7 +155,7 @@ jobs:
           sudo mkswap "$swap"
           sudo swapon "$swap"
       - name: Install libclang
-        if: runner.os == 'Linux'
+        if: needs.scope.outputs.native_tests == 'true' && runner.os == 'Linux'
         env:
           LLVM_MAJOR: "23"
         shell: bash
@@ -174,7 +166,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends "libclang-${LLVM_MAJOR}-dev"
           echo "LIBCLANG_PATH=/usr/lib/llvm-${LLVM_MAJOR}/lib" >> "$GITHUB_ENV"
       - name: Install libclang for the MSVC headers
-        if: runner.os == 'Windows'
+        if: needs.scope.outputs.native_tests == 'true' && runner.os == 'Windows'
         working-directory: ${{ runner.temp }}
         run: |
           $version = '23.1.7'
@@ -189,6 +181,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'LLVM extraction failed' }
           "LIBCLANG_PATH=$PWD\$llvm\bin" >> $env:GITHUB_ENV
       - *compiler-cache
-      - name: Run workspace tests including native SDK integration tests
+      - name: Run workspace tests
         env: *compiler-env
-        run: cargo test --locked --workspace --no-fail-fast -- --include-ignored
+        run: >-
+          cargo test --locked --workspace --no-fail-fast
+          ${{ needs.scope.outputs.native_tests != 'true' && '--exclude generate-sdk' || '' }}
+          ${{ needs.scope.outputs.core_tests != 'true' && '--exclude source2rust-core' || '' }}
+          -- --include-ignored
