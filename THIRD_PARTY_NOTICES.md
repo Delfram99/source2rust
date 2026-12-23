@@ -196,7 +196,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ### License overview
 
-- MIT License: 72 package(s)
+- MIT License: 73 package(s)
 - GNU General Public License v3.0 only: 8 package(s)
 - Apache License 2.0: 3 package(s)
 - ISC License: 2 package(s)
@@ -718,11 +718,11 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>cc 1.14.0 and related packages</strong> - MIT License</summary>
+<summary><strong>cc 1.15.0 and related packages</strong> - MIT License</summary>
 
 Used by:
 
-- [cc 1.14.0](https://github.com/rust-lang/cc-rs)
+- [cc 1.15.0](https://github.com/rust-lang/cc-rs)
 - [cfg-if 1.0.5](https://github.com/rust-lang/cfg-if)
 - [find-msvc-tools 0.1.18](https://github.com/rust-lang/cc-rs)
 - [socket2 0.6.7](https://github.com/rust-lang/socket2)
@@ -1182,11 +1182,11 @@ DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>smallvec 1.16.6</strong> - MIT License</summary>
+<summary><strong>smallvec 1.16.7</strong> - MIT License</summary>
 
 Used by:
 
-- [smallvec 1.16.6](https://github.com/smallvec/smallvec)
+- [smallvec 1.16.7](https://github.com/smallvec/smallvec)
 
 <pre>Copyright (c) 2018 The Servo Project Developers
 
@@ -1462,11 +1462,11 @@ SOFTWARE.
 </details>
 
 <details>
-<summary><strong>libc 0.2.191</strong> - MIT License</summary>
+<summary><strong>libc 0.2.192</strong> - MIT License</summary>
 
 Used by:
 
-- [libc 0.2.191](https://github.com/rust-lang/libc)
+- [libc 0.2.192](https://github.com/rust-lang/libc)
 
 <pre>Copyright (c) The Rust Project Developers
 
@@ -1557,10 +1557,11 @@ OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWA
 </details>
 
 <details>
-<summary><strong>windows-link 0.2.1 and related packages</strong> - MIT License</summary>
+<summary><strong>windows-link 0.101.0 and related packages</strong> - MIT License</summary>
 
 Used by:
 
+- [windows-link 0.101.0](https://github.com/microsoft/windows-rs)
 - [windows-link 0.2.1](https://github.com/microsoft/windows-rs)
 - [windows-sys 0.61.2](https://github.com/microsoft/windows-rs)
 
@@ -1586,11 +1587,11 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 </details>
 
 <details>
-<summary><strong>tokio 1.54.2</strong> - MIT License</summary>
+<summary><strong>tokio 1.55.0</strong> - MIT License</summary>
 
 Used by:
 
-- [tokio 1.54.2](https://github.com/tokio-rs/tokio)
+- [tokio 1.55.0](https://github.com/tokio-rs/tokio)
 
 <pre>MIT License
 
@@ -1622,7 +1623,7 @@ SOFTWARE.
 Used by:
 
 - [fastrand 2.5.0](https://github.com/smol-rs/fastrand)
-- [inventory 0.3.25](https://github.com/dtolnay/inventory)
+- [inventory 0.3.27](https://github.com/dtolnay/inventory)
 - [itoa 1.0.19](https://github.com/dtolnay/itoa)
 - [linux-raw-sys 0.12.1](https://github.com/sunfishcode/linux-raw-sys)
 - [once_cell 1.21.4](https://github.com/matklad/once_cell)
@@ -1632,7 +1633,7 @@ Used by:
 - [proc-macro-crate 3.5.0](https://github.com/bkchr/proc-macro-crate)
 - [proc-macro2 1.0.107](https://github.com/dtolnay/proc-macro2)
 - [quote 1.0.47](https://github.com/dtolnay/quote)
-- [rustix 1.1.6](https://github.com/bytecodealliance/rustix)
+- [rustix 1.1.7](https://github.com/bytecodealliance/rustix)
 - [serde 1.0.230](https://github.com/serde-rs/serde)
 - [serde_core 1.0.230](https://github.com/serde-rs/serde)
 - [serde_derive 1.0.230](https://github.com/serde-rs/serde)
