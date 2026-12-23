@@ -176,18 +176,18 @@ dependencies = [
 
 [[package]]
 name = "generate-events"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "heck",
 ]
 
 [[package]]
 name = "generate-schema"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "generate-sdk"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cbindgen",
  "cc",
@@ -586,7 +586,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cc",
  "hex",
@@ -599,14 +599,14 @@ dependencies = [
 
 [[package]]
 name = "source2rust-abi"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cbindgen",
 ]
 
 [[package]]
 name = "source2rust-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cbindgen",
  "cc",
@@ -627,7 +627,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-cs2"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "bitflags",
  "smallvec",
@@ -640,7 +640,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-extension-sdk-cs2"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cc",
  "hex",
@@ -652,7 +652,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-host"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "inventory",
  "libc",
@@ -672,7 +672,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-macros"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -682,7 +682,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-runtime"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "futures-util",
  "source2rust-abi",
@@ -692,7 +692,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-sdk"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "bitflags",
  "jsonc-parser",
@@ -709,7 +709,7 @@ dependencies = [
 
 [[package]]
 name = "source2rust-sys"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "source2rust-abi",
  "source2rust-cs2",
@@ -899,7 +899,7 @@ dependencies = [
 
 [[package]]
 name = "xtask"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "jsonc-parser",
  "serde",

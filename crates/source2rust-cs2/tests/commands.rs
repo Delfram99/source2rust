@@ -263,7 +263,7 @@ const ECHO: &str = "rs_echo";
 const ECHO_DESCRIPTION: &str = "Reply to the caller";
 
 #[console_command(ECHO, ECHO_DESCRIPTION)]
-#[command_helper(min_args = 1, usage = "<message>")]
+#[command_helper(min_args = 1, usage = "<message>", who_can_execute = ClientAndServer)]
 fn echo<'a>(_: Option<CCSPlayerController>, command: &CommandInfo<'a>) {
     command.reply(command.args());
 }

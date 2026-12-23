@@ -171,7 +171,7 @@ pub fn listener(attr: TokenStream, item: TokenStream) -> TokenStream {
 /// Use `#[console_command("rs_name", "Description")]` on a synchronous function
 /// with two parameters and no return value. The name and description can be `&str` constants.
 /// A player parameter requires a client. Wrap it in `Option` to allow the server console.
-/// This is required for `who_can_execute = ServerOnly`.
+/// Both `ServerOnly` and `ClientAndServer` require an optional player.
 /// The second parameter can be `&CommandInfo`, `CommandInfo`, `&CommandArgs`, `CommandArgs`
 /// or the full command line as `&str`. [`register_command!`] accepts the same handlers.
 /// Place `command_helper` and `requires_permissions` below this attribute.

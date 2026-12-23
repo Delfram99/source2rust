@@ -22,9 +22,9 @@ fn callback(handler: &impl ToTokens, kind: CallbackKind<'_>) -> TokenStream {
         ),
         CallbackKind::Command(options) => {
             let CommandOptions { who, min_args, usage, .. } = options;
-            // A server-only command can never supply a player.
+            // The server console has no player.
             let caller = match who {
-                Some(who) if who == "ServerOnly" => {
+                Some(who) if who == "ServerOnly" || who == "ClientAndServer" => {
                     quote_spanned!(Span::mixed_site()=> ::core::option::Option<#sdk::commands::CommandPlayer>)
                 }
                 _ => quote_spanned!(Span::mixed_site()=> _),

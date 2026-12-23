@@ -10,7 +10,7 @@ macro_rules! __command_handlers {
         #[doc(hidden)]
         #[diagnostic::on_unimplemented(
             message = "expected a synchronous command handler with signature `fn(player, command) -> ()`",
-            note = "server-only commands require an optional player"
+            note = "`ServerOnly` and `ClientAndServer` require the player parameter to be wrapped in `Option`"
         )]
         pub trait CommandHandler<Caller, Argument>: Sized {
             const USAGE: CommandUsage;

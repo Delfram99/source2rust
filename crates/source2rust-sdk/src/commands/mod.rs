@@ -85,7 +85,15 @@ pub enum CommandUsage {
     ClientOnly,
     /// Allow only the server console; client attempts are silently rejected.
     ServerOnly,
-    /// Accept either a client or the server console.
+    /// Accept either a client or the server console. The player parameter must be optional.
+    ///
+    /// ```compile_fail,E0277
+    /// use source2rust_sdk::prelude::*;
+    ///
+    /// #[console_command("rs_status", "Show status")]
+    /// #[command_helper(who_can_execute = ClientAndServer)]
+    /// fn status(_player: Client, _command: &CommandInfo) {}
+    /// ```
     ClientAndServer,
 }
 
