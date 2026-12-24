@@ -247,7 +247,7 @@ bool InitializeMetadata()
 
 void ShutdownMetadata()
 {
-    detail::ClearNotificationCache();
+    detail::ClearAccessCaches();
     fields = {};
     g_Metadata.clear();
     g_VDataOffset = -1;

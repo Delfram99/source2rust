@@ -8,6 +8,7 @@
 #include "interfaces/interfaces.h"
 #include "schemasystem/schemasystem.h"
 
+#include <array>
 #include <cstring>
 #include <unordered_map>
 
@@ -78,37 +79,61 @@ bool ResolveEntity(int32_t handle, Object& object)
     return info != nullptr;
 }
 
+struct FieldBinding
+{
+    const SchemaClassInfoData_t* objectClass;
+    const SchemaClassInfoData_t* declaringClass;
+    size_t baseOffset;
+    SchemaKey key;
+};
+
+// Game-thread metadata only. Never retain entity addresses or strings owned by plugins.
+static std::array<FieldBinding, 256> fieldBindings{};
+
+static bool MatchesField(const SchemaKey& key, const char* className, const char* fieldName)
+{
+    return std::strcmp(key.owner->m_pName, className) == 0 && std::strcmp(key.field->m_pName, fieldName) == 0;
+}
+
 bool FindField(Object object, const char* className, const char* fieldName, Field& field)
 {
-    if (!fieldName || !*fieldName)
+    if (!object.info || !className || !*className || !fieldName || !*fieldName)
         return false;
 
-    size_t baseOffset = 0;
-    auto* info = FindObjectClass(object, className, baseOffset);
-    if (!info)
-        return false;
+    const auto fieldHash = hash_32_fnv1a_const(fieldName);
+    const auto classSlot = reinterpret_cast<uintptr_t>(object.info) / alignof(SchemaClassInfoData_t);
+    auto& binding = fieldBindings[(classSlot ^ fieldHash) % fieldBindings.size()];
 
-    auto key = schema::GetOffset(className, hash_32_fnv1a_const(className), fieldName, hash_32_fnv1a_const(fieldName));
-    if (!key.field || !key.owner || !key.field->m_pType || key.size <= 0 || key.offset < 0)
-        return false;
+    if (binding.objectClass != object.info || !MatchesField(binding.key, className, fieldName))
+    {
+        size_t baseOffset = 0;
+        auto* info = FindObjectClass(object, className, baseOffset);
+        
+        if (!info)
+            return false;
 
-    if (std::strcmp(key.owner->m_pName, className) != 0 || std::strcmp(key.field->m_pName, fieldName) != 0)
-        return false;
+        const auto key = schema::GetOffset(className, hash_32_fnv1a_const(className), fieldName, fieldHash);
+        
+        if (!key.field || !key.owner || !key.field->m_pType || key.size <= 0 || key.offset < 0 || !MatchesField(key, className, fieldName))
+            return false;
 
-    if (!schema::CanAccessField(key))
-        return false;
+        if (info->m_nSizeOf < key.size || key.offset > info->m_nSizeOf - key.size)
+            return false;
+        
+        if (object.info->m_nSizeOf < key.size || baseOffset + key.offset > static_cast<size_t>(object.info->m_nSizeOf - key.size))
+            return false;
 
-    if (info->m_nSizeOf < key.size || key.offset > info->m_nSizeOf - key.size)
-        return false;
+        binding = {object.info, info, baseOffset, key};
+    }
 
-    size_t offset = baseOffset + key.offset;
-    if (object.info->m_nSizeOf < key.size || offset > static_cast<size_t>(object.info->m_nSizeOf - key.size))
+    if (!schema::CanAccessField(binding.key))
         return false;
 
     Object declaringObject = object;
-    declaringObject.pointer += baseOffset;
-    declaringObject.info = info;
-    field = {declaringObject, key, object.pointer + offset};
+    declaringObject.pointer += binding.baseOffset;
+    declaringObject.info = binding.declaringClass;
+    field = {declaringObject, binding.key, declaringObject.pointer + binding.key.offset};
+    
     return true;
 }
 
@@ -155,8 +180,9 @@ struct NotificationLayout
 
 static std::unordered_map<const SchemaClassInfoData_t*, NotificationLayout> notificationLayouts;
 
-void ClearNotificationCache()
+void ClearAccessCaches()
 {
+    fieldBindings.fill({});
     notificationLayouts.clear();
 }
 

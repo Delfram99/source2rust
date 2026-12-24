@@ -54,7 +54,7 @@ bool ResolveVData(Value& value);
 bool ResolveMember(Value& value, const char* className, const char* fieldName);
 bool ValueAsObject(Value& value, Object& object);
 bool CanNotify(const Value& value, bool changeState);
-void ClearNotificationCache();
+void ClearAccessCaches();
 bool CompatibleValue(const Value& value, RSSchemaValueType kind, uint32_t size);
 bool ReadResolved(const Value& value, RSSchemaValueType kind, uint8_t* output, uint32_t size);
 bool WriteResolved(const Value& value, RSSchemaValueType kind, const uint8_t* input, uint32_t size, bool changeState);
