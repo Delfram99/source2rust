@@ -6,8 +6,8 @@ use source2rust_runtime::panic_guard;
 use source2rust_sdk::players::Player;
 
 use super::{MENUS, buttons, encode, finish, input, render, restore_pawn, send};
-use crate::CCSPlayerController;
 use crate::schema::enums::MoveType_t;
+use crate::{CCSPlayerController, engine};
 
 pub(super) extern "C" fn on_frame(simulating: bool, _: bool, _: bool) {
     if !simulating {
@@ -20,9 +20,14 @@ pub(super) extern "C" fn on_frame(simulating: bool, _: bool, _: bool) {
 fn tick() {
     let active: SmallVec<[(i32, u64); 16]> = MENUS.with_borrow(|menus| menus.active.iter().map(|(&slot, menu)| (slot, menu.id)).collect());
 
+    // html_hud_fix sets m_bGameRestart during live rounds. Longer gaps cause visible flicker without it.
+    let stable_hud = engine::get_game_rules().is_some_and(|rules| rules.try_game_restart().unwrap_or(false));
+    let interval = if stable_hud { 16 } else { 2 };
+    let phase = engine::get_game_tick_count() % interval;
+
     for (slot, id) in active {
         if !panic_guard::catch_or_default("menu tick", || {
-            update(slot, id);
+            update(slot, id, slot % interval == phase);
             true
         }) {
             panic_guard::catch_or_ignore("menu tick cleanup", || finish(slot, Some(id), false));
@@ -30,7 +35,7 @@ fn tick() {
     }
 }
 
-fn update(slot: i32, id: u64) {
+fn update(slot: i32, id: u64, refresh: bool) {
     let Some((player, previous_pawn, saved_move_type, was_spectator)) = MENUS.with_borrow(|menus| {
         let menu = menus.active.get(&slot).filter(|menu| menu.id == id)?;
         Some((menu.player.clone(), menu.pawn.clone(), menu.saved_move_type, menu.spectator))
@@ -65,12 +70,13 @@ fn update(slot: i32, id: u64) {
         restore_pawn(&previous_pawn, saved_move_type);
     }
 
+    let update_pawn = changed_pawn || current_move_type != MoveType_t::MOVETYPE_NONE;
     let pressed_buttons = buttons(&pawn);
     let result = source2rust_host::players::with_client_language(slot, |language| {
         MENUS.with_borrow_mut(|menus| {
             let menu = menus.active.get_mut(&slot).filter(|menu| menu.id == id)?;
 
-            if changed_pawn || current_move_type != MoveType_t::MOVETYPE_NONE {
+            if update_pawn {
                 menu.pawn = pawn.clone();
                 menu.saved_move_type = current_move_type;
                 if changed_pawn {
@@ -84,6 +90,8 @@ fn update(slot: i32, id: u64) {
             if before != (menu.state.page, menu.state.cursor) || menu.language != language {
                 menu.html = encode(render::render_html(&menu.state, language, spectator));
                 language.clone_into(&mut menu.language);
+            } else if !refresh && !update_pawn && matches!(action, input::Action::None) {
+                return None;
             }
 
             Some((action, Rc::clone(&menu.html)))

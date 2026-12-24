@@ -2,6 +2,7 @@ mod common;
 
 use source2rust_abi::*;
 use source2rust_cs2::prelude::*;
+use source2rust_cs2::schema::enums::InputBitMask_t;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
 use std::ffi::{CStr, c_char, c_void};
@@ -9,9 +10,12 @@ use std::sync::LazyLock;
 
 type Lease = (i32, unsafe extern "C" fn(i32, i32));
 thread_local! {
+    static TICK: Cell<i32> = const { Cell::new(0) };
+    static GAME_RESTART: Cell<bool> = const { Cell::new(false) };
     static CONTROLLERS: Cell<[i32; 2]> = const { Cell::new([100, 101]) };
     static PAWNS: Cell<[i32; 2]> = const { Cell::new([200, 201]) };
     static BUTTONS: Cell<[u64; 2]> = const { Cell::new([0, 0]) };
+    static LANGUAGE: Cell<&'static CStr> = const { Cell::new(c"en") };
     static MOVEMENT: RefCell<BTreeMap<i32, u8>> = RefCell::new(BTreeMap::from([(200, 2), (201, 7), (300, 2)]));
     static HOOKS: RefCell<Vec<(i32, *const c_void)>> = const { RefCell::new(Vec::new()) };
     static LEASES: RefCell<BTreeMap<i32, Lease>> = RefCell::default();
@@ -38,7 +42,23 @@ unsafe extern "C" fn fake(_: i32) -> bool {
 }
 
 unsafe extern "C" fn language(_: i32) -> *const c_char {
-    c"en".as_ptr()
+    LANGUAGE.get().as_ptr()
+}
+
+unsafe extern "C" fn tick_count() -> i32 {
+    TICK.get()
+}
+
+unsafe extern "C" fn game_rules() -> i32 {
+    400
+}
+
+unsafe extern "C" fn game_restart(_: *const RSSchemaObject, _: *const c_char, field: *const c_char, out: *mut u8) -> bool {
+    if unsafe { CStr::from_ptr(field) } != c"m_bGameRestart" {
+        return false;
+    }
+    unsafe { out.write(u8::from(GAME_RESTART.get())) };
+    true
 }
 
 unsafe extern "C" fn valid(object: *const RSSchemaObject, _: *const c_char) -> bool {
@@ -129,6 +149,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
             RSSchemaApi,
             RSSchemaApi {
                 schema_read: Some(read),
+                schema_get_bool: Some(game_restart),
                 schema_is_valid: Some(valid),
                 ..Default::default()
             }
@@ -167,7 +188,14 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
         b"RSConVarApi" => api!(RSConVarApi, Default::default()),
         b"RSTransmitApi" => api!(RSTransmitApi, Default::default()),
         b"RSUserMessageApi" => api!(RSUserMessageApi, Default::default()),
-        b"RSEngineApi" => api!(RSEngineApi, Default::default()),
+        b"RSEngineApi" => api!(
+            RSEngineApi,
+            RSEngineApi {
+                get_game_tick_count: Some(tick_count),
+                get_game_rules: Some(game_rules),
+                ..Default::default()
+            }
+        ),
         b"RSKeyValuesApi" => api!(RSKeyValuesApi, Default::default()),
         b"RSCustomHudApi" => api!(RSCustomHudApi, Default::default()),
         b"RSTraceApi" => api!(RSTraceApi, Default::default()),
@@ -177,6 +205,7 @@ unsafe extern "C" fn interface(name: *const c_char, _: i32) -> *const c_void {
 }
 
 fn frame() {
+    TICK.set(TICK.get() + 1);
     let callback = HOOKS.with_borrow(|hooks| hooks.iter().find(|&&(id, _)| id == LISTENER_ON_GAME_FRAME).map(|&(_, call)| call));
     if let Some(callback) = callback {
         let callback: unsafe extern "C" fn(bool, bool, bool) = unsafe { std::mem::transmute(callback) };
@@ -211,12 +240,22 @@ fn cached_display_callbacks_and_cleanup_preserve_player_and_pawn_identity() {
         assert_eq!(moves[&200], 0);
         assert_eq!(moves[&201], 0);
     });
-    let pointers = OUTPUT.with_borrow(|output| output.clone());
-    for _ in 0..12 {
+    let pointers = OUTPUT.take();
+    assert_eq!(pointers.len(), 2);
+    frame();
+    assert_eq!(OUTPUT.take(), [pointers[1]]);
+    frame();
+    assert_eq!(OUTPUT.take(), [pointers[0]]);
+    GAME_RESTART.set(true);
+    for _ in 3..16 {
         frame();
     }
+    assert!(OUTPUT.take().is_empty());
+    frame();
+    assert_eq!(OUTPUT.take(), [pointers[0]]);
+    frame();
+    assert_eq!(OUTPUT.take(), [pointers[1]]);
     assert_eq!(TRANSLATIONS.get(), 2, "unchanged menus must not be formatted again");
-    OUTPUT.with_borrow(|output| assert!(output.as_chunks::<2>().0.iter().all(|pair| pair.as_slice() == pointers)));
     BUTTONS.set([2, 2]);
     frame();
     assert_eq!(
@@ -232,14 +271,28 @@ fn cached_display_callbacks_and_cleanup_preserve_player_and_pawn_identity() {
 
     menu::open(&first, menu());
     menu::open(&first, menu());
+    OUTPUT.take();
     PAWNS.set([300, 201]);
     frame();
+    assert_eq!(OUTPUT.take().len(), 1, "a new pawn must refresh the menu immediately");
     MOVEMENT.with_borrow(|moves| {
         assert_eq!(moves[&200], 2);
         assert_eq!(moves[&300], 0);
     });
     menu::close(&first);
     assert_eq!(MOVEMENT.with_borrow(|moves| moves[&300]), 2);
+
+    menu::open(&first, Menu::new("Navigate").item("A", |_, _| {}).item("B", |_, _| {}).build());
+    OUTPUT.take();
+    BUTTONS.set([InputBitMask_t::IN_BACK.0, 0]);
+    frame();
+    assert_eq!(OUTPUT.take().len(), 1, "cursor movement must redraw immediately");
+    LANGUAGE.set(c"ru");
+    frame();
+    assert_eq!(OUTPUT.take().len(), 1, "language changes must redraw immediately");
+    frame();
+    assert!(OUTPUT.take().is_empty());
+    menu::close(&first);
 
     menu::open(
         &first,
