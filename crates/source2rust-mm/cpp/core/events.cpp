@@ -186,8 +186,22 @@ bool EventManager::AddListener(const char* name)
 void EventManager::RegisterListeners()
 {
     for (const auto& [name, subscriptions] : m_Subscriptions)
-        if (!subscriptions.empty() && !AddListener(name.c_str()))
+        if (!subscriptions->empty() && !AddListener(name.c_str()))
             logger::Write(LOG_WARN, ("Unknown game event '" + name + "'").c_str());
+}
+
+EventManager::Subscriptions& EventManager::EditSubscriptions(std::shared_ptr<Subscriptions>& subscriptions)
+{
+    if (!subscriptions)
+        subscriptions = std::make_shared<Subscriptions>();
+    else if (subscriptions.use_count() > 1)
+    {
+        // A callback is editing a list still being dispatched on the game thread.
+        subscriptions = std::make_shared<Subscriptions>(*subscriptions);
+        ++m_SubscriptionRevision;
+    }
+
+    return *subscriptions;
 }
 
 bool EventManager::Hook(const char* name, int32_t mode, RSEventCallback callback)
@@ -196,7 +210,7 @@ bool EventManager::Hook(const char* name, int32_t mode, RSEventCallback callback
     if (!name || !*name || !callback || !rs_plugin_can_register(owner) || (mode != EVENT_HOOK_PRE && mode != EVENT_HOOK_POST) || !AddListener(name))
         return false;
 
-    auto& subscriptions = m_Subscriptions[name];
+    auto& subscriptions = EditSubscriptions(m_Subscriptions[name]);
     const Subscription entry{owner, mode, callback};
     if (std::find(subscriptions.begin(), subscriptions.end(), entry) != subscriptions.end())
         return false;
@@ -211,8 +225,9 @@ bool EventManager::Unhook(const char* name, int32_t mode, RSEventCallback callba
     const auto found = m_Subscriptions.find(name);
     if (found == m_Subscriptions.end())
         return false;
-    const bool removed = std::erase(found->second, Subscription{rs_plugin_get_active(), mode, callback}) != 0;
-    if (found->second.empty())
+    auto& subscriptions = EditSubscriptions(found->second);
+    const bool removed = std::erase(subscriptions, Subscription{rs_plugin_get_active(), mode, callback}) != 0;
+    if (subscriptions.empty())
         m_Subscriptions.erase(found);
     return removed;
 }
@@ -224,14 +239,21 @@ int32_t EventManager::Dispatch(IGameEvent* event, RSEventContext& context, int32
         return HOOK_CONTINUE;
 
     const auto snapshot = found->second;
+    const auto revision = m_SubscriptionRevision;
     int32_t result = HOOK_CONTINUE;
-    for (const auto& subscription : snapshot)
+    for (const auto& subscription : *snapshot)
     {
         if (subscription.mode != mode)
             continue;
-        const auto current = m_Subscriptions.find(event->GetName());
-        if (current == m_Subscriptions.end() || std::find(current->second.begin(), current->second.end(), subscription) == current->second.end())
-            continue;
+
+        if (revision != m_SubscriptionRevision)
+        {
+            const auto current = m_Subscriptions.find(event->GetName());
+            if (current == m_Subscriptions.end())
+                break;
+            if (std::find(current->second->begin(), current->second->end(), subscription) == current->second->end())
+                continue;
+        }
 
         ActivePluginScope scope(subscription.owner);
         const auto action = subscription.callback(event, &context);
@@ -256,7 +278,7 @@ KHook::Return<bool> EventManager::Hook_FireEvent(IGameEventManager2* manager, IG
     const auto result = Dispatch(event, context, EVENT_HOOK_PRE);
     const auto found = m_Subscriptions.find(event->GetName());
     const bool hasPost = found != m_Subscriptions.end() &&
-                         std::any_of(found->second.begin(), found->second.end(), [](const auto& subscription) { return subscription.mode == EVENT_HOOK_POST; });
+                         std::any_of(found->second->begin(), found->second->end(), [](const auto& subscription) { return subscription.mode == EVENT_HOOK_POST; });
     m_Pending.push_back({hasPost ? manager->DuplicateEvent(event) : nullptr, context});
 
     if (result >= HOOK_HANDLED)
@@ -339,8 +361,8 @@ int EventManager::LoadFromFile(const char* path, bool searchAll)
 void EventManager::ClearPlugin(uintptr_t pluginId)
 {
     for (auto& [name, subscriptions] : m_Subscriptions)
-        std::erase_if(subscriptions, [pluginId](const auto& subscription) { return subscription.owner == pluginId; });
-    std::erase_if(m_Subscriptions, [](const auto& entry) { return entry.second.empty(); });
+        std::erase_if(EditSubscriptions(subscriptions), [pluginId](const auto& subscription) { return subscription.owner == pluginId; });
+    std::erase_if(m_Subscriptions, [](const auto& entry) { return entry.second->empty(); });
 
     for (auto it = m_OwnedEvents.begin(); it != m_OwnedEvents.end();)
         if (it->second == pluginId)
@@ -367,6 +389,7 @@ void EventManager::Shutdown()
                 m_Manager->FreeEvent(pending.copy);
     }
     m_Subscriptions.clear();
+    ++m_SubscriptionRevision;
     m_OwnedEvents.clear();
     m_Pending.clear();
     m_StartupFiles.reset();

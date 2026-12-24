@@ -6,6 +6,7 @@
 
 #include "rust_abi.hpp"
 
+#include <cstdint>
 #include <map>
 #include <memory>
 #include <optional>
@@ -53,6 +54,8 @@ private:
         bool operator==(const Subscription&) const = default;
     };
 
+    using Subscriptions = std::vector<Subscription>;
+
     struct PendingEvent
     {
         IGameEvent* copy;
@@ -63,6 +66,7 @@ private:
     void BindManager(IGameEventManager2* manager);
     void RegisterListeners();
     bool TakeOwned(IGameEvent* event);
+    Subscriptions& EditSubscriptions(std::shared_ptr<Subscriptions>& subscriptions);
     int32_t Dispatch(IGameEvent* event, RSEventContext& context, int32_t mode);
     KHook::Return<bool> Hook_InitPre(IGameEventManager2* manager);
     KHook::Return<bool> Hook_Init(IGameEventManager2* manager);
@@ -75,7 +79,8 @@ private:
     std::unique_ptr<KHook::Function<bool, IGameEventManager2*>> m_InitHook;
     PluginHook<IGameEventManager2, bool, IGameEvent*, bool> m_FireHook;
     PluginHook<IGameEventManager2, int, const char*, bool> m_LoadEventsHook;
-    std::map<std::string, std::vector<Subscription>, std::less<>> m_Subscriptions;
+    std::map<std::string, std::shared_ptr<Subscriptions>, std::less<>> m_Subscriptions;
+    uint64_t m_SubscriptionRevision = 0;
     std::map<IGameEvent*, uintptr_t> m_OwnedEvents;
     std::vector<PendingEvent> m_Pending;
     std::optional<StartupFiles> m_StartupFiles;
