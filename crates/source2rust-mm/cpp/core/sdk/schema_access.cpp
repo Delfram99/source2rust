@@ -108,18 +108,18 @@ bool FindField(Object object, const char* className, const char* fieldName, Fiel
     {
         size_t baseOffset = 0;
         auto* info = FindObjectClass(object, className, baseOffset);
-        
+
         if (!info)
             return false;
 
         const auto key = schema::GetOffset(className, hash_32_fnv1a_const(className), fieldName, fieldHash);
-        
+
         if (!key.field || !key.owner || !key.field->m_pType || key.size <= 0 || key.offset < 0 || !MatchesField(key, className, fieldName))
             return false;
 
         if (info->m_nSizeOf < key.size || key.offset > info->m_nSizeOf - key.size)
             return false;
-        
+
         if (object.info->m_nSizeOf < key.size || baseOffset + key.offset > static_cast<size_t>(object.info->m_nSizeOf - key.size))
             return false;
 
@@ -133,7 +133,7 @@ bool FindField(Object object, const char* className, const char* fieldName, Fiel
     declaringObject.pointer += binding.baseOffset;
     declaringObject.info = binding.declaringClass;
     field = {declaringObject, binding.key, declaringObject.pointer + binding.key.offset};
-    
+
     return true;
 }
 
