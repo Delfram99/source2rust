@@ -19,7 +19,7 @@ jobs:
     name: Select checks
     runs-on: ubuntu-24.04
     outputs:
-      docs_only: ${{ steps.scope.outputs.docs_only }}
+      checks: ${{ steps.scope.outputs.checks }}
       build: ${{ steps.scope.outputs.build }}
       native_tests: ${{ steps.scope.outputs.native_tests }}
       core_tests: ${{ steps.scope.outputs.core_tests }}
@@ -34,7 +34,7 @@ jobs:
 
   formatting:
     needs: scope
-    if: &code-checks needs.scope.outputs.docs_only != 'true'
+    if: &code-checks needs.scope.outputs.checks == 'code'
     name: Formatting
     runs-on: ubuntu-24.04
     steps:
@@ -130,7 +130,7 @@ jobs:
 
   tests:
     needs: scope
-    if: *code-checks
+    if: needs.scope.outputs.checks != 'none'
     name: Rust tests (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy: *native-platforms
@@ -185,6 +185,7 @@ jobs:
         env: *compiler-env
         run: >-
           cargo test --locked --workspace --no-fail-fast
+          ${{ needs.scope.outputs.checks == 'doctests' && '--doc' || '' }}
           ${{ needs.scope.outputs.native_tests != 'true' && '--exclude generate-sdk' || '' }}
           ${{ needs.scope.outputs.core_tests != 'true' && '--exclude source2rust-core' || '' }}
           -- --include-ignored
