@@ -20,6 +20,27 @@
 //! handle can leave them empty. A stored player wrapper must still be valid when used
 //! later; a slot alone can be reused by another player.
 //!
+//! # Read selected fields
+//!
+//! Put the event type in the attribute and take a borrowed [`GameEvent`] to skip
+//! the full snapshot. Each getter reads just the requested field.
+//!
+//! ```no_run
+//! use source2rust_cs2::prelude::*;
+//!
+//! #[game_event_handler(PlayerHurtEvent)]
+//! fn on_hurt(event: GameEvent<'_>) {
+//!     let damage = event.get_int("dmg_health");
+//!     info!("Damage: {damage}");
+//! }
+//! ```
+//!
+//! For a Pre hook use `#[game_event_handler(PlayerHurtEvent, pre)]`. To register
+//! in `on_load`, omit the attribute and use `register_event!(PlayerHurtEvent, on_hurt)`.
+//! Match the key and getter to the event definition. A static [`EventKey`] caches
+//! the key ID across calls, e.g. `static DAMAGE: EventKey = EventKey::new(c"dmg_health");`
+//! with `event.get_int(&DAMAGE)`.
+//!
 //! # Modify before dispatch
 //!
 //! Generated event structs are **owned snapshots**, not mutable engine views.

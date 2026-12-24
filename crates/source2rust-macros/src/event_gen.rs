@@ -1,6 +1,6 @@
 use proc_macro2::{Span, TokenStream};
 use quote::{quote, quote_spanned};
-use syn::parse::{Parse, ParseStream};
+use syn::parse::{Parse, ParseStream, Parser};
 use syn::{Ident, ItemFn, Path, Token, Type};
 
 pub(crate) struct EventInput {
@@ -19,21 +19,23 @@ impl Parse for EventInput {
     }
 }
 
+fn hook_mode(mode: &Ident) -> Option<TokenStream> {
+    match mode.to_string().to_ascii_lowercase().as_str() {
+        "pre" => Some(quote!(Pre)),
+        "post" => Some(quote!(Post)),
+        _ => None,
+    }
+}
+
 pub(crate) fn expand(input: EventInput) -> syn::Result<TokenStream> {
     let sdk = crate::sdk_path();
     let EventInput { event, mode, handler } = input;
-
-    let mode = match mode.to_string().to_ascii_lowercase().as_str() {
-        "pre" => quote!(Pre),
-        "post" => quote!(Post),
-        _ => return Err(syn::Error::new_spanned(mode, "expected pre or post")),
-    };
+    let mode = hook_mode(&mode).ok_or_else(|| syn::Error::new_spanned(mode, "expected pre or post"))?;
 
     Ok(quote_spanned! {Span::mixed_site()=> {
         fn __rs_dispatch_event(event: #sdk::__host::events::game_events::GameEvent<'_>) -> i32 {
             let event = #sdk::events::TypedGameEvent::from(event);
-            let snapshot = <#event as #sdk::events::EventSpec>::from_event(&event);
-            #sdk::events::EventHandler::dispatch(#handler, snapshot, #sdk::events::TypedGameEventInfo::new(event)) as i32
+            #sdk::events::EventHandler::<#event, _>::dispatch(#handler, event) as i32
         }
 
         unsafe extern "C" fn __rs_event_callback(
@@ -80,19 +82,34 @@ pub(crate) fn attribute(attr: TokenStream, function: ItemFn) -> syn::Result<Toke
         ));
     }
 
-    let mode = if attr.is_empty() {
-        syn::parse_quote!(post)
-    } else {
-        syn::parse2(attr)?
-    };
-
     let name = &function.sig.ident;
+    let parse = |input: ParseStream<'_>| {
+        let mut event = (*argument.ty).clone();
+        let mut mode = syn::parse_quote!(post);
 
-    let registration = expand(EventInput {
-        event: (*argument.ty).clone(),
-        mode,
-        handler: syn::parse_quote!(#name),
-    })?;
+        if !input.is_empty() {
+            let first: Type = input.parse()?;
+            if let Type::Path(path) = &first
+                && let Some(id) = path.path.get_ident()
+                && hook_mode(id).is_some()
+            {
+                mode = id.clone();
+            } else {
+                event = first;
+                if input.parse::<Option<Token![,]>>()?.is_some() && !input.is_empty() {
+                    mode = input.parse()?;
+                }
+            }
+            input.parse::<Option<Token![,]>>()?;
+        }
+
+        Ok(EventInput {
+            event,
+            mode,
+            handler: syn::parse_quote!(#name),
+        })
+    };
+    let registration = expand(parse.parse2(attr)?)?;
 
     let configuration = crate::attributes::registration_conditions(&function.attrs)?;
 

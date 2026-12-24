@@ -301,12 +301,12 @@ impl<'event, P: Player> TypedGameEventInfo<'event, P> {
 
 #[doc(hidden)]
 pub trait EventHandler<E: EventSpec, Args> {
-    fn dispatch(self, event: E, info: TypedGameEventInfo<'_, E::Player>) -> Action;
+    fn dispatch(self, event: TypedGameEvent<'_, E::Player>) -> Action;
 }
 
 impl<E: EventSpec, F: FnOnce(E) -> R, R: IntoAction> EventHandler<E, fn(E)> for F {
-    fn dispatch(self, event: E, _: TypedGameEventInfo<'_, E::Player>) -> Action {
-        self(event).into_action()
+    fn dispatch(self, event: TypedGameEvent<'_, E::Player>) -> Action {
+        self(E::from_event(&event)).into_action()
     }
 }
 
@@ -314,8 +314,26 @@ impl<E: EventSpec, F, R: IntoAction> EventHandler<E, fn(E, TypedGameEventInfo<'_
 where
     F: FnOnce(E, TypedGameEventInfo<'_, E::Player>) -> R,
 {
-    fn dispatch(self, event: E, info: TypedGameEventInfo<'_, E::Player>) -> Action {
-        self(event, info).into_action()
+    fn dispatch(self, event: TypedGameEvent<'_, E::Player>) -> Action {
+        self(E::from_event(&event), TypedGameEventInfo::new(event)).into_action()
+    }
+}
+
+impl<E: EventSpec, F, R: IntoAction> EventHandler<E, fn(TypedGameEvent<'_, E::Player>)> for F
+where
+    F: FnOnce(TypedGameEvent<'_, E::Player>) -> R,
+{
+    fn dispatch(self, event: TypedGameEvent<'_, E::Player>) -> Action {
+        self(event).into_action()
+    }
+}
+
+impl<E: EventSpec, F, R: IntoAction> EventHandler<E, fn(TypedGameEvent<'_, E::Player>, TypedGameEventInfo<'_, E::Player>)> for F
+where
+    F: for<'a> FnOnce(TypedGameEvent<'a, E::Player>, TypedGameEventInfo<'a, E::Player>) -> R,
+{
+    fn dispatch(self, event: TypedGameEvent<'_, E::Player>) -> Action {
+        self(event, TypedGameEventInfo::new(event)).into_action()
     }
 }
 

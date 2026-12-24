@@ -43,6 +43,11 @@ impl EventSpec for SharedEvent {
 #[game_event_handler]
 fn event(_event: SharedEvent, _info: GameEventInfo<'_>) {}
 
+#[game_event_handler(SharedEvent, pre)]
+fn inspect(event: GameEvent<'_>) {
+    let _ = event.get_int("value");
+}
+
 #[console_command("shared_register", "Manual macro registration")]
 fn player(_player: Option<Client>, _command: &CommandInfo) {
     macro_rules! register_inline {
@@ -54,6 +59,7 @@ fn player(_player: Option<Client>, _command: &CommandInfo) {
     register_command!("shared_alias", "Shared SDK command", info);
     register_inline!(|_, cmd| cmd.reply("OK"));
     register_event!(SharedEvent, event);
+    register_event!(SharedEvent, pre, inspect);
     register_user_message!(125, handle);
 }
 

@@ -94,7 +94,8 @@ pub fn add_timer(input: TokenStream) -> TokenStream {
 /// Registers a typed game event handler. Defaults to Post: `register_event!(PlayerDeathEvent, handler)`.
 ///
 /// Supply `pre` or `post` before the handler to select timing explicitly.
-/// The handler takes the event and optionally `GameEventInfo`, just like [`game_event_handler`].
+/// The handler takes a snapshot or a borrowed `GameEvent<'_>` and optionally
+/// `GameEventInfo`, just like [`game_event_handler`].
 /// Returns an `EventHook`; dropping it leaves the registration active.
 /// Use `unregister()` for early removal. The game SDK's `events` module documents
 /// supported handler signatures, snapshots and live event access.
@@ -110,10 +111,11 @@ pub fn register_event(input: TokenStream) -> TokenStream {
 
 /// Registers a typed game event handler automatically. Defaults to Post.
 ///
-/// Use `#[game_event_handler(pre)]` for changes before dispatch. The first handler
-/// argument is a generated event snapshot; an optional second `GameEventInfo`
-/// argument provides live event access. Returning `Action` is optional.
-/// Changing snapshot fields does not change the engine event.
+/// A snapshot parameter selects the event type. To read only selected fields,
+/// specify the type in the attribute and take `GameEvent<'_>` instead.
+/// Use `#[game_event_handler(pre)]` or `#[game_event_handler(PlayerHurtEvent, pre)]`
+/// to run before dispatch. Both forms accept an optional second `GameEventInfo`
+/// argument and can return `Action` or `()`.
 #[proc_macro_attribute]
 pub fn game_event_handler(attr: TokenStream, item: TokenStream) -> TokenStream {
     finish(event_gen::attribute(attr.into(), parse_macro_input!(item as syn::ItemFn)))

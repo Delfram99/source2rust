@@ -12,6 +12,7 @@ thread_local! {
     static HOOKS: RefCell<Vec<(i32, RSEventCallback)>> = const { RefCell::new(Vec::new()) };
     static FREED: Cell<usize> = const { Cell::new(0) };
     static SENT: Cell<usize> = const { Cell::new(0) };
+    static READS: Cell<usize> = const { Cell::new(0) };
     static SNAPSHOT: RefCell<String> = const { RefCell::new(String::new()) };
     static PLAYER_HANDLE: Cell<i32> = const { Cell::new(12345) };
     static PLAYER_FIELDS: RefCell<Vec<i32>> = const { RefCell::new(Vec::new()) };
@@ -33,6 +34,7 @@ unsafe extern "C" fn intern(key: *const c_char) -> u32 {
 }
 
 unsafe extern "C" fn get_string(event: *mut c_void, _: u32) -> *const c_char {
+    READS.set(READS.get() + 1);
     unsafe { &*event.cast::<MockEvent>() }.text.as_ptr()
 }
 
@@ -42,10 +44,12 @@ unsafe extern "C" fn set_string(event: *mut c_void, _: u32, value: *const c_char
 }
 
 unsafe extern "C" fn get_bool(_: *mut c_void, _: u32) -> bool {
+    READS.set(READS.get() + 1);
     false
 }
 
 unsafe extern "C" fn get_handle(_: *mut c_void, _: u32) -> i32 {
+    READS.set(READS.get() + 1);
     -1
 }
 
@@ -191,6 +195,11 @@ fn weapon_fire<'a>(event: WeaponFireEvent, info: GameEventInfo<'a>) -> Action {
     Action::Handled
 }
 
+#[game_event_handler(WeaponFireEvent)]
+fn weapon_only(event: GameEvent<'_>) {
+    SNAPSHOT.set(event.get_string("weapon"));
+}
+
 #[test]
 fn typed_callbacks_copy_strings_and_created_events_are_consumed_once() {
     let host = RSHostApi {
@@ -200,27 +209,45 @@ fn typed_callbacks_copy_strings_and_created_events_are_consumed_once() {
     };
     assert!(unsafe { source2rust_host::init_host(&host) });
     source2rust_host::events::game_events::register_all().unwrap();
-    let (mode, callback) = HOOKS.with_borrow(|hooks| hooks[0]);
-    assert_eq!(mode, EVENT_HOOK_PRE);
+    let hooks = HOOKS.take();
+    let callback = |mode| hooks.iter().find(|hook| hook.0 == mode).unwrap().1;
     let mut context = RSEventContext { dont_broadcast: false };
     let pointer = unsafe { create(c"weapon_fire".as_ptr(), true) };
-    assert_eq!(unsafe { callback(pointer, &mut context) }, Action::Handled as i32);
+    assert_eq!(unsafe { callback(EVENT_HOOK_PRE)(pointer, &mut context) }, Action::Handled as i32);
     assert!(context.dont_broadcast);
     assert_eq!(SNAPSHOT.take(), "ak47");
+    assert_eq!(READS.take(), 5);
+
+    assert_eq!(unsafe { callback(EVENT_HOOK_POST)(pointer, &mut context) }, Action::Continue as i32);
+    assert_eq!(SNAPSHOT.take(), "changed");
+    assert_eq!(READS.take(), 1);
     unsafe { cancel(pointer) };
 
     register_event!(WeaponFireEvent, weapon_fire);
     register_event!(WeaponFireEvent, pOsT, weapon_fire);
-    HOOKS.with_borrow(|hooks| assert_eq!(hooks[1..].iter().map(|(mode, _)| *mode).collect::<Vec<_>>(), [EVENT_HOOK_POST; 2]));
+    assert_eq!(HOOKS.take().iter().map(|(mode, _)| *mode).collect::<Vec<_>>(), [EVENT_HOOK_POST; 2]);
 
     fn snapshot_only(event: WeaponFireEvent) {
         SNAPSHOT.set(event.weapon);
     }
     register_event!(WeaponFireEvent, snapshot_only);
-    let (_, callback) = HOOKS.with_borrow(|hooks| hooks[3]);
+    let (_, callback) = HOOKS.take()[0];
     let pointer = unsafe { create(c"weapon_fire".as_ptr(), true) };
     assert_eq!(unsafe { callback(pointer, &mut context) }, Action::Continue as i32);
     assert_eq!(SNAPSHOT.take(), "ak47");
+    assert_eq!(READS.take(), 5);
+
+    fn suppress<'a>(_event: GameEvent<'a>, info: GameEventInfo<'a>) -> Action {
+        info.set_dont_broadcast(true);
+        Action::Stop
+    }
+    register_event!(WeaponFireEvent, pre, suppress);
+    let (mode, callback) = HOOKS.take()[0];
+    assert_eq!(mode, EVENT_HOOK_PRE);
+    context.dont_broadcast = false;
+    assert_eq!(unsafe { callback(pointer, &mut context) }, Action::Stop as i32);
+    assert!(context.dont_broadcast);
+    assert_eq!(READS.take(), 0);
     unsafe { cancel(pointer) };
 
     let owned = WeaponFireEvent::create(true);
