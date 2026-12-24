@@ -11,8 +11,8 @@
     "protobuf_reflection.hpp": "e7096a25b78b7bcc094f2deaf366129506005baf149dc57fa6ee1ee1bfd466ad",
     "safety-exclusions.json": "f6f914f643bf07e9f8d1d117fd216a991ea80db3043f48a4bf7ea2a81478e2c6"
   },
-  "config_hash": "dd7c05e7831f6839f2833c402933faa0e69bc056e0b8954b4b39d2cefb2a5c09",
-  "contract": "8e0fdcfd4c2324eda31cf7181469fc4244999aa6a78b78302e54c17d92341264",
+  "config_hash": "8b3e85cdb5ed9ade7ef8965e16a045fb885292e66dbcac0ca4e0b1b1186663c4",
+  "contract": "0cbbce044ae85166c11e30d6ee19bd40a6a91232e2d7769170425d17adc7a9b9",
   "declarations": [
     {
       "declaration": "::LoggingSystem_FindChannel LoggingChannelID_t (const char *)",
@@ -122,6 +122,11 @@
     {
       "declaration": "::g_KV3Encoding_BinaryLZ4",
       "reason": "g_KV3Encoding_BinaryLZ4_get",
+      "status": "generated"
+    },
+    {
+      "declaration": "::g_KV3Encoding_BinaryZ3",
+      "reason": "g_KV3Encoding_BinaryZ3_get",
       "status": "generated"
     },
     {
@@ -40734,6 +40739,7 @@
     "KV3IDT::g_kv3_encoding_binary_bc_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
     "KV3IDT::g_kv3_encoding_binary_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
     "KV3IDT::g_kv3_encoding_binary_lz4_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
+    "KV3IDT::g_kv3_encoding_binary_z3_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
     "KV3IDT::g_kv3_encoding_binary_zstd_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
     "KV3IDT::g_kv3_encoding_text_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
     "KV3IDT::g_kv3_format_generic_get": "(&'sdk crate::Sdk) -> crate::ConstObject<'sdk, types::KV3ID_t>",
@@ -50995,7 +51001,7 @@
     "type WorldGroupIdT": "WorldGroupId_t",
     "type WorldReference": "IWorldReference"
   },
-  "functions": 9990,
+  "functions": 9991,
   "game": "cs2",
   "operation_contracts": {
     "AABB_t_CreatePlanesFrom": "fc43e7f1b4481e2d9ecb6abb35b20d35f11b3c3c67f8914768776ea87fc4e3f1",
@@ -58467,6 +58473,7 @@
     "g_KV3Encoding_BinaryAuto_get": "b9ceb141bbf196a183f3a4bc9fe52c5186407434c322a9df68056b1c3de1ed44",
     "g_KV3Encoding_BinaryBC_get": "6b016447acd616a0561dd932805b44cf4e42219c10bc2cda90e47ea954f68980",
     "g_KV3Encoding_BinaryLZ4_get": "05c1f7b9dee504430960d0552eea2c14aec2611d1c5409cf1d3ea144604aa4d4",
+    "g_KV3Encoding_BinaryZ3_get": "6f32fe34b97e1e82a9543d2f8e90f03d77cb295e23e3ace84594e5fdb73faade",
     "g_KV3Encoding_BinaryZSTD_get": "7d51fdf1f499dd237f11b79bf2413dd28d514b3d346942afcc5d735a3932328d",
     "g_KV3Encoding_Binary_get": "59511d1dfceff1ce4d7f367ed7e0b50ea0dd1bf7c8b2ca01f45908620692817a",
     "g_KV3Encoding_Text_get": "90066dd701dbe5ef0734610ff50e4053cd3428f9b4d77e7584ad6cbff6b07f41",
@@ -66965,6 +66972,7 @@
     "fn kv3_idt::g_kv3_encoding_binary_bc_get": "(&crate::Sdk) -> *const types::KV3ID_t",
     "fn kv3_idt::g_kv3_encoding_binary_get": "(&crate::Sdk) -> *const types::KV3ID_t",
     "fn kv3_idt::g_kv3_encoding_binary_lz4_get": "(&crate::Sdk) -> *const types::KV3ID_t",
+    "fn kv3_idt::g_kv3_encoding_binary_z3_get": "(&crate::Sdk) -> *const types::KV3ID_t",
     "fn kv3_idt::g_kv3_encoding_binary_zstd_get": "(&crate::Sdk) -> *const types::KV3ID_t",
     "fn kv3_idt::g_kv3_encoding_text_get": "(&crate::Sdk) -> *const types::KV3ID_t",
     "fn kv3_idt::g_kv3_format_generic_get": "(&crate::Sdk) -> *const types::KV3ID_t",
@@ -73769,7 +73777,7 @@
     "public/tier0/iutlstringtokensystem.h": "d61d97016fc660b8e61d9164c7c7fc16035cd76c4249fcdc7715d265e7efc9b3",
     "public/tier0/jobthread.h": "d0615e1ca5771a75241ced148c22397f70d4383b9370ec0be3fff64d717bacff",
     "public/tier0/keyvalues.h": "1b2f603fe845336d9c8ffabd245cb9d9317275eac10ed27d276279f1a04289d7",
-    "public/tier0/keyvalues3.h": "4545272eea4f2d4d8610ade851b23ca3e90580d449d9d5e78febe4048b739bd7",
+    "public/tier0/keyvalues3.h": "67d3e31b0ee73d6994cb83160cccc4363b71c2db072aab6c83ec428dce931e05",
     "public/tier0/logging.h": "9d32116f1eb6d583917f8ef2b54416ea6d23f32a6b85a71cea18a3336e77f894",
     "public/tier0/logginglisteners.h": "fe660fc1de58e323b6560b125b93ac53b22f37ce0e7b2eed37653c3a3a3d1497",
     "public/tier0/loggingresponsepolicies.h": "a6861bbee10f3df2f690256e3f9b2dad40e5dce49ac244774f16661cec3711f8",
@@ -73887,7 +73895,7 @@
     "thirdparty/protobuf-3.21.8/src/google/protobuf/unknown_field_set.h": "d430a0138db464ba43da9966e9b0b6730cd412959466ab680b1865c965c71f43",
     "thirdparty/protobuf-3.21.8/src/google/protobuf/wire_format_lite.h": "2403c97bf3813c5e75f48294f3a8ceee526a8a3ebe7545b23eeac8410e9c406c"
   },
-  "sdk_revision": "64de8f6101e0697d935ff607b2da4e7dd3bc94c7",
+  "sdk_revision": "c31158d444c947c7ba4f3a14a9cf62fed8fa9d88",
   "target": "x86_64-unknown-linux-gnu",
   "types": 671
 }

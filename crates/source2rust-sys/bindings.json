@@ -416,6 +416,7 @@
     "g_KV3Encoding_Binary",
     "g_KV3Encoding_BinaryLZ4",
     "g_KV3Encoding_BinaryZSTD",
+    "g_KV3Encoding_BinaryZ3",
     "g_KV3Encoding_BinaryBC",
     "g_KV3Encoding_BinaryAuto",
     "g_KV3Format_Generic",
