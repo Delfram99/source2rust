@@ -32,35 +32,35 @@ std::string FormatTime(const std::tm& time, const char* format)
     return result.str();
 }
 
-void Append(const std::filesystem::path& path, std::string_view lines)
+void Append(std::ofstream& file, const std::filesystem::path& path, std::string_view lines, bool close)
 {
-    std::ofstream file(path, std::ios::app);
-    if (!file)
+    if (!file.is_open())
     {
-        std::filesystem::create_directories(path.parent_path());
         file.open(path, std::ios::app);
+        if (!file)
+        {
+            std::filesystem::create_directories(path.parent_path());
+            file.open(path, std::ios::app);
+        }
     }
 
     file << lines;
-    file.close();
+    if (close)
+        file.close();
+    else
+        file.flush();
     if (!file)
+    {
+        if (file.is_open())
+            file.close();
         throw std::runtime_error("could not append to " + PathText(path));
+    }
 }
 
-void CloseSession(std::filesystem::path& file, const std::string& prefix, std::string_view message, JournalOutput& output)
+void Append(const std::filesystem::path& path, std::string_view lines)
 {
-    if (file.empty())
-        return;
-    const auto line = prefix + std::string(message) + '\n';
-    try
-    {
-        Append(std::exchange(file, {}), line);
-        output.closedSessions += line;
-    }
-    catch (const std::exception& error)
-    {
-        output.AddDiagnostic(error.what());
-    }
+    std::ofstream file;
+    Append(file, path, lines, true);
 }
 
 std::filesystem::path NewMapFile(const std::filesystem::path& directory, const std::string& date)
@@ -109,14 +109,30 @@ std::string LogFiles::Prefix(const std::tm& time) const
     return "L " + FormatTime(time, m_TimeFormat.c_str()) + ": ";
 }
 
+void LogFiles::Session::Close(const std::string& prefix, std::string_view message, JournalOutput& output)
+{
+    if (path.empty())
+        return;
+    const auto line = prefix + std::string(message) + '\n';
+    try
+    {
+        Append(file, std::exchange(path, {}), line, true);
+        output.closedSessions += line;
+    }
+    catch (const std::exception& error)
+    {
+        output.AddDiagnostic(error.what());
+    }
+}
+
 void LogFiles::Rotate(const std::string& date, const std::string& prefix, bool mapChange, JournalOutput& output)
 {
     if (m_Date == date && !mapChange)
         return;
 
     if (m_Mode == LogMode::Map ? mapChange && !m_MapDate.empty() : m_Date != date)
-        CloseSession(m_NormalFile, prefix, "Log file closed.", output);
-    CloseSession(m_ErrorFile, prefix, "Error log file session closed.", output);
+        m_NormalFile.Close(prefix, "Log file closed.", output);
+    m_ErrorFile.Close(prefix, "Error log file session closed.", output);
     m_Date = date;
 }
 
@@ -133,8 +149,8 @@ bool LogFiles::MapStart(const std::tm& time, std::string_view map, JournalOutput
 void LogFiles::Close(const std::tm& time, JournalOutput& output)
 {
     const auto prefix = Prefix(time);
-    CloseSession(m_NormalFile, prefix, "Log file closed.", output);
-    CloseSession(m_ErrorFile, prefix, "Error log file session closed.", output);
+    m_NormalFile.Close(prefix, "Log file closed.", output);
+    m_ErrorFile.Close(prefix, "Error log file session closed.", output);
 }
 
 std::string LogFiles::Write(const std::tm& time, Journal journal, std::string_view text, JournalOutput& output)
@@ -144,9 +160,9 @@ std::string LogFiles::Write(const std::tm& time, Journal journal, std::string_vi
 
     auto& active = journal == Journal::Error ? m_ErrorFile : m_NormalFile;
     const auto line = prefix + std::string(text) + '\n';
-    if (!active.empty())
+    if (!active.path.empty())
     {
-        Append(active, line);
+        Append(active.file, active.path, line, false);
         return prefix;
     }
 
@@ -163,8 +179,8 @@ std::string LogFiles::Write(const std::tm& time, Journal journal, std::string_vi
         header = prefix + "Source2Rust log file session started (file \"" + PathText(path) + "\") (Version \"" + m_Version + "\")\n";
     }
 
-    Append(path, header + line);
-    active = std::move(path);
+    Append(active.file, path, header + line, false);
+    active.path = std::move(path);
     return prefix;
 }
 

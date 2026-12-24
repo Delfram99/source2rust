@@ -4,6 +4,8 @@
 
 #include <ctime>
 #include <filesystem>
+#include <fstream>
+#include <string>
 #include <string_view>
 
 namespace source2rust::logger
@@ -34,6 +36,14 @@ public:
     void WriteFatal(const std::tm& time, std::string_view message) const;
 
 private:
+    struct Session
+    {
+        std::filesystem::path path;
+        std::ofstream file;
+
+        void Close(const std::string& prefix, std::string_view message, JournalOutput& output);
+    };
+
     void Rotate(const std::string& date, const std::string& prefix, bool mapChange, JournalOutput& output);
     std::string Prefix(const std::tm& time) const;
 
@@ -45,8 +55,8 @@ private:
     std::string m_Date;
     std::string m_Map;
     std::string m_MapDate;
-    std::filesystem::path m_NormalFile;
-    std::filesystem::path m_ErrorFile;
+    Session m_NormalFile;
+    Session m_ErrorFile;
 };
 
 }  // namespace source2rust::logger

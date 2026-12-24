@@ -26,11 +26,15 @@
 #include "entity2/entityclass.h"
 #include "schemasystem/schemasystem.h"
 #include "interfaces/interfaces.h"
+#include "source2rust_ffi.hpp"
 
-#include <map>
 #include <algorithm>
-#include <string_view>
+#include <chrono>
+#include <map>
+#include <set>
 #include <string>
+#include <string_view>
+#include <tuple>
 
 #include "tier0/memdbgon.h"
 
@@ -38,6 +42,23 @@ using SchemaKeyValueMap_t = std::map<uint32_t, SchemaKey>;
 using SchemaTableMap_t = std::map<uint32_t, SchemaKeyValueMap_t>;
 
 static constexpr uint32_t g_ChainKey = hash_32_fnv1a_const("__m_pChainEntity");
+
+static bool ShouldWarnAboutField(uint32_t classKey, uint32_t memberKey)
+{
+    // A plugin can hit the same missing or restricted field on every tick.
+    using Clock = std::chrono::steady_clock;
+    static std::set<std::tuple<uintptr_t, uint32_t, uint32_t>> warned;
+    static auto reset = Clock::now() + std::chrono::minutes(1);
+    const auto now = Clock::now();
+
+    if (now >= reset)
+    {
+        warned.clear();
+        reset = now + std::chrono::minutes(1);
+    }
+
+    return warned.insert({rs_plugin_get_active(), classKey, memberKey}).second;
+}
 
 bool schema::IsFieldRestricted(const char* fieldName)
 {
@@ -83,8 +104,9 @@ bool schema::CanAccessField(const SchemaKey& key)
     if (!key.restricted || !source2rust::g_CoreConfig.FollowCS2ServerGuidelines())
         return true;
 
-    source2rust::logger::Write(LOG_WARN,
-                               (std::string("Schema access to '") + key.owner->m_pName + "::" + key.field->m_pName + "' is blocked by follow_cs2_server_guidelines").c_str());
+    if (ShouldWarnAboutField(hash_32_fnv1a_const(key.owner->m_pName), hash_32_fnv1a_const(key.field->m_pName)))
+        source2rust::logger::Write(LOG_WARN,
+                                   (std::string("Schema access to '") + key.owner->m_pName + "::" + key.field->m_pName + "' is blocked by follow_cs2_server_guidelines").c_str());
     return false;
 }
 
@@ -180,7 +202,7 @@ SchemaKey schema::GetOffset(const char* className, uint32_t classKey, const char
     auto memberEntry = tableMap.find(memberKey);
     if (memberEntry == tableMap.end())
     {
-        if (memberKey != g_ChainKey)
+        if (memberKey != g_ChainKey && ShouldWarnAboutField(classKey, memberKey))
             source2rust::logger::Write(LOG_WARN, (std::string("schema::GetOffset(): '") + memberName + "' was not found in '" + className + "'!").c_str());
 
         return {0, 0};
